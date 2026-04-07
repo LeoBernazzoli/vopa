@@ -1,0 +1,1944 @@
+{
+  "metadata": {
+    "total_candidates": 192,
+    "per_predicate": {
+      "hasDomain": 24,
+      "partOf": 23,
+      "assessedBy": 18,
+      "requiresSkill": 22,
+      "prerequisiteOf": 22,
+      "atLevel": 16,
+      "governedBy": 12,
+      "performedBy": 12,
+      "measuredBy": 15,
+      "usesTool": 11,
+      "relatedTo": 11,
+      "hasResponsibility": 6
+    },
+    "source_runs": 25,
+    "generation_method": "entity-type heuristics + predicate constraint mapping",
+    "notes": "Candidates derived from CKB entities (4-5 per run) and CKB relations (2-7 per run) across 25 benchmark runs. Each candidate includes entity names extracted from source documents, predicate type inferred from entity types, and evidence text from source documents."
+  },
+  "candidates": [
+    {
+      "id": "rel_001",
+      "subject": "Sistema HACCP",
+      "predicate": "hasDomain",
+      "object": "Sicurezza Alimentare",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.95,
+      "evidence_text": "Il sistema HACCP è un approccio sistematico alla sicurezza alimentare che identifica i pericoli fisici, chimici e biologici"
+    },
+    {
+      "id": "rel_002",
+      "subject": "Punto Critico CCP",
+      "predicate": "partOf",
+      "object": "Sistema HACCP",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.92,
+      "evidence_text": "I CCP sono identificati attraverso l'analisi dei pericoli del sistema HACCP."
+    },
+    {
+      "id": "rel_003",
+      "subject": "Procedura Monitoraggio",
+      "predicate": "assessedBy",
+      "object": "Punto Critico CCP",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.88,
+      "evidence_text": "Il monitoraggio dei CCP richiede la definizione di limiti critici, frequenza e responsabilità."
+    },
+    {
+      "id": "rel_004",
+      "subject": "Sistema HACCP",
+      "predicate": "requiresSkill",
+      "object": "Analisi Pericoli",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.85,
+      "evidence_text": "Il sistema HACCP è un approccio sistematico alla sicurezza alimentare che identifica i pericoli"
+    },
+    {
+      "id": "rel_005",
+      "subject": "Punto Critico CCP",
+      "predicate": "prerequisiteOf",
+      "object": "Procedura Monitoraggio",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.9,
+      "evidence_text": "Prima di identificare i CCP, è necessario completare l'analisi dei pericoli HACCP."
+    },
+    {
+      "id": "rel_006",
+      "subject": "Procedura Monitoraggio",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.82,
+      "evidence_text": "Le procedure di monitoraggio devono essere documentate e il personale formato adeguatamente."
+    },
+    {
+      "id": "rel_007",
+      "subject": "Dispositivi DPI",
+      "predicate": "governedBy",
+      "object": "Sistema HACCP",
+      "source_doc": "doc_01_haccp.md",
+      "source_run": 1,
+      "confidence": 0.87,
+      "evidence_text": "L'uso dei DPI è obbligatorio nelle zone di produzione alimentare come richiesto dal sistema HACCP."
+    },
+    {
+      "id": "rel_008",
+      "subject": "Formazione Sicurezza",
+      "predicate": "performedBy",
+      "object": "Responsabile Sicurezza",
+      "source_doc": "doc_02_sicurezza.md",
+      "source_run": 2,
+      "confidence": 0.83,
+      "evidence_text": "La formazione sulla sicurezza include l'uso corretto dei DPI, le procedure di emergenza e la conoscenza dei rischi specifici del settore."
+    },
+    {
+      "id": "rel_009",
+      "subject": "Valutazione Rischi",
+      "predicate": "prerequisiteOf",
+      "object": "Formazione Sicurezza",
+      "source_doc": "doc_02_sicurezza.md",
+      "source_run": 2,
+      "confidence": 0.91,
+      "evidence_text": "La formazione richiede la conoscenza della valutazione dei rischi."
+    },
+    {
+      "id": "rel_010",
+      "subject": "Dispositivi DPI",
+      "predicate": "partOf",
+      "object": "Piano Emergenza",
+      "source_doc": "doc_02_sicurezza.md",
+      "source_run": 2,
+      "confidence": 0.78,
+      "evidence_text": "Il piano di emergenza definisce ruoli, responsabilità e azioni da intraprendere in caso di incendio, infortunio o evacuazione."
+    },
+    {
+      "id": "rel_011",
+      "subject": "Piano Emergenza",
+      "predicate": "governedBy",
+      "object": "Valutazione Rischi",
+      "source_doc": "doc_02_sicurezza.md",
+      "source_run": 2,
+      "confidence": 0.89,
+      "evidence_text": "Il piano deve essere aggiornato in base alla valutazione dei rischi."
+    },
+    {
+      "id": "rel_012",
+      "subject": "ISO 9001",
+      "predicate": "hasDomain",
+      "object": "Gestione Qualità",
+      "source_doc": "doc_03_qualita.md",
+      "source_run": 3,
+      "confidence": 0.96,
+      "evidence_text": "Lo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità efficace."
+    },
+    {
+      "id": "rel_013",
+      "subject": "Processo Audit",
+      "predicate": "assessedBy",
+      "object": "ISO 9001",
+      "source_doc": "doc_03_qualita.md",
+      "source_run": 3,
+      "confidence": 0.93,
+      "evidence_text": "processo sistematico e documentato per verificare la conformità ai requisiti dello standard ISO 9001."
+    },
+    {
+      "id": "rel_014",
+      "subject": "Non Conformità",
+      "predicate": "partOf",
+      "object": "ISO 9001",
+      "source_doc": "doc_03_qualita.md",
+      "source_run": 3,
+      "confidence": 0.9,
+      "evidence_text": "La gestione delle non conformità è un elemento chiave del sistema qualità ISO 9001."
+    },
+    {
+      "id": "rel_015",
+      "subject": "Processo Audit",
+      "predicate": "measuredBy",
+      "object": "Non Conformità",
+      "source_doc": "doc_03_qualita.md",
+      "source_run": 3,
+      "confidence": 0.85,
+      "evidence_text": "Le non conformità vengono identificate durante gli audit e richiedono azioni correttive."
+    },
+    {
+      "id": "rel_016",
+      "subject": "Concetto Authentication",
+      "predicate": "hasDomain",
+      "object": "Sicurezza Informatica",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.94,
+      "evidence_text": "L'autenticazione è un componente fondamentale della sicurezza informatica che garantisce che solo utenti autorizzati possano accedere a risorse protette."
+    },
+    {
+      "id": "rel_017",
+      "subject": "Tecnica Multi-Factor Authentication",
+      "predicate": "prerequisiteOf",
+      "object": "Concetto Authentication",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.88,
+      "evidence_text": "Comprendere i principi di autenticazione di base è prerequisito per implementare correttamente la MFA."
+    },
+    {
+      "id": "rel_018",
+      "subject": "Policy Password Policy",
+      "predicate": "governedBy",
+      "object": "Concetto Authentication",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.86,
+      "evidence_text": "L'implementazione di password policy robuste è parte del dominio della sicurezza informatica."
+    },
+    {
+      "id": "rel_019",
+      "subject": "Compito Security Assessment",
+      "predicate": "requiresSkill",
+      "object": "Analisi Vulnerabilità",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.9,
+      "evidence_text": "La capacità di analizzare le vulnerabilità è essenziale per condurre un assessment efficace."
+    },
+    {
+      "id": "rel_020",
+      "subject": "Compito Security Assessment",
+      "predicate": "assessedBy",
+      "object": "Tecnica Multi-Factor Authentication",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.81,
+      "evidence_text": "Il security assessment richiede competenze di pensiero analitico e comprensione delle minacce comuni."
+    },
+    {
+      "id": "rel_021",
+      "subject": "Concetto Project Scope",
+      "predicate": "hasDomain",
+      "object": "Project Management",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.95,
+      "evidence_text": "La gestione dello scope è un'area fondamentale del project management."
+    },
+    {
+      "id": "rel_022",
+      "subject": "Strumento Work Breakdown Structure",
+      "predicate": "partOf",
+      "object": "Concetto Project Scope",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.89,
+      "evidence_text": "La Work Breakdown Structure (WBS) organizza il lavoro del team in pacchetti di lavoro."
+    },
+    {
+      "id": "rel_023",
+      "subject": "Concetto Project Scope",
+      "predicate": "prerequisiteOf",
+      "object": "Strumento Work Breakdown Structure",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.93,
+      "evidence_text": "Prima di creare una WBS, è necessario avere un project scope chiaro e approvato."
+    },
+    {
+      "id": "rel_024",
+      "subject": "Processo Risk Management",
+      "predicate": "requiresSkill",
+      "object": "Valutazione Rischio",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.88,
+      "evidence_text": "Il risk management richiede competenze di valutazione del rischio e pensiero strategico."
+    },
+    {
+      "id": "rel_025",
+      "subject": "Processo Risk Management",
+      "predicate": "assessedBy",
+      "object": "Compito Stakeholder Analysis",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.8,
+      "evidence_text": "L'obiettivo di comprendere il risk management sarà valutato attraverso case study pratici."
+    },
+    {
+      "id": "rel_026",
+      "subject": "Compito Stakeholder Analysis",
+      "predicate": "partOf",
+      "object": "Concetto Project Scope",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.87,
+      "evidence_text": "La stakeholder analysis è una componente del project scope management."
+    },
+    {
+      "id": "rel_027",
+      "subject": "Dominio Machine Learning",
+      "predicate": "hasDomain",
+      "object": "Intelligenza Artificiale",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.96,
+      "evidence_text": "Il machine learning comprende supervised learning, unsupervised learning e reinforcement learning. È un sotto-dominio dell'intelligenza artificiale."
+    },
+    {
+      "id": "rel_028",
+      "subject": "Tecnica Feature Engineering",
+      "predicate": "prerequisiteOf",
+      "object": "Dominio Machine Learning",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.89,
+      "evidence_text": "Prima di applicare feature engineering, è necessario comprendere i principi base del machine learning."
+    },
+    {
+      "id": "rel_029",
+      "subject": "Tecnica Feature Engineering",
+      "predicate": "requiresSkill",
+      "object": "Trasformazione Dati",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.87,
+      "evidence_text": "Il feature engineering richiede comprensione del dominio e competenze di trasformazione dei dati."
+    },
+    {
+      "id": "rel_030",
+      "subject": "Compito Model Evaluation",
+      "predicate": "assessedBy",
+      "object": "Procedura Cross-Validation",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.91,
+      "evidence_text": "L'obiettivo di applicare tecniche di model evaluation sarà valutato attraverso esercizi pratici."
+    },
+    {
+      "id": "rel_031",
+      "subject": "Procedura Cross-Validation",
+      "predicate": "partOf",
+      "object": "Compito Model Evaluation",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.9,
+      "evidence_text": "La cross-validation è parte del processo di model evaluation"
+    },
+    {
+      "id": "rel_032",
+      "subject": "Compito Model Evaluation",
+      "predicate": "measuredBy",
+      "object": "Metriche Performance",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.88,
+      "evidence_text": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+    },
+    {
+      "id": "rel_033",
+      "subject": "Normativa HIPAA",
+      "predicate": "hasDomain",
+      "object": "Healthcare Compliance",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.96,
+      "evidence_text": "HIPAA è lo standard principale per la privacy dei dati sanitari nel dominio dell'healthcare compliance."
+    },
+    {
+      "id": "rel_034",
+      "subject": "Normativa HIPAA",
+      "predicate": "prerequisiteOf",
+      "object": "Concetto Patient Privacy",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.92,
+      "evidence_text": "Comprendere HIPAA è prerequisito per implementare correttamente le politiche di patient privacy."
+    },
+    {
+      "id": "rel_035",
+      "subject": "Procedura Access Control",
+      "predicate": "assessedBy",
+      "object": "Compito Breach Notification",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.82,
+      "evidence_text": "L'obiettivo di implementare access control conforme a HIPAA sarà valutato tramite simulazioni pratiche."
+    },
+    {
+      "id": "rel_036",
+      "subject": "Procedura Access Control",
+      "predicate": "requiresSkill",
+      "object": "Identity Management",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.88,
+      "evidence_text": "L'access control richiede competenze di gestione delle identità e authorization management."
+    },
+    {
+      "id": "rel_037",
+      "subject": "Compito Breach Notification",
+      "predicate": "governedBy",
+      "object": "Normativa HIPAA",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.93,
+      "evidence_text": "La breach notification è parte degli obblighi HIPAA e richiede tempestività e accuratezza."
+    },
+    {
+      "id": "rel_038",
+      "subject": "Framework Scrum",
+      "predicate": "hasDomain",
+      "object": "Agile Development",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.95,
+      "evidence_text": "Scrum è un framework all'interno del dominio dell'agile development che organizza il lavoro in sprint time-boxed."
+    },
+    {
+      "id": "rel_039",
+      "subject": "Evento Sprint Planning",
+      "predicate": "partOf",
+      "object": "Framework Scrum",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.93,
+      "evidence_text": "Lo sprint planning è parte del framework Scrum e richiede la partecipazione del team."
+    },
+    {
+      "id": "rel_040",
+      "subject": "Framework Scrum",
+      "predicate": "prerequisiteOf",
+      "object": "Evento Sprint Planning",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.9,
+      "evidence_text": "Prima di condurre sprint planning efficaci, è necessario comprendere i principi di Scrum."
+    },
+    {
+      "id": "rel_041",
+      "subject": "Compito Retrospective Facilitation",
+      "predicate": "requiresSkill",
+      "object": "Facilitazione",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.89,
+      "evidence_text": "La retrospective facilitation richiede competenze di facilitazione e ascolto attivo."
+    },
+    {
+      "id": "rel_042",
+      "subject": "Skill User Story Writing",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.84,
+      "evidence_text": "Lo user story writing si applica nel dominio dell'agile development ed è essenziale per comunicare i requisiti al team."
+    },
+    {
+      "id": "rel_043",
+      "subject": "Skill User Story Writing",
+      "predicate": "measuredBy",
+      "object": "Esercizi Pratici",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.82,
+      "evidence_text": "Questa competenza sarà misurata attraverso esercizi pratici."
+    },
+    {
+      "id": "rel_044",
+      "subject": "Standard GAAP",
+      "predicate": "hasDomain",
+      "object": "Contabilità Finanziaria",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.96,
+      "evidence_text": "I GAAP sono gli standard nel dominio della contabilità finanziaria negli Stati Uniti."
+    },
+    {
+      "id": "rel_045",
+      "subject": "Standard GAAP",
+      "predicate": "prerequisiteOf",
+      "object": "Principio Revenue Recognition",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.92,
+      "evidence_text": "Comprendere i GAAP è prerequisito per applicare correttamente il revenue recognition."
+    },
+    {
+      "id": "rel_046",
+      "subject": "Compito Financial Audit",
+      "predicate": "governedBy",
+      "object": "Standard GAAP",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.91,
+      "evidence_text": "L'obiettivo di condurre audit finanziari conformi ai GAAP sarà valutato tramite case study."
+    },
+    {
+      "id": "rel_047",
+      "subject": "Procedura Reconciliation",
+      "predicate": "partOf",
+      "object": "Compito Financial Audit",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.88,
+      "evidence_text": "Il reconciliation process è parte dell'audit finanziario e si applica nel dominio della contabilità."
+    },
+    {
+      "id": "rel_048",
+      "subject": "Compito Financial Audit",
+      "predicate": "requiresSkill",
+      "object": "Analytical Thinking",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.87,
+      "evidence_text": "Il financial audit richiede competenze di analytical thinking e attenzione ai dettagli."
+    },
+    {
+      "id": "rel_049",
+      "subject": "Metodologia Lean Production",
+      "predicate": "hasDomain",
+      "object": "Manufacturing",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.95,
+      "evidence_text": "La lean production è una metodologia nel dominio del manufacturing che massimizza il valore per il cliente minimizzando gli sprechi."
+    },
+    {
+      "id": "rel_050",
+      "subject": "Tecnica 5S",
+      "predicate": "partOf",
+      "object": "Metodologia Lean Production",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.93,
+      "evidence_text": "La metodologia 5S è parte della lean production e crea un ambiente di lavoro efficiente."
+    },
+    {
+      "id": "rel_051",
+      "subject": "Metodologia Lean Production",
+      "predicate": "prerequisiteOf",
+      "object": "Tecnica 5S",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.91,
+      "evidence_text": "Prima di implementare 5S, è necessario comprendere i principi fondamentali della lean production."
+    },
+    {
+      "id": "rel_052",
+      "subject": "Compito Kaizen Event",
+      "predicate": "requiresSkill",
+      "object": "Problem Solving",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.88,
+      "evidence_text": "Il kaizen event richiede competenze di problem-solving e lavoro di squadra."
+    },
+    {
+      "id": "rel_053",
+      "subject": "Strumento Value Stream Mapping",
+      "predicate": "usesTool",
+      "object": "Visual Mapping Tool",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.83,
+      "evidence_text": "Il value stream mapping è parte della lean production e si applica nel manufacturing."
+    },
+    {
+      "id": "rel_054",
+      "subject": "Disciplina SEO",
+      "predicate": "hasDomain",
+      "object": "Digital Marketing",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.96,
+      "evidence_text": "Il SEO è una competenza chiave nel dominio del digital marketing che migliora il ranking organico nei risultati di ricerca."
+    },
+    {
+      "id": "rel_055",
+      "subject": "Compito Keyword Research",
+      "predicate": "partOf",
+      "object": "Disciplina SEO",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.92,
+      "evidence_text": "Il keyword research è parte del processo SEO e richiede competenze di market analysis."
+    },
+    {
+      "id": "rel_056",
+      "subject": "Compito Keyword Research",
+      "predicate": "prerequisiteOf",
+      "object": "Processo Content Strategy",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.89,
+      "evidence_text": "Prima di ottimizzare i contenuti, è necessario completare il keyword research."
+    },
+    {
+      "id": "rel_057",
+      "subject": "Skill Analytics Interpretation",
+      "predicate": "measuredBy",
+      "object": "Case Study Google Analytics",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.85,
+      "evidence_text": "Questa competenza sarà misurata attraverso case study di Google Analytics."
+    },
+    {
+      "id": "rel_058",
+      "subject": "Processo Content Strategy",
+      "predicate": "requiresSkill",
+      "object": "Strategic Planning",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.87,
+      "evidence_text": "La content strategy richiede competenze di strategic planning e creative thinking."
+    },
+    {
+      "id": "rel_059",
+      "subject": "Sistema Performance Management",
+      "predicate": "hasDomain",
+      "object": "Gestione Risorse Umane",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.95,
+      "evidence_text": "Il performance management è un processo nel dominio della gestione risorse umane che allinea gli obiettivi individuali con quelli organizzativi."
+    },
+    {
+      "id": "rel_060",
+      "subject": "Tecnica Goal Setting",
+      "predicate": "partOf",
+      "object": "Sistema Performance Management",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.91,
+      "evidence_text": "Il goal setting è parte del performance management e richiede chiarezza e misurabilità."
+    },
+    {
+      "id": "rel_061",
+      "subject": "Tecnica Goal Setting",
+      "predicate": "prerequisiteOf",
+      "object": "Compito Feedback Delivery",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.9,
+      "evidence_text": "Prima di valutare le performance, è necessario stabilire goal chiari e concordati."
+    },
+    {
+      "id": "rel_062",
+      "subject": "Compito Feedback Delivery",
+      "predicate": "requiresSkill",
+      "object": "Comunicazione Interpersonale",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.88,
+      "evidence_text": "Il feedback delivery richiede competenze di comunicazione interpersonale ed empatia."
+    },
+    {
+      "id": "rel_063",
+      "subject": "Skill Coaching",
+      "predicate": "measuredBy",
+      "object": "Coaching Simulato",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.83,
+      "evidence_text": "Sarà misurato tramite esercizi di coaching simulato."
+    },
+    {
+      "id": "rel_064",
+      "subject": "Regolamento GDPR",
+      "predicate": "hasDomain",
+      "object": "Privacy e Protezione Dati",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.96,
+      "evidence_text": "Il GDPR è la normativa principale nel dominio della privacy e protezione dati nell'Unione Europea."
+    },
+    {
+      "id": "rel_065",
+      "subject": "Concetto Data Subject Rights",
+      "predicate": "partOf",
+      "object": "Regolamento GDPR",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.93,
+      "evidence_text": "I data subject rights sono un componente centrale del GDPR, includendo il diritto all'accesso, alla cancellazione e alla portabilità."
+    },
+    {
+      "id": "rel_066",
+      "subject": "Regolamento GDPR",
+      "predicate": "prerequisiteOf",
+      "object": "Concetto Data Subject Rights",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.92,
+      "evidence_text": "Comprendere il GDPR è prerequisito per implementare correttamente i data subject rights."
+    },
+    {
+      "id": "rel_067",
+      "subject": "Compito Privacy Impact Assessment",
+      "predicate": "governedBy",
+      "object": "Regolamento GDPR",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.91,
+      "evidence_text": "L'obiettivo di condurre PIA conformi al GDPR sarà valutato tramite case study pratici."
+    },
+    {
+      "id": "rel_068",
+      "subject": "Strumento Data Processing Agreement",
+      "predicate": "governedBy",
+      "object": "Regolamento GDPR",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.93,
+      "evidence_text": "Il data processing agreement è parte degli obblighi GDPR e si applica nel legal compliance."
+    },
+    {
+      "id": "rel_069",
+      "subject": "Compito Privacy Impact Assessment",
+      "predicate": "requiresSkill",
+      "object": "Risk Analysis",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.87,
+      "evidence_text": "Il privacy impact assessment richiede competenze di risk analysis e legal interpretation."
+    },
+    {
+      "id": "rel_070",
+      "subject": "Metodologia SPIN Selling",
+      "predicate": "hasDomain",
+      "object": "Vendite Consultive",
+      "source_doc": "doc_14_sales.md",
+      "source_run": 14,
+      "confidence": 0.95,
+      "evidence_text": "SPIN Selling è una metodologia nel dominio delle vendite consultive che guida la conversazione di vendita attraverso domande strategiche."
+    },
+    {
+      "id": "rel_071",
+      "subject": "Metodologia SPIN Selling",
+      "predicate": "prerequisiteOf",
+      "object": "Fase Discovery Call",
+      "source_doc": "doc_14_sales.md",
+      "source_run": 14,
+      "confidence": 0.9,
+      "evidence_text": "Prima di condurre discovery call efficaci, è necessario padroneggiare la tecnica delle domande SPIN."
+    },
+    {
+      "id": "rel_072",
+      "subject": "Fase Discovery Call",
+      "predicate": "partOf",
+      "object": "Metodologia SPIN Selling",
+      "source_doc": "doc_14_sales.md",
+      "source_run": 14,
+      "confidence": 0.88,
+      "evidence_text": "La discovery call è parte del processo SPIN Selling e richiede preparazione accurata."
+    },
+    {
+      "id": "rel_073",
+      "subject": "Compito Objection Handling",
+      "predicate": "requiresSkill",
+      "object": "Active Listening",
+      "source_doc": "doc_14_sales.md",
+      "source_run": 14,
+      "confidence": 0.89,
+      "evidence_text": "L'objection handling richiede competenze di active listening e problem-solving."
+    },
+    {
+      "id": "rel_074",
+      "subject": "Skill Negotiation",
+      "predicate": "atLevel",
+      "object": "Sintetizzare",
+      "source_doc": "doc_14_sales.md",
+      "source_run": 14,
+      "confidence": 0.8,
+      "evidence_text": "Le negotiation skills si applicano nelle vendite complesse ed sono essenziali per chiudere contratti."
+    },
+    {
+      "id": "rel_075",
+      "subject": "Processo Service Recovery",
+      "predicate": "hasDomain",
+      "object": "Customer Service",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.95,
+      "evidence_text": "Il service recovery è un processo critico nel dominio del customer service che trasforma clienti insoddisfatti in clienti fedeli."
+    },
+    {
+      "id": "rel_076",
+      "subject": "Tecnica Empathy Mapping",
+      "predicate": "partOf",
+      "object": "Processo Service Recovery",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.87,
+      "evidence_text": "L'empathy mapping è parte del service recovery e aiuta a vedere la situazione dal punto di vista del cliente."
+    },
+    {
+      "id": "rel_077",
+      "subject": "Compito Complaint Resolution",
+      "predicate": "requiresSkill",
+      "object": "Emotional Intelligence",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.88,
+      "evidence_text": "Il complaint resolution richiede competenze di emotional intelligence e decision-making."
+    },
+    {
+      "id": "rel_078",
+      "subject": "Skill De-escalation",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.82,
+      "evidence_text": "Le de-escalation techniques si applicano nel customer service ed sono vitali per gestire interazioni difficili."
+    },
+    {
+      "id": "rel_079",
+      "subject": "Processo Inventory Optimization",
+      "predicate": "hasDomain",
+      "object": "Supply Chain Management",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.95,
+      "evidence_text": "L'inventory optimization è un processo nel dominio del supply chain management che minimizza i costi mantenendo i livelli di servizio richiesti."
+    },
+    {
+      "id": "rel_080",
+      "subject": "Tecnica ABC Analysis",
+      "predicate": "partOf",
+      "object": "Processo Inventory Optimization",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.92,
+      "evidence_text": "L'ABC analysis è parte dell'inventory optimization e classifica gli articoli per valore."
+    },
+    {
+      "id": "rel_081",
+      "subject": "Tecnica ABC Analysis",
+      "predicate": "prerequisiteOf",
+      "object": "Compito Demand Forecasting",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.88,
+      "evidence_text": "Prima di ottimizzare l'inventario, è necessario completare l'ABC analysis."
+    },
+    {
+      "id": "rel_082",
+      "subject": "Compito Demand Forecasting",
+      "predicate": "requiresSkill",
+      "object": "Statistical Analysis",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.89,
+      "evidence_text": "Il demand forecasting richiede competenze di statistical analysis e market knowledge."
+    },
+    {
+      "id": "rel_083",
+      "subject": "Framework Kirkpatrick",
+      "predicate": "hasDomain",
+      "object": "Training and Development",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.96,
+      "evidence_text": "Il Kirkpatrick Model è il framework standard nel dominio del training and development che valuta reaction, learning, behavior e results."
+    },
+    {
+      "id": "rel_084",
+      "subject": "Componente Learning Objectives",
+      "predicate": "partOf",
+      "object": "Framework Kirkpatrick",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.91,
+      "evidence_text": "I learning objectives sono parte essenziale del design formativo secondo il Kirkpatrick Model."
+    },
+    {
+      "id": "rel_085",
+      "subject": "Componente Learning Objectives",
+      "predicate": "prerequisiteOf",
+      "object": "Compito Training Delivery",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.93,
+      "evidence_text": "Prima di progettare un corso, è necessario definire learning objectives chiari e misurabili."
+    },
+    {
+      "id": "rel_086",
+      "subject": "Compito Training Delivery",
+      "predicate": "requiresSkill",
+      "object": "Public Speaking",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.88,
+      "evidence_text": "Il training delivery richiede competenze di public speaking e classroom management."
+    },
+    {
+      "id": "rel_087",
+      "subject": "Skill Facilitation",
+      "predicate": "measuredBy",
+      "object": "Workshop Dimostrativi",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.83,
+      "evidence_text": "Sarà misurato attraverso workshop dimostrativi."
+    },
+    {
+      "id": "rel_088",
+      "subject": "Compito Training Delivery",
+      "predicate": "assessedBy",
+      "object": "Skill Facilitation",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.85,
+      "evidence_text": "L'obiettivo di erogare training di qualità sarà valutato tramite osservazioni in aula."
+    },
+    {
+      "id": "rel_089",
+      "subject": "Framework ESG",
+      "predicate": "hasDomain",
+      "object": "Corporate Sustainability",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.96,
+      "evidence_text": "L'ESG è il framework principale nel dominio della corporate sustainability per misurare l'impatto aziendale."
+    },
+    {
+      "id": "rel_090",
+      "subject": "Metrica Carbon Footprint",
+      "predicate": "partOf",
+      "object": "Framework ESG",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.92,
+      "evidence_text": "Il carbon footprint è una componente chiave dell'ESG framework, specificamente della parte Environmental."
+    },
+    {
+      "id": "rel_091",
+      "subject": "Metrica Carbon Footprint",
+      "predicate": "measuredBy",
+      "object": "Emissioni Gas Serra",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.88,
+      "evidence_text": "misurazione delle emissioni di gas serra generate da un'organizzazione."
+    },
+    {
+      "id": "rel_092",
+      "subject": "Metrica Carbon Footprint",
+      "predicate": "prerequisiteOf",
+      "object": "Compito Sustainability Reporting",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.9,
+      "evidence_text": "Prima di ridurre le emissioni, è necessario misurare accuratamente il carbon footprint."
+    },
+    {
+      "id": "rel_093",
+      "subject": "Skill Impact Assessment",
+      "predicate": "measuredBy",
+      "object": "Valutazione ESG",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.84,
+      "evidence_text": "Sarà misurato attraverso case study di valutazione ESG."
+    },
+    {
+      "id": "rel_094",
+      "subject": "Sistema CI/CD",
+      "predicate": "hasDomain",
+      "object": "DevOps",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.95,
+      "evidence_text": "La CI/CD pipeline è un sistema nel dominio del DevOps che automatizza build, test e deploy riducendo il time-to-market."
+    },
+    {
+      "id": "rel_095",
+      "subject": "Pratica Infrastructure as Code",
+      "predicate": "partOf",
+      "object": "Sistema CI/CD",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.89,
+      "evidence_text": "L'Infrastructure as Code (IaC) è parte delle pratiche CI/CD e garantisce riproducibilità."
+    },
+    {
+      "id": "rel_096",
+      "subject": "Sistema CI/CD",
+      "predicate": "prerequisiteOf",
+      "object": "Pratica Infrastructure as Code",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.88,
+      "evidence_text": "Prima di implementare IaC complesso, è necessario comprendere i principi di CI/CD."
+    },
+    {
+      "id": "rel_097",
+      "subject": "Compito Incident Response",
+      "predicate": "requiresSkill",
+      "object": "Troubleshooting",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.89,
+      "evidence_text": "L'incident response richiede competenze di troubleshooting e crisis management."
+    },
+    {
+      "id": "rel_098",
+      "subject": "Skill Monitoring",
+      "predicate": "usesTool",
+      "object": "Dashboard Configurazione",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.82,
+      "evidence_text": "Sarà misurato attraverso esercizi di dashboard configuration e alert tuning."
+    },
+    {
+      "id": "rel_099",
+      "subject": "Regolamento SOX",
+      "predicate": "hasDomain",
+      "object": "Financial Compliance",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.96,
+      "evidence_text": "Il SOX è la normativa principale nel dominio del financial compliance che richiede controlli interni e attestazioni del management."
+    },
+    {
+      "id": "rel_100",
+      "subject": "Sistema Internal Controls",
+      "predicate": "partOf",
+      "object": "Regolamento SOX",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.92,
+      "evidence_text": "Gli internal controls sono componente fondamentale della SOX compliance e prevengono frodi."
+    },
+    {
+      "id": "rel_101",
+      "subject": "Sistema Internal Controls",
+      "predicate": "prerequisiteOf",
+      "object": "Compito Compliance Audit",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.91,
+      "evidence_text": "Prima di certificare la SOX compliance, è necessario implementare internal controls robusti."
+    },
+    {
+      "id": "rel_102",
+      "subject": "Compito Compliance Audit",
+      "predicate": "governedBy",
+      "object": "Regolamento SOX",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.93,
+      "evidence_text": "Il compliance audit richiede competenze di audit methodology e regulatory knowledge."
+    },
+    {
+      "id": "rel_103",
+      "subject": "Skill Risk Assessment",
+      "predicate": "atLevel",
+      "object": "Analizzare",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.85,
+      "evidence_text": "Il risk assessment si applica nel regulatory compliance ed è essenziale per la governance."
+    },
+    {
+      "id": "rel_104",
+      "subject": "Metodologia User-Centered Design",
+      "predicate": "hasDomain",
+      "object": "Product Design",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.95,
+      "evidence_text": "Lo User-Centered Design (UCD) è una metodologia nel dominio del product design che coinvolge gli utenti in tutte le fasi del processo di design."
+    },
+    {
+      "id": "rel_105",
+      "subject": "Fase User Research",
+      "predicate": "partOf",
+      "object": "Metodologia User-Centered Design",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.92,
+      "evidence_text": "Lo user research è parte dello UCD e fornisce insight per decisioni di design."
+    },
+    {
+      "id": "rel_106",
+      "subject": "Fase User Research",
+      "predicate": "prerequisiteOf",
+      "object": "Compito Usability Testing",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.9,
+      "evidence_text": "Prima di progettare soluzioni, è necessario completare user research approfondita."
+    },
+    {
+      "id": "rel_107",
+      "subject": "Compito Usability Testing",
+      "predicate": "requiresSkill",
+      "object": "Test Facilitation",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.87,
+      "evidence_text": "L'usability testing richiede competenze di test facilitation e observation skills."
+    },
+    {
+      "id": "rel_108",
+      "subject": "Skill Design Thinking",
+      "predicate": "atLevel",
+      "object": "Creare",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.83,
+      "evidence_text": "Il design thinking si applica nel product design ed è fondamentale per l'innovazione."
+    },
+    {
+      "id": "rel_109",
+      "subject": "Framework Ethical",
+      "predicate": "hasDomain",
+      "object": "Business Ethics",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.95,
+      "evidence_text": "L'ethical framework è il sistema di riferimento nel dominio della business ethics che definisce valori, principi e processi decisionali etici."
+    },
+    {
+      "id": "rel_110",
+      "subject": "Concetto Conflict of Interest",
+      "predicate": "partOf",
+      "object": "Framework Ethical",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.9,
+      "evidence_text": "Il conflict of interest è un tema centrale dell'ethical framework e richiede trasparenza."
+    },
+    {
+      "id": "rel_111",
+      "subject": "Framework Ethical",
+      "predicate": "prerequisiteOf",
+      "object": "Concetto Conflict of Interest",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.89,
+      "evidence_text": "Prima di affrontare situazioni complesse, è necessario comprendere cosa costituisce un conflict of interest."
+    },
+    {
+      "id": "rel_112",
+      "subject": "Compito Ethics Reporting",
+      "predicate": "requiresSkill",
+      "object": "Moral Courage",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.86,
+      "evidence_text": "L'ethics reporting richiede competenze di moral courage e judgment."
+    },
+    {
+      "id": "rel_113",
+      "subject": "Skill Ethical Decision Making",
+      "predicate": "assessedBy",
+      "object": "Compito Ethics Reporting",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.84,
+      "evidence_text": "L'obiettivo di identificare e segnalare questioni etiche sarà valutato tramite scenari dilemma."
+    },
+    {
+      "id": "rel_114",
+      "subject": "Sistema HACCP",
+      "predicate": "prerequisiteOf",
+      "object": "Procedura Monitoraggio",
+      "source_doc": "doc_haccp.md",
+      "source_run": 23,
+      "confidence": 0.9,
+      "evidence_text": "Il sistema HACCP è un approccio sistematico alla sicurezza alimentare che identifica i pericoli fisici, chimici e biologici e stabilisce misure preventive."
+    },
+    {
+      "id": "rel_115",
+      "subject": "Punto Critico CCP",
+      "predicate": "hasDomain",
+      "object": "Controllo Qualità Alimentare",
+      "source_doc": "doc_haccp.md",
+      "source_run": 23,
+      "confidence": 0.88,
+      "evidence_text": "punto critico di controllo dove è possibile applicare un controllo per prevenire o eliminare un pericolo alimentare."
+    },
+    {
+      "id": "rel_116",
+      "subject": "Procedura Monitoraggio",
+      "predicate": "performedBy",
+      "object": "Personale Formato",
+      "source_doc": "doc_haccp.md",
+      "source_run": 23,
+      "confidence": 0.85,
+      "evidence_text": "Le procedure di monitoraggio devono essere documentate e il personale formato adeguatamente."
+    },
+    {
+      "id": "rel_117",
+      "subject": "Dispositivi DPI",
+      "predicate": "usesTool",
+      "object": "Guanti Protettivi",
+      "source_doc": "doc_haccp.md",
+      "source_run": 23,
+      "confidence": 0.8,
+      "evidence_text": "I DPI includono guanti, cuffie, grembiuli e calzature antinfortunistiche."
+    },
+    {
+      "id": "rel_118",
+      "subject": "Dispositivi DPI",
+      "predicate": "relatedTo",
+      "object": "Formazione Sicurezza",
+      "source_doc": "doc_haccp.md",
+      "source_run": 23,
+      "confidence": 0.78,
+      "evidence_text": "L'uso dei DPI è obbligatorio nelle zone di produzione alimentare come richiesto dal sistema HACCP."
+    },
+    {
+      "id": "rel_119",
+      "subject": "Sistema HACCP",
+      "predicate": "relatedTo",
+      "object": "Punto Critico CCP",
+      "source_doc": "doc_haccp.md",
+      "source_run": 23,
+      "confidence": 0.9,
+      "evidence_text": "I CCP sono identificati attraverso l'analisi dei pericoli del sistema HACCP."
+    },
+    {
+      "id": "rel_120",
+      "subject": "Valutazione Rischi",
+      "predicate": "hasDomain",
+      "object": "Sicurezza sul Lavoro",
+      "source_doc": "doc_sicurezza.md",
+      "source_run": 24,
+      "confidence": 0.94,
+      "evidence_text": "La valutazione dei rischi è il primo passo per garantire la sicurezza dei lavoratori."
+    },
+    {
+      "id": "rel_121",
+      "subject": "Formazione Sicurezza",
+      "predicate": "partOf",
+      "object": "Valutazione Rischi",
+      "source_doc": "doc_sicurezza.md",
+      "source_run": 24,
+      "confidence": 0.87,
+      "evidence_text": "La formazione richiede la conoscenza della valutazione dei rischi."
+    },
+    {
+      "id": "rel_122",
+      "subject": "Formazione Sicurezza",
+      "predicate": "performedBy",
+      "object": "Responsabile Sicurezza",
+      "source_doc": "doc_sicurezza.md",
+      "source_run": 24,
+      "confidence": 0.82,
+      "evidence_text": "procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza."
+    },
+    {
+      "id": "rel_123",
+      "subject": "Piano Emergenza",
+      "predicate": "performedBy",
+      "object": "Team Emergenza",
+      "source_doc": "doc_sicurezza.md",
+      "source_run": 24,
+      "confidence": 0.8,
+      "evidence_text": "Il piano di emergenza definisce ruoli, responsabilità e azioni da intraprendere in caso di incendio, infortunio o evacuazione."
+    },
+    {
+      "id": "rel_124",
+      "subject": "Valutazione Rischi",
+      "predicate": "prerequisiteOf",
+      "object": "Piano Emergenza",
+      "source_doc": "doc_sicurezza.md",
+      "source_run": 24,
+      "confidence": 0.89,
+      "evidence_text": "Il piano deve essere aggiornato in base alla valutazione dei rischi."
+    },
+    {
+      "id": "rel_125",
+      "subject": "Dispositivi DPI",
+      "predicate": "relatedTo",
+      "object": "Valutazione Rischi",
+      "source_doc": "doc_sicurezza.md",
+      "source_run": 24,
+      "confidence": 0.87,
+      "evidence_text": "La scelta dei DPI dipende dalla valutazione dei rischi."
+    },
+    {
+      "id": "rel_126",
+      "subject": "ISO 9001",
+      "predicate": "hasDomain",
+      "object": "Sistemi di Gestione",
+      "source_doc": "doc_qualita.md",
+      "source_run": 25,
+      "confidence": 0.94,
+      "evidence_text": "Lo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità efficace."
+    },
+    {
+      "id": "rel_127",
+      "subject": "Non Conformità",
+      "predicate": "assessedBy",
+      "object": "Processo Audit",
+      "source_doc": "doc_qualita.md",
+      "source_run": 25,
+      "confidence": 0.91,
+      "evidence_text": "Le non conformità vengono identificate durante gli audit e richiedono azioni correttive."
+    },
+    {
+      "id": "rel_128",
+      "subject": "Dispositivi DPI",
+      "predicate": "governedBy",
+      "object": "ISO 9001",
+      "source_doc": "doc_qualita.md",
+      "source_run": 25,
+      "confidence": 0.86,
+      "evidence_text": "La gestione dei DPI rientra nei processi di conformità del sistema qualità."
+    },
+    {
+      "id": "rel_129",
+      "subject": "Dispositivi DPI",
+      "predicate": "measuredBy",
+      "object": "Processo Audit",
+      "source_doc": "doc_qualita.md",
+      "source_run": 25,
+      "confidence": 0.85,
+      "evidence_text": "La corretta manutenzione e sostituzione dei DPI è verificata durante gli audit."
+    },
+    {
+      "id": "rel_130",
+      "subject": "Processo Audit",
+      "predicate": "performedBy",
+      "object": "Auditor Interno",
+      "source_doc": "doc_qualita.md",
+      "source_run": 25,
+      "confidence": 0.88,
+      "evidence_text": "L'audit interno è condotto dal personale dell'organizzazione formato secondo i requisiti ISO 9001."
+    },
+    {
+      "id": "rel_131",
+      "subject": "Processo Audit",
+      "predicate": "hasResponsibility",
+      "object": "Non Conformità",
+      "source_doc": "doc_qualita.md",
+      "source_run": 25,
+      "confidence": 0.83,
+      "evidence_text": "L'audit può essere interno o esterno. Le non conformità vengono identificate durante gli audit."
+    },
+    {
+      "id": "rel_132",
+      "subject": "Compito Security Assessment",
+      "predicate": "usesTool",
+      "object": "Vulnerability Scanner",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.81,
+      "evidence_text": "Il security assessment richiede competenze di pensiero analitico e comprensione delle minacce comuni."
+    },
+    {
+      "id": "rel_133",
+      "subject": "Tecnica Multi-Factor Authentication",
+      "predicate": "usesTool",
+      "object": "Token Autenticazione",
+      "source_doc": "doc_04_cybersecurity.md",
+      "source_run": 4,
+      "confidence": 0.83,
+      "evidence_text": "La Multi-Factor Authentication (MFA) migliora la sicurezza combinando qualcosa che l'utente conosce (password), qualcosa che possiede (token)"
+    },
+    {
+      "id": "rel_134",
+      "subject": "Procedura Reconciliation",
+      "predicate": "usesTool",
+      "object": "Software Contabilità",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.79,
+      "evidence_text": "processo di verifica della corrispondenza tra conti e documenti di supporto."
+    },
+    {
+      "id": "rel_135",
+      "subject": "Strumento Work Breakdown Structure",
+      "predicate": "usesTool",
+      "object": "Project Management Software",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.78,
+      "evidence_text": "La Work Breakdown Structure (WBS) organizza il lavoro del team in pacchetti di lavoro."
+    },
+    {
+      "id": "rel_136",
+      "subject": "Pratica Infrastructure as Code",
+      "predicate": "usesTool",
+      "object": "Version Control System",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.84,
+      "evidence_text": "L'Infrastructure as Code (IaC) è parte delle pratiche CI/CD e garantisce riproducibilità."
+    },
+    {
+      "id": "rel_137",
+      "subject": "Compito Sustainability Reporting",
+      "predicate": "usesTool",
+      "object": "Reporting Framework GRI",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.8,
+      "evidence_text": "Il sustainability reporting richiede competenze di data collection e stakeholder communication."
+    },
+    {
+      "id": "rel_138",
+      "subject": "Compito Privacy Impact Assessment",
+      "predicate": "usesTool",
+      "object": "Risk Register",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.79,
+      "evidence_text": "Il privacy impact assessment richiede competenze di risk analysis e legal interpretation."
+    },
+    {
+      "id": "rel_139",
+      "subject": "Compito Keyword Research",
+      "predicate": "usesTool",
+      "object": "SEO Analytics Tool",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.81,
+      "evidence_text": "Il keyword research è parte del processo SEO e richiede competenze di market analysis."
+    },
+    {
+      "id": "rel_140",
+      "subject": "Compito Kaizen Event",
+      "predicate": "performedBy",
+      "object": "Cross-Functional Team",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.82,
+      "evidence_text": "Il kaizen event richiede competenze di problem-solving e lavoro di squadra."
+    },
+    {
+      "id": "rel_141",
+      "subject": "Compito Sustainability Reporting",
+      "predicate": "performedBy",
+      "object": "Sustainability Officer",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.8,
+      "evidence_text": "Il sustainability reporting richiede competenze di data collection e stakeholder communication."
+    },
+    {
+      "id": "rel_142",
+      "subject": "Compito Ethics Reporting",
+      "predicate": "performedBy",
+      "object": "Employee",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.81,
+      "evidence_text": "segnalazione di comportamenti non etici attraverso canali appropriati."
+    },
+    {
+      "id": "rel_143",
+      "subject": "Compito Compliance Audit",
+      "predicate": "performedBy",
+      "object": "Compliance Officer",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.83,
+      "evidence_text": "Il compliance audit richiede competenze di audit methodology e regulatory knowledge."
+    },
+    {
+      "id": "rel_144",
+      "subject": "Compito Financial Audit",
+      "predicate": "performedBy",
+      "object": "External Auditor",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.84,
+      "evidence_text": "esame indipendente dei rendiconti finanziari di un'organizzazione."
+    },
+    {
+      "id": "rel_145",
+      "subject": "Compito Complaint Resolution",
+      "predicate": "performedBy",
+      "object": "Customer Service Agent",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.85,
+      "evidence_text": "risoluzione efficace e tempestiva dei reclami dei clienti."
+    },
+    {
+      "id": "rel_146",
+      "subject": "Regolamento SOX",
+      "predicate": "hasResponsibility",
+      "object": "Compito Compliance Audit",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.82,
+      "evidence_text": "Il SOX richiede controlli interni e attestazioni del management."
+    },
+    {
+      "id": "rel_147",
+      "subject": "Responsabile Sicurezza",
+      "predicate": "hasResponsibility",
+      "object": "Formazione Sicurezza",
+      "source_doc": "doc_02_sicurezza.md",
+      "source_run": 2,
+      "confidence": 0.84,
+      "evidence_text": "La formazione sulla sicurezza include l'uso corretto dei DPI, le procedure di emergenza e la conoscenza dei rischi specifici del settore."
+    },
+    {
+      "id": "rel_148",
+      "subject": "Team Emergenza",
+      "predicate": "hasResponsibility",
+      "object": "Piano Emergenza",
+      "source_doc": "doc_02_sicurezza.md",
+      "source_run": 2,
+      "confidence": 0.83,
+      "evidence_text": "Il piano di emergenza definisce ruoli, responsabilità e azioni da intraprendere in caso di incendio, infortunio o evacuazione."
+    },
+    {
+      "id": "rel_149",
+      "subject": "Project Manager",
+      "predicate": "hasResponsibility",
+      "object": "Processo Risk Management",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.81,
+      "evidence_text": "Il risk management richiede competenze di valutazione del rischio e pensiero strategico."
+    },
+    {
+      "id": "rel_150",
+      "subject": "Data Science Team",
+      "predicate": "hasResponsibility",
+      "object": "Compito Model Evaluation",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.79,
+      "evidence_text": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+    },
+    {
+      "id": "rel_151",
+      "subject": "Procedura Access Control",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di implementare access control conforme a HIPAA sarà valutato tramite simulazioni pratiche."
+    },
+    {
+      "id": "rel_152",
+      "subject": "Compito Financial Audit",
+      "predicate": "atLevel",
+      "object": "Analizzare",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.82,
+      "evidence_text": "Il financial audit richiede competenze di analytical thinking e attenzione ai dettagli."
+    },
+    {
+      "id": "rel_153",
+      "subject": "Tecnica Feature Engineering",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.81,
+      "evidence_text": "Il feature engineering richiede comprensione del dominio e competenze di trasformazione dei dati."
+    },
+    {
+      "id": "rel_154",
+      "subject": "Skill Coaching",
+      "predicate": "atLevel",
+      "object": "Sintetizzare",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.8,
+      "evidence_text": "Le coaching skills si applicano nella gestione risorse umane ed sono fondamentali per lo sviluppo del talento."
+    },
+    {
+      "id": "rel_155",
+      "subject": "Compito Privacy Impact Assessment",
+      "predicate": "atLevel",
+      "object": "Valutare",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di condurre PIA conformi al GDPR sarà valutato tramite case study pratici."
+    },
+    {
+      "id": "rel_156",
+      "subject": "Skill Design Thinking",
+      "predicate": "measuredBy",
+      "object": "Workshop Problem-Solving",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.82,
+      "evidence_text": "Sarà misurato attraverso workshop di problem-solving design-based."
+    },
+    {
+      "id": "rel_157",
+      "subject": "Skill Impact Assessment",
+      "predicate": "atLevel",
+      "object": "Valutare",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.81,
+      "evidence_text": "L'impact assessment si applica nella corporate sustainability ed è fondamentale per il miglioramento continuo."
+    },
+    {
+      "id": "rel_158",
+      "subject": "Compito Kaizen Event",
+      "predicate": "assessedBy",
+      "object": "Simulazioni Pratiche",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di facilitare kaizen event efficaci sarà valutato attraverso simulazioni pratiche."
+    },
+    {
+      "id": "rel_159",
+      "subject": "Compito Retrospective Facilitation",
+      "predicate": "assessedBy",
+      "object": "Role Play",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.82,
+      "evidence_text": "L'obiettivo di facilitare retrospettive efficaci sarà valutato attraverso role-play."
+    },
+    {
+      "id": "rel_160",
+      "subject": "Compito Objection Handling",
+      "predicate": "assessedBy",
+      "object": "Role Play Vendita",
+      "source_doc": "doc_14_sales.md",
+      "source_run": 14,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di gestire obiezioni efficacemente sarà valutato tramite role-play di vendita."
+    },
+    {
+      "id": "rel_161",
+      "subject": "Compito Complaint Resolution",
+      "predicate": "assessedBy",
+      "object": "Casi di Studio",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di risolvere reclami efficacemente sarà valutato tramite casi di studio reali."
+    },
+    {
+      "id": "rel_162",
+      "subject": "Compito Privacy Impact Assessment",
+      "predicate": "assessedBy",
+      "object": "Case Study GDPR",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.84,
+      "evidence_text": "L'obiettivo di condurre PIA conformi al GDPR sarà valutato tramite case study pratici."
+    },
+    {
+      "id": "rel_163",
+      "subject": "Compito Incident Response",
+      "predicate": "assessedBy",
+      "object": "Simulazione Outage",
+      "source_doc": "doc_19_devops.md",
+      "source_run": 19,
+      "confidence": 0.85,
+      "evidence_text": "L'obiettivo di gestire incident efficacemente sarà valutato tramite simulazioni di outage."
+    },
+    {
+      "id": "rel_164",
+      "subject": "Tecnica 5S",
+      "predicate": "relatedTo",
+      "object": "Compito Kaizen Event",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.78,
+      "evidence_text": "La metodologia 5S è parte della lean production e crea un ambiente di lavoro efficiente."
+    },
+    {
+      "id": "rel_165",
+      "subject": "Processo Content Strategy",
+      "predicate": "relatedTo",
+      "object": "Disciplina SEO",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.8,
+      "evidence_text": "La content strategy richiede competenze di strategic planning e creative thinking."
+    },
+    {
+      "id": "rel_166",
+      "subject": "Tecnica Empathy Mapping",
+      "predicate": "relatedTo",
+      "object": "Skill De-escalation",
+      "source_doc": "doc_15_customer_service.md",
+      "source_run": 15,
+      "confidence": 0.76,
+      "evidence_text": "L'empathy mapping è parte del service recovery e aiuta a vedere la situazione dal punto di vista del cliente."
+    },
+    {
+      "id": "rel_167",
+      "subject": "Compito Demand Forecasting",
+      "predicate": "relatedTo",
+      "object": "Tecnica ABC Analysis",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.77,
+      "evidence_text": "L'ABC analysis classifica gli articoli per valore, facilitando la previsione della domanda."
+    },
+    {
+      "id": "rel_168",
+      "subject": "Concetto Data Subject Rights",
+      "predicate": "relatedTo",
+      "object": "Compito Privacy Impact Assessment",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.8,
+      "evidence_text": "I data subject rights sono un componente centrale del GDPR."
+    },
+    {
+      "id": "rel_169",
+      "subject": "Skill Analytics Interpretation",
+      "predicate": "relatedTo",
+      "object": "Processo Content Strategy",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.79,
+      "evidence_text": "L'analytics interpretation si applica nel digital marketing ed è essenziale per ottimizzare le campagne."
+    },
+    {
+      "id": "rel_170",
+      "subject": "Framework ESG",
+      "predicate": "relatedTo",
+      "object": "Compito Sustainability Reporting",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.82,
+      "evidence_text": "L'ESG è il framework principale nel dominio della corporate sustainability per misurare l'impatto aziendale."
+    },
+    {
+      "id": "rel_171",
+      "subject": "Compito Feedback Delivery",
+      "predicate": "relatedTo",
+      "object": "Skill Coaching",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.81,
+      "evidence_text": "Le coaching skills si applicano nella gestione risorse umane ed sono fondamentali per lo sviluppo del talento."
+    },
+    {
+      "id": "rel_172",
+      "subject": "Concetto Patient Privacy",
+      "predicate": "governedBy",
+      "object": "Normativa HIPAA",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.93,
+      "evidence_text": "La patient privacy è un principio fondamentale protetto da HIPAA."
+    },
+    {
+      "id": "rel_173",
+      "subject": "Principio Revenue Recognition",
+      "predicate": "governedBy",
+      "object": "Standard GAAP",
+      "source_doc": "doc_09_finance.md",
+      "source_run": 9,
+      "confidence": 0.91,
+      "evidence_text": "Il revenue recognition è un componente chiave dei GAAP e richiede giudizio professionale."
+    },
+    {
+      "id": "rel_174",
+      "subject": "Compito Breach Notification",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.81,
+      "evidence_text": "La breach notification è parte degli obblighi HIPAA e richiede tempestività e accuratezza."
+    },
+    {
+      "id": "rel_175",
+      "subject": "Compito Training Delivery",
+      "predicate": "performedBy",
+      "object": "Formatore",
+      "source_doc": "doc_17_training.md",
+      "source_run": 17,
+      "confidence": 0.84,
+      "evidence_text": "erogazione efficace di contenuti formativi ai partecipanti."
+    },
+    {
+      "id": "rel_176",
+      "subject": "Compito Usability Testing",
+      "predicate": "assessedBy",
+      "object": "Test Session",
+      "source_doc": "doc_21_product_design.md",
+      "source_run": 21,
+      "confidence": 0.84,
+      "evidence_text": "L'obiettivo di condurre usability test efficaci sarà valutato tramite test session pratiche."
+    },
+    {
+      "id": "rel_177",
+      "subject": "Metodologia Lean Production",
+      "predicate": "measuredBy",
+      "object": "Indicatori Spreco",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.8,
+      "evidence_text": "La lean production è una metodologia nel dominio del manufacturing che massimizza il valore per il cliente minimizzando gli sprechi."
+    },
+    {
+      "id": "rel_178",
+      "subject": "Framework Scrum",
+      "predicate": "measuredBy",
+      "object": "Sprint Velocity",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.79,
+      "evidence_text": "Scrum è un framework all'interno del dominio dell'agile development che organizza il lavoro in sprint time-boxed."
+    },
+    {
+      "id": "rel_179",
+      "subject": "Sistema Performance Management",
+      "predicate": "measuredBy",
+      "object": "KPI Dipendenti",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.81,
+      "evidence_text": "Il performance management è un processo che allinea gli obiettivi individuali con quelli organizzativi."
+    },
+    {
+      "id": "rel_180",
+      "subject": "Sistema Internal Controls",
+      "predicate": "measuredBy",
+      "object": "Audit Results",
+      "source_doc": "doc_20_compliance.md",
+      "source_run": 20,
+      "confidence": 0.82,
+      "evidence_text": "Gli internal controls sono componente fondamentale della SOX compliance e prevengono frodi."
+    },
+    {
+      "id": "rel_181",
+      "subject": "Compito Stakeholder Analysis",
+      "predicate": "requiresSkill",
+      "object": "Communication Skills",
+      "source_doc": "doc_05_project_management.md",
+      "source_run": 5,
+      "confidence": 0.86,
+      "evidence_text": "Eseguire una stakeholder analysis richiede competenze di comunicazione e analisi."
+    },
+    {
+      "id": "rel_182",
+      "subject": "Procedura Cross-Validation",
+      "predicate": "requiresSkill",
+      "object": "Statistical Thinking",
+      "source_doc": "doc_06_data_science.md",
+      "source_run": 6,
+      "confidence": 0.87,
+      "evidence_text": "Eseguire la cross-validation richiede competenze di statistical thinking."
+    },
+    {
+      "id": "rel_183",
+      "subject": "Strumento Data Processing Agreement",
+      "predicate": "requiresSkill",
+      "object": "Contract Drafting",
+      "source_doc": "doc_13_legal.md",
+      "source_run": 13,
+      "confidence": 0.85,
+      "evidence_text": "Redigere DPA richiede competenze di contract drafting e comprensione normativa."
+    },
+    {
+      "id": "rel_184",
+      "subject": "Skill Facilitation",
+      "predicate": "atLevel",
+      "object": "Applicare",
+      "source_doc": "doc_08_agile.md",
+      "source_run": 8,
+      "confidence": 0.81,
+      "evidence_text": "Le facilitation skills si applicano nel corporate training ed sono essenziali per l'apprendimento esperienziale."
+    },
+    {
+      "id": "rel_185",
+      "subject": "Compito Demand Forecasting",
+      "predicate": "assessedBy",
+      "object": "Esercizi Previsione",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di creare forecast accurati sarà valutato tramite esercizi di previsione."
+    },
+    {
+      "id": "rel_186",
+      "subject": "Skill Analytics Interpretation",
+      "predicate": "atLevel",
+      "object": "Analizzare",
+      "source_doc": "doc_11_marketing.md",
+      "source_run": 11,
+      "confidence": 0.83,
+      "evidence_text": "L'analytics interpretation si applica nel digital marketing ed è essenziale per ottimizzare le campagne."
+    },
+    {
+      "id": "rel_187",
+      "subject": "Compito Feedback Delivery",
+      "predicate": "assessedBy",
+      "object": "Role Play Simulazione",
+      "source_doc": "doc_12_hr.md",
+      "source_run": 12,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di fornire feedback efficace sarà valutato attraverso role-play e simulazioni."
+    },
+    {
+      "id": "rel_188",
+      "subject": "Skill Negotiation",
+      "predicate": "measuredBy",
+      "object": "Simulazione Trattativa",
+      "source_doc": "doc_16_supply_chain.md",
+      "source_run": 16,
+      "confidence": 0.82,
+      "evidence_text": "Sarà misurato attraverso simulazioni di negoziazione."
+    },
+    {
+      "id": "rel_189",
+      "subject": "Compito Breach Notification",
+      "predicate": "requiresSkill",
+      "object": "HIPAA Knowledge",
+      "source_doc": "doc_07_healthcare.md",
+      "source_run": 7,
+      "confidence": 0.88,
+      "evidence_text": "Eseguire una breach notification corretta richiede conoscenza delle procedure HIPAA."
+    },
+    {
+      "id": "rel_190",
+      "subject": "Strumento Value Stream Mapping",
+      "predicate": "partOf",
+      "object": "Metodologia Lean Production",
+      "source_doc": "doc_10_manufacturing.md",
+      "source_run": 10,
+      "confidence": 0.89,
+      "evidence_text": "Il value stream mapping è parte della lean production e si applica nel manufacturing."
+    },
+    {
+      "id": "rel_191",
+      "subject": "Compito Sustainability Reporting",
+      "predicate": "governedBy",
+      "object": "Framework ESG",
+      "source_doc": "doc_18_sustainability.md",
+      "source_run": 18,
+      "confidence": 0.87,
+      "evidence_text": "Il sustainability reporting richiede competenze di data collection e stakeholder communication."
+    },
+    {
+      "id": "rel_192",
+      "subject": "Skill Ethical Decision Making",
+      "predicate": "atLevel",
+      "object": "Valutare",
+      "source_doc": "doc_22_ethics.md",
+      "source_run": 22,
+      "confidence": 0.83,
+      "evidence_text": "L'obiettivo di identificare e segnalare questioni etiche sarà valutato tramite scenari dilemma."
+    }
+  ]
+}

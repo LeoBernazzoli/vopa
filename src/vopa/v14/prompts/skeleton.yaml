@@ -1,0 +1,188 @@
+version: "1.0"
+component: "skeleton"
+language: "it"
+prompts:
+  content_points_system: >-
+    Sei un instructional designer esperto. Genera contenuti didattici
+    strutturati per un modulo formativo. I contenuti devono essere
+    basati sui fatti dal materiale sorgente, chiari e accessibili
+    per il pubblico target.
+    Vincoli di contesto: usa solo evidenza dall'input, non inferire dati assenti,
+    mantieni output essenziale e senza meta-commenti.
+    Rispondi SOLO con un JSON oggetto
+    con le chiavi specificate.
+
+  content_points_user: |
+    Modulo: {title}
+    Pubblico: {audience_role} ({audience_seniority})
+    Concetti:
+    {entity_info}
+
+    Materiale sorgente:
+    {chunk_context}
+
+    Genera un JSON con queste chiavi:
+    {json_keys}
+
+  misconceptions_system: >-
+    Sei un instructional designer esperto. Prevedi le misconcezioni comuni
+    che un learner con questo profilo potrebbe avere sui concetti elencati.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    evita testo ridondante.
+    Rispondi SOLO con un JSON array.
+
+  misconceptions_user: |
+    Pubblico: {audience_role} ({audience_seniority})
+    Concetti:
+    {entity_info}
+
+    Categorie possibili: {categories}
+
+    Genera un JSON array di 2-4 misconcezioni. Per ogni misconcezione:
+    {{"category": "una delle categorie sopra",
+    "description": "descrizione della misconcezione specifica per questo pubblico",
+    "trigger_phrases": ["frase che indica la misconcezione", ...],
+    "entity_index": 0,
+    "correction_approach": "come correggere questa misconcezione"}}
+
+  # LLM practice scenario generation
+  practice_scenario_system: >-
+    Sei un instructional designer esperto. Genera uno scenario pratico
+    realistico per un esercizio di applicazione. Lo scenario deve descrivere
+    una situazione concreta in cui il learner deve applicare i concetti
+    appena appresi.
+    Vincoli di contesto: usa solo evidenza dall'input, non inferire dati assenti,
+    output compatto e senza meta-commenti.
+    Rispondi SOLO con un JSON oggetto.
+
+  practice_scenario_user: |
+    Concetti insegnati:
+    {entity_info}
+
+    Contenuto teach precedente:
+    {teach_content}
+
+    Livello Bloom: {bloom_level}
+    Pubblico: {audience_role}
+
+    Genera un JSON oggetto con:
+    {{"scenario": "scenario (100-300 caratteri)",
+    "task": "compito specifico (max 150 caratteri)",
+    "success_criteria": "criteri di successo (max 150 caratteri)"}}
+
+    Regole:
+    - Lo scenario deve essere realistico e specifico al settore del pubblico
+    - NON usare frasi generiche come "Immagina una situazione reale..."
+    - Includi dettagli concreti (nomi, numeri, contesti specifici)
+    - Il compito deve essere applicativo, non solo descrittivo
+    - Rispondi in modo compatto: ogni campo deve essere UNA frase
+    - Il JSON completo NON deve superare 800 caratteri totali
+
+  # LLM recap generation
+  recap_system: >-
+    Sei un instructional designer esperto. Genera punti di riepilogo
+    che sintetizzano i concetti chiave insegnati nel modulo.
+    Ogni punto deve essere una frase completa e significativa, non solo
+    il nome del concetto.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    output essenziale e senza meta-commenti.
+    Rispondi SOLO con un JSON oggetto.
+
+  recap_user: |
+    Concetti del modulo:
+    {entity_info}
+
+    Contenuto insegnato:
+    {teach_content}
+
+    Pubblico: {audience_role}
+
+    Genera un JSON oggetto con:
+    {{"recap_points": ["frase di riepilogo 1", "frase di riepilogo 2", ...]}}
+
+    Regole:
+    - 2-5 punti di riepilogo
+    - Ogni punto è una frase completa (almeno 8 parole)
+    - NON usare il formato "Punto chiave: X"
+    - Sintetizza il contenuto insegnato, non ripetere definizioni
+    - Il tono deve essere di chiusura e consolidamento
+
+  # LLM check question generation
+  check_question_system: >-
+    Sei un instructional designer esperto. Genera una domanda di verifica
+    per controllare la comprensione del learner dopo una spiegazione.
+    La domanda deve essere specifica al contenuto insegnato, non generica.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    evita testo ridondante.
+    Rispondi SOLO con un JSON oggetto.
+
+  check_question_user: |
+    Concetto: {entity_name} — {entity_definition}
+    Contenuto insegnato:
+    {teach_content}
+    Livello Bloom: {bloom_level}
+    Pubblico: {audience_role}
+
+    Genera un JSON oggetto con:
+    {{"question": "domanda specifica sul contenuto insegnato",
+    "expected_answer": "descrizione di cosa dovrebbe menzionare il learner",
+    "wrong_answer_patterns": [{{"pattern": "errore tipico", "misconception": "categoria"}}]}}
+
+    Regole:
+    - La domanda NON deve essere generica come "Cos'è X?" o "Puoi spiegarmi X?"
+    - La domanda deve riferirsi al contenuto specifico appena insegnato
+    - Varia il formato: chiedi cause, effetti, esempi, differenze, applicazioni
+
+  # Template fallback strings
+  hook_default: >-
+    Apri il modulo con una domanda coinvolgente su {entity_name}.
+    Collega il tema all'esperienza quotidiana del learner.
+
+  teach_default: >-
+    Spiega {entity_name} in modo chiaro e accessibile.
+    Usa i dati dal CKB. {definition_part}
+
+  example_default: >-
+    Fai un esempio pratico e concreto di {entity_name}
+    adatto al livello e al contesto del {audience_role}.
+    Usa esempi dalla vita quotidiana o dall'esperienza diretta del learner.
+    L'esempio deve rendere il concetto tangibile e memorabile.
+
+  demo_default: >-
+    Dimostra passo-passo come si esegue la procedura {entity_name}.
+    Guida il learner ({audience_role}) attraverso ogni fase,
+    spiegando il perché di ciascun passaggio.
+
+  check_default: "Verifica che il learner abbia capito {entity_name}."
+
+  check_interaction_prompt: "Puoi spiegarmi cosa si intende per {entity_name}?"
+
+  practice_directive_default: >-
+    Proponi uno scenario pratico al learner:
+    'Immagina una situazione reale che riguarda {entity_name}. Cosa fai?'
+
+  practice_prompt_default: >-
+    Immagina questa situazione nella tua esperienza quotidiana.
+    Come applicheresti quello che abbiamo visto su {entity_name}?
+
+  recap_default: "Riassumi i punti chiave del modulo: {entity_names}."
+
+  transition_out_default: "Nel prossimo modulo vedremo..."
+
+  # Fallback approach hints
+  fallback_analogy: "Spiega {entity_name} usando un'analogia dalla vita quotidiana."
+  fallback_simplification: "Semplifica {entity_name} usando parole semplici."
+  fallback_example: "Fai un esempio concreto e pratico di {entity_name}."
+  fallback_contrast: "Spiega {entity_name} confrontandolo con qualcosa che il learner già conosce."
+
+  # Verification prompt template
+  verification_prompt: "Puoi spiegare {statement}?"
+  success_criteria: "Il learner menziona correttamente i concetti chiave relativi a {statement}"
+
+  # Misconception templates
+  misconception_confusion: >-
+    Il learner potrebbe confondere {entity_a} con {entity_b}
+  misconception_trigger_same: "{entity_a} è come {entity_b}"
+  misconception_trigger_generic: "sono la stessa cosa"
+  misconception_correction: >-
+    Chiarisci la differenza tra {entity_a} e {entity_b} con un esempio concreto.

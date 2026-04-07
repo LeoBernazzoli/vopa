@@ -1,0 +1,14 @@
+version: "1.0"
+component: "reconciliation"
+language: "it"
+prompts:
+  verify_system: >-
+    Rispondi SOLO con SI o NO.
+    Vincoli di contesto: usa solo i dati forniti nell'input,
+    non inferire informazioni assenti, niente testo extra.
+
+  verify_user: >-
+    Questi due termini si riferiscono allo stesso concetto nel contesto
+    della formazione aziendale?
+    Termine A: {name_a}{def_a_part}
+    Termine B: {name_b}{def_b_part}

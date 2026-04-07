@@ -1,0 +1,966 @@
+{
+  "annotator": "A",
+  "total_annotated": 192,
+  "annotations": [
+    {
+      "id": "rel_001",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states HACCP is a systematic food safety approach; hasDomain correctly links a procedure/system to its discipline."
+    },
+    {
+      "id": "rel_002",
+      "label": "CORRECT",
+      "rationale": "Evidence states CCPs are identified through HACCP hazard analysis, supporting partOf: CCP is a component of the HACCP system."
+    },
+    {
+      "id": "rel_003",
+      "label": "INCORRECT",
+      "rationale": "assessedBy should link a skill/concept to an assessment procedure; here 'Procedura Monitoraggio' is assessed by 'Punto Critico CCP' which is not an assessment procedure but a control point — wrong predicate and object type."
+    },
+    {
+      "id": "rel_004",
+      "label": "INCORRECT",
+      "rationale": "requiresSkill expects a Skill as object; 'Analisi Pericoli' is an analysis activity, not strictly a skill entity, and the evidence only says HACCP identifies hazards without framing hazard analysis as a required skill of the system."
+    },
+    {
+      "id": "rel_005",
+      "label": "INCORRECT",
+      "rationale": "Evidence says hazard analysis must precede CCP identification, so Analisi Pericoli is the prerequisite of CCP identification — not CCP being prerequisite of Procedura Monitoraggio; the direction and subject are inconsistent with the evidence."
+    },
+    {
+      "id": "rel_006",
+      "label": "CORRECT",
+      "rationale": "Monitoring procedures are operational-level tasks requiring application of knowledge; 'Applicare' (Apply) is a reasonable Bloom level for executing documented monitoring routines, supported by the evidence about documentation and trained personnel."
+    },
+    {
+      "id": "rel_007",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states DPI use is mandatory in food production areas as required by HACCP; governedBy correctly links a protective equipment requirement to the governing system."
+    },
+    {
+      "id": "rel_008",
+      "label": "INCORRECT",
+      "rationale": "performedBy expects a Role as object; 'Responsabile Sicurezza' is a role and plausible, but the evidence text does not mention who performs the training — it only lists training content; no source support for the specific performer."
+    },
+    {
+      "id": "rel_009",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states 'La formazione richiede la conoscenza della valutazione dei rischi', directly supporting prerequisiteOf(Valutazione Rischi, Formazione Sicurezza)."
+    },
+    {
+      "id": "rel_010",
+      "label": "INCORRECT",
+      "rationale": "Evidence about the emergency plan covers roles and responsibilities but makes no mention of DPI; 'Dispositivi DPI' being partOf 'Piano Emergenza' is not supported by the evidence text."
+    },
+    {
+      "id": "rel_011",
+      "label": "CORRECT",
+      "rationale": "Evidence states the plan must be updated based on risk assessment; governedBy correctly links the emergency plan to the risk evaluation that controls its content."
+    },
+    {
+      "id": "rel_012",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states ISO 9001 defines requirements for a quality management system; hasDomain correctly places the standard in the Gestione Qualità domain."
+    },
+    {
+      "id": "rel_013",
+      "label": "INCORRECT",
+      "rationale": "assessedBy should link a skill/concept (the thing being learned) to an assessment procedure; here the subject 'Processo Audit' is itself the assessment mechanism, so assessing it by ISO 9001 is a predicate misuse — ISO 9001 governs the audit, not assesses it."
+    },
+    {
+      "id": "rel_014",
+      "label": "CORRECT",
+      "rationale": "Evidence states non-conformities are a key element of the ISO 9001 quality system; partOf correctly captures that non-conformity management is a component of ISO 9001."
+    },
+    {
+      "id": "rel_015",
+      "label": "CORRECT",
+      "rationale": "Evidence states non-conformities are identified during audits; measuredBy is appropriate — non-conformities serve as the metric by which the audit process gauges quality compliance."
+    },
+    {
+      "id": "rel_016",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states authentication is a fundamental component of IT security; hasDomain correctly places the concept in the Sicurezza Informatica domain."
+    },
+    {
+      "id": "rel_017",
+      "label": "INCORRECT",
+      "rationale": "The evidence says understanding authentication basics is prerequisite for implementing MFA — meaning Concetto Authentication is prerequisiteOf MFA, not MFA prerequisiteOf Authentication; the direction is reversed."
+    },
+    {
+      "id": "rel_018",
+      "label": "INCORRECT",
+      "rationale": "governedBy should link a procedure/concept to a policy or regulation; here Password Policy is said to be governed by the Authentication concept, but Authentication is a concept not a policy/regulation. The evidence also does not support this specific governance relationship."
+    },
+    {
+      "id": "rel_019",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states vulnerability analysis capability is essential for conducting an effective assessment; requiresSkill(Security Assessment, Analisi Vulnerabilità) is directly supported."
+    },
+    {
+      "id": "rel_020",
+      "label": "INCORRECT",
+      "rationale": "assessedBy should link a skill/concept to an assessment procedure; 'Tecnica Multi-Factor Authentication' is a security technique, not an assessment method. The evidence describes required competencies, not how the assessment task is evaluated."
+    },
+    {
+      "id": "rel_021",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states scope management is a fundamental area of project management; hasDomain is correctly applied."
+    },
+    {
+      "id": "rel_022",
+      "label": "INCORRECT",
+      "rationale": "The WBS organizes project work and is a tool used in scope management, but 'Strumento Work Breakdown Structure' being partOf 'Concetto Project Scope' conflates a tool with the scope concept itself; partOf is better suited to structural components, and the evidence only says WBS organizes work without stating it is part of the scope concept."
+    },
+    {
+      "id": "rel_023",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states a clear and approved project scope is needed before creating a WBS; prerequisiteOf is correctly directed and supported."
+    },
+    {
+      "id": "rel_024",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states risk management requires risk evaluation skills and strategic thinking; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_025",
+      "label": "INCORRECT",
+      "rationale": "assessedBy should link a concept/skill to an assessment procedure; 'Compito Stakeholder Analysis' is a task/procedure, not an assessment method, and the evidence mentions case studies for risk management evaluation, not stakeholder analysis."
+    },
+    {
+      "id": "rel_026",
+      "label": "CORRECT",
+      "rationale": "Evidence states stakeholder analysis is a component of project scope management; partOf is correctly supported."
+    },
+    {
+      "id": "rel_027",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states machine learning is a sub-domain of artificial intelligence; hasDomain(ML, AI) is directly supported."
+    },
+    {
+      "id": "rel_028",
+      "label": "INCORRECT",
+      "rationale": "The evidence states that understanding ML basics is prerequisite before applying feature engineering — making ML prerequisiteOf Feature Engineering, not the other way around. The direction is reversed."
+    },
+    {
+      "id": "rel_029",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states feature engineering requires domain understanding and data transformation skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_030",
+      "label": "CORRECT",
+      "rationale": "Evidence states the model evaluation objective will be assessed through practical exercises; assessedBy(Model Evaluation, Cross-Validation) is reasonable as cross-validation is a standard practical assessment method for model evaluation, consistent with edge case 2."
+    },
+    {
+      "id": "rel_031",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states cross-validation is part of the model evaluation process; partOf is directly supported."
+    },
+    {
+      "id": "rel_032",
+      "label": "CORRECT",
+      "rationale": "Evidence states model evaluation includes accuracy, precision, recall and F1-score metrics; measuredBy(Model Evaluation, Metriche Performance) is directly supported."
+    },
+    {
+      "id": "rel_033",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states HIPAA is the primary standard for health data privacy in the healthcare compliance domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_034",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states understanding HIPAA is prerequisite for correctly implementing patient privacy policies; prerequisiteOf direction is correct."
+    },
+    {
+      "id": "rel_035",
+      "label": "INCORRECT",
+      "rationale": "assessedBy(Procedura Access Control, Compito Breach Notification) is incorrect because 'Compito Breach Notification' is not an assessment procedure; the evidence mentions practical simulations as the evaluation method, not breach notification."
+    },
+    {
+      "id": "rel_036",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states access control requires identity management and authorization management skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_037",
+      "label": "CORRECT",
+      "rationale": "Evidence states breach notification is part of HIPAA obligations; governedBy correctly links the task to the governing regulation."
+    },
+    {
+      "id": "rel_038",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states Scrum is a framework within the agile development domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_039",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states sprint planning is part of the Scrum framework; partOf is directly supported."
+    },
+    {
+      "id": "rel_040",
+      "label": "CORRECT",
+      "rationale": "Evidence states understanding Scrum principles is necessary before conducting effective sprint planning; prerequisiteOf(Framework Scrum, Evento Sprint Planning) is correctly directed."
+    },
+    {
+      "id": "rel_041",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states retrospective facilitation requires facilitation and active listening skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_042",
+      "label": "CORRECT",
+      "rationale": "User story writing is an application-level skill in agile — writing stories applies knowledge of requirements to produce artifacts; 'Applicare' is a reasonable Bloom level and the evidence implies application in context."
+    },
+    {
+      "id": "rel_043",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states this skill will be measured through practical exercises; measuredBy(User Story Writing, Esercizi Pratici) is directly supported."
+    },
+    {
+      "id": "rel_044",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states GAAP are the standards in the financial accounting domain in the US; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_045",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states understanding GAAP is prerequisite for correctly applying revenue recognition; prerequisiteOf direction is correct."
+    },
+    {
+      "id": "rel_046",
+      "label": "INCORRECT",
+      "rationale": "governedBy should link a procedure to a regulation that mandates it; the evidence only mentions case studies for evaluation of GAAP-compliant audits, not that the financial audit task is governed by GAAP in a regulatory sense — the relation confuses assessment method with governance."
+    },
+    {
+      "id": "rel_047",
+      "label": "CORRECT",
+      "rationale": "Evidence states reconciliation process is part of the financial audit; partOf is directly supported."
+    },
+    {
+      "id": "rel_048",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states financial audit requires analytical thinking and attention to detail; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_049",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states lean production is a methodology in the manufacturing domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_050",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states 5S methodology is part of lean production; partOf is directly supported."
+    },
+    {
+      "id": "rel_051",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states understanding lean production principles is necessary before implementing 5S; prerequisiteOf direction is correct."
+    },
+    {
+      "id": "rel_052",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states kaizen events require problem-solving and teamwork skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_053",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Strumento Value Stream Mapping, Visual Mapping Tool) is a valid predicate type, but the evidence text only says VSM is part of lean production without mentioning any visual mapping tool; no source support for the specific tool object."
+    },
+    {
+      "id": "rel_054",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states SEO is a key competency in the digital marketing domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_055",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states keyword research is part of the SEO process; partOf is directly supported."
+    },
+    {
+      "id": "rel_056",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states keyword research must be completed before optimizing content; prerequisiteOf(Keyword Research, Content Strategy) is correctly directed."
+    },
+    {
+      "id": "rel_057",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states this skill will be measured through Google Analytics case studies; measuredBy is directly supported."
+    },
+    {
+      "id": "rel_058",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states content strategy requires strategic planning and creative thinking skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_059",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states performance management is a process in the human resources management domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_060",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states goal setting is part of performance management; partOf is directly supported."
+    },
+    {
+      "id": "rel_061",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states clear and agreed goals must be established before evaluating performance; prerequisiteOf(Goal Setting, Feedback Delivery) is correctly directed."
+    },
+    {
+      "id": "rel_062",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states feedback delivery requires interpersonal communication skills and empathy; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_063",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states coaching will be measured through simulated coaching exercises; measuredBy is directly supported."
+    },
+    {
+      "id": "rel_064",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states GDPR is the main regulation in the privacy and data protection domain in the EU; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_065",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states data subject rights are a central component of GDPR; partOf is directly supported."
+    },
+    {
+      "id": "rel_066",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states understanding GDPR is prerequisite for correctly implementing data subject rights; prerequisiteOf direction is correct."
+    },
+    {
+      "id": "rel_067",
+      "label": "INCORRECT",
+      "rationale": "The evidence mentions case studies for evaluating GDPR-compliant PIAs, which is an assessment context — not a governance relationship. governedBy here conflates evaluation method with regulatory governance; the relation should be assessed differently."
+    },
+    {
+      "id": "rel_068",
+      "label": "CORRECT",
+      "rationale": "Evidence states the data processing agreement is part of GDPR obligations; governedBy correctly links the tool/document to the governing regulation."
+    },
+    {
+      "id": "rel_069",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states PIA requires risk analysis and legal interpretation skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_070",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states SPIN Selling is a methodology in the consultative sales domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_071",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states mastering SPIN questioning technique is necessary before conducting effective discovery calls; prerequisiteOf direction is correct."
+    },
+    {
+      "id": "rel_072",
+      "label": "CORRECT",
+      "rationale": "Evidence states the discovery call is part of the SPIN Selling process; partOf is directly supported."
+    },
+    {
+      "id": "rel_073",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states objection handling requires active listening and problem-solving skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_074",
+      "label": "INCORRECT",
+      "rationale": "atLevel(Skill Negotiation, Sintetizzare) is too high a Bloom level for negotiation in a sales context; the evidence says negotiation skills 'apply' in complex sales, which implies the Apply level, not Synthesize/Create. The Bloom assignment is inconsistent with the evidence."
+    },
+    {
+      "id": "rel_075",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states service recovery is a critical process in the customer service domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_076",
+      "label": "CORRECT",
+      "rationale": "Evidence states empathy mapping is part of service recovery; partOf is directly supported."
+    },
+    {
+      "id": "rel_077",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states complaint resolution requires emotional intelligence and decision-making skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_078",
+      "label": "CORRECT",
+      "rationale": "Evidence states de-escalation techniques apply in customer service; 'Applicare' is the correct Bloom level for applying a technique in context, which is directly implied."
+    },
+    {
+      "id": "rel_079",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states inventory optimization is a process in the supply chain management domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_080",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states ABC analysis is part of inventory optimization; partOf is directly supported."
+    },
+    {
+      "id": "rel_081",
+      "label": "INCORRECT",
+      "rationale": "Evidence states ABC analysis must be completed before optimizing inventory, not before demand forecasting specifically; prerequisiteOf(ABC Analysis, Demand Forecasting) is not clearly supported by the evidence."
+    },
+    {
+      "id": "rel_082",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states demand forecasting requires statistical analysis and market knowledge skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_083",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states the Kirkpatrick Model is the standard framework in the training and development domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_084",
+      "label": "INCORRECT",
+      "rationale": "Learning objectives are part of instructional design (course design), not specifically a component of the Kirkpatrick evaluation framework itself — the framework evaluates training outcomes, not sets learning objectives. The partOf relation misattributes the structural role of learning objectives."
+    },
+    {
+      "id": "rel_085",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states clear and measurable learning objectives must be defined before designing a course; prerequisiteOf(Learning Objectives, Training Delivery) is correctly directed."
+    },
+    {
+      "id": "rel_086",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states training delivery requires public speaking and classroom management skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_087",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states facilitation skill will be measured through demonstrative workshops; measuredBy is directly supported."
+    },
+    {
+      "id": "rel_088",
+      "label": "INCORRECT",
+      "rationale": "assessedBy(Training Delivery, Skill Facilitation) is incorrect because 'Skill Facilitation' is a skill entity, not an assessment procedure; the evidence mentions classroom observations, not facilitation skill as the assessment method."
+    },
+    {
+      "id": "rel_089",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states ESG is the main framework in the corporate sustainability domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_090",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states carbon footprint is a key ESG component in the Environmental section; partOf is directly supported."
+    },
+    {
+      "id": "rel_091",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states carbon footprint is the measurement of greenhouse gas emissions; measuredBy(Carbon Footprint, Emissioni Gas Serra) is directly supported — GHG emissions are the measure of carbon footprint."
+    },
+    {
+      "id": "rel_092",
+      "label": "CORRECT",
+      "rationale": "Evidence states measuring carbon footprint accurately is necessary before reducing emissions; prerequisiteOf(Carbon Footprint, Sustainability Reporting) is reasonably supported as reporting requires prior measurement."
+    },
+    {
+      "id": "rel_093",
+      "label": "CORRECT",
+      "rationale": "Evidence states the impact assessment skill will be measured through ESG evaluation case studies; measuredBy is directly supported."
+    },
+    {
+      "id": "rel_094",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states CI/CD is a system in the DevOps domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_095",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states IaC is part of CI/CD practices; partOf is directly supported."
+    },
+    {
+      "id": "rel_096",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states understanding CI/CD principles is necessary before implementing complex IaC; prerequisiteOf direction is correct."
+    },
+    {
+      "id": "rel_097",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states incident response requires troubleshooting and crisis management skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_098",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Skill Monitoring, Dashboard Configurazione) is problematic; the subject is a Skill entity, and the object 'Dashboard Configurazione' (dashboard configuration) is an activity, not a tool. The evidence mentions dashboard configuration as an exercise, not as a tool used during monitoring. Wrong object type and no direct source support."
+    },
+    {
+      "id": "rel_099",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states SOX is the main regulation in the financial compliance domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_100",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states internal controls are a fundamental component of SOX compliance; partOf is directly supported."
+    },
+    {
+      "id": "rel_101",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states robust internal controls must be implemented before certifying SOX compliance; prerequisiteOf(Internal Controls, Compliance Audit) is correctly directed."
+    },
+    {
+      "id": "rel_102",
+      "label": "INCORRECT",
+      "rationale": "governedBy should link a procedure to a regulation governing it; the evidence describes competencies required for a compliance audit (audit methodology, regulatory knowledge), not that the audit is governed by SOX — a correct governedBy would be explicitly stated. The evidence is about skills, not governance."
+    },
+    {
+      "id": "rel_103",
+      "label": "CORRECT",
+      "rationale": "Risk assessment involves analysis of regulatory compliance context; 'Analizzare' (Analyze) is an appropriate Bloom level for risk assessment activity, and the evidence implies analytical cognitive engagement."
+    },
+    {
+      "id": "rel_104",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states UCD is a methodology in the product design domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_105",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states user research is part of UCD; partOf is directly supported."
+    },
+    {
+      "id": "rel_106",
+      "label": "INCORRECT",
+      "rationale": "prerequisiteOf(User Research, Usability Testing) is directionally plausible but the evidence says user research is needed 'before designing solutions', not specifically before usability testing — usability testing typically comes after prototyping. The object entity is not well-supported by this evidence."
+    },
+    {
+      "id": "rel_107",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states usability testing requires test facilitation and observation skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_108",
+      "label": "CORRECT",
+      "rationale": "Design thinking involves creating novel solutions; 'Creare' (Create) is the highest Bloom level and is appropriate for design thinking which is fundamentally a creative synthesis process, supported by the evidence mentioning innovation."
+    },
+    {
+      "id": "rel_109",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states the ethical framework is the reference system in the business ethics domain; hasDomain is directly supported."
+    },
+    {
+      "id": "rel_110",
+      "label": "CORRECT",
+      "rationale": "Evidence states conflict of interest is a central theme of the ethical framework; partOf is directly supported."
+    },
+    {
+      "id": "rel_111",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states understanding what constitutes conflict of interest is necessary before handling complex situations; prerequisiteOf(Framework Ethical, Conflict of Interest) is correctly directed."
+    },
+    {
+      "id": "rel_112",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states ethics reporting requires moral courage and judgment skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_113",
+      "label": "CORRECT",
+      "rationale": "Evidence states ethical decision making objective will be evaluated through dilemma scenarios; assessedBy(Ethical Decision Making, Ethics Reporting task) is supported — ethics reporting tasks serve as the assessment vehicle for this skill."
+    },
+    {
+      "id": "rel_114",
+      "label": "CORRECT",
+      "rationale": "HACCP is a prerequisite system that must be in place before monitoring procedures can be executed; prerequisiteOf(Sistema HACCP, Procedura Monitoraggio) is directionally correct and reasonably implied by the evidence."
+    },
+    {
+      "id": "rel_115",
+      "label": "CORRECT",
+      "rationale": "Evidence describes CCP as a critical control point for preventing food hazards; hasDomain(Punto Critico CCP, Controllo Qualità Alimentare) is supported — CCP is squarely in the food quality control domain."
+    },
+    {
+      "id": "rel_116",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states monitoring procedures must be performed by properly trained personnel; performedBy(Procedura Monitoraggio, Personale Formato) is directly supported."
+    },
+    {
+      "id": "rel_117",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states DPI include gloves, caps, aprons and safety footwear; usesTool(DPI, Guanti Protettivi) is directly supported — protective gloves are tools used when applying DPI."
+    },
+    {
+      "id": "rel_118",
+      "label": "CORRECT",
+      "rationale": "Evidence states DPI use is mandatory in food production areas as required by HACCP; a relatedTo link between DPI and safety training is semantically valid and weakly implied (DPI training is part of safety training). Low confidence (0.78) is noted."
+    },
+    {
+      "id": "rel_119",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states CCPs are identified through HACCP hazard analysis; relatedTo(Sistema HACCP, Punto Critico CCP) is valid — the two are clearly related."
+    },
+    {
+      "id": "rel_120",
+      "label": "CORRECT",
+      "rationale": "Evidence states risk assessment is the first step to ensure worker safety; hasDomain(Valutazione Rischi, Sicurezza sul Lavoro) is directly supported."
+    },
+    {
+      "id": "rel_121",
+      "label": "INCORRECT",
+      "rationale": "partOf(Formazione Sicurezza, Valutazione Rischi) is incorrect; the evidence says training 'requires knowledge of' risk assessment, making risk assessment a prerequisite of training, not training being a component of risk assessment. Wrong predicate for this relationship."
+    },
+    {
+      "id": "rel_122",
+      "label": "INCORRECT",
+      "rationale": "performedBy(Formazione Sicurezza, Responsabile Sicurezza) — the evidence only states training is a mandatory procedure for all workers; it does not specify who performs/delivers the training. No source support for 'Responsabile Sicurezza' as the performer."
+    },
+    {
+      "id": "rel_123",
+      "label": "CORRECT",
+      "rationale": "Evidence states the emergency plan defines roles, responsibilities and actions — implying an emergency team executes it; performedBy(Piano Emergenza, Team Emergenza) is a reasonable inference from the evidence about roles and responsibilities."
+    },
+    {
+      "id": "rel_124",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states the plan must be updated based on risk assessment; prerequisiteOf(Valutazione Rischi, Piano Emergenza) — risk assessment governs and precedes the emergency plan's content."
+    },
+    {
+      "id": "rel_125",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states DPI selection depends on risk assessment; relatedTo(DPI, Valutazione Rischi) is directly supported."
+    },
+    {
+      "id": "rel_126",
+      "label": "CORRECT",
+      "rationale": "Evidence states ISO 9001 defines requirements for a quality management system; hasDomain(ISO 9001, Sistemi di Gestione) is supported — quality management systems are a subset of management systems."
+    },
+    {
+      "id": "rel_127",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states non-conformities are identified during audits; assessedBy(Non Conformità, Processo Audit) correctly links the learning target to the procedure that evaluates it."
+    },
+    {
+      "id": "rel_128",
+      "label": "INCORRECT",
+      "rationale": "governedBy(Dispositivi DPI, ISO 9001) is a stretch — the evidence says DPI management falls within quality system compliance processes, but ISO 9001 is a quality management standard, not a DPI regulation. The more appropriate governing regulation would be occupational safety law. The predicate constraint is weakly satisfied."
+    },
+    {
+      "id": "rel_129",
+      "label": "CORRECT",
+      "rationale": "Evidence states correct maintenance and replacement of DPI is verified during audits; measuredBy(DPI, Processo Audit) is supported — the audit process measures DPI compliance."
+    },
+    {
+      "id": "rel_130",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states internal audit is conducted by trained organization personnel per ISO 9001; performedBy(Processo Audit, Auditor Interno) is directly supported."
+    },
+    {
+      "id": "rel_131",
+      "label": "CORRECT",
+      "rationale": "Evidence states audits identify non-conformities; hasResponsibility(Processo Audit, Non Conformità) is valid — the audit process has responsibility for identifying and reporting non-conformities."
+    },
+    {
+      "id": "rel_132",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Security Assessment, Vulnerability Scanner) is plausible in general knowledge, but the evidence text only mentions analytical thinking and understanding of common threats — no mention of a vulnerability scanner. No source support for this specific tool."
+    },
+    {
+      "id": "rel_133",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states MFA combines something the user knows (password) with something they possess (token); usesTool(MFA, Token Autenticazione) is directly supported."
+    },
+    {
+      "id": "rel_134",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Procedura Reconciliation, Software Contabilità) — the evidence only describes reconciliation as a verification process between accounts and supporting documents, with no mention of accounting software. No source support for this specific tool."
+    },
+    {
+      "id": "rel_135",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Work Breakdown Structure, Project Management Software) — the evidence only says WBS organizes work into packages, with no mention of project management software. No source support for this specific tool."
+    },
+    {
+      "id": "rel_136",
+      "label": "CORRECT",
+      "rationale": "IaC practices inherently use version control systems to manage infrastructure code; the evidence about IaC guaranteeing reproducibility implies version control use. This is a well-established domain relationship supported by reasonable inference from the evidence."
+    },
+    {
+      "id": "rel_137",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Sustainability Reporting, Reporting Framework GRI) — the evidence only describes sustainability reporting skills (data collection, stakeholder communication) without mentioning GRI; no source support for this specific tool/framework."
+    },
+    {
+      "id": "rel_138",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Privacy Impact Assessment, Risk Register) — the evidence only mentions risk analysis and legal interpretation skills; no mention of a risk register as a specific tool used in PIA. No source support."
+    },
+    {
+      "id": "rel_139",
+      "label": "INCORRECT",
+      "rationale": "usesTool(Keyword Research, SEO Analytics Tool) — the evidence only states keyword research requires market analysis skills; no specific SEO analytics tool is mentioned. No source support."
+    },
+    {
+      "id": "rel_140",
+      "label": "CORRECT",
+      "rationale": "Evidence states kaizen events require problem-solving and teamwork ('lavoro di squadra' implies cross-functional collaboration); performedBy(Kaizen Event, Cross-Functional Team) is reasonably supported."
+    },
+    {
+      "id": "rel_141",
+      "label": "INCORRECT",
+      "rationale": "performedBy(Sustainability Reporting, Sustainability Officer) — the evidence describes required skills (data collection, stakeholder communication) but does not specify who performs the reporting; 'Sustainability Officer' is not mentioned. No source support."
+    },
+    {
+      "id": "rel_142",
+      "label": "CORRECT",
+      "rationale": "Evidence states ethics reporting is the reporting of unethical behavior through appropriate channels; performedBy(Ethics Reporting, Employee) is directly implied — employees are the ones who report ethical violations."
+    },
+    {
+      "id": "rel_143",
+      "label": "INCORRECT",
+      "rationale": "performedBy(Compliance Audit, Compliance Officer) — the evidence only describes required audit competencies; 'Compliance Officer' is not mentioned as the performer. No source support."
+    },
+    {
+      "id": "rel_144",
+      "label": "CORRECT",
+      "rationale": "Evidence describes financial audit as an independent examination of financial statements; performedBy(Financial Audit, External Auditor) is directly implied — independent examination implies an external auditor."
+    },
+    {
+      "id": "rel_145",
+      "label": "CORRECT",
+      "rationale": "Evidence defines complaint resolution as effective and timely resolution of customer complaints; performedBy(Complaint Resolution, Customer Service Agent) is directly implied by the role context."
+    },
+    {
+      "id": "rel_146",
+      "label": "CORRECT",
+      "rationale": "Evidence states SOX requires internal controls and management attestations; hasResponsibility(Regolamento SOX, Compito Compliance Audit) is valid — SOX as a regulation mandates compliance audits, making it responsible for that activity."
+    },
+    {
+      "id": "rel_147",
+      "label": "INCORRECT",
+      "rationale": "hasResponsibility(Responsabile Sicurezza, Formazione Sicurezza) — while plausible in general, the evidence text describes training content (DPI, emergency procedures, sector risks) without specifying the safety manager as responsible for delivering it. No source support."
+    },
+    {
+      "id": "rel_148",
+      "label": "CORRECT",
+      "rationale": "Evidence states the emergency plan defines roles, responsibilities and actions for incidents; hasResponsibility(Team Emergenza, Piano Emergenza) is directly implied — the emergency team is responsible for executing the plan."
+    },
+    {
+      "id": "rel_149",
+      "label": "INCORRECT",
+      "rationale": "hasResponsibility(Project Manager, Processo Risk Management) — the evidence only describes required skills for risk management; 'Project Manager' as the responsible entity is not mentioned. No source support."
+    },
+    {
+      "id": "rel_150",
+      "label": "INCORRECT",
+      "rationale": "hasResponsibility(Data Science Team, Compito Model Evaluation) — the evidence describes model evaluation metrics, not who is responsible; 'Data Science Team' is not mentioned. No source support."
+    },
+    {
+      "id": "rel_151",
+      "label": "CORRECT",
+      "rationale": "Access control implementation is an operational task requiring the Apply Bloom level; the evidence about practical simulations for evaluation implies this is an application-level objective. atLevel(Applicare) is appropriate."
+    },
+    {
+      "id": "rel_152",
+      "label": "CORRECT",
+      "rationale": "Financial audit requires analytical thinking as stated in the evidence; 'Analizzare' (Analyze) is the correct Bloom level for analysis-heavy tasks."
+    },
+    {
+      "id": "rel_153",
+      "label": "CORRECT",
+      "rationale": "Feature engineering requires applying data transformation competencies; 'Applicare' is the appropriate Bloom level for a technical application skill, supported by the evidence."
+    },
+    {
+      "id": "rel_154",
+      "label": "INCORRECT",
+      "rationale": "atLevel(Skill Coaching, Sintetizzare) — 'Sintetizzare' (Synthesize) may be too high; coaching fundamentally involves applying interpersonal skills and adapting approaches, which is more 'Applicare' or 'Analizzare'. The evidence mentions coaching applies in HR without implying synthesis-level cognition. The Bloom assignment is not well-supported."
+    },
+    {
+      "id": "rel_155",
+      "label": "CORRECT",
+      "rationale": "Privacy impact assessment involves evaluating risks and assessing compliance implications; 'Valutare' (Evaluate) is the correct Bloom level, supported by the evidence about conducting GDPR-compliant PIAs with case studies."
+    },
+    {
+      "id": "rel_156",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states design thinking skill will be measured through problem-solving workshops; measuredBy is directly supported."
+    },
+    {
+      "id": "rel_157",
+      "label": "CORRECT",
+      "rationale": "Impact assessment involves evaluating sustainability initiatives; 'Valutare' (Evaluate) is the appropriate Bloom level, supported by the evidence about measuring and improving impact."
+    },
+    {
+      "id": "rel_158",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states the kaizen event facilitation objective will be assessed through practical simulations; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_159",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states effective retrospective facilitation will be evaluated through role-play; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_160",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states objection handling will be evaluated through sales role-play; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_161",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states complaint resolution will be evaluated through real case studies; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_162",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states PIA objectives will be evaluated through GDPR case studies; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_163",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states incident management will be evaluated through outage simulations; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_164",
+      "label": "CORRECT",
+      "rationale": "5S and kaizen events are both core lean manufacturing practices that are closely associated; relatedTo is valid and the evidence about 5S creating an efficient work environment implies overlap with kaizen continuous improvement."
+    },
+    {
+      "id": "rel_165",
+      "label": "CORRECT",
+      "rationale": "Content strategy and SEO are closely related in digital marketing; the evidence about content strategy requiring strategic planning is in the same domain context as SEO, making relatedTo valid."
+    },
+    {
+      "id": "rel_166",
+      "label": "INCORRECT",
+      "rationale": "relatedTo(Tecnica Empathy Mapping, Skill De-escalation) — the evidence about empathy mapping mentions the customer's perspective, but does not connect it to de-escalation; this association is too weak and not supported by the evidence. Low confidence (0.76)."
+    },
+    {
+      "id": "rel_167",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states ABC analysis classifies items by value, which facilitates demand forecasting; relatedTo(Demand Forecasting, ABC Analysis) is directly supported."
+    },
+    {
+      "id": "rel_168",
+      "label": "CORRECT",
+      "rationale": "Evidence states data subject rights are a central GDPR component; relatedTo(Data Subject Rights, Privacy Impact Assessment) is valid — both are GDPR implementation activities that are clearly associated."
+    },
+    {
+      "id": "rel_169",
+      "label": "CORRECT",
+      "rationale": "Analytics interpretation and content strategy are both core digital marketing activities; the evidence about analytics being essential for campaign optimization implies connection to content strategy. relatedTo is valid."
+    },
+    {
+      "id": "rel_170",
+      "label": "CORRECT",
+      "rationale": "Evidence states ESG is the main framework for measuring corporate sustainability impact; relatedTo(Framework ESG, Sustainability Reporting) is directly supported — ESG reporting is a key sustainability activity."
+    },
+    {
+      "id": "rel_171",
+      "label": "CORRECT",
+      "rationale": "Feedback delivery and coaching are both HR skills in talent development; the evidence about coaching being fundamental for talent development implies connection to feedback delivery. relatedTo is valid."
+    },
+    {
+      "id": "rel_172",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states patient privacy is a fundamental principle protected by HIPAA; governedBy(Concetto Patient Privacy, Normativa HIPAA) is directly supported."
+    },
+    {
+      "id": "rel_173",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states revenue recognition is a key GAAP component; governedBy(Principio Revenue Recognition, Standard GAAP) is directly supported."
+    },
+    {
+      "id": "rel_174",
+      "label": "CORRECT",
+      "rationale": "Breach notification involves applying HIPAA procedures timely and accurately; 'Applicare' is the correct Bloom level for this procedural application task, supported by the evidence."
+    },
+    {
+      "id": "rel_175",
+      "label": "CORRECT",
+      "rationale": "Evidence defines training delivery as effective delivery of training content to participants; performedBy(Training Delivery, Formatore) is directly implied — a trainer performs training delivery."
+    },
+    {
+      "id": "rel_176",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states usability test objectives will be evaluated through practical test sessions; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_177",
+      "label": "CORRECT",
+      "rationale": "Evidence states lean production minimizes waste; measuredBy(Lean Production, Indicatori Spreco) is valid — waste indicators are the natural measurement metric for lean production effectiveness."
+    },
+    {
+      "id": "rel_178",
+      "label": "CORRECT",
+      "rationale": "Scrum organizes work in time-boxed sprints; sprint velocity is the standard metric for measuring Scrum effectiveness; measuredBy(Framework Scrum, Sprint Velocity) is a well-supported domain relationship."
+    },
+    {
+      "id": "rel_179",
+      "label": "CORRECT",
+      "rationale": "Evidence states performance management aligns individual and organizational objectives; measuredBy(Sistema Performance Management, KPI Dipendenti) is valid — employee KPIs are the standard measurement tool for performance management."
+    },
+    {
+      "id": "rel_180",
+      "label": "CORRECT",
+      "rationale": "Internal controls prevent fraud in SOX compliance; audit results are the natural way to measure control effectiveness; measuredBy(Internal Controls, Audit Results) is a reasonable and domain-supported inference."
+    },
+    {
+      "id": "rel_181",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states stakeholder analysis requires communication and analysis skills; requiresSkill(Stakeholder Analysis, Communication Skills) is directly supported."
+    },
+    {
+      "id": "rel_182",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states cross-validation requires statistical thinking skills; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_183",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states drafting DPAs requires contract drafting skills and regulatory understanding; requiresSkill is directly supported."
+    },
+    {
+      "id": "rel_184",
+      "label": "CORRECT",
+      "rationale": "Facilitation skills apply in training contexts; 'Applicare' is the appropriate Bloom level for applying facilitation techniques, supported by the evidence about experiential learning."
+    },
+    {
+      "id": "rel_185",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states the accurate forecasting objective will be evaluated through forecasting exercises; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_186",
+      "label": "CORRECT",
+      "rationale": "Analytics interpretation involves analyzing data to optimize campaigns; 'Analizzare' is the appropriate Bloom level for this analytical skill, supported by the evidence."
+    },
+    {
+      "id": "rel_187",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states effective feedback will be evaluated through role-play and simulations; assessedBy is directly supported."
+    },
+    {
+      "id": "rel_188",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states negotiation skill will be measured through negotiation simulations; measuredBy is directly supported."
+    },
+    {
+      "id": "rel_189",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states correct breach notification requires knowledge of HIPAA procedures; requiresSkill(Breach Notification, HIPAA Knowledge) is directly supported."
+    },
+    {
+      "id": "rel_190",
+      "label": "CORRECT",
+      "rationale": "Evidence explicitly states value stream mapping is part of lean production; partOf is directly supported."
+    },
+    {
+      "id": "rel_191",
+      "label": "INCORRECT",
+      "rationale": "governedBy(Sustainability Reporting, Framework ESG) — the evidence only describes required skills for sustainability reporting without explicitly stating ESG governs the reporting activity; the evidence is about competencies, not governance. The relation is plausible but not source-supported."
+    },
+    {
+      "id": "rel_192",
+      "label": "CORRECT",
+      "rationale": "Ethical decision making involves evaluating dilemmas and making value-based judgments; 'Valutare' (Evaluate) is the correct Bloom level, and the evidence about dilemma scenarios directly supports this assessment."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "runs": [
+    {
+      "ckb_id": "test_doc_1",
+      "doc_path": "/path/to/doc1.pdf",
+      "triples": [
+        {
+          "subject": "Entity1",
+          "predicate": "hasDomain",
+          "object": "Domain1",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity2",
+          "predicate": "requiresSkill",
+          "object": "Skill1",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity3",
+          "predicate": "assessedBy",
+          "object": "Assessment1",
+          "validation_status": "failed",
+          "ground_truth_label": "INCORRECT"
+        },
+        {
+          "subject": "Entity4",
+          "predicate": "atLevel",
+          "object": "Level1",
+          "validation_status": "passed",
+          "ground_truth_label": "INCORRECT"
+        },
+        {
+          "subject": "Entity5",
+          "predicate": "partOf",
+          "object": "Module1",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity6",
+          "predicate": "hasDomain",
+          "object": "Domain2",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity7",
+          "predicate": "requiresSkill",
+          "object": "Skill2",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity8",
+          "predicate": "assessedBy",
+          "object": "Assessment2",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity9",
+          "predicate": "atLevel",
+          "object": "Level2",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity10",
+          "predicate": "partOf",
+          "object": "Module2",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        }
+      ],
+      "run_metadata": {
+        "parse_failures": 1,
+        "schema_failures": 2,
+        "shacl_failures": 3,
+        "total_attempts": 100
+      }
+    },
+    {
+      "ckb_id": "test_doc_2",
+      "doc_path": "/path/to/doc2.pdf",
+      "triples": [
+        {
+          "subject": "Entity11",
+          "predicate": "hasDomain",
+          "object": "Domain3",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity12",
+          "predicate": "requiresSkill",
+          "object": "Skill3",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity13",
+          "predicate": "assessedBy",
+          "object": "Assessment3",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity14",
+          "predicate": "atLevel",
+          "object": "Level3",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        },
+        {
+          "subject": "Entity15",
+          "predicate": "partOf",
+          "object": "Module3",
+          "validation_status": "passed",
+          "ground_truth_label": "CORRECT"
+        }
+      ],
+      "run_metadata": {
+        "parse_failures": 0,
+        "schema_failures": 1,
+        "shacl_failures": 2,
+        "total_attempts": 50
+      }
+    }
+  ]
+}

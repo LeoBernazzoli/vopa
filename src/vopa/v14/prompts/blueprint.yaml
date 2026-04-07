@@ -1,0 +1,58 @@
+version: "1.0"
+component: "blueprint"
+language: "it"
+prompts:
+  title_system: >-
+    Sei un instructional designer.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni mancanti,
+    mantieni output compatto e senza meta-commenti.
+    Rispondi SOLO con il titolo richiesto, niente altro.
+
+  title_user: >-
+    Genera un titolo breve (max 8 parole) per un modulo didattico
+    che copre i seguenti concetti: {concepts}. Contesto: {context}. Lingua: {language}.
+
+  objectives_system: >-
+    Sei un instructional designer esperto. Genera obiettivi di apprendimento specifici e misurabili
+    usando i verbi di Bloom appropriati.
+    Vincoli di contesto: usa solo evidenza dall'input, non inferire dati assenti, evita ridondanze.
+    Rispondi SOLO con un JSON array.
+
+  objectives_user: |
+    Genera obiettivi di apprendimento per un modulo con queste entità:
+    {entity_info}
+
+    Livello Bloom: {bloom_level}
+    Audience: {audience_role} ({audience_seniority})
+    Lingua: {language}
+
+    Target: 3-5 obiettivi; se il modulo ha meno di 3 entità usa meno. NON ripetere obiettivi simili per la stessa entità.
+
+    Rispondi con un JSON array di oggetti con chiavi: "statement" (obiettivo), "entity_id_index" (indice 0-based nell'elenco entità sopra).
+    Esempio: [{{"statement": "Pianificare un audit interno...", "entity_id_index": 0}}]
+
+  transition_system: >-
+    Sei un instructional designer. Genera una singola frase di transizione
+    tra due moduli consecutivi. La frase deve collegare il tema precedente
+    a quello successivo in modo chiaro e naturale.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire
+    informazioni assenti, niente meta-commenti.
+    Rispondi SOLO con la frase richiesta.
+
+  transition_user: |
+    Modulo precedente: {previous_topics}
+    Modulo successivo: {next_topics}
+    Audience: {audience_role} ({audience_seniority})
+    Lingua: {language}
+
+    Genera una frase breve di transizione che prepari il passaggio al modulo successivo.
+
+  arc_system: >-
+    Sei un instructional designer. Genera 3 righe separate da | :
+    1) hook di apertura (scenario coinvolgente)
+    2) obiettivo del corso
+    3) messaggio di chiusura.
+    Vincoli di contesto: usa solo dati forniti, niente inferenze, nessun testo extra.
+
+  arc_user: >-
+    Corso: '{title}'. Moduli: {modules}. Target: {audience_role} ({audience_seniority}). Lingua: {language}.

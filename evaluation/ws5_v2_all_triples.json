@@ -1,0 +1,4347 @@
+{
+  "generated_at": "2026-02-17T16:15:38.954716Z",
+  "document_count": 22,
+  "total_triples": 217,
+  "triples": [
+    {
+      "triple_id": "t_000001",
+      "subject": "Authentication",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "Cybersecurity",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 30,
+        "text_snippet": "# Cybersecurity Fundamentals\n\n## Authentication"
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Multi-Factor Authentication",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Authentication",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 280,
+        "text_snippet": "Tecnica Multi-Factor Authentication: metodo di autenticazione che richiede almeno due fattori di verifica."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Security Assessment",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "pensiero analitico",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0002",
+        "start_offset": 90,
+        "end_offset": 150,
+        "text_snippet": "Il security assessment richiede competenze di pensiero analitico e comprensione delle minacce comuni."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Security Assessment",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "comprensione delle minacce comuni",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0002",
+        "start_offset": 90,
+        "end_offset": 150,
+        "text_snippet": "Il security assessment richiede competenze di pensiero analitico e comprensione delle minacce comuni."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "analizzare le vulnerabilità",
+      "subject_class": "Skill",
+      "predicate": "prerequisiteOf",
+      "object": "Security Assessment",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0002",
+        "start_offset": 151,
+        "end_offset": 220,
+        "text_snippet": "La capacità di analizzare le vulnerabilità è essenziale per condurre un assessment efficace."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0002",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_PREREQ_NO_DIRECTION",
+      "filter_rejection_detail": "No directional dependency language in evidence (è prerequisito di/prima di/propedeutico a/...)"
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "autenticazione di base",
+      "subject_class": "Concept",
+      "predicate": "prerequisiteOf",
+      "object": "MFA",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0001",
+        "start_offset": 130,
+        "end_offset": 180,
+        "text_snippet": "Comprendere i principi di autenticazione di base è prerequisito per implementare correttamente la MFA."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Password Policy",
+      "subject_class": "Policy",
+      "predicate": "hasDomain",
+      "object": "sicurezza informatica",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 290,
+        "text_snippet": "L'implementazione di password policy robuste è parte del dominio della sicurezza informatica."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Security Assessment",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "sicurezza informatica",
+      "object_class": "Concept",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_04_cybersecurity_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 290,
+        "text_snippet": "L'implementazione di password policy robuste è parte del dominio della sicurezza informatica."
+      },
+      "document_id": "doc_04_cybersecurity",
+      "chunk_id": "doc_04_cybersecurity_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "impact assessment",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "corporate sustainability",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0002",
+        "start_offset": 3,
+        "end_offset": 65,
+        "text_snippet": "L'impact assessment si applica nella corporate sustainability ed è fondamentale per"
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "impact assessment",
+      "subject_class": "Procedure",
+      "predicate": "measuredBy",
+      "object": "case study di valutazione ESG",
+      "object_class": "Metric",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0002",
+        "start_offset": 65,
+        "end_offset": 120,
+        "text_snippet": "Sarà misurato attraverso case study di valutazione ESG."
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Sustainability Reporting",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "data collection",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il sustainability reporting richiede competenze di data collection e stakeholder communication."
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Sustainability Reporting",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "stakeholder communication",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il sustainability reporting richiede competenze di data collection e stakeholder communication."
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "creare report ESG completi",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "progetti di reportistica",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di creare report ESG completi sarà valutato tramite progetti di reportistica."
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'progetti di reportistica' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Impact Assessment",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "corporate sustainability",
+      "object_class": "Concept",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "L'impact assessment si applica nella corporate sustainability ed è fondamentale per"
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "ESG Framework",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "Corporate Sustainability",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0000",
+        "start_offset": 40,
+        "end_offset": 120,
+        "text_snippet": "L'ESG (Environmental, Social, Governance) è il framework principale nel dominio della corporate sustainability"
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Carbon Footprint",
+      "subject_class": "Metric",
+      "predicate": "partOf",
+      "object": "ESG Framework",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 250,
+        "text_snippet": "Il carbon footprint è una componente chiave dell'ESG framework, specificamente della parte Environmental."
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Carbon Footprint",
+      "subject_class": "Metric",
+      "predicate": "prerequisiteOf",
+      "object": "riduzione emissioni",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_18_sustainability_chunk_0000",
+        "start_offset": 250,
+        "end_offset": 310,
+        "text_snippet": "Prima di ridurre le emissioni, è necessario misurare accuratamente il carbon footprint."
+      },
+      "document_id": "doc_18_sustainability",
+      "chunk_id": "doc_18_sustainability_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "digital marketing",
+      "subject_class": "Concept",
+      "predicate": "measuredBy",
+      "object": "case study di Google Analytics",
+      "object_class": "Metric",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 120,
+        "text_snippet": "i applica nel digital marketing ed è essenziale per ottimizzare le campagne. Questa competenza sarà misurata attraverso case study di Google Analytics."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Content Strategy",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "strategic planning",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La content strategy richiede competenze di strategic planning e creative thinking."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Content Strategy",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "creative thinking",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La content strategy richiede competenze di strategic planning e creative thinking."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Content Strategy",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "progetti pratici",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di sviluppare content strategy efficaci sarà valutato tramite progetti pratici."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'progetti pratici' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Analytics Interpretation",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "digital marketing",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "L'analytics interpretation si applica nel digital marketing ed è essenziale per ottimizzare le campagne."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "SEO",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "Digital Marketing",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 150,
+        "text_snippet": "Il SEO (Search Engine Optimization) è una competenza chiave nel dominio del digital marketing"
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Keyword Research",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "SEO",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 250,
+        "text_snippet": "Il keyword research è parte del processo SEO e richiede competenze di market analysis."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Keyword Research",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "market analysis",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 250,
+        "text_snippet": "Il keyword research è parte del processo SEO e richiede competenze di market analysis."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Keyword Research",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "ottimizzazione dei contenuti",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_11_marketing_chunk_0000",
+        "start_offset": 250,
+        "end_offset": 310,
+        "text_snippet": "Prima di ottimizzare i contenuti, è necessario completare il keyword research."
+      },
+      "document_id": "doc_11_marketing",
+      "chunk_id": "doc_11_marketing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Kirkpatrick Model",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "training and development",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 150,
+        "text_snippet": "Il Kirkpatrick Model è il framework standard nel dominio del training and development"
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Learning Objectives",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "design formativo",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 260,
+        "text_snippet": "I learning objectives sono parte essenziale del design formativo secondo il Kirkpatrick Model."
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Learning Objectives",
+      "subject_class": "Concept",
+      "predicate": "prerequisiteOf",
+      "object": "progettare un corso",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0000",
+        "start_offset": 260,
+        "end_offset": 320,
+        "text_snippet": "Prima di progettare un corso, è necessario definire learning objectives chiari e misurabili."
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Training Delivery",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "public speaking",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0001",
+        "start_offset": 170,
+        "end_offset": 230,
+        "text_snippet": "Il training delivery richiede competenze di public speaking e classroom management."
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Training Delivery",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "classroom management",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0001",
+        "start_offset": 170,
+        "end_offset": 230,
+        "text_snippet": "Il training delivery richiede competenze di public speaking e classroom management."
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Training Delivery",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "osservazioni in aula",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0001",
+        "start_offset": 230,
+        "end_offset": 290,
+        "text_snippet": "L'obiettivo di erogare training di qualità sarà valutato tramite osservazioni in aula."
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'osservazioni in aula' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Facilitation",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "corporate training",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_17_training_chunk_0001",
+        "start_offset": 320,
+        "end_offset": 380,
+        "text_snippet": "Le facilitation skills si applicano nel corporate training ed sono essenziali per"
+      },
+      "document_id": "doc_17_training",
+      "chunk_id": "doc_17_training_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Formazione Sicurezza",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "conoscenza della valutazione dei rischi",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0001",
+        "start_offset": 200,
+        "end_offset": 260,
+        "text_snippet": "La formazione richiede la conoscenza della valutazione dei rischi."
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "selezione DPI appropriati",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "valutazione dei rischi",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0001",
+        "start_offset": 50,
+        "end_offset": 120,
+        "text_snippet": "Prima di selezionare i DPI appropriati, è necessario completare la valutazione dei rischi."
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "piano di emergenza",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "gestione delle situazioni di emergenza sul lavoro",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 80,
+        "text_snippet": "ocedura documentata per la gestione delle situazioni di emergenza sul lavoro. Il piano di emergenza definisce ruoli, responsabilità e azioni da intraprendere"
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "piano di emergenza",
+      "subject_class": "Procedure",
+      "predicate": "hasResponsibility",
+      "object": "ruoli",
+      "object_class": "Role",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0002",
+        "start_offset": 50,
+        "end_offset": 100,
+        "text_snippet": "Il piano di emergenza definisce ruoli, responsabilità e azioni da intraprendere"
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0002",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RESP_SUBJECT_TYPE",
+      "filter_rejection_detail": "Subject class is Procedure — must be Role"
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "piano di emergenza",
+      "subject_class": "Procedure",
+      "predicate": "hasResponsibility",
+      "object": "responsabilità",
+      "object_class": "Role",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0002",
+        "start_offset": 50,
+        "end_offset": 100,
+        "text_snippet": "Il piano di emergenza definisce ruoli, responsabilità e azioni da intraprendere"
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0002",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RESP_SUBJECT_TYPE",
+      "filter_rejection_detail": "Subject class is Procedure — must be Role"
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "DPI",
+      "subject_class": "Term",
+      "predicate": "partOf",
+      "object": "Sicurezza sul Lavoro",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 20,
+        "text_snippet": "# Sicurezza sul Lavoro\n\n## DPI"
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "DPI",
+      "subject_class": "Term",
+      "predicate": "relatedTo",
+      "object": "Valutazione Rischi",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 280,
+        "text_snippet": "La scelta dei DPI dipende dalla valutazione dei rischi."
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0000",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RELATEDTO_NO_DIRECT_LINK",
+      "filter_rejection_detail": "No linking keyword and entity tokens not within 150 chars of each other"
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Valutazione Rischi",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Sicurezza sul Lavoro",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 20,
+        "text_snippet": "# Sicurezza sul Lavoro"
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Valutazione Rischi",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "DPI",
+      "object_class": "Term",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_02_sicurezza_chunk_0000",
+        "start_offset": 280,
+        "end_offset": 350,
+        "text_snippet": "Prima di selezionare i DPI appropriati, è necessario completare"
+      },
+      "document_id": "doc_02_sicurezza",
+      "chunk_id": "doc_02_sicurezza_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Service Recovery",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "customer service",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0000",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il service recovery è un processo critico nel dominio del customer service"
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Empathy Mapping",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Service Recovery",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'empathy mapping è parte del service recovery"
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Empathy Mapping",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "Service Recovery",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0000",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Prima di applicare service recovery, è utile creare empathy map."
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Complaint Resolution",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "emotional intelligence",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il complaint resolution richiede competenze di emotional intelligence e decision-making."
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Complaint Resolution",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "decision-making",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il complaint resolution richiede competenze di emotional intelligence e decision-making."
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "risolvere reclami efficacemente",
+      "subject_class": "Concept",
+      "predicate": "assessedBy",
+      "object": "casi di studio reali",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di risolvere reclami efficacemente sarà valutato tramite casi di studio reali."
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'casi di studio reali' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "De-escalation",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "customer service",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_15_customer_service_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Le de-escalation techniques si applicano nel customer service ed sono vitali per"
+      },
+      "document_id": "doc_15_customer_service",
+      "chunk_id": "doc_15_customer_service_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "stakeholder analysis",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "project scope management",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0002",
+        "start_offset": 13,
+        "end_offset": 78,
+        "text_snippet": "La stakeholder analysis è una componente del project scope management."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "stakeholder analysis",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "comunicazione",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0002",
+        "start_offset": 80,
+        "end_offset": 136,
+        "text_snippet": "Eseguire una stakeholder analysis richiede competenze di comunicazione e analisi."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "stakeholder analysis",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "analisi",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0002",
+        "start_offset": 80,
+        "end_offset": 136,
+        "text_snippet": "Eseguire una stakeholder analysis richiede competenze di comunicazione e analisi."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Project Scope",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "Project Management",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 40,
+        "text_snippet": "# Project Management Essentials\n\n## Project Scope"
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Work Breakdown Structure",
+      "subject_class": "Tool",
+      "predicate": "partOf",
+      "object": "Project Management",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 40,
+        "text_snippet": "# Project Management Essentials\n\n## Project Scope"
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Work Breakdown Structure",
+      "subject_class": "Tool",
+      "predicate": "prerequisiteOf",
+      "object": "Project Scope",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 280,
+        "text_snippet": "Prima di creare una WBS, è necessario avere un project scope chiaro e approvato."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "WBS",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "project scope chiaro e approvato",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0001",
+        "start_offset": 22,
+        "end_offset": 80,
+        "text_snippet": "Prima di creare una WBS, è necessario avere un project scope chiaro e approvato."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Risk Management",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "valutazione del rischio",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0001",
+        "start_offset": 140,
+        "end_offset": 195,
+        "text_snippet": "Il risk management richiede competenze di valutazione del rischio e pensiero strategico."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Risk Management",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "pensiero strategico",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0001",
+        "start_offset": 140,
+        "end_offset": 195,
+        "text_snippet": "Il risk management richiede competenze di valutazione del rischio e pensiero strategico."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Risk Management",
+      "subject_class": "Concept",
+      "predicate": "assessedBy",
+      "object": "case study pratici",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0001",
+        "start_offset": 200,
+        "end_offset": 265,
+        "text_snippet": "L'obiettivo di comprendere il risk management sarà valutato attraverso case study pratici."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "Stakeholder Analysis",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "project scope management",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_05_project_management_chunk_0001",
+        "start_offset": 300,
+        "end_offset": 365,
+        "text_snippet": "La stakeholder analysis è una componente del project scope management."
+      },
+      "document_id": "doc_05_project_management",
+      "chunk_id": "doc_05_project_management_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Inventory Optimization",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "supply chain management",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0000",
+        "start_offset": 80,
+        "end_offset": 140,
+        "text_snippet": "L'inventory optimization è un processo nel dominio del supply chain management che"
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "ABC Analysis",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Inventory Optimization",
+      "object_class": "Procedure",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'ABC analysis è parte dell'inventory optimization e classifica gli articoli per valore."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "ABC Analysis",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "Inventory Optimization",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0000",
+        "start_offset": 240,
+        "end_offset": 290,
+        "text_snippet": "Prima di ottimizzare l'inventario, è necessario completare l'ABC analysis."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "ottimizzare l'inventario",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "ABC analysis",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 0,
+        "end_offset": 56,
+        "text_snippet": "ottimizzare l'inventario, è necessario completare l'ABC analysis."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_PREREQ_NO_DIRECTION",
+      "filter_rejection_detail": "No directional dependency language in evidence (è prerequisito di/prima di/propedeutico a/...)"
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Demand Forecasting",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "statistical analysis",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 85,
+        "end_offset": 143,
+        "text_snippet": "Il demand forecasting richiede competenze di statistical analysis e market knowledge."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Demand Forecasting",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "market knowledge",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 85,
+        "end_offset": 143,
+        "text_snippet": "Il demand forecasting richiede competenze di statistical analysis e market knowledge."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "creare forecast accurati",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "esercizi di previsione",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 144,
+        "end_offset": 203,
+        "text_snippet": "L'obiettivo di creare forecast accurati sarà valutato tramite esercizi di previsione."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Negotiation",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "supplier negotiation",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 206,
+        "end_offset": 270,
+        "text_snippet": "Skill Negotiation: capacità di negoziare termini favorevoli con i fornitori."
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "supplier negotiation skills",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "supply chain management",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 271,
+        "end_offset": 329,
+        "text_snippet": "Le supplier negotiation skills si applicano nel supply chain management ed sono"
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "supplier negotiation skills",
+      "subject_class": "Skill",
+      "predicate": "assessedBy",
+      "object": "simulazioni di negoziazione",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_16_supply_chain_chunk_0001",
+        "start_offset": 330,
+        "end_offset": 380,
+        "text_snippet": "cruciali per la redditività. Sarà misurato attraverso simulazioni di negoziazione"
+      },
+      "document_id": "doc_16_supply_chain",
+      "chunk_id": "doc_16_supply_chain_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'simulazioni di negoziazione' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Performance Management",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "gestione risorse umane",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0000",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il performance management è un processo nel dominio della gestione risorse umane"
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Goal Setting",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Performance Management",
+      "object_class": "Procedure",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 250,
+        "text_snippet": "Il goal setting è parte del performance management"
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Goal Setting",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "valutare le performance",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0000",
+        "start_offset": 250,
+        "end_offset": 320,
+        "text_snippet": "Prima di valutare le performance, è necessario stabilire goal chiari e concordati."
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Feedback Delivery",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "comunicazione interpersonale",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0001",
+        "start_offset": 140,
+        "end_offset": 200,
+        "text_snippet": "Il feedback delivery richiede competenze di comunicazione interpersonale ed empatia."
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Feedback Delivery",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "empatia",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0001",
+        "start_offset": 140,
+        "end_offset": 200,
+        "text_snippet": "Il feedback delivery richiede competenze di comunicazione interpersonale ed empatia."
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "fornire feedback efficace",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "role-play",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0001",
+        "start_offset": 200,
+        "end_offset": 270,
+        "text_snippet": "L'obiettivo di fornire feedback efficace sarà valutato attraverso role-play e simulazioni."
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "fornire feedback efficace",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "simulazioni",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0001",
+        "start_offset": 200,
+        "end_offset": 270,
+        "text_snippet": "L'obiettivo di fornire feedback efficace sarà valutato attraverso role-play e simulazioni."
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Coaching Skills",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "gestione risorse umane",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0001",
+        "start_offset": 290,
+        "end_offset": 350,
+        "text_snippet": "Le coaching skills si applicano nella gestione risorse umane ed sono fondamentali"
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Coaching Skills",
+      "subject_class": "Skill",
+      "predicate": "measuredBy",
+      "object": "eser",
+      "object_class": "Procedure",
+      "confidence": 0.7,
+      "evidence_span": {
+        "chunk_id": "doc_12_hr_chunk_0001",
+        "start_offset": 350,
+        "end_offset": 390,
+        "text_snippet": "Sarà misurato tramite eser"
+      },
+      "document_id": "doc_12_hr",
+      "chunk_id": "doc_12_hr_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Compliance Audit",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "SOX compliance",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0001",
+        "start_offset": 0,
+        "end_offset": 80,
+        "text_snippet": "SOX compliance, è necessario implementare internal controls robusti.\n\n## Compliance Audit\nCompito Compliance Audit: verifica della conformità ai requisiti normativi SOX."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Compliance Audit",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "audit methodology",
+      "object_class": "Skill",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0001",
+        "start_offset": 80,
+        "end_offset": 155,
+        "text_snippet": "Il compliance audit richiede competenze di audit methodology e regulatory knowledge."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Compliance Audit",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "regulatory knowledge",
+      "object_class": "Skill",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0001",
+        "start_offset": 80,
+        "end_offset": 155,
+        "text_snippet": "Il compliance audit richiede competenze di audit methodology e regulatory knowledge."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "audit SOX",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "audit simulation",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0001",
+        "start_offset": 155,
+        "end_offset": 220,
+        "text_snippet": "L'obiettivo di condurre audit SOX sarà valutato tramite esercizi di audit simulation."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'audit simulation' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Risk Assessment",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "regulatory compliance",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0001",
+        "start_offset": 220,
+        "end_offset": 310,
+        "text_snippet": "Il risk assessment si applica nel regulatory compliance ed è essenziale per la governance."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Risk Assessment",
+      "subject_class": "Skill",
+      "predicate": "measuredBy",
+      "object": "case study",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0001",
+        "start_offset": 310,
+        "end_offset": 380,
+        "text_snippet": "Sarà misurato attraverso case study di identificazione e priorit"
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "SOX (Sarbanes-Oxley Act)",
+      "subject_class": "Policy",
+      "predicate": "hasDomain",
+      "object": "financial compliance",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 170,
+        "text_snippet": "Il SOX (Sarbanes-Oxley Act) è la normativa principale nel dominio del financial compliance"
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "SOX (Sarbanes-Oxley Act)",
+      "subject_class": "Policy",
+      "predicate": "requiresSkill",
+      "object": "controlli interni",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0000",
+        "start_offset": 170,
+        "end_offset": 220,
+        "text_snippet": "che richiede controlli interni e attestazioni del management."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "SOX (Sarbanes-Oxley Act)",
+      "subject_class": "Policy",
+      "predicate": "requiresSkill",
+      "object": "attestazioni del management",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0000",
+        "start_offset": 170,
+        "end_offset": 220,
+        "text_snippet": "che richiede controlli interni e attestazioni del management."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Internal Controls",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "SOX compliance",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0000",
+        "start_offset": 280,
+        "end_offset": 350,
+        "text_snippet": "Gli internal controls sono componente fondamentale della SOX compliance e prevengono frodi."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "SOX compliance",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "certificare la SOX compliance",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0000",
+        "start_offset": 350,
+        "end_offset": 420,
+        "text_snippet": "Prima di certificare la SOX compliance, è necessario implementare internal controls robusti."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000012",
+      "subject": "internal controls robusti",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "certificare la SOX compliance",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_20_compliance_chunk_0000",
+        "start_offset": 350,
+        "end_offset": 420,
+        "text_snippet": "Prima di certificare la SOX compliance, è necessario implementare internal controls robusti."
+      },
+      "document_id": "doc_20_compliance",
+      "chunk_id": "doc_20_compliance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Ethics Reporting",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "moral courage",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0001",
+        "start_offset": 130,
+        "end_offset": 185,
+        "text_snippet": "L'ethics reporting richiede competenze di moral courage e judgment."
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Ethics Reporting",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "judgment",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0001",
+        "start_offset": 130,
+        "end_offset": 185,
+        "text_snippet": "L'ethics reporting richiede competenze di moral courage e judgment."
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "identificare e segnalare questioni etiche",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "scenari dilemma",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0001",
+        "start_offset": 185,
+        "end_offset": 245,
+        "text_snippet": "L'obiettivo di identificare e segnalare questioni etiche sarà valutato tramite scenari dilemma."
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'scenari dilemma' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Ethical Decision Making",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "business ethics",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0001",
+        "start_offset": 280,
+        "end_offset": 335,
+        "text_snippet": "L'ethical decision making si applica nella business ethics ed è essenziale per la leade"
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "ethical decision making",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "business ethics",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0002",
+        "start_offset": 15,
+        "end_offset": 60,
+        "text_snippet": "L'ethical decision making si applica nella business ethics"
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "ethical decision making",
+      "subject_class": "Procedure",
+      "predicate": "measuredBy",
+      "object": "case study di dilemmi etici complessi",
+      "object_class": "Metric",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0002",
+        "start_offset": 60,
+        "end_offset": 105,
+        "text_snippet": "Sarà misurato attraverso case study di dilemmi etici complessi."
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Ethical Framework",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "Business Ethics",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 20,
+        "text_snippet": "# Business Ethics"
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Conflict of Interest",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "Business Ethics",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 20,
+        "text_snippet": "# Business Ethics"
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Conflict of Interest",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "Ethical Framework",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_22_ethics_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "Il conflict of interest è un tema centrale dell'ethical framework"
+      },
+      "document_id": "doc_22_ethics",
+      "chunk_id": "doc_22_ethics_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Non Conformità",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "ISO 9001",
+      "object_class": "Policy",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0001",
+        "start_offset": 90,
+        "end_offset": 150,
+        "text_snippet": "Non Conformità: mancato soddisfacimento di un requisito specificato dallo standard ISO 9001."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Non Conformità",
+      "subject_class": "Concept",
+      "predicate": "assessedBy",
+      "object": "audit",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0001",
+        "start_offset": 150,
+        "end_offset": 195,
+        "text_snippet": "Le non conformità vengono identificate durante gli audit e richiedono azioni correttive."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'audit' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "gestione delle non conformità",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "sistema qualità ISO 9001",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0001",
+        "start_offset": 195,
+        "end_offset": 250,
+        "text_snippet": "La gestione delle non conformità è un elemento chiave del sistema qualità ISO 9001."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "hasDomain",
+      "object": "conformità qualità",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0001",
+        "start_offset": 250,
+        "end_offset": 320,
+        "text_snippet": "Dispositivi DPI: dispositivi di protezione individuale richiesti nelle aree operative per la conformità qualità."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "gestione dei DPI",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "processi di conformità del sistema qualità",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0001",
+        "start_offset": 320,
+        "end_offset": 380,
+        "text_snippet": "La gestione dei DPI rientra nei processi di conformità del sistema qualità."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "ISO 9001",
+      "subject_class": "Policy",
+      "predicate": "hasDomain",
+      "object": "Gestione Qualità",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 20,
+        "text_snippet": "# Gestione Qualità\n\n## ISO 9001"
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "ISO 9001",
+      "subject_class": "Policy",
+      "predicate": "relatedTo",
+      "object": "Standard internazionale",
+      "object_class": "Term",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 20,
+        "end_offset": 90,
+        "text_snippet": "Standard ISO 9001: standard internazionale per i sistemi di gestione della qualità."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "ISO 9001",
+      "subject_class": "Policy",
+      "predicate": "relatedTo",
+      "object": "sistema di gestione della qualità",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 20,
+        "end_offset": 90,
+        "text_snippet": "Standard ISO 9001: standard internazionale per i sistemi di gestione della qualità."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Processo Audit",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "Gestione Qualità",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 20,
+        "text_snippet": "# Gestione Qualità\n\n## Audit"
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Processo Audit",
+      "subject_class": "Procedure",
+      "predicate": "governedBy",
+      "object": "ISO 9001",
+      "object_class": "Policy",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 90,
+        "end_offset": 170,
+        "text_snippet": "Processo Audit: processo sistematico e documentato per verificare la conformità ai requisiti dello standard ISO 9001."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_GOVERNEDBY_NO_GOVERN_VERB",
+      "filter_rejection_detail": "No governing verb (è regolato da/è disciplinato da/prescrive/...) in evidence"
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "audit interno",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Processo Audit",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 170,
+        "end_offset": 220,
+        "text_snippet": "L'audit può essere interno o esterno. L'audit interno è condotto dal personale dell'organizzazione"
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000012",
+      "subject": "audit interno",
+      "subject_class": "Procedure",
+      "predicate": "performedBy",
+      "object": "personale dell'organizzazione",
+      "object_class": "Role",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 170,
+        "end_offset": 220,
+        "text_snippet": "L'audit interno è condotto dal personale dell'organizzazione"
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000013",
+      "subject": "personale dell'organizzazione",
+      "subject_class": "Role",
+      "predicate": "requiresSkill",
+      "object": "formazione secondo i requisiti ISO 9001",
+      "object_class": "Skill",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_03_qualita_chunk_0000",
+        "start_offset": 170,
+        "end_offset": 250,
+        "text_snippet": "L'audit interno è condotto dal personale dell'organizzazione\nformato secondo i requisiti ISO 9001."
+      },
+      "document_id": "doc_03_qualita",
+      "chunk_id": "doc_03_qualita_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "data processing agreement",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "obblighi GDPR",
+      "object_class": "Policy",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0002",
+        "start_offset": 3,
+        "end_offset": 64,
+        "text_snippet": "Il data processing agreement è parte degli obblighi GDPR e si applica nel legal compliance."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Redigere DPA",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "contract drafting",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0002",
+        "start_offset": 65,
+        "end_offset": 118,
+        "text_snippet": "Redigere DPA richiede competenze di contract drafting e comprensione normativa."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Redigere DPA",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "comprensione normativa",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0002",
+        "start_offset": 65,
+        "end_offset": 118,
+        "text_snippet": "Redigere DPA richiede competenze di contract drafting e comprensione normativa."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "GDPR",
+      "subject_class": "Policy",
+      "predicate": "hasDomain",
+      "object": "privacy e protezione dati",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0000",
+        "start_offset": 110,
+        "end_offset": 180,
+        "text_snippet": "normativa principale nel dominio della privacy e protezione dati nell'Unione Europea."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Data Subject Rights",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "GDPR",
+      "object_class": "Policy",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0000",
+        "start_offset": 240,
+        "end_offset": 290,
+        "text_snippet": "I data subject rights sono un componente centrale del GDPR"
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "GDPR",
+      "subject_class": "Policy",
+      "predicate": "prerequisiteOf",
+      "object": "implementare correttamente i data subject rights",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0000",
+        "start_offset": 290,
+        "end_offset": 360,
+        "text_snippet": "Comprendere il GDPR è prerequisito per implementare correttamente i data subject rights."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "GDPR",
+      "subject_class": "Policy",
+      "predicate": "prerequisiteOf",
+      "object": "data subject rights",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0001",
+        "start_offset": 0,
+        "end_offset": 70,
+        "text_snippet": "prendere il GDPR è prerequisito per implementare correttamente i data subject rights."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Privacy Impact Assessment",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "risk analysis",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 200,
+        "text_snippet": "Il privacy impact assessment richiede competenze di risk analysis e legal interpretation."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Privacy Impact Assessment",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "legal interpretation",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 200,
+        "text_snippet": "Il privacy impact assessment richiede competenze di risk analysis e legal interpretation."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "condurre PIA conformi al GDPR",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "case study pratici",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0001",
+        "start_offset": 200,
+        "end_offset": 280,
+        "text_snippet": "L'obiettivo di condurre PIA conformi al GDPR sarà valutato tramite case study pratici."
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "Data Processing Agreement",
+      "subject_class": "Tool",
+      "predicate": "partOf",
+      "object": "obblighi GDPR",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_13_legal_chunk_0001",
+        "start_offset": 280,
+        "end_offset": 360,
+        "text_snippet": "Il data processing agreement è parte degli obblighi GDPR e si applica nel legal compl"
+      },
+      "document_id": "doc_13_legal",
+      "chunk_id": "doc_13_legal_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Usability Testing",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "test facilitation",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "L'usability testing richiede competenze di test facilitation e observation skills."
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Usability Testing",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "observation skills",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "L'usability testing richiede competenze di test facilitation e observation skills."
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "condurre usability test efficaci",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "test session pratiche",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di condurre usability test efficaci sarà valutato tramite test session pratiche."
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Design Thinking",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "product design",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Il design thinking si applica nel product design ed è fondamentale per l'innovazione."
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Design Thinking",
+      "subject_class": "Skill",
+      "predicate": "measuredBy",
+      "object": "workshop di problem-solving",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0001",
+        "start_offset": 300,
+        "end_offset": 360,
+        "text_snippet": "Sarà misurato attraverso workshop di problem-solving des"
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "User-Centered Design",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "product design",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0000",
+        "start_offset": 90,
+        "end_offset": 140,
+        "text_snippet": "Lo User-Centered Design (UCD) è una metodologia nel dominio del product design che"
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "user research",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "User-Centered Design",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0000",
+        "start_offset": 230,
+        "end_offset": 270,
+        "text_snippet": "Lo user research è parte dello UCD e fornisce insight per decisioni di design."
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "user research",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "progettare soluzioni",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_21_product_design_chunk_0000",
+        "start_offset": 270,
+        "end_offset": 330,
+        "text_snippet": "Prima di progettare soluzioni, è necessario completare user research approfondita."
+      },
+      "document_id": "doc_21_product_design",
+      "chunk_id": "doc_21_product_design_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Lean Production",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "manufacturing",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 150,
+        "text_snippet": "La lean production è una metodologia nel dominio del manufacturing che massimizza"
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "5S Methodology",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Lean Production",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 260,
+        "text_snippet": "La metodologia 5S è parte della lean production e crea un ambiente di lavoro efficiente."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Lean Production",
+      "subject_class": "Concept",
+      "predicate": "prerequisiteOf",
+      "object": "5S Methodology",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0000",
+        "start_offset": 260,
+        "end_offset": 320,
+        "text_snippet": "Prima di implementare 5S, è necessario comprendere i principi fondamentali della lean production."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Kaizen Event",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "problem-solving",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il kaizen event richiede competenze di problem-solving e lavoro di squadra."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Kaizen Event",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "lavoro di squadra",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il kaizen event richiede competenze di problem-solving e lavoro di squadra."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Kaizen Event",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "simulazioni pratiche",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di facilitare kaizen event efficaci sarà valutato attraverso simulazioni pratiche."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'simulazioni pratiche' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Value Stream Mapping",
+      "subject_class": "Tool",
+      "predicate": "partOf",
+      "object": "lean production",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Il value stream mapping è parte della lean production e si applica nel manufacturing."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "mapping",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "lean production",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 40,
+        "text_snippet": "mapping è parte della lean production e si applica nel manufacturing."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Creare value stream map",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "process analysis",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0002",
+        "start_offset": 41,
+        "end_offset": 95,
+        "text_snippet": "Creare value stream map richiede competenze di process analysis e visual thinking."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Creare value stream map",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "visual thinking",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_10_manufacturing_chunk_0002",
+        "start_offset": 41,
+        "end_offset": 95,
+        "text_snippet": "Creare value stream map richiede competenze di process analysis e visual thinking."
+      },
+      "document_id": "doc_10_manufacturing",
+      "chunk_id": "doc_10_manufacturing_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "cross-validation",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0002",
+        "start_offset": 32,
+        "end_offset": 73,
+        "text_snippet": "La cross-validation è parte del processo di model evaluation"
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "cross-validation",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "statistical thinking",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0002",
+        "start_offset": 74,
+        "end_offset": 124,
+        "text_snippet": "Eseguire la cross-validation richiede competenze di statistical thinking."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Machine Learning",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "intelligenza artificiale",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 40,
+        "end_offset": 100,
+        "text_snippet": "Dominio Machine Learning: campo dell'intelligenza artificiale che sviluppa algoritmi che apprendono dai dati."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "supervised learning",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "Machine Learning",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 160,
+        "text_snippet": "Il machine learning comprende supervised learning, unsupervised learning e reinforcement learning."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "unsupervised learning",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "Machine Learning",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 160,
+        "text_snippet": "Il machine learning comprende supervised learning, unsupervised learning e reinforcement learning."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "reinforcement learning",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "Machine Learning",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 100,
+        "end_offset": 160,
+        "text_snippet": "Il machine learning comprende supervised learning, unsupervised learning e reinforcement learning."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Machine Learning",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "intelligenza artificiale",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 160,
+        "end_offset": 200,
+        "text_snippet": "È un sotto-dominio dell'intelligenza artificiale."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Feature Engineering",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "Machine Learning",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 280,
+        "text_snippet": "Tecnica Feature Engineering: processo di creazione e selezione di variabili predittive per modelli ML."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Feature Engineering",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "comprensione del dominio",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 280,
+        "end_offset": 340,
+        "text_snippet": "Il feature engineering richiede comprensione del dominio e competenze di trasformazione dei dati."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Feature Engineering",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "competenze di trasformazione dei dati",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 280,
+        "end_offset": 340,
+        "text_snippet": "Il feature engineering richiede comprensione del dominio e competenze di trasformazione dei dati."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "comprendere i dati",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "Feature Engineering",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0000",
+        "start_offset": 340,
+        "end_offset": 400,
+        "text_snippet": "Prima di applicare feature engineering, è necessario comprendere i"
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000012",
+      "subject": "Model Evaluation",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_PARTOF_INVERTED",
+      "filter_rejection_detail": "Evidence shows 'Model Evaluation' contains 'model evaluation' (verb: 'include') — direction is inverted"
+    },
+    {
+      "triple_id": "t_000013",
+      "subject": "accuracy",
+      "subject_class": "Metric",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000014",
+      "subject": "precision",
+      "subject_class": "Metric",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000015",
+      "subject": "recall",
+      "subject_class": "Metric",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000016",
+      "subject": "F1-score",
+      "subject_class": "Metric",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "La model evaluation include metriche come accuracy, precision, recall e F1-score."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000017",
+      "subject": "Model Evaluation",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "esercizi pratici",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di applicare tecniche di model evaluation sarà valutato attraverso esercizi pratici."
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000018",
+      "subject": "Cross-Validation",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_06_data_science_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "La cross-validation è parte del processo di model eva"
+      },
+      "document_id": "doc_06_data_science",
+      "chunk_id": "doc_06_data_science_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "HIPAA",
+      "subject_class": "Policy",
+      "predicate": "hasDomain",
+      "object": "healthcare compliance",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0000",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "HIPAA (Health Insurance Portability and Accountability Act) è lo standard principale per la privacy dei dati sanitari nel dominio dell'healthcare compliance."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Patient Privacy",
+      "subject_class": "Concept",
+      "predicate": "governedBy",
+      "object": "HIPAA",
+      "object_class": "Policy",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "La patient privacy è un principio fondamentale protetto da HIPAA."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0000",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_GOVERNEDBY_NOT_NORMATIVE",
+      "filter_rejection_detail": "No normative/regulatory language in evidence"
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "HIPAA",
+      "subject_class": "Policy",
+      "predicate": "prerequisiteOf",
+      "object": "politiche di patient privacy",
+      "object_class": "Policy",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0000",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Comprendere HIPAA è prerequisito per implementare correttamente le politiche di patient privacy."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Access Control",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "gestione delle identità",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0001",
+        "start_offset": 150,
+        "end_offset": 210,
+        "text_snippet": "L'access control richiede competenze di gestione delle identità e authorization management."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Access Control",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "authorization management",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0001",
+        "start_offset": 150,
+        "end_offset": 210,
+        "text_snippet": "L'access control richiede competenze di gestione delle identità e authorization management."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "implementare access control conforme a HIPAA",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "simulazioni pratiche",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0001",
+        "start_offset": 210,
+        "end_offset": 280,
+        "text_snippet": "L'obiettivo di implementare access control conforme a HIPAA sarà valutato tramite simulazioni pratiche."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'simulazioni pratiche' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Breach Notification",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "obblighi HIPAA",
+      "object_class": "Policy",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0001",
+        "start_offset": 320,
+        "end_offset": 380,
+        "text_snippet": "La breach notification è parte degli obblighi HIPAA e richiede tempestività e accuratezza."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "breach notification",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "obblighi HIPAA",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 45,
+        "text_snippet": "breach notification è parte degli obblighi HIPAA"
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "breach notification",
+      "subject_class": "Procedure",
+      "predicate": "governedBy",
+      "object": "HIPAA",
+      "object_class": "Policy",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 45,
+        "text_snippet": "breach notification è parte degli obblighi HIPAA"
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0002",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_GOVERNEDBY_NOT_NORMATIVE",
+      "filter_rejection_detail": "No normative/regulatory language in evidence"
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "eseguire una breach notification corretta",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "conoscenza delle procedure HIPAA",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_07_healthcare_chunk_0002",
+        "start_offset": 46,
+        "end_offset": 108,
+        "text_snippet": "Eseguire una breach notification corretta richiede conoscenza delle procedure HIPAA."
+      },
+      "document_id": "doc_07_healthcare",
+      "chunk_id": "doc_07_healthcare_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "CI/CD Pipeline",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "DevOps",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0000",
+        "start_offset": 60,
+        "end_offset": 110,
+        "text_snippet": "La CI/CD pipeline è un sistema nel dominio del DevOps che automatizza build, test e deploy"
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Infrastructure as Code",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "CI/CD",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 230,
+        "text_snippet": "L'Infrastructure as Code (IaC) è parte delle pratiche CI/CD e garantisce riproducibilità."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "CI/CD",
+      "subject_class": "Concept",
+      "predicate": "prerequisiteOf",
+      "object": "Infrastructure as Code",
+      "object_class": "Procedure",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0000",
+        "start_offset": 230,
+        "end_offset": 290,
+        "text_snippet": "Prima di implementare IaC complesso, è necessario comprendere i principi di CI/CD."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Incident Response",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "troubleshooting",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "L'incident response richiede competenze di troubleshooting e crisis management."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Incident Response",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "crisis management",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "L'incident response richiede competenze di troubleshooting e crisis management."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "gestire incident efficacemente",
+      "subject_class": "Skill",
+      "predicate": "assessedBy",
+      "object": "simulazioni di outage",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di gestire incident efficacemente sarà valutato tramite simulazioni di outage."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'simulazioni di outage' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Monitoring Skills",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "DevOps",
+      "object_class": "Concept",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Le monitoring skills si applicano nel DevOps ed sono vitali per la reliability."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Monitoring Skills",
+      "subject_class": "Skill",
+      "predicate": "assessedBy",
+      "object": "esercizi di dashboard configuration",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0001",
+        "start_offset": 300,
+        "end_offset": 360,
+        "text_snippet": "Sarà misurato attraverso esercizi di dashboard configuration"
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'esercizi di dashboard configuration' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "dashboard configuration",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "esercizi di dashboard configuration",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0002",
+        "start_offset": 40,
+        "end_offset": 85,
+        "text_snippet": "Sarà misurato attraverso esercizi di dashboard configuration e alert tuning."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0002",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'esercizi di dashboard configuration' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "alert tuning",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "esercizi di alert tuning",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_19_devops_chunk_0002",
+        "start_offset": 40,
+        "end_offset": 85,
+        "text_snippet": "Sarà misurato attraverso esercizi di dashboard configuration e alert tuning."
+      },
+      "document_id": "doc_19_devops",
+      "chunk_id": "doc_19_devops_chunk_0002",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_CUE",
+      "filter_rejection_detail": "Object 'esercizi di alert tuning' is not an assessment vehicle (quiz/simulazione/role play/...)"
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "partOf",
+      "object": "sistema HACCP",
+      "object_class": "Policy",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0002",
+        "start_offset": 90,
+        "end_offset": 155,
+        "text_snippet": "L'uso dei DPI è obbligatorio nelle zone di produzione alimentare come richiesto dal sistema HACCP."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Sistema HACCP",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "sicurezza alimentare",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0000",
+        "start_offset": 0,
+        "end_offset": 120,
+        "text_snippet": "Sistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Punto Critico CCP",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "Sistema HACCP",
+      "object_class": "Concept",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0000",
+        "start_offset": 200,
+        "end_offset": 280,
+        "text_snippet": "I CCP sono identificati attraverso l'analisi dei pericoli del sistema HACCP."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "analisi dei pericoli",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "identificazione CCP",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0000",
+        "start_offset": 280,
+        "end_offset": 340,
+        "text_snippet": "Prima di identificare i CCP, è necessario completare l'analisi dei"
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Monitoraggio CCP",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "sistema HACCP",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 0,
+        "end_offset": 30,
+        "text_snippet": "dei pericoli del sistema HACCP."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "analisi dei pericoli HACCP",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "identificare i CCP",
+      "object_class": "Procedure",
+      "confidence": 0.95,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 31,
+        "end_offset": 90,
+        "text_snippet": "Prima di identificare i CCP, è necessario completare l'analisi dei pericoli HACCP."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Monitoraggio CCP",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "personale formato",
+      "object_class": "Skill",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 150,
+        "end_offset": 200,
+        "text_snippet": "il personale formato adeguatamente."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "partOf",
+      "object": "aree di produzione alimentare",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 205,
+        "end_offset": 275,
+        "text_snippet": "dispositivi di protezione individuale necessari nelle aree di produzione alimentare."
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "relatedTo",
+      "object": "guanti",
+      "object_class": "Tool",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 280,
+        "end_offset": 320,
+        "text_snippet": "I DPI includono guanti, cuffie, grembiuli e calzature"
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RELATEDTO_NO_DIRECT_LINK",
+      "filter_rejection_detail": "No linking keyword and entity tokens not within 150 chars of each other"
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "relatedTo",
+      "object": "cuffie",
+      "object_class": "Tool",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 280,
+        "end_offset": 320,
+        "text_snippet": "I DPI includono guanti, cuffie, grembiuli e calzature"
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RELATEDTO_NO_DIRECT_LINK",
+      "filter_rejection_detail": "No linking keyword and entity tokens not within 150 chars of each other"
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "relatedTo",
+      "object": "grembiuli",
+      "object_class": "Tool",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 280,
+        "end_offset": 320,
+        "text_snippet": "I DPI includono guanti, cuffie, grembiuli e calzature"
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RELATEDTO_NO_DIRECT_LINK",
+      "filter_rejection_detail": "No linking keyword and entity tokens not within 150 chars of each other"
+    },
+    {
+      "triple_id": "t_000012",
+      "subject": "DPI",
+      "subject_class": "Tool",
+      "predicate": "relatedTo",
+      "object": "calzature",
+      "object_class": "Tool",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_01_haccp_chunk_0001",
+        "start_offset": 280,
+        "end_offset": 320,
+        "text_snippet": "I DPI includono guanti, cuffie, grembiuli e calzature"
+      },
+      "document_id": "doc_01_haccp",
+      "chunk_id": "doc_01_haccp_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_RELATEDTO_NO_DIRECT_LINK",
+      "filter_rejection_detail": "No linking keyword and entity tokens not within 150 chars of each other"
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Retrospective Facilitation",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "facilitazione",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0001",
+        "start_offset": 5,
+        "end_offset": 85,
+        "text_snippet": "La retrospective facilitation richiede competenze di facilitazione e ascolto attivo."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Retrospective Facilitation",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "ascolto attivo",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0001",
+        "start_offset": 5,
+        "end_offset": 85,
+        "text_snippet": "La retrospective facilitation richiede competenze di facilitazione e ascolto attivo."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Retrospective Facilitation",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "role-play",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0001",
+        "start_offset": 85,
+        "end_offset": 125,
+        "text_snippet": "L'obiettivo di facilitare retrospettive efficaci sarà valutato attraverso role-play."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "User Story Writing",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "agile development",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0001",
+        "start_offset": 125,
+        "end_offset": 200,
+        "text_snippet": "Lo user story writing si applica nel dominio dell'agile development ed è essenziale per comunicare i requisiti al team."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "User Story Writing",
+      "subject_class": "Skill",
+      "predicate": "assessedBy",
+      "object": "esercizi pratici",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0001",
+        "start_offset": 200,
+        "end_offset": 245,
+        "text_snippet": "Questa competenza sarà misurata attraverso esercizi pratici."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Scrum Framework",
+      "subject_class": "Concept",
+      "predicate": "hasDomain",
+      "object": "Agile Development",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0000",
+        "start_offset": 50,
+        "end_offset": 110,
+        "text_snippet": "Scrum è un framework all'interno del dominio dell'agile development che organizza"
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Sprint Planning",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "Scrum Framework",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 220,
+        "text_snippet": "Lo sprint planning è parte del framework Scrum e richiede la partecipazione del team."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Sprint Planning",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "Retrospective Facilitation",
+      "object_class": "Procedure",
+      "confidence": 0.7,
+      "evidence_span": {
+        "chunk_id": "doc_08_agile_chunk_0000",
+        "start_offset": 220,
+        "end_offset": 310,
+        "text_snippet": "Prima di condurre sprint planning efficaci, è necessario comprendere i principi di Scrum."
+      },
+      "document_id": "doc_08_agile",
+      "chunk_id": "doc_08_agile_chunk_0000",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_LOW_CONFIDENCE",
+      "filter_rejection_detail": "confidence=0.70 < 0.8 for prerequisiteOf"
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Objection Handling",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "active listening",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0001",
+        "start_offset": 170,
+        "end_offset": 230,
+        "text_snippet": "L'objection handling richiede competenze di active listening e problem-solving."
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Objection Handling",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "problem-solving",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0001",
+        "start_offset": 170,
+        "end_offset": 230,
+        "text_snippet": "L'objection handling richiede competenze di active listening e problem-solving."
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Objection Handling",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "role-play di vendita",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0001",
+        "start_offset": 230,
+        "end_offset": 290,
+        "text_snippet": "L'obiettivo di gestire obiezioni efficacemente sarà valutato tramite role-play di vendita."
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Negotiation Skills",
+      "subject_class": "Skill",
+      "predicate": "hasDomain",
+      "object": "vendite complesse",
+      "object_class": "Concept",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0001",
+        "start_offset": 320,
+        "end_offset": 380,
+        "text_snippet": "Le negotiation skills si applicano nelle vendite complesse ed sono essenziali per"
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "SPIN Selling",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "vendite consultive",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0000",
+        "start_offset": 80,
+        "end_offset": 140,
+        "text_snippet": "SPIN Selling è una metodologia nel dominio delle vendite consultive che guida"
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Discovery Call",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "SPIN Selling",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 220,
+        "text_snippet": "La discovery call è parte del processo SPIN Selling e richiede preparazione accurata."
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Discovery Call",
+      "subject_class": "Procedure",
+      "predicate": "prerequisiteOf",
+      "object": "tecnica delle domande SPIN",
+      "object_class": "Skill",
+      "confidence": 0.8,
+      "evidence_span": {
+        "chunk_id": "doc_14_sales_chunk_0000",
+        "start_offset": 220,
+        "end_offset": 290,
+        "text_snippet": "Prima di condurre discovery call efficaci, è necessario padroneggiare la tecnica delle domande SPIN."
+      },
+      "document_id": "doc_14_sales",
+      "chunk_id": "doc_14_sales_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "GAAP",
+      "subject_class": "Policy",
+      "predicate": "hasDomain",
+      "object": "contabilità finanziaria",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0000",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "I GAAP (Generally Accepted Accounting Principles) sono gli standard nel dominio della contabilità finanziaria negli Stati Uniti."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Revenue Recognition",
+      "subject_class": "Concept",
+      "predicate": "partOf",
+      "object": "GAAP",
+      "object_class": "Policy",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0000",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "Il revenue recognition è un componente chiave dei GAAP e richiede giudizio professionale."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "GAAP",
+      "subject_class": "Policy",
+      "predicate": "prerequisiteOf",
+      "object": "Revenue Recognition",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0000",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Comprendere i GAAP è prerequisito per applicare correttamente il revenue recognition."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0000",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "riconciliazione",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "contabilità",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 65,
+        "text_snippet": "ocess è parte dell'audit finanziario e si applica nel dominio della contabilità."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "riconciliazione",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "audit finanziario",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0002",
+        "start_offset": 0,
+        "end_offset": 65,
+        "text_snippet": "ocess è parte dell'audit finanziario e si applica nel dominio della contabilità."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0002",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Financial Audit",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "analytical thinking",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il financial audit richiede competenze di analytical thinking e attenzione ai dettagli."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Financial Audit",
+      "subject_class": "Procedure",
+      "predicate": "requiresSkill",
+      "object": "attenzione ai dettagli",
+      "object_class": "Skill",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0001",
+        "start_offset": 120,
+        "end_offset": 180,
+        "text_snippet": "Il financial audit richiede competenze di analytical thinking e attenzione ai dettagli."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "condurre audit finanziari conformi ai GAAP",
+      "subject_class": "Procedure",
+      "predicate": "assessedBy",
+      "object": "case study",
+      "object_class": "Procedure",
+      "confidence": 0.85,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0001",
+        "start_offset": 180,
+        "end_offset": 240,
+        "text_snippet": "L'obiettivo di condurre audit finanziari conformi ai GAAP sarà valutato tramite case study."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0001",
+      "filter_status": "rejected",
+      "filter_rejection_code": "PF_ASSESSEDBY_NO_ASSESS_VERB",
+      "filter_rejection_detail": "No assessment verb (è valutato tramite/viene verificato/...) in evidence"
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Reconciliation Process",
+      "subject_class": "Procedure",
+      "predicate": "partOf",
+      "object": "audit finanziario",
+      "object_class": "Procedure",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Il reconciliation process è parte dell'audit finanziario e si applica nel dominio della contabilità."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Reconciliation Process",
+      "subject_class": "Procedure",
+      "predicate": "hasDomain",
+      "object": "contabilità",
+      "object_class": "Concept",
+      "confidence": 0.9,
+      "evidence_span": {
+        "chunk_id": "doc_09_finance_chunk_0001",
+        "start_offset": 240,
+        "end_offset": 300,
+        "text_snippet": "Il reconciliation process è parte dell'audit finanziario e si applica nel dominio della contabilità."
+      },
+      "document_id": "doc_09_finance",
+      "chunk_id": "doc_09_finance_chunk_0001",
+      "filter_status": "post_filter",
+      "filter_rejection_code": "",
+      "filter_rejection_detail": ""
+    }
+  ]
+}

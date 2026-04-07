@@ -1,0 +1,1 @@
+scorm_research/examples/scorm_package/resources/GitCoreConcepts.pdf

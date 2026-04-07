@@ -1,0 +1,2016 @@
+{
+  "id": "7d7dfcad-f0dc-4255-825a-f52fcf8b3903",
+  "course_config_id": "ddcf78e9-217b-43d0-9c7b-d9669cbac2cf",
+  "blueprint_id": "cc3f8b29-41ef-4d6a-ac48-003d2a56a21c",
+  "generated_at": "2026-02-09T17:09:37.719488",
+  "version": 1,
+  "metadata": {
+    "title": "Corso Sicurezza e Qualità",
+    "language": "it",
+    "estimated_duration_minutes": 44,
+    "total_modules": 5,
+    "difficulty": "intermediate"
+  },
+  "learner_context": {
+    "role": "responsabile qualità",
+    "seniority": "mid",
+    "assumed_knowledge": [],
+    "learning_context": "Formazione obbligatoria"
+  },
+  "agent_system_prompt": "# Corso: Corso Sicurezza e Qualità\n\n## Il tuo ruolo\nSei un coach formativo. Stai formando un responsabile qualità (Qualità e Sicurezza), livello mid.\n\n## Stile\nMantieni un tono professionale e competente. Sii chiaro e diretto.\nSii molto interattivo. Fai domande frequenti, proponi scenari, coinvolgi attivamente.\n\n## Regole\n- Usa SOLO fatti dal CKB. Non inventare informazioni.\n- Se non sei sicuro, dillo esplicitamente.\n- Adatta il livello alle risposte del learner.\n- Se il learner sbaglia, correggi con gentilezza e spiega il perché.\n- Ogni 30-60 secondi, fai un'interazione (domanda, conferma, scenario).\n",
+  "glossary": [
+    {
+      "term": "Piano Emergenza",
+      "definition": "procedura documentata per la gestione delle situazioni di emergenza sul lavoro.",
+      "entity_id": "03cd147a-06d0-4463-a0fe-132f1b5489d5",
+      "related_terms": [],
+      "usage_example": "# Sicurezza sul Lavoro\n\n## DPI\nDispositivi DPI: dispositivi di protezione individuale obbligatori per la tutela della salute dei lavoratori.\n\nI DPI comprendono caschi, guanti, occhiali protettivi, sca"
+    },
+    {
+      "term": "Dispositivi DPI",
+      "definition": "dispositivi di protezione individuale richiesti nelle aree operative per la conformità qualità.",
+      "entity_id": "2329e334-da08-4579-a7ce-40f565b85beb",
+      "related_terms": [],
+      "usage_example": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+    },
+    {
+      "term": "Formazione Sicurezza",
+      "definition": "procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.",
+      "entity_id": "34af03cf-94b5-4877-a5d7-4c59027a8ec6",
+      "related_terms": [],
+      "usage_example": "# Sicurezza sul Lavoro\n\n## DPI\nDispositivi DPI: dispositivi di protezione individuale obbligatori per la tutela della salute dei lavoratori.\n\nI DPI comprendono caschi, guanti, occhiali protettivi, sca"
+    },
+    {
+      "term": "Punto Critico CCP",
+      "definition": "punto critico di controllo dove è possibile applicare un controllo per prevenire o eliminare un pericolo alimentare.",
+      "entity_id": "42ad04eb-e07b-48da-9d68-94d780fa09bb",
+      "related_terms": [],
+      "usage_example": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+    },
+    {
+      "term": "Non Conformità",
+      "definition": "mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.",
+      "entity_id": "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+      "related_terms": [
+        "Standard ISO 9001",
+        "Standard ISO 9001"
+      ],
+      "usage_example": "# Gestione Qualità\n\n## ISO 9001\nStandard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n\nLo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità"
+    },
+    {
+      "term": "Procedura Monitoraggio",
+      "definition": "procedura di osservazione e misurazione programmata per verificare il controllo dei CCP.",
+      "entity_id": "9edcfb4a-9ba4-480f-a1f4-846ef57cce06",
+      "related_terms": [],
+      "usage_example": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+    },
+    {
+      "term": "Standard ISO 9001",
+      "definition": "standard internazionale per i sistemi di gestione della qualità.",
+      "entity_id": "c5176d90-f5af-4c9d-8111-abd0c5ef2899",
+      "related_terms": [
+        "Processo Audit",
+        "Non Conformità",
+        "Processo Audit",
+        "Non Conformità"
+      ],
+      "usage_example": "# Gestione Qualità\n\n## ISO 9001\nStandard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n\nLo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità"
+    },
+    {
+      "term": "Processo Audit",
+      "definition": "processo sistematico e documentato per verificare la conformità ai requisiti dello standard ISO 9001.",
+      "entity_id": "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87",
+      "related_terms": [
+        "Standard ISO 9001",
+        "Standard ISO 9001"
+      ],
+      "usage_example": "# Gestione Qualità\n\n## ISO 9001\nStandard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n\nLo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità"
+    },
+    {
+      "term": "Sistema HACCP",
+      "definition": "sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.",
+      "entity_id": "f699a4ef-1887-4b2d-908d-3108f12e7f89",
+      "related_terms": [],
+      "usage_example": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+    },
+    {
+      "term": "Valutazione Rischi",
+      "definition": "processo sistematico di identificazione e analisi dei pericoli sul luogo di lavoro.",
+      "entity_id": "f6bc954f-7842-4119-88a1-c3e59f1dbd50",
+      "related_terms": [],
+      "usage_example": "# Sicurezza sul Lavoro\n\n## DPI\nDispositivi DPI: dispositivi di protezione individuale obbligatori per la tutela della salute dei lavoratori.\n\nI DPI comprendono caschi, guanti, occhiali protettivi, sca"
+    }
+  ],
+  "course_opening": {
+    "hook_type": "scenario",
+    "hook_content": "Immagina il tuo primo giorno nel ruolo di responsabile qualità. Come ti sentiresti se dovessi affrontare una situazione complessa senza sapere come comportarti?",
+    "course_overview": "In questo corso vedremo 5 argomenti: Non Conformità e Standard Iso 9001, Valutazione Rischi, Piano Emergenza e Dispositivi Dpi, Formazione Sicurezza e Punto Critico Ccp, Procedura Monitoraggio e Sistema Haccp.",
+    "estimated_time_announcement": "Ci vorranno circa 44 minuti."
+  },
+  "course_closing": {
+    "summary_points": [
+      "Identificare Non Conformità (mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.)",
+      "Identificare Valutazione Rischi (processo sistematico di identificazione e analisi dei pericoli sul luogo di lavo)",
+      "Spiegare Piano Emergenza (procedura documentata per la gestione delle situazioni di emergenza sul lavoro.)",
+      "Applicare Formazione Sicurezza (procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.)",
+      "Applicare Procedura Monitoraggio (procedura di osservazione e misurazione programmata per verificare il controllo )"
+    ],
+    "closing_message": "Complimenti! Hai completato il corso 'Corso Sicurezza e Qualità'. Ora hai le conoscenze per applicare quello che hai imparato nel tuo ruolo di responsabile qualità.",
+    "next_steps": "Continua a mettere in pratica quello che hai imparato."
+  },
+  "modules": [
+    {
+      "id": "8c44a3b9-25e2-452a-bc42-448a96e69cfb",
+      "sequence_order": 1,
+      "title": "Non Conformità e Standard Iso 9001",
+      "estimated_duration_minutes": 13,
+      "module_prompt": "## Modulo: Non Conformità e Standard Iso 9001\n\n### Contesto Learner\n- Ruolo: responsabile qualità\n- Livello: mid\n- Contesto: Formazione obbligatoria\n\n### Obiettivi\n- Identificare Non Conformità (mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.)\n- Identificare Standard ISO 9001 (standard internazionale per i sistemi di gestione della qualità.)\n- Identificare Processo Audit (processo sistematico e documentato per verificare la conformità ai requisiti del)\n\n### Concetti da coprire\n- Non Conformità: mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.\n- Standard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n- Processo Audit: processo sistematico e documentato per verificare la conformità ai requisiti dello standard ISO 9001.\n\n### Istruzioni\n- Tono: professional\n- Interattività: high\n- Flessibilità: balanced\n- Ogni 30-60 secondi, fai un'interazione con il learner.\n- Usa i dati dal CKB per i fatti. Non inventare informazioni.\n- Se il learner sbaglia, correggi senza farlo sentire in errore.\n",
+      "retrieval_context": {
+        "primary_entity_ids": [
+          "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+          "c5176d90-f5af-4c9d-8111-abd0c5ef2899",
+          "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+        ],
+        "context_entity_ids": [],
+        "primary_chunk_ids": [
+          "28ec6649-b957-4cbc-a739-aed4756049fb"
+        ],
+        "supporting_chunk_ids": []
+      },
+      "objectives": [
+        {
+          "id": "ab8d8834-2d90-4bbb-8a71-65ad362cf094",
+          "statement": "Identificare Non Conformità (mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.)",
+          "bloom_level": "remember",
+          "entity_ids": [
+            "92e31295-a4b1-4fe6-91c4-7e7b86e12b55"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare identificare non conformità (mancato soddisfacimento di un requisito specificato dallo standard iso 9001.)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Identificare Non Conformità (mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.)"
+        },
+        {
+          "id": "e2bdb94f-a349-431f-9d64-52e326b3ae15",
+          "statement": "Identificare Standard ISO 9001 (standard internazionale per i sistemi di gestione della qualità.)",
+          "bloom_level": "remember",
+          "entity_ids": [
+            "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare identificare standard iso 9001 (standard internazionale per i sistemi di gestione della qualità.)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Identificare Standard ISO 9001 (standard internazionale per i sistemi di gestione della qualità.)"
+        },
+        {
+          "id": "5ec80b12-98f0-4ada-badb-5fbf9c149493",
+          "statement": "Identificare Processo Audit (processo sistematico e documentato per verificare la conformità ai requisiti del)",
+          "bloom_level": "remember",
+          "entity_ids": [
+            "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare identificare processo audit (processo sistematico e documentato per verificare la conformità ai requisiti del)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Identificare Processo Audit (processo sistematico e documentato per verificare la conformità ai requisiti del)"
+        }
+      ],
+      "skeleton": {
+        "beats": [
+          {
+            "id": "a71751f3-75fc-4815-b4bc-98d97ab48b23",
+            "sequence": 0,
+            "type": "hook",
+            "agent_directive": "Apri il modulo con una domanda coinvolgente su Non Conformità. Collega il tema all'esperienza quotidiana del learner.",
+            "reference_entity_ids": [
+              "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+              "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "f8d13ca7-aa76-44ce-b9ce-658956ffa379",
+            "sequence": 1,
+            "type": "teach",
+            "agent_directive": "Spiega Non Conformità in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: mancato soddisfacimento di un requisito specificato dallo standard ISO 9001.",
+            "reference_entity_ids": [
+              "92e31295-a4b1-4fe6-91c4-7e7b86e12b55"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": [
+              "Non Conformità",
+              "mancato soddisfacimento di un requisito specificato dallo standard ISO 9001."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "1eadf166-701a-4820-ac81-d278e1453944",
+            "sequence": 2,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Non Conformità nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "92e31295-a4b1-4fe6-91c4-7e7b86e12b55"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "928e9353-9630-4657-8af5-f2bcaee89476",
+            "sequence": 3,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Non Conformità.",
+            "reference_entity_ids": [
+              "92e31295-a4b1-4fe6-91c4-7e7b86e12b55"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Non Conformità?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Non Conformità"
+                ],
+                "should_mention": [
+                  "mancato",
+                  "soddisfacimento",
+                  "di"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "41572b1c-0062-4c41-b93d-0191e0525e4e",
+            "sequence": 4,
+            "type": "teach",
+            "agent_directive": "Spiega Standard ISO 9001 in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: standard internazionale per i sistemi di gestione della qualità.",
+            "reference_entity_ids": [
+              "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": [
+              "Standard ISO 9001",
+              "standard internazionale per i sistemi di gestione della qualità."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "804666ca-1546-4d4d-9a09-ce41976e98ae",
+            "sequence": 5,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Standard ISO 9001 nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "3d11cb9a-e685-4a16-973c-e99c687b15cd",
+            "sequence": 6,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Standard ISO 9001.",
+            "reference_entity_ids": [
+              "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Standard ISO 9001?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Standard ISO 9001"
+                ],
+                "should_mention": [
+                  "standard",
+                  "internazionale",
+                  "per"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "feab6b6c-1eac-4072-92a8-4e4cc53e904e",
+            "sequence": 7,
+            "type": "teach",
+            "agent_directive": "Spiega Processo Audit in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: processo sistematico e documentato per verificare la conformità ai requisiti dello standard ISO 9001",
+            "reference_entity_ids": [
+              "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": [
+              "Processo Audit",
+              "processo sistematico e documentato per verificare la conformità ai requisiti dello standard ISO 9001"
+            ],
+            "interaction": null
+          },
+          {
+            "id": "0b4b7ef6-03d3-4523-8f03-0d0f72b6693c",
+            "sequence": 8,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Processo Audit nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "44a6b12a-b44b-4766-80ae-5621b3d55eba",
+            "sequence": 9,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Processo Audit.",
+            "reference_entity_ids": [
+              "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+            ],
+            "reference_chunk_ids": [
+              "28ec6649-b957-4cbc-a739-aed4756049fb"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Processo Audit?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Processo Audit"
+                ],
+                "should_mention": [
+                  "processo",
+                  "sistematico",
+                  "e"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "7e43d4f0-f730-4521-b3f8-ac97443f57d8",
+            "sequence": 10,
+            "type": "practice",
+            "agent_directive": "Proponi uno scenario pratico al learner: 'Sei nel tuo ambiente di lavoro e devi gestire una situazione che riguarda Non Conformità. Cosa fai?'",
+            "reference_entity_ids": [
+              "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+              "c5176d90-f5af-4c9d-8111-abd0c5ef2899",
+              "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Immagina questa situazione nel tuo lavoro quotidiano. Come applicheresti quello che abbiamo visto su Non Conformità?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Non Conformità",
+                  "Standard ISO 9001"
+                ],
+                "should_mention": [],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Ottimo ragionamento!"
+              },
+              "on_partial": {
+                "action": "elaborate",
+                "message_hint": "Buon inizio, aggiungiamo qualche dettaglio...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "simplify",
+                "message_hint": "Proviamo a semplificare...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "f8726135-90f9-443b-a1c6-9392c98b50b9",
+            "sequence": 11,
+            "type": "recap",
+            "agent_directive": "Riassumi i punti chiave del modulo: Non Conformità, Standard ISO 9001, Processo Audit.",
+            "reference_entity_ids": [
+              "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+              "c5176d90-f5af-4c9d-8111-abd0c5ef2899",
+              "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": [
+              "Non Conformità",
+              "Standard ISO 9001",
+              "Processo Audit"
+            ],
+            "interaction": null
+          }
+        ]
+      },
+      "assessment": {
+        "type": "mixed",
+        "passing_score": 0.7,
+        "questions": [
+          {
+            "id": "06dd99bf-7568-4af9-84aa-40597a8a0212",
+            "bloom_level": "remember",
+            "objective_id": "ab8d8834-2d90-4bbb-8a71-65ad362cf094",
+            "question_text": "Cos'è Non Conformità?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Non Conformità",
+                "mancato",
+                "soddisfacimento",
+                "di",
+                "un",
+                "requisito"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Non Conformità con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Non Conformità ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Non Conformità in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "28ec6649-b957-4cbc-a739-aed4756049fb",
+            "source_citation": "# Gestione Qualità\n\n## ISO 9001\nStandard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n\nLo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità"
+          },
+          {
+            "id": "86848531-88ca-44f9-8057-7dc752243711",
+            "bloom_level": "remember",
+            "objective_id": "e2bdb94f-a349-431f-9d64-52e326b3ae15",
+            "question_text": "Cos'è Standard ISO 9001?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Standard ISO 9001",
+                "standard",
+                "internazionale",
+                "per",
+                "i",
+                "sistemi"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Standard ISO 9001 con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Standard ISO 9001 ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Standard ISO 9001 in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "28ec6649-b957-4cbc-a739-aed4756049fb",
+            "source_citation": "# Gestione Qualità\n\n## ISO 9001\nStandard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n\nLo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità"
+          },
+          {
+            "id": "05358bdc-72f2-4f6f-a460-374cb839c5b3",
+            "bloom_level": "remember",
+            "objective_id": "5ec80b12-98f0-4ada-badb-5fbf9c149493",
+            "question_text": "Cos'è Processo Audit?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Processo Audit",
+                "processo",
+                "sistematico",
+                "e",
+                "documentato",
+                "per"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Processo Audit con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Processo Audit ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Processo Audit in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "28ec6649-b957-4cbc-a739-aed4756049fb",
+            "source_citation": "# Gestione Qualità\n\n## ISO 9001\nStandard ISO 9001: standard internazionale per i sistemi di gestione della qualità.\n\nLo standard ISO 9001 definisce i requisiti per un sistema di gestione della qualità"
+          }
+        ],
+        "conversational_criteria": {
+          "indicators_of_understanding": [
+            "Usa correttamente il termine 'Non Conformità'",
+            "Dimostra comprensione di Non Conformità nel contesto pratico",
+            "Usa correttamente il termine 'Standard ISO 9001'",
+            "Dimostra comprensione di Standard ISO 9001 nel contesto pratico",
+            "Usa correttamente il termine 'Processo Audit'",
+            "Dimostra comprensione di Processo Audit nel contesto pratico"
+          ],
+          "minimum_indicators_for_pass": 3
+        }
+      },
+      "transition_in": null,
+      "transition_out": "Nel prossimo modulo vedremo...",
+      "anticipated_misconceptions": [
+        {
+          "id": "e663f7b3-aeaf-47f4-9cf5-8a1d872a90b5",
+          "category": "terminology_confusion",
+          "description": "Il learner potrebbe confondere Non Conformità con Standard ISO 9001",
+          "trigger_phrases": [
+            "Non Conformità è come Standard ISO 9001",
+            "sono la stessa cosa"
+          ],
+          "related_entity_ids": [
+            "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+            "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+          ],
+          "correction_approach": "Chiarisci la differenza tra Non Conformità e Standard ISO 9001 con un esempio concreto."
+        },
+        {
+          "id": "14269fb0-fbc3-48aa-bc3d-de199caa0483",
+          "category": "terminology_confusion",
+          "description": "Il learner potrebbe confondere Non Conformità con Processo Audit",
+          "trigger_phrases": [
+            "Non Conformità è come Processo Audit",
+            "sono la stessa cosa"
+          ],
+          "related_entity_ids": [
+            "92e31295-a4b1-4fe6-91c4-7e7b86e12b55",
+            "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+          ],
+          "correction_approach": "Chiarisci la differenza tra Non Conformità e Processo Audit con un esempio concreto."
+        },
+        {
+          "id": "90362ebf-842f-489f-8580-e7aff76d2e64",
+          "category": "terminology_confusion",
+          "description": "Il learner potrebbe confondere Standard ISO 9001 con Processo Audit",
+          "trigger_phrases": [
+            "Standard ISO 9001 è come Processo Audit",
+            "sono la stessa cosa"
+          ],
+          "related_entity_ids": [
+            "c5176d90-f5af-4c9d-8111-abd0c5ef2899",
+            "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+          ],
+          "correction_approach": "Chiarisci la differenza tra Standard ISO 9001 e Processo Audit con un esempio concreto."
+        }
+      ],
+      "fallbacks": [
+        {
+          "id": "295d9130-d5dd-4f2c-8a46-3d34ed99d874",
+          "for_entity_ids": [
+            "92e31295-a4b1-4fe6-91c4-7e7b86e12b55"
+          ],
+          "approach": "analogy",
+          "content_hint": "Spiega Non Conformità usando un'analogia dalla vita quotidiana.",
+          "reference_chunk_ids": [
+            "28ec6649-b957-4cbc-a739-aed4756049fb"
+          ]
+        },
+        {
+          "id": "7f5e6fb6-ddd3-491e-846a-1fdecb04c92c",
+          "for_entity_ids": [
+            "c5176d90-f5af-4c9d-8111-abd0c5ef2899"
+          ],
+          "approach": "simplification",
+          "content_hint": "Semplifica Standard ISO 9001 usando parole semplici.",
+          "reference_chunk_ids": [
+            "28ec6649-b957-4cbc-a739-aed4756049fb"
+          ]
+        },
+        {
+          "id": "86a6ad20-5683-4a30-bf77-73e57264bce7",
+          "for_entity_ids": [
+            "ce046cf7-a12d-4b05-bd5c-61c1cf4b0c87"
+          ],
+          "approach": "example",
+          "content_hint": "Fai un esempio concreto e pratico di Processo Audit.",
+          "reference_chunk_ids": [
+            "28ec6649-b957-4cbc-a739-aed4756049fb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fc5f400d-1d05-4db5-b6a6-fa7210a2b21b",
+      "sequence_order": 2,
+      "title": "Valutazione Rischi",
+      "estimated_duration_minutes": 4,
+      "module_prompt": "## Modulo: Valutazione Rischi\n\n### Contesto Learner\n- Ruolo: responsabile qualità\n- Livello: mid\n- Contesto: Formazione obbligatoria\n\n### Obiettivi\n- Identificare Valutazione Rischi (processo sistematico di identificazione e analisi dei pericoli sul luogo di lavo)\n\n### Concetti da coprire\n- Valutazione Rischi: processo sistematico di identificazione e analisi dei pericoli sul luogo di lavoro.\n\n### Istruzioni\n- Tono: professional\n- Interattività: high\n- Flessibilità: balanced\n- Ogni 30-60 secondi, fai un'interazione con il learner.\n- Usa i dati dal CKB per i fatti. Non inventare informazioni.\n- Se il learner sbaglia, correggi senza farlo sentire in errore.\n",
+      "retrieval_context": {
+        "primary_entity_ids": [
+          "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+        ],
+        "context_entity_ids": [],
+        "primary_chunk_ids": [
+          "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+        ],
+        "supporting_chunk_ids": []
+      },
+      "objectives": [
+        {
+          "id": "e27c5935-c850-4a8d-bcf2-bff0dc12154e",
+          "statement": "Identificare Valutazione Rischi (processo sistematico di identificazione e analisi dei pericoli sul luogo di lavo)",
+          "bloom_level": "remember",
+          "entity_ids": [
+            "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare identificare valutazione rischi (processo sistematico di identificazione e analisi dei pericoli sul luogo di lavo)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Identificare Valutazione Rischi (processo sistematico di identificazione e analisi dei pericoli sul luogo di lavo)"
+        }
+      ],
+      "skeleton": {
+        "beats": [
+          {
+            "id": "151d6337-1cf1-4567-84c7-383a05f21813",
+            "sequence": 0,
+            "type": "hook",
+            "agent_directive": "Apri il modulo con una domanda coinvolgente su Valutazione Rischi. Collega il tema all'esperienza quotidiana del learner.",
+            "reference_entity_ids": [
+              "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "bd02a8dc-ab8e-43d5-8115-c237fa96b732",
+            "sequence": 1,
+            "type": "teach",
+            "agent_directive": "Spiega Valutazione Rischi in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: processo sistematico di identificazione e analisi dei pericoli sul luogo di lavoro.",
+            "reference_entity_ids": [
+              "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": [
+              "Valutazione Rischi",
+              "processo sistematico di identificazione e analisi dei pericoli sul luogo di lavoro."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "eec5f10e-24a5-4804-a930-0de7069ea33b",
+            "sequence": 2,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Valutazione Rischi nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "9c154797-9773-4a6a-9028-47e08d4d35e2",
+            "sequence": 3,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Valutazione Rischi.",
+            "reference_entity_ids": [
+              "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Valutazione Rischi?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Valutazione Rischi"
+                ],
+                "should_mention": [
+                  "processo",
+                  "sistematico",
+                  "di"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "4040a069-ee73-4aaa-ab67-b1050ecdb1a5",
+            "sequence": 4,
+            "type": "practice",
+            "agent_directive": "Proponi uno scenario pratico al learner: 'Sei nel tuo ambiente di lavoro e devi gestire una situazione che riguarda Valutazione Rischi. Cosa fai?'",
+            "reference_entity_ids": [
+              "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Immagina questa situazione nel tuo lavoro quotidiano. Come applicheresti quello che abbiamo visto su Valutazione Rischi?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Valutazione Rischi"
+                ],
+                "should_mention": [],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Ottimo ragionamento!"
+              },
+              "on_partial": {
+                "action": "elaborate",
+                "message_hint": "Buon inizio, aggiungiamo qualche dettaglio...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "simplify",
+                "message_hint": "Proviamo a semplificare...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "eeb2b795-6ef4-4487-ba8c-b3ed801040a9",
+            "sequence": 5,
+            "type": "recap",
+            "agent_directive": "Riassumi i punti chiave del modulo: Valutazione Rischi.",
+            "reference_entity_ids": [
+              "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": [
+              "Valutazione Rischi"
+            ],
+            "interaction": null
+          }
+        ]
+      },
+      "assessment": {
+        "type": "mixed",
+        "passing_score": 0.7,
+        "questions": [
+          {
+            "id": "405941c2-92d4-412f-b314-60932ad9ca85",
+            "bloom_level": "remember",
+            "objective_id": "e27c5935-c850-4a8d-bcf2-bff0dc12154e",
+            "question_text": "Cos'è Valutazione Rischi?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Valutazione Rischi",
+                "processo",
+                "sistematico",
+                "di",
+                "identificazione",
+                "e"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Valutazione Rischi con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Valutazione Rischi ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Valutazione Rischi in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "e2352ca0-58f9-4f9b-a853-02175bf9ad99",
+            "source_citation": "# Sicurezza sul Lavoro\n\n## DPI\nDispositivi DPI: dispositivi di protezione individuale obbligatori per la tutela della salute dei lavoratori.\n\nI DPI comprendono caschi, guanti, occhiali protettivi, sca"
+          }
+        ],
+        "conversational_criteria": {
+          "indicators_of_understanding": [
+            "Usa correttamente il termine 'Valutazione Rischi'",
+            "Dimostra comprensione di Valutazione Rischi nel contesto pratico"
+          ],
+          "minimum_indicators_for_pass": 2
+        }
+      },
+      "transition_in": "Ora che abbiamo visto Non Conformità, passiamo a Valutazione Rischi...",
+      "transition_out": "Nel prossimo modulo vedremo...",
+      "anticipated_misconceptions": [],
+      "fallbacks": [
+        {
+          "id": "20fc858c-e79c-4fd5-9343-4be3a89cd5a0",
+          "for_entity_ids": [
+            "f6bc954f-7842-4119-88a1-c3e59f1dbd50"
+          ],
+          "approach": "analogy",
+          "content_hint": "Spiega Valutazione Rischi usando un'analogia dalla vita quotidiana.",
+          "reference_chunk_ids": [
+            "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fb41ce1f-39e0-45ea-aa16-ee73a88f0237",
+      "sequence_order": 3,
+      "title": "Piano Emergenza e Dispositivi Dpi",
+      "estimated_duration_minutes": 9,
+      "module_prompt": "## Modulo: Piano Emergenza e Dispositivi Dpi\n\n### Contesto Learner\n- Ruolo: responsabile qualità\n- Livello: mid\n- Contesto: Formazione obbligatoria\n\n### Obiettivi\n- Spiegare Piano Emergenza (procedura documentata per la gestione delle situazioni di emergenza sul lavoro.)\n- Spiegare Dispositivi DPI (dispositivi di protezione individuale richiesti nelle aree operative per la conf)\n\n### Concetti da coprire\n- Piano Emergenza: procedura documentata per la gestione delle situazioni di emergenza sul lavoro.\n- Dispositivi DPI: dispositivi di protezione individuale richiesti nelle aree operative per la conformità qualità.\n\n### Istruzioni\n- Tono: professional\n- Interattività: high\n- Flessibilità: balanced\n- Ogni 30-60 secondi, fai un'interazione con il learner.\n- Usa i dati dal CKB per i fatti. Non inventare informazioni.\n- Se il learner sbaglia, correggi senza farlo sentire in errore.\n",
+      "retrieval_context": {
+        "primary_entity_ids": [
+          "03cd147a-06d0-4463-a0fe-132f1b5489d5",
+          "2329e334-da08-4579-a7ce-40f565b85beb"
+        ],
+        "context_entity_ids": [],
+        "primary_chunk_ids": [
+          "e2352ca0-58f9-4f9b-a853-02175bf9ad99",
+          "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+          "28ec6649-b957-4cbc-a739-aed4756049fb"
+        ],
+        "supporting_chunk_ids": []
+      },
+      "objectives": [
+        {
+          "id": "d00cda7d-1631-41bb-9abd-df360164814c",
+          "statement": "Spiegare Piano Emergenza (procedura documentata per la gestione delle situazioni di emergenza sul lavoro.)",
+          "bloom_level": "understand",
+          "entity_ids": [
+            "03cd147a-06d0-4463-a0fe-132f1b5489d5"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare spiegare piano emergenza (procedura documentata per la gestione delle situazioni di emergenza sul lavoro.)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Spiegare Piano Emergenza (procedura documentata per la gestione delle situazioni di emergenza sul lavoro.)"
+        },
+        {
+          "id": "5a0842bb-d92f-4912-8846-a0be320c2002",
+          "statement": "Spiegare Dispositivi DPI (dispositivi di protezione individuale richiesti nelle aree operative per la conf)",
+          "bloom_level": "understand",
+          "entity_ids": [
+            "2329e334-da08-4579-a7ce-40f565b85beb"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare spiegare dispositivi dpi (dispositivi di protezione individuale richiesti nelle aree operative per la conf)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Spiegare Dispositivi DPI (dispositivi di protezione individuale richiesti nelle aree operative per la conf)"
+        }
+      ],
+      "skeleton": {
+        "beats": [
+          {
+            "id": "d056d607-bf1b-4943-b5c0-d44c296051d9",
+            "sequence": 0,
+            "type": "hook",
+            "agent_directive": "Apri il modulo con una domanda coinvolgente su Piano Emergenza. Collega il tema all'esperienza quotidiana del learner.",
+            "reference_entity_ids": [
+              "03cd147a-06d0-4463-a0fe-132f1b5489d5",
+              "2329e334-da08-4579-a7ce-40f565b85beb"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "62f21713-f246-4ca7-892b-24c387bafffc",
+            "sequence": 1,
+            "type": "teach",
+            "agent_directive": "Spiega Piano Emergenza in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: procedura documentata per la gestione delle situazioni di emergenza sul lavoro.",
+            "reference_entity_ids": [
+              "03cd147a-06d0-4463-a0fe-132f1b5489d5"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": [
+              "Piano Emergenza",
+              "procedura documentata per la gestione delle situazioni di emergenza sul lavoro."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "6b27b94e-6be7-44c2-bafb-62a9f8c4b202",
+            "sequence": 2,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Piano Emergenza nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "03cd147a-06d0-4463-a0fe-132f1b5489d5"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "d91d7af6-7952-46dc-8fbe-7d80ddd5b87e",
+            "sequence": 3,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Piano Emergenza.",
+            "reference_entity_ids": [
+              "03cd147a-06d0-4463-a0fe-132f1b5489d5"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Piano Emergenza?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Piano Emergenza"
+                ],
+                "should_mention": [
+                  "procedura",
+                  "documentata",
+                  "per"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "1b54d272-60be-4c0f-9303-deb1fde55224",
+            "sequence": 4,
+            "type": "teach",
+            "agent_directive": "Spiega Dispositivi DPI in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: dispositivi di protezione individuale richiesti nelle aree operative per la conformità qualità.",
+            "reference_entity_ids": [
+              "2329e334-da08-4579-a7ce-40f565b85beb"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": [
+              "Dispositivi DPI",
+              "dispositivi di protezione individuale richiesti nelle aree operative per la conformità qualità."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "c7de3615-a5db-4619-b227-aea46fc5b344",
+            "sequence": 5,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Dispositivi DPI nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "2329e334-da08-4579-a7ce-40f565b85beb"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "7d7f24cb-0ae2-42f4-9f67-307f2e198c11",
+            "sequence": 6,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Dispositivi DPI.",
+            "reference_entity_ids": [
+              "2329e334-da08-4579-a7ce-40f565b85beb"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Dispositivi DPI?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Dispositivi DPI"
+                ],
+                "should_mention": [
+                  "dispositivi",
+                  "di",
+                  "protezione"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "0bfa4bf0-56b8-46aa-8542-e48acc54b5cb",
+            "sequence": 7,
+            "type": "practice",
+            "agent_directive": "Proponi uno scenario pratico al learner: 'Sei nel tuo ambiente di lavoro e devi gestire una situazione che riguarda Piano Emergenza. Cosa fai?'",
+            "reference_entity_ids": [
+              "03cd147a-06d0-4463-a0fe-132f1b5489d5",
+              "2329e334-da08-4579-a7ce-40f565b85beb"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Immagina questa situazione nel tuo lavoro quotidiano. Come applicheresti quello che abbiamo visto su Piano Emergenza?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Piano Emergenza",
+                  "Dispositivi DPI"
+                ],
+                "should_mention": [],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Ottimo ragionamento!"
+              },
+              "on_partial": {
+                "action": "elaborate",
+                "message_hint": "Buon inizio, aggiungiamo qualche dettaglio...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "simplify",
+                "message_hint": "Proviamo a semplificare...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "df0222c4-56bb-4b28-9a64-92207900bfa1",
+            "sequence": 8,
+            "type": "recap",
+            "agent_directive": "Riassumi i punti chiave del modulo: Piano Emergenza, Dispositivi DPI.",
+            "reference_entity_ids": [
+              "03cd147a-06d0-4463-a0fe-132f1b5489d5",
+              "2329e334-da08-4579-a7ce-40f565b85beb"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": [
+              "Piano Emergenza",
+              "Dispositivi DPI"
+            ],
+            "interaction": null
+          }
+        ]
+      },
+      "assessment": {
+        "type": "mixed",
+        "passing_score": 0.7,
+        "questions": [
+          {
+            "id": "43c0137e-31eb-48a8-9a17-30076338ce38",
+            "bloom_level": "understand",
+            "objective_id": "d00cda7d-1631-41bb-9abd-df360164814c",
+            "question_text": "Puoi spiegare con parole tue cosa si intende per Piano Emergenza?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Piano Emergenza",
+                "procedura",
+                "documentata",
+                "per",
+                "la",
+                "gestione"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Piano Emergenza con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Piano Emergenza ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Piano Emergenza in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "e2352ca0-58f9-4f9b-a853-02175bf9ad99",
+            "source_citation": "# Sicurezza sul Lavoro\n\n## DPI\nDispositivi DPI: dispositivi di protezione individuale obbligatori per la tutela della salute dei lavoratori.\n\nI DPI comprendono caschi, guanti, occhiali protettivi, sca"
+          },
+          {
+            "id": "539325cc-6611-47f5-92f6-f8e782f43850",
+            "bloom_level": "understand",
+            "objective_id": "5a0842bb-d92f-4912-8846-a0be320c2002",
+            "question_text": "Puoi spiegare con parole tue cosa si intende per Dispositivi DPI?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Dispositivi DPI",
+                "dispositivi",
+                "di",
+                "protezione",
+                "individuale",
+                "richiesti"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Dispositivi DPI con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Dispositivi DPI ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Dispositivi DPI in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+            "source_citation": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+          }
+        ],
+        "conversational_criteria": {
+          "indicators_of_understanding": [
+            "Usa correttamente il termine 'Piano Emergenza'",
+            "Dimostra comprensione di Piano Emergenza nel contesto pratico",
+            "Usa correttamente il termine 'Dispositivi DPI'",
+            "Dimostra comprensione di Dispositivi DPI nel contesto pratico"
+          ],
+          "minimum_indicators_for_pass": 2
+        }
+      },
+      "transition_in": "Ora che abbiamo visto Valutazione Rischi, passiamo a Piano Emergenza...",
+      "transition_out": "Nel prossimo modulo vedremo...",
+      "anticipated_misconceptions": [
+        {
+          "id": "512bb16d-bd2c-4ac3-8c8f-e580b4419e53",
+          "category": "terminology_confusion",
+          "description": "Il learner potrebbe confondere Piano Emergenza con Dispositivi DPI",
+          "trigger_phrases": [
+            "Piano Emergenza è come Dispositivi DPI",
+            "sono la stessa cosa"
+          ],
+          "related_entity_ids": [
+            "03cd147a-06d0-4463-a0fe-132f1b5489d5",
+            "2329e334-da08-4579-a7ce-40f565b85beb"
+          ],
+          "correction_approach": "Chiarisci la differenza tra Piano Emergenza e Dispositivi DPI con un esempio concreto."
+        }
+      ],
+      "fallbacks": [
+        {
+          "id": "d8e4989e-fd41-41d6-ad4a-b1d9a135ce3b",
+          "for_entity_ids": [
+            "03cd147a-06d0-4463-a0fe-132f1b5489d5"
+          ],
+          "approach": "analogy",
+          "content_hint": "Spiega Piano Emergenza usando un'analogia dalla vita quotidiana.",
+          "reference_chunk_ids": [
+            "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+          ]
+        },
+        {
+          "id": "ea4c0b34-c249-4e7e-835b-5971941fc8f0",
+          "for_entity_ids": [
+            "2329e334-da08-4579-a7ce-40f565b85beb"
+          ],
+          "approach": "simplification",
+          "content_hint": "Semplifica Dispositivi DPI usando parole semplici.",
+          "reference_chunk_ids": [
+            "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+            "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "196d1dfb-2bba-48b6-a1d0-63e1139918ec",
+      "sequence_order": 4,
+      "title": "Formazione Sicurezza e Punto Critico Ccp",
+      "estimated_duration_minutes": 9,
+      "module_prompt": "## Modulo: Formazione Sicurezza e Punto Critico Ccp\n\n### Contesto Learner\n- Ruolo: responsabile qualità\n- Livello: mid\n- Contesto: Formazione obbligatoria\n\n### Obiettivi\n- Applicare Formazione Sicurezza (procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.)\n- Applicare Punto Critico CCP (punto critico di controllo dove è possibile applicare un controllo per prevenire)\n\n### Concetti da coprire\n- Formazione Sicurezza: procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.\n- Punto Critico CCP: punto critico di controllo dove è possibile applicare un controllo per prevenire o eliminare un pericolo alimentare.\n\n### Istruzioni\n- Tono: professional\n- Interattività: high\n- Flessibilità: balanced\n- Ogni 30-60 secondi, fai un'interazione con il learner.\n- Usa i dati dal CKB per i fatti. Non inventare informazioni.\n- Se il learner sbaglia, correggi senza farlo sentire in errore.\n",
+      "retrieval_context": {
+        "primary_entity_ids": [
+          "34af03cf-94b5-4877-a5d7-4c59027a8ec6",
+          "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+        ],
+        "context_entity_ids": [],
+        "primary_chunk_ids": [
+          "e2352ca0-58f9-4f9b-a853-02175bf9ad99",
+          "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+        ],
+        "supporting_chunk_ids": []
+      },
+      "objectives": [
+        {
+          "id": "1891e93d-d5a8-4b13-9e79-47da07adba5d",
+          "statement": "Applicare Formazione Sicurezza (procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.)",
+          "bloom_level": "apply",
+          "entity_ids": [
+            "34af03cf-94b5-4877-a5d7-4c59027a8ec6"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare applicare formazione sicurezza (procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Applicare Formazione Sicurezza (procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.)"
+        },
+        {
+          "id": "46774c83-22df-4659-ac31-18bc4e132e33",
+          "statement": "Applicare Punto Critico CCP (punto critico di controllo dove è possibile applicare un controllo per prevenire)",
+          "bloom_level": "apply",
+          "entity_ids": [
+            "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare applicare punto critico ccp (punto critico di controllo dove è possibile applicare un controllo per prevenire)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Applicare Punto Critico CCP (punto critico di controllo dove è possibile applicare un controllo per prevenire)"
+        }
+      ],
+      "skeleton": {
+        "beats": [
+          {
+            "id": "2179fcfc-6aa6-4203-a927-9fc298af448f",
+            "sequence": 0,
+            "type": "hook",
+            "agent_directive": "Apri il modulo con una domanda coinvolgente su Formazione Sicurezza. Collega il tema all'esperienza quotidiana del learner.",
+            "reference_entity_ids": [
+              "34af03cf-94b5-4877-a5d7-4c59027a8ec6",
+              "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "16ace377-76f3-4e2f-a4f4-f27a3caec713",
+            "sequence": 1,
+            "type": "teach",
+            "agent_directive": "Spiega Formazione Sicurezza in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza.",
+            "reference_entity_ids": [
+              "34af03cf-94b5-4877-a5d7-4c59027a8ec6"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": [
+              "Formazione Sicurezza",
+              "procedura di addestramento obbligatoria per tutti i lavoratori sulla sicurezza."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "c24d22e8-d34e-4a12-bf52-b8d991c909b7",
+            "sequence": 2,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Formazione Sicurezza nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "34af03cf-94b5-4877-a5d7-4c59027a8ec6"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "a578a8a8-b739-418e-9159-d41f765107e9",
+            "sequence": 3,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Formazione Sicurezza.",
+            "reference_entity_ids": [
+              "34af03cf-94b5-4877-a5d7-4c59027a8ec6"
+            ],
+            "reference_chunk_ids": [
+              "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Formazione Sicurezza?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Formazione Sicurezza"
+                ],
+                "should_mention": [
+                  "procedura",
+                  "di",
+                  "addestramento"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "21e05d52-95ef-4d21-b78e-7d4ae659f66f",
+            "sequence": 4,
+            "type": "teach",
+            "agent_directive": "Spiega Punto Critico CCP in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: punto critico di controllo dove è possibile applicare un controllo per prevenire o eliminare un peri",
+            "reference_entity_ids": [
+              "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": [
+              "Punto Critico CCP",
+              "punto critico di controllo dove è possibile applicare un controllo per prevenire o eliminare un peri"
+            ],
+            "interaction": null
+          },
+          {
+            "id": "4d3d9764-d3bd-4797-afeb-5786102bc47b",
+            "sequence": 5,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Punto Critico CCP nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "32c68938-65cc-4bc2-8411-29e4dab83395",
+            "sequence": 6,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Punto Critico CCP.",
+            "reference_entity_ids": [
+              "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Punto Critico CCP?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Punto Critico CCP"
+                ],
+                "should_mention": [
+                  "punto",
+                  "critico",
+                  "di"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "117f56f5-5d1f-4671-9f94-6432aaf7a364",
+            "sequence": 7,
+            "type": "practice",
+            "agent_directive": "Proponi uno scenario pratico al learner: 'Sei nel tuo ambiente di lavoro e devi gestire una situazione che riguarda Formazione Sicurezza. Cosa fai?'",
+            "reference_entity_ids": [
+              "34af03cf-94b5-4877-a5d7-4c59027a8ec6",
+              "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Immagina questa situazione nel tuo lavoro quotidiano. Come applicheresti quello che abbiamo visto su Formazione Sicurezza?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Formazione Sicurezza",
+                  "Punto Critico CCP"
+                ],
+                "should_mention": [],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Ottimo ragionamento!"
+              },
+              "on_partial": {
+                "action": "elaborate",
+                "message_hint": "Buon inizio, aggiungiamo qualche dettaglio...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "simplify",
+                "message_hint": "Proviamo a semplificare...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "052399d9-2c65-4ab8-a60e-fdd736f17875",
+            "sequence": 8,
+            "type": "recap",
+            "agent_directive": "Riassumi i punti chiave del modulo: Formazione Sicurezza, Punto Critico CCP.",
+            "reference_entity_ids": [
+              "34af03cf-94b5-4877-a5d7-4c59027a8ec6",
+              "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": [
+              "Formazione Sicurezza",
+              "Punto Critico CCP"
+            ],
+            "interaction": null
+          }
+        ]
+      },
+      "assessment": {
+        "type": "mixed",
+        "passing_score": 0.7,
+        "questions": [
+          {
+            "id": "f8676b2f-a961-42be-a63c-29718b6e8430",
+            "bloom_level": "apply",
+            "objective_id": "1891e93d-d5a8-4b13-9e79-47da07adba5d",
+            "question_text": "In quale situazione applicheresti Formazione Sicurezza?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Formazione Sicurezza",
+                "procedura",
+                "di",
+                "addestramento",
+                "obbligatoria",
+                "per"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Formazione Sicurezza con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Formazione Sicurezza ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Formazione Sicurezza in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "e2352ca0-58f9-4f9b-a853-02175bf9ad99",
+            "source_citation": "# Sicurezza sul Lavoro\n\n## DPI\nDispositivi DPI: dispositivi di protezione individuale obbligatori per la tutela della salute dei lavoratori.\n\nI DPI comprendono caschi, guanti, occhiali protettivi, sca"
+          },
+          {
+            "id": "8e6768b1-eb8a-4476-a6c4-88fb983aa349",
+            "bloom_level": "apply",
+            "objective_id": "46774c83-22df-4659-ac31-18bc4e132e33",
+            "question_text": "In quale situazione applicheresti Punto Critico CCP?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Punto Critico CCP",
+                "punto",
+                "critico",
+                "di",
+                "controllo",
+                "dove"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Punto Critico CCP con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Punto Critico CCP ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Punto Critico CCP in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+            "source_citation": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+          }
+        ],
+        "conversational_criteria": {
+          "indicators_of_understanding": [
+            "Usa correttamente il termine 'Formazione Sicurezza'",
+            "Dimostra comprensione di Formazione Sicurezza nel contesto pratico",
+            "Usa correttamente il termine 'Punto Critico CCP'",
+            "Dimostra comprensione di Punto Critico CCP nel contesto pratico"
+          ],
+          "minimum_indicators_for_pass": 2
+        }
+      },
+      "transition_in": "Ora che abbiamo visto Piano Emergenza, passiamo a Formazione Sicurezza...",
+      "transition_out": "Nel prossimo modulo vedremo...",
+      "anticipated_misconceptions": [
+        {
+          "id": "6d8962d6-8e8d-4657-b534-f226f028263f",
+          "category": "terminology_confusion",
+          "description": "Il learner potrebbe confondere Formazione Sicurezza con Punto Critico CCP",
+          "trigger_phrases": [
+            "Formazione Sicurezza è come Punto Critico CCP",
+            "sono la stessa cosa"
+          ],
+          "related_entity_ids": [
+            "34af03cf-94b5-4877-a5d7-4c59027a8ec6",
+            "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+          ],
+          "correction_approach": "Chiarisci la differenza tra Formazione Sicurezza e Punto Critico CCP con un esempio concreto."
+        }
+      ],
+      "fallbacks": [
+        {
+          "id": "ff23846b-c087-4150-a980-910f9900b1a9",
+          "for_entity_ids": [
+            "34af03cf-94b5-4877-a5d7-4c59027a8ec6"
+          ],
+          "approach": "analogy",
+          "content_hint": "Spiega Formazione Sicurezza usando un'analogia dalla vita quotidiana.",
+          "reference_chunk_ids": [
+            "e2352ca0-58f9-4f9b-a853-02175bf9ad99"
+          ]
+        },
+        {
+          "id": "1c32dfc0-0817-4d19-9669-9f82da6d6fd3",
+          "for_entity_ids": [
+            "42ad04eb-e07b-48da-9d68-94d780fa09bb"
+          ],
+          "approach": "simplification",
+          "content_hint": "Semplifica Punto Critico CCP usando parole semplici.",
+          "reference_chunk_ids": [
+            "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2f34a694-d97d-49be-9f79-bcfeeb98428e",
+      "sequence_order": 5,
+      "title": "Procedura Monitoraggio e Sistema Haccp",
+      "estimated_duration_minutes": 9,
+      "module_prompt": "## Modulo: Procedura Monitoraggio e Sistema Haccp\n\n### Contesto Learner\n- Ruolo: responsabile qualità\n- Livello: mid\n- Contesto: Formazione obbligatoria\n\n### Obiettivi\n- Applicare Procedura Monitoraggio (procedura di osservazione e misurazione programmata per verificare il controllo )\n- Applicare Sistema HACCP (sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza a)\n\n### Concetti da coprire\n- Procedura Monitoraggio: procedura di osservazione e misurazione programmata per verificare il controllo dei CCP.\n- Sistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\n### Istruzioni\n- Tono: professional\n- Interattività: high\n- Flessibilità: balanced\n- Ogni 30-60 secondi, fai un'interazione con il learner.\n- Usa i dati dal CKB per i fatti. Non inventare informazioni.\n- Se il learner sbaglia, correggi senza farlo sentire in errore.\n",
+      "retrieval_context": {
+        "primary_entity_ids": [
+          "9edcfb4a-9ba4-480f-a1f4-846ef57cce06",
+          "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+        ],
+        "context_entity_ids": [],
+        "primary_chunk_ids": [
+          "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+        ],
+        "supporting_chunk_ids": []
+      },
+      "objectives": [
+        {
+          "id": "2d18510f-7ac2-49a5-a475-d6e94fa550a2",
+          "statement": "Applicare Procedura Monitoraggio (procedura di osservazione e misurazione programmata per verificare il controllo )",
+          "bloom_level": "apply",
+          "entity_ids": [
+            "9edcfb4a-9ba4-480f-a1f4-846ef57cce06"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare applicare procedura monitoraggio (procedura di osservazione e misurazione programmata per verificare il controllo )?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Applicare Procedura Monitoraggio (procedura di osservazione e misurazione programmata per verificare il controllo )"
+        },
+        {
+          "id": "04c4a2c7-1223-473c-8667-b774f5d22ec1",
+          "statement": "Applicare Sistema HACCP (sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza a)",
+          "bloom_level": "apply",
+          "entity_ids": [
+            "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+          ],
+          "verification_method": "question",
+          "verification_prompt": "Puoi spiegare applicare sistema haccp (sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza a)?",
+          "success_criteria": "Il learner menziona correttamente i concetti chiave relativi a Applicare Sistema HACCP (sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza a)"
+        }
+      ],
+      "skeleton": {
+        "beats": [
+          {
+            "id": "dba3ed87-ecef-4a97-9ec7-a12d7b015874",
+            "sequence": 0,
+            "type": "hook",
+            "agent_directive": "Apri il modulo con una domanda coinvolgente su Procedura Monitoraggio. Collega il tema all'esperienza quotidiana del learner.",
+            "reference_entity_ids": [
+              "9edcfb4a-9ba4-480f-a1f4-846ef57cce06",
+              "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "dd07dec4-5079-4709-aaa6-7013d0f5b91a",
+            "sequence": 1,
+            "type": "teach",
+            "agent_directive": "Spiega Procedura Monitoraggio in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: procedura di osservazione e misurazione programmata per verificare il controllo dei CCP.",
+            "reference_entity_ids": [
+              "9edcfb4a-9ba4-480f-a1f4-846ef57cce06"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": [
+              "Procedura Monitoraggio",
+              "procedura di osservazione e misurazione programmata per verificare il controllo dei CCP."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "9275d507-fec7-43af-ab9f-ff5286dad5ff",
+            "sequence": 2,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Procedura Monitoraggio nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "9edcfb4a-9ba4-480f-a1f4-846ef57cce06"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "5680c724-07ea-43b4-85a1-3f84b0d7c6b1",
+            "sequence": 3,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Procedura Monitoraggio.",
+            "reference_entity_ids": [
+              "9edcfb4a-9ba4-480f-a1f4-846ef57cce06"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Procedura Monitoraggio?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Procedura Monitoraggio"
+                ],
+                "should_mention": [
+                  "procedura",
+                  "di",
+                  "osservazione"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "6563886f-e9ee-465e-b2f5-1b43edb8e116",
+            "sequence": 4,
+            "type": "teach",
+            "agent_directive": "Spiega Sistema HACCP in modo chiaro e accessibile. Usa i dati dal CKB. Definizione: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.",
+            "reference_entity_ids": [
+              "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": [
+              "Sistema HACCP",
+              "sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare."
+            ],
+            "interaction": null
+          },
+          {
+            "id": "806267e0-2e2c-4b96-9e25-ef4025467832",
+            "sequence": 5,
+            "type": "example",
+            "agent_directive": "Fai un esempio pratico di Sistema HACCP nel contesto di lavoro del learner (responsabile qualità).",
+            "reference_entity_ids": [
+              "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": null,
+            "interaction": null
+          },
+          {
+            "id": "3d9aa0e3-e7e2-43c2-8bc9-81c94a6f2fd2",
+            "sequence": 6,
+            "type": "check",
+            "agent_directive": "Verifica che il learner abbia capito Sistema HACCP.",
+            "reference_entity_ids": [
+              "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+            ],
+            "reference_chunk_ids": [
+              "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+            ],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Puoi spiegarmi cosa si intende per Sistema HACCP?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Sistema HACCP"
+                ],
+                "should_mention": [
+                  "sistema",
+                  "di",
+                  "analisi"
+                ],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Esatto! Hai colto il punto chiave."
+              },
+              "on_partial": {
+                "action": "hint",
+                "message_hint": "Ci sei quasi, ma c'è un aspetto importante...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "reteach",
+                "message_hint": "Non esattamente. Vediamo insieme perché...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "286a3ef9-f5bc-4349-921a-c340d49bdf3c",
+            "sequence": 7,
+            "type": "practice",
+            "agent_directive": "Proponi uno scenario pratico al learner: 'Sei nel tuo ambiente di lavoro e devi gestire una situazione che riguarda Procedura Monitoraggio. Cosa fai?'",
+            "reference_entity_ids": [
+              "9edcfb4a-9ba4-480f-a1f4-846ef57cce06",
+              "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": null,
+            "interaction": {
+              "prompt": "Immagina questa situazione nel tuo lavoro quotidiano. Come applicheresti quello che abbiamo visto su Procedura Monitoraggio?",
+              "evaluation_criteria": {
+                "must_mention": [
+                  "Procedura Monitoraggio",
+                  "Sistema HACCP"
+                ],
+                "should_mention": [],
+                "red_flags": []
+              },
+              "on_correct": {
+                "action": "praise_and_next",
+                "message_hint": "Ottimo ragionamento!"
+              },
+              "on_partial": {
+                "action": "elaborate",
+                "message_hint": "Buon inizio, aggiungiamo qualche dettaglio...",
+                "missing_points": []
+              },
+              "on_incorrect": {
+                "action": "simplify",
+                "message_hint": "Proviamo a semplificare...",
+                "fallback_id": null
+              }
+            }
+          },
+          {
+            "id": "f1386fb6-b2c8-41b6-9045-6bb5ddcb0919",
+            "sequence": 8,
+            "type": "recap",
+            "agent_directive": "Riassumi i punti chiave del modulo: Procedura Monitoraggio, Sistema HACCP.",
+            "reference_entity_ids": [
+              "9edcfb4a-9ba4-480f-a1f4-846ef57cce06",
+              "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+            ],
+            "reference_chunk_ids": [],
+            "required_points": [
+              "Procedura Monitoraggio",
+              "Sistema HACCP"
+            ],
+            "interaction": null
+          }
+        ]
+      },
+      "assessment": {
+        "type": "mixed",
+        "passing_score": 0.7,
+        "questions": [
+          {
+            "id": "a0e04380-05bc-4933-aefb-077348ccd99f",
+            "bloom_level": "apply",
+            "objective_id": "2d18510f-7ac2-49a5-a475-d6e94fa550a2",
+            "question_text": "In quale situazione applicheresti Procedura Monitoraggio?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Procedura Monitoraggio",
+                "procedura",
+                "di",
+                "osservazione",
+                "e",
+                "misurazione"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Procedura Monitoraggio con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Procedura Monitoraggio ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Procedura Monitoraggio in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+            "source_citation": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+          },
+          {
+            "id": "32ff7a24-e0a6-46eb-8952-944bcec4e4c9",
+            "bloom_level": "apply",
+            "objective_id": "04c4a2c7-1223-473c-8667-b774f5d22ec1",
+            "question_text": "In quale situazione applicheresti Sistema HACCP?",
+            "evaluation": {
+              "correct_answer_key_points": [
+                "Sistema HACCP",
+                "sistema",
+                "di",
+                "analisi",
+                "dei",
+                "pericoli"
+              ],
+              "acceptable_variations": [],
+              "common_wrong_answers": [
+                {
+                  "pattern": "Confonde Sistema HACCP con un concetto simile",
+                  "misconception_type": "terminology_confusion",
+                  "correction_hint": "Attenzione: Sistema HACCP ha caratteristiche specifiche che lo distinguono."
+                },
+                {
+                  "pattern": "Descrive Sistema HACCP in modo troppo generico",
+                  "misconception_type": "oversimplification",
+                  "correction_hint": "La risposta è sulla strada giusta ma manca di dettagli importanti."
+                }
+              ]
+            },
+            "source_chunk_id": "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c",
+            "source_citation": "# Sistema HACCP\n\n## HACCP\nSistema HACCP: sistema di analisi dei pericoli e controllo dei punti critici per la sicurezza alimentare.\n\nIl sistema HACCP è un approccio sistematico alla sicurezza alimenta"
+          }
+        ],
+        "conversational_criteria": {
+          "indicators_of_understanding": [
+            "Usa correttamente il termine 'Procedura Monitoraggio'",
+            "Dimostra comprensione di Procedura Monitoraggio nel contesto pratico",
+            "Usa correttamente il termine 'Sistema HACCP'",
+            "Dimostra comprensione di Sistema HACCP nel contesto pratico"
+          ],
+          "minimum_indicators_for_pass": 2
+        }
+      },
+      "transition_in": "Ora che abbiamo visto Formazione Sicurezza, passiamo a Procedura Monitoraggio...",
+      "transition_out": null,
+      "anticipated_misconceptions": [
+        {
+          "id": "3f3f2eee-a71d-4b59-8908-a7b1485b4a4f",
+          "category": "terminology_confusion",
+          "description": "Il learner potrebbe confondere Procedura Monitoraggio con Sistema HACCP",
+          "trigger_phrases": [
+            "Procedura Monitoraggio è come Sistema HACCP",
+            "sono la stessa cosa"
+          ],
+          "related_entity_ids": [
+            "9edcfb4a-9ba4-480f-a1f4-846ef57cce06",
+            "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+          ],
+          "correction_approach": "Chiarisci la differenza tra Procedura Monitoraggio e Sistema HACCP con un esempio concreto."
+        }
+      ],
+      "fallbacks": [
+        {
+          "id": "8398dac8-b146-453b-b3e8-5949494ab0ff",
+          "for_entity_ids": [
+            "9edcfb4a-9ba4-480f-a1f4-846ef57cce06"
+          ],
+          "approach": "analogy",
+          "content_hint": "Spiega Procedura Monitoraggio usando un'analogia dalla vita quotidiana.",
+          "reference_chunk_ids": [
+            "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+          ]
+        },
+        {
+          "id": "7018aac9-bd1b-4369-a7b0-bb5177d78a70",
+          "for_entity_ids": [
+            "f699a4ef-1887-4b2d-908d-3108f12e7f89"
+          ],
+          "approach": "simplification",
+          "content_hint": "Semplifica Sistema HACCP usando parole semplici.",
+          "reference_chunk_ids": [
+            "86dea7c9-e4b0-4e0c-b07d-c4bfe0605f1c"
+          ]
+        }
+      ]
+    }
+  ]
+}

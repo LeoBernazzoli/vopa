@@ -1,0 +1,244 @@
+@prefix vopa: <http://vopa.ai/ontology/v1#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# VOPA SHACL Validation Shapes - WS5 Phase 1
+# ============================================================================
+# Purpose: Enforce data quality constraints on extracted knowledge graph
+# Severity: Violation (blocking) vs Warning (non-blocking)
+# Total: 18 constraints (11 blocking, 7 warning)
+#
+# OntologyClass values: Concept, Procedure, Term, Role, Tool, Policy,
+#                       Metric, Reference, Skill
+# ============================================================================
+
+# ============================================================================
+# BLOCKING CONSTRAINTS (11) - sh:Violation
+# ============================================================================
+
+# --- BC1: Label Mandatory ---
+vopa:LabelMandatoryShape a sh:NodeShape ;
+    sh:targetClass vopa:Concept, vopa:Procedure, vopa:Term, vopa:Role, vopa:Tool, vopa:Policy, vopa:Metric, vopa:Reference, vopa:Skill ;
+    sh:property [
+        sh:path vopa:label ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 2 ;
+        sh:maxLength 200 ;
+        sh:message "Every entity must have exactly one label (2-200 chars)." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC2: Evidence Span Required for Extracted Entities ---
+vopa:EvidenceSpanMandatoryShape a sh:NodeShape ;
+    sh:targetClass vopa:Concept, vopa:Procedure, vopa:Term, vopa:Role, vopa:Tool, vopa:Policy, vopa:Metric, vopa:Reference, vopa:Skill ;
+    sh:property [
+        sh:path vopa:evidenceSpan ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+:[0-9]+-[0-9]+$" ;
+        sh:message "Extracted entities must have evidenceSpan in format 'doc_id:chunk_id:start-end'." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC3: Confidence Range Valid ---
+vopa:ConfidenceRangeShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:confidence ;
+    sh:property [
+        sh:path vopa:confidence ;
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Confidence must be a float between 0.0 and 1.0." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC4: hasDomain - Domain and Range ---
+vopa:HasDomainShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:hasDomain ;
+    sh:property [
+        sh:path vopa:hasDomain ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "hasDomain must link to exactly one target." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC5: requiresSkill - Domain and Range ---
+vopa:RequiresSkillShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:requiresSkill ;
+    sh:property [
+        sh:path vopa:requiresSkill ;
+        sh:minCount 1 ;
+        sh:message "requiresSkill must link to at least one target." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC6: assessedBy - Domain and Range ---
+vopa:AssessedByShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:assessedBy ;
+    sh:property [
+        sh:path vopa:assessedBy ;
+        sh:minCount 1 ;
+        sh:message "assessedBy must link to at least one target." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC7: atLevel - Domain and Range ---
+vopa:AtLevelShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:atLevel ;
+    sh:property [
+        sh:path vopa:atLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "atLevel must link to exactly one target." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC8: Bloom Level Enum Constraint ---
+# Note: Level is not in OntologyClass enum, so this targets nodes
+# that are objects of atLevel triples
+vopa:BloomLevelEnumShape a sh:NodeShape ;
+    sh:targetObjectsOf vopa:atLevel ;
+    sh:property [
+        sh:path vopa:bloomLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "remember" "understand" "apply" "analyze" "evaluate" "create" ) ;
+        sh:message "bloomLevel must be one of: remember, understand, apply, analyze, evaluate, create." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC9: prerequisiteOf - No Self-Reference ---
+vopa:PrerequisiteOfNoSelfShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:prerequisiteOf ;
+    sh:sparql [
+        sh:select """
+            PREFIX vopa: <http://vopa.ai/ontology/v1#>
+            SELECT $this
+            WHERE {
+                $this vopa:prerequisiteOf $this .
+            }
+        """ ;
+        sh:message "prerequisiteOf cannot reference itself (no self-loops)." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC10: partOf - No Self-Reference ---
+vopa:PartOfNoSelfShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:partOf ;
+    sh:sparql [
+        sh:select """
+            PREFIX vopa: <http://vopa.ai/ontology/v1#>
+            SELECT $this
+            WHERE {
+                $this vopa:partOf $this .
+            }
+        """ ;
+        sh:message "partOf cannot reference itself (no self-loops)." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# --- BC11: teaches - Content Must Teach Target ---
+vopa:TeachesShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:teaches ;
+    sh:property [
+        sh:path vopa:teaches ;
+        sh:minCount 1 ;
+        sh:message "teaches must link to at least one target." ;
+    ] ;
+    sh:severity sh:Violation .
+
+# ============================================================================
+# WARNING CONSTRAINTS (7) - sh:Warning
+# ============================================================================
+
+# --- WC1: Definition Recommended ---
+vopa:DefinitionRecommendedShape a sh:NodeShape ;
+    sh:targetClass vopa:Concept, vopa:Procedure, vopa:Term, vopa:Role, vopa:Tool, vopa:Policy, vopa:Metric, vopa:Reference, vopa:Skill ;
+    sh:property [
+        sh:path vopa:definition ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 10 ;
+        sh:message "Best practice: provide a definition (>=10 chars) for entities." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# --- WC2: Confidence Recommended for Extracted Relations ---
+vopa:ConfidenceRecommendedShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:prerequisiteOf, vopa:requiresSkill, vopa:assessedBy, vopa:relatedTo ;
+    sh:property [
+        sh:path vopa:confidence ;
+        sh:minCount 1 ;
+        sh:message "Best practice: attach confidence score to extracted relations." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# --- WC3: forAudience - Content Should Specify Audience ---
+vopa:ForAudienceRecommendedShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:forAudience ;
+    sh:property [
+        sh:path vopa:forAudience ;
+        sh:minCount 1 ;
+        sh:maxCount 3 ;
+        sh:message "Best practice: specify 1-3 target audiences." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# --- WC4: measures - Assessment Should Measure Skill ---
+vopa:MeasuresRecommendedShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:measures ;
+    sh:property [
+        sh:path vopa:measures ;
+        sh:minCount 1 ;
+        sh:message "Best practice: specify what is measured." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# --- WC5: appliesIn - Skill Should Specify Domain ---
+vopa:AppliesInRecommendedShape a sh:NodeShape ;
+    sh:targetClass vopa:Skill ;
+    sh:property [
+        sh:path vopa:appliesIn ;
+        sh:minCount 1 ;
+        sh:message "Best practice: Skill should specify the domain(s) it applies in." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# --- WC6: exemplifies - Content Should Exemplify Concepts ---
+vopa:ExemplifiesRecommendedShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:exemplifies ;
+    sh:property [
+        sh:path vopa:exemplifies ;
+        sh:minCount 1 ;
+        sh:message "Best practice: specify what is exemplified." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# --- WC7: High Confidence Threshold for Critical Relations ---
+vopa:HighConfidenceCriticalShape a sh:NodeShape ;
+    sh:targetSubjectsOf vopa:prerequisiteOf, vopa:partOf ;
+    sh:property [
+        sh:path vopa:confidence ;
+        sh:minInclusive 0.7 ;
+        sh:message "Best practice: Critical relations (prerequisiteOf, partOf) should have confidence >= 0.7." ;
+    ] ;
+    sh:severity sh:Warning .
+
+# ============================================================================
+# CYCLE DETECTION (handled by separate cycle_validator.py, not SHACL)
+# ============================================================================
+# Note: Cycle detection for prerequisiteOf and partOf is implemented in
+# Python (cycle_validator.py) using graph traversal algorithms (DFS/topological sort).
+# SHACL does not natively support transitive cycle detection efficiently.
+# ============================================================================
+
+# ============================================================================
+# END OF SHACL SHAPES
+# ============================================================================

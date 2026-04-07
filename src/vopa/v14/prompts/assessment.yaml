@@ -1,0 +1,120 @@
+version: "1.0"
+component: "assessment"
+language: "it"
+prompts:
+  # Bloom-level question templates
+  bloom_remember: "Cos'è {name}?"
+  bloom_understand: "Puoi spiegare con parole tue cosa si intende per {name}?"
+  bloom_apply: "In quale situazione applicheresti {name}?"
+  bloom_analyze: "Quali sono le differenze chiave quando si analizza {name}?"
+  bloom_evaluate: "Quali sono i vantaggi e svantaggi di {name}?"
+  bloom_create: "Come progettaresti un approccio basato su {name}?"
+  bloom_default: "Parlami di {name}."
+
+  # Wrong answer patterns
+  wrong_terminology_pattern: "Confonde {name} con un concetto simile"
+  wrong_terminology_hint: "Attenzione: {name} ha caratteristiche specifiche che lo distinguono."
+  wrong_oversimplification_pattern: "Descrive {name} in modo troppo generico"
+  wrong_oversimplification_hint: "La risposta è sulla strada giusta ma manca di dettagli importanti."
+
+  # Conversational criteria templates
+  criteria_uses_term: "Usa correttamente il termine '{name}'"
+  criteria_demonstrates: "Dimostra comprensione di {name} nel contesto pratico"
+
+  # LLM-powered key points generation
+  key_points_system: >-
+    Sei un instructional designer esperto. Genera i punti chiave semantici
+    che una risposta corretta dovrebbe contenere. Ogni punto chiave deve
+    essere un concetto specifico (5-15 parole), non una definizione letterale.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    evita ridondanze e meta-commenti.
+    Rispondi SOLO con un JSON oggetto.
+
+  key_points_user: |
+    Concetto: {entity_name} — {entity_definition}
+    Domanda: {question_text}
+    Livello Bloom: {bloom_level}
+    Pubblico: {audience_role}
+
+    Genera un JSON oggetto con:
+    {{"key_points": ["concetto chiave 1 (5-15 parole)", "concetto chiave 2", ...]}}
+
+    Regole:
+    - 3-5 punti chiave
+    - Ogni punto deve essere un concetto semantico, NON la definizione testuale
+    - Ogni punto deve avere almeno 3 parole
+    - I punti devono essere verificabili nella risposta del learner
+
+  # LLM-powered question generation
+  question_system: >-
+    Sei un instructional designer esperto nella valutazione dell'apprendimento.
+    Genera una singola domanda di valutazione al livello Bloom specificato.
+    La domanda deve essere chiara, specifica e verificabile.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    output essenziale e ad alto segnale.
+    Rispondi SOLO con il testo della domanda, senza meta-commenti.
+
+  question_user: |
+    Livello Bloom: {bloom_level}
+    Obiettivo: {objective}
+    Concetto: {entity_name} — {entity_definition}
+    Tipo entità: {entity_type}
+    Pubblico: {audience_role} ({audience_seniority})
+    Contesto dal documento sorgente: {chunk_context}
+
+    Guida per livello Bloom:
+    - remember: domanda su definizioni, fatti, terminologia
+    - understand: domanda sulla comprensione concettuale, spiegazione con parole proprie
+    - apply: domanda su applicazione pratica in contesto specifico del {audience_role}
+    - analyze: domanda su analisi di differenze, cause, componenti
+    - evaluate: domanda su valutazione di vantaggi/svantaggi, giudizio critico
+    - create: domanda su progettazione, proposta di soluzioni
+
+    Genera una domanda di valutazione appropriata.
+
+  # LLM-powered wrong answer generation
+  wrong_answers_system: >-
+    Sei un esperto di misconcezioni nell'apprendimento adulto.
+    Genera risposte errate plausibili che un learner potrebbe dare.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    evita spiegazioni non richieste.
+    Rispondi SOLO con un JSON array di 3 oggetti.
+
+  wrong_answers_user: |
+    Domanda: {question_text}
+    Concetto: {entity_name} — {entity_definition}
+    Tipo entità: {entity_type}
+    Pubblico: {audience_role} ({audience_seniority})
+
+    Categorie di misconcezione:
+    - terminology_confusion: confusione tra termini simili
+    - oversimplification: comprensione superficiale
+    - prior_knowledge_interference: conoscenze pregresse errate
+    - procedural_errors: errori nell'ordine/applicazione dei passaggi
+    - causal_misattribution: attribuzione errata di cause/effetti
+
+    Genera un JSON array di 3 oggetti, ognuno con:
+    {{"pattern": "descrizione del pattern di errore",
+    "misconception_type": "una delle categorie sopra",
+    "correction_hint": "suggerimento per correggere la misconcezione"}}
+
+  # LLM-powered conversational criteria generation
+  criteria_system: >-
+    Sei un instructional designer esperto nella valutazione conversazionale.
+    Genera indicatori di comprensione osservabili durante una conversazione.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    mantieni output compatto e senza meta-commenti.
+    Rispondi SOLO con un JSON oggetto.
+
+  criteria_user: |
+    Obiettivi del modulo:
+    {objectives_text}
+
+    Concetti chiave:
+    {entities_text}
+
+    Pubblico: {audience_role} ({audience_seniority})
+
+    Genera un JSON oggetto con:
+    {{"indicators": ["indicatore 1", "indicatore 2", ...],
+    "minimum_for_pass": <numero intero>}}

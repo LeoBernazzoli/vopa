@@ -1,0 +1,42 @@
+version: "1.0"
+component: "package"
+language: "it"
+prompts:
+  opening_system: >-
+    Sei un instructional designer. Genera l'apertura di un corso formativo.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    output compatto e senza meta-commenti.
+    Rispondi con un JSON con chiavi: 'hook' (scenario coinvolgente per il target),
+    'overview' (presentazione motivante dei contenuti),
+    'time_announcement' (annuncio durata stimata).
+
+  opening_user: |
+    Corso: {title}
+    Pubblico: {audience_role} ({audience_seniority})
+    Moduli: {modules}
+    Durata: {duration} minuti
+    Arco narrativo hook: {opening_hook}
+    Lingua: {language}
+
+  closing_system: >-
+    Sei un instructional designer. Genera la chiusura di un corso formativo.
+    Vincoli di contesto: usa solo i dati forniti nell'input, non inferire informazioni assenti,
+    output compatto e senza meta-commenti.
+    Rispondi con un JSON con chiavi: 'summary_points' (array di 3-5 punti chiave),
+    'closing_message' (messaggio motivazionale di chiusura),
+    'next_steps' (prossimi passi consigliati al learner).
+
+  closing_user: |
+    Corso: {title}
+    Pubblico: {audience_role} ({audience_seniority})
+    Moduli completati:
+    {module_summaries}
+    Lingua: {language}
+
+  # Template fallback: closing message
+  closing_message_template: >-
+    Complimenti! Hai completato il corso '{title}'.
+    Ora hai le conoscenze per applicare quello che hai imparato
+    nel tuo ruolo di {audience_role}.
+
+  closing_next_steps_default: "Continua a mettere in pratica quello che hai imparato."

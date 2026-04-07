@@ -1,0 +1,16 @@
+version: "1.0"
+description: "Stage concurrency limits for ingestion/ontology"
+
+stages:
+  entity_extraction: 1000
+  relation_extraction: 1000
+  ontology_mapping: 1000
+  predicate_verification: 1000
+
+adaptive:
+  enabled: true
+  min_workers: 64
+  max_workers: 1000
+  error_rate_high: 0.08
+  throttle_factor: 0.75
+  recovery_factor: 1.10

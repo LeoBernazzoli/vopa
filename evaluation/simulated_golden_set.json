@@ -1,0 +1,5446 @@
+{
+  "golden_set": [
+    {
+      "relation_id": "rel_000",
+      "subject": {
+        "id": "ent_38_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_38_obj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_3",
+        "start_offset": 406,
+        "end_offset": 462,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_001",
+      "subject": {
+        "id": "ent_15_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_15_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 55,
+        "end_offset": 123,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_002",
+      "subject": {
+        "id": "ent_54_subj",
+        "label": "Modulo 1",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_54_obj",
+        "label": "Personale cucina",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_5",
+        "start_offset": 498,
+        "end_offset": 551,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_003",
+      "subject": {
+        "id": "ent_2_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_2_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 74,
+        "end_offset": 143,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.74,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_004",
+      "subject": {
+        "id": "ent_8_subj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_8_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_0",
+        "start_offset": 296,
+        "end_offset": 347,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.75,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_005",
+      "subject": {
+        "id": "ent_35_subj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_35_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_3",
+        "start_offset": 295,
+        "end_offset": 345,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_006",
+      "subject": {
+        "id": "ent_4_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_4_obj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_0",
+        "start_offset": 148,
+        "end_offset": 199,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.86,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_007",
+      "subject": {
+        "id": "ent_18_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_18_obj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 166,
+        "end_offset": 217,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.91,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_008",
+      "subject": {
+        "id": "ent_39_subj",
+        "label": "Lezione introduttiva",
+        "type": "Content"
+      },
+      "predicate": "exemplifies",
+      "object": {
+        "id": "ent_39_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_exem",
+        "chunk_id": "doc_exem_chunk_3",
+        "start_offset": 443,
+        "end_offset": 496,
+        "text_snippet": "Relazione exemplifies tra entità menzionate nel testo"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this exemplifies relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_009",
+      "subject": {
+        "id": "ent_3_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_3_obj",
+        "label": "Responsabili qualità",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_0",
+        "start_offset": 111,
+        "end_offset": 164,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.95,
+      "annotation_a": {
+        "label": "WRONG_RELATION_TYPE",
+        "rationale": "Annotator A rationale for WRONG_RELATION_TYPE: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WRONG_RELATION_TYPE",
+        "rationale": "Annotator B rationale for WRONG_RELATION_TYPE: wrong_relation_type based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_010",
+      "subject": {
+        "id": "ent_11_subj",
+        "label": "Modulo 1",
+        "type": "Content"
+      },
+      "predicate": "teaches",
+      "object": {
+        "id": "ent_11_obj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_teac",
+        "chunk_id": "doc_teac_chunk_1",
+        "start_offset": 407,
+        "end_offset": 456,
+        "text_snippet": "Relazione teaches tra entità menzionate nel testo"
+      },
+      "confidence": 0.93,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this teaches relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_011",
+      "subject": {
+        "id": "ent_14_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_14_obj",
+        "label": "Ricordare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 18,
+        "end_offset": 81,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.83,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_012",
+      "subject": {
+        "id": "ent_14_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_14_obj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 18,
+        "end_offset": 87,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_013",
+      "subject": {
+        "id": "ent_3_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_3_obj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 111,
+        "end_offset": 180,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator A rationale for AMBIGUOUS: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_014",
+      "subject": {
+        "id": "ent_60_subj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_60_obj",
+        "label": "Gestione Aziendale",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_6",
+        "start_offset": 220,
+        "end_offset": 271,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.93,
+      "annotation_a": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator A rationale for WEAK_EVIDENCE: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_015",
+      "subject": {
+        "id": "ent_14_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_14_obj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 18,
+        "end_offset": 69,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_016",
+      "subject": {
+        "id": "ent_10_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_10_obj",
+        "label": "Valutare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 370,
+        "end_offset": 433,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.78,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_017",
+      "subject": {
+        "id": "ent_31_subj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_31_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_3",
+        "start_offset": 147,
+        "end_offset": 197,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_018",
+      "subject": {
+        "id": "ent_25_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "teaches",
+      "object": {
+        "id": "ent_25_obj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_teac",
+        "chunk_id": "doc_teac_chunk_2",
+        "start_offset": 425,
+        "end_offset": 474,
+        "text_snippet": "Relazione teaches tra entità menzionate nel testo"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this teaches relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_019",
+      "subject": {
+        "id": "ent_32_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_32_obj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_3",
+        "start_offset": 184,
+        "end_offset": 240,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_020",
+      "subject": {
+        "id": "ent_3_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_3_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 111,
+        "end_offset": 179,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_021",
+      "subject": {
+        "id": "ent_45_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_45_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_4",
+        "start_offset": 165,
+        "end_offset": 216,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_022",
+      "subject": {
+        "id": "ent_13_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_13_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 481,
+        "end_offset": 550,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_023",
+      "subject": {
+        "id": "ent_0_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_0_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 0,
+        "end_offset": 68,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_024",
+      "subject": {
+        "id": "ent_62_subj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_62_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_6",
+        "start_offset": 294,
+        "end_offset": 344,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "INCORRECT",
+        "rationale": "Annotator A rationale for INCORRECT: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: incorrect based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_025",
+      "subject": {
+        "id": "ent_34_subj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_34_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_3",
+        "start_offset": 258,
+        "end_offset": 308,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_026",
+      "subject": {
+        "id": "ent_17_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_17_obj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 129,
+        "end_offset": 180,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.75,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_027",
+      "subject": {
+        "id": "ent_46_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_46_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_4",
+        "start_offset": 202,
+        "end_offset": 253,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.75,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_028",
+      "subject": {
+        "id": "ent_12_subj",
+        "label": "Ispezione sicurezza alimentare",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_12_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 444,
+        "end_offset": 512,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.91,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_029",
+      "subject": {
+        "id": "ent_8_subj",
+        "label": "Controllo temperatura",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_8_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 296,
+        "end_offset": 364,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_030",
+      "subject": {
+        "id": "ent_1_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_1_obj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 37,
+        "end_offset": 106,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.74,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_031",
+      "subject": {
+        "id": "ent_13_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_13_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 481,
+        "end_offset": 532,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_032",
+      "subject": {
+        "id": "ent_61_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_61_obj",
+        "label": "Operatori alimentari",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_6",
+        "start_offset": 257,
+        "end_offset": 310,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.78,
+      "annotation_a": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator A rationale for AMBIGUOUS: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator B rationale for AMBIGUOUS: ambiguous based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_033",
+      "subject": {
+        "id": "ent_5_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_5_obj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_0",
+        "start_offset": 185,
+        "end_offset": 241,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.78,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_034",
+      "subject": {
+        "id": "ent_4_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_4_obj",
+        "label": "Gestione Aziendale",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 148,
+        "end_offset": 216,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.79,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_035",
+      "subject": {
+        "id": "ent_13_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_13_obj",
+        "label": "Analizzare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 481,
+        "end_offset": 544,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_036",
+      "subject": {
+        "id": "ent_44_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "teaches",
+      "object": {
+        "id": "ent_44_obj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_teac",
+        "chunk_id": "doc_teac_chunk_4",
+        "start_offset": 128,
+        "end_offset": 177,
+        "text_snippet": "Relazione teaches tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this teaches relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_037",
+      "subject": {
+        "id": "ent_2_subj",
+        "label": "Compilazione checklist",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_2_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 74,
+        "end_offset": 142,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.7,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_038",
+      "subject": {
+        "id": "ent_15_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_15_obj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 55,
+        "end_offset": 124,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_039",
+      "subject": {
+        "id": "ent_13_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_13_obj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_1",
+        "start_offset": 481,
+        "end_offset": 537,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_040",
+      "subject": {
+        "id": "ent_16_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_16_obj",
+        "label": "Gestione Aziendale",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 92,
+        "end_offset": 160,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_041",
+      "subject": {
+        "id": "ent_30_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_30_obj",
+        "label": "Operatori alimentari",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_3",
+        "start_offset": 110,
+        "end_offset": 163,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_042",
+      "subject": {
+        "id": "ent_8_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_8_obj",
+        "label": "Comprendere",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 296,
+        "end_offset": 359,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_043",
+      "subject": {
+        "id": "ent_9_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_9_obj",
+        "label": "Ricordare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 333,
+        "end_offset": 396,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_044",
+      "subject": {
+        "id": "ent_14_subj",
+        "label": "Controllo temperatura",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_14_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 18,
+        "end_offset": 86,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_045",
+      "subject": {
+        "id": "ent_0_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_0_obj",
+        "label": "Ricordare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 0,
+        "end_offset": 63,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_046",
+      "subject": {
+        "id": "ent_15_subj",
+        "label": "Ispezione sicurezza alimentare",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_15_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 55,
+        "end_offset": 123,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.79,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_047",
+      "subject": {
+        "id": "ent_17_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_17_obj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 129,
+        "end_offset": 198,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.71,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_048",
+      "subject": {
+        "id": "ent_7_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_7_obj",
+        "label": "Analizzare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 259,
+        "end_offset": 322,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_049",
+      "subject": {
+        "id": "ent_57_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_57_obj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_5",
+        "start_offset": 109,
+        "end_offset": 160,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_050",
+      "subject": {
+        "id": "ent_7_subj",
+        "label": "Controllo temperatura",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_7_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 259,
+        "end_offset": 327,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_051",
+      "subject": {
+        "id": "ent_9_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_9_obj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 333,
+        "end_offset": 402,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_052",
+      "subject": {
+        "id": "ent_64_subj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_64_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_6",
+        "start_offset": 368,
+        "end_offset": 418,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_053",
+      "subject": {
+        "id": "ent_20_subj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_20_obj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_2",
+        "start_offset": 240,
+        "end_offset": 290,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_054",
+      "subject": {
+        "id": "ent_22_subj",
+        "label": "Verifica competenze",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_22_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_2",
+        "start_offset": 314,
+        "end_offset": 364,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_055",
+      "subject": {
+        "id": "ent_8_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_8_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 296,
+        "end_offset": 364,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_056",
+      "subject": {
+        "id": "ent_33_subj",
+        "label": "Lezione introduttiva",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_33_obj",
+        "label": "Ispettori HACCP",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_3",
+        "start_offset": 221,
+        "end_offset": 274,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_057",
+      "subject": {
+        "id": "ent_51_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_51_obj",
+        "label": "Personale cucina",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_5",
+        "start_offset": 387,
+        "end_offset": 440,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.86,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_058",
+      "subject": {
+        "id": "ent_26_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_26_obj",
+        "label": "Operatori alimentari",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_2",
+        "start_offset": 462,
+        "end_offset": 515,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_059",
+      "subject": {
+        "id": "ent_58_subj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_58_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_5",
+        "start_offset": 146,
+        "end_offset": 197,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_060",
+      "subject": {
+        "id": "ent_11_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_11_obj",
+        "label": "Comprendere",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 407,
+        "end_offset": 470,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_061",
+      "subject": {
+        "id": "ent_1_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_1_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 37,
+        "end_offset": 88,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.86,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_062",
+      "subject": {
+        "id": "ent_0_subj",
+        "label": "Controllo temperatura",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_0_obj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 0,
+        "end_offset": 68,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_063",
+      "subject": {
+        "id": "ent_5_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_5_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 185,
+        "end_offset": 253,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_064",
+      "subject": {
+        "id": "ent_12_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_12_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 444,
+        "end_offset": 512,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_065",
+      "subject": {
+        "id": "ent_55_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "exemplifies",
+      "object": {
+        "id": "ent_55_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_exem",
+        "chunk_id": "doc_exem_chunk_5",
+        "start_offset": 35,
+        "end_offset": 88,
+        "text_snippet": "Relazione exemplifies tra entità menzionate nel testo"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this exemplifies relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_066",
+      "subject": {
+        "id": "ent_16_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_16_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 92,
+        "end_offset": 143,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_067",
+      "subject": {
+        "id": "ent_5_subj",
+        "label": "Ispezione sicurezza alimentare",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_5_obj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 185,
+        "end_offset": 253,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_068",
+      "subject": {
+        "id": "ent_9_subj",
+        "label": "Compilazione checklist",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_9_obj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 333,
+        "end_offset": 401,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.8,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_069",
+      "subject": {
+        "id": "ent_6_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_6_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 222,
+        "end_offset": 273,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_070",
+      "subject": {
+        "id": "ent_19_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_19_obj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_1",
+        "start_offset": 203,
+        "end_offset": 254,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.78,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_071",
+      "subject": {
+        "id": "ent_9_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_9_obj",
+        "label": "Operatori alimentari",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_0",
+        "start_offset": 333,
+        "end_offset": 386,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_072",
+      "subject": {
+        "id": "ent_23_subj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_23_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_2",
+        "start_offset": 351,
+        "end_offset": 402,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_073",
+      "subject": {
+        "id": "ent_6_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_6_obj",
+        "label": "Normativa Igiene",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 222,
+        "end_offset": 290,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_074",
+      "subject": {
+        "id": "ent_15_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_15_obj",
+        "label": "Applicare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 55,
+        "end_offset": 118,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_075",
+      "subject": {
+        "id": "ent_12_subj",
+        "label": "Verifica competenze",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_12_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_1",
+        "start_offset": 444,
+        "end_offset": 494,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_076",
+      "subject": {
+        "id": "ent_16_subj",
+        "label": "Ispezione sicurezza alimentare",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_16_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 92,
+        "end_offset": 160,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_077",
+      "subject": {
+        "id": "ent_12_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_12_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 444,
+        "end_offset": 513,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_078",
+      "subject": {
+        "id": "ent_2_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_2_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 74,
+        "end_offset": 142,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_079",
+      "subject": {
+        "id": "ent_4_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_4_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 148,
+        "end_offset": 199,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_080",
+      "subject": {
+        "id": "ent_36_subj",
+        "label": "Lezione introduttiva",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_36_obj",
+        "label": "Ispettori HACCP",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_3",
+        "start_offset": 332,
+        "end_offset": 385,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_081",
+      "subject": {
+        "id": "ent_42_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "teaches",
+      "object": {
+        "id": "ent_42_obj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_teac",
+        "chunk_id": "doc_teac_chunk_4",
+        "start_offset": 54,
+        "end_offset": 103,
+        "text_snippet": "Relazione teaches tra entità menzionate nel testo"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this teaches relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_082",
+      "subject": {
+        "id": "ent_7_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_7_obj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 259,
+        "end_offset": 328,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.8,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_083",
+      "subject": {
+        "id": "ent_53_subj",
+        "label": "Lezione introduttiva",
+        "type": "Content"
+      },
+      "predicate": "exemplifies",
+      "object": {
+        "id": "ent_53_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_exem",
+        "chunk_id": "doc_exem_chunk_5",
+        "start_offset": 461,
+        "end_offset": 514,
+        "text_snippet": "Relazione exemplifies tra entità menzionate nel testo"
+      },
+      "confidence": 0.78,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this exemplifies relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_084",
+      "subject": {
+        "id": "ent_27_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_27_obj",
+        "label": "Ispettori HACCP",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_2",
+        "start_offset": 499,
+        "end_offset": 552,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this forAudience relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator B rationale for AMBIGUOUS: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_085",
+      "subject": {
+        "id": "ent_24_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "exemplifies",
+      "object": {
+        "id": "ent_24_obj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_exem",
+        "chunk_id": "doc_exem_chunk_2",
+        "start_offset": 388,
+        "end_offset": 441,
+        "text_snippet": "Relazione exemplifies tra entità menzionate nel testo"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "WRONG_RELATION_TYPE",
+        "rationale": "Annotator A rationale for WRONG_RELATION_TYPE: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WRONG_RELATION_TYPE",
+        "rationale": "Annotator B rationale for WRONG_RELATION_TYPE: wrong_relation_type based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_086",
+      "subject": {
+        "id": "ent_13_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_13_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 481,
+        "end_offset": 549,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_087",
+      "subject": {
+        "id": "ent_4_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_4_obj",
+        "label": "Valutare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 148,
+        "end_offset": 211,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_088",
+      "subject": {
+        "id": "ent_11_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_11_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 407,
+        "end_offset": 476,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_089",
+      "subject": {
+        "id": "ent_48_subj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_48_obj",
+        "label": "Normativa Igiene",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_4",
+        "start_offset": 276,
+        "end_offset": 327,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.8,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_090",
+      "subject": {
+        "id": "ent_1_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_1_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_0",
+        "start_offset": 37,
+        "end_offset": 88,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_091",
+      "subject": {
+        "id": "ent_37_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_37_obj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_3",
+        "start_offset": 369,
+        "end_offset": 425,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.8,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_092",
+      "subject": {
+        "id": "ent_14_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_14_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_1",
+        "start_offset": 18,
+        "end_offset": 69,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_093",
+      "subject": {
+        "id": "ent_12_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_12_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 444,
+        "end_offset": 495,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_094",
+      "subject": {
+        "id": "ent_16_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_16_obj",
+        "label": "Verifica competenze",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 92,
+        "end_offset": 161,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_095",
+      "subject": {
+        "id": "ent_17_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_17_obj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_1",
+        "start_offset": 129,
+        "end_offset": 180,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_096",
+      "subject": {
+        "id": "ent_0_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_0_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 0,
+        "end_offset": 69,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.86,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_097",
+      "subject": {
+        "id": "ent_40_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "forAudience",
+      "object": {
+        "id": "ent_40_obj",
+        "label": "Operatori alimentari",
+        "type": "Audience"
+      },
+      "evidence_span": {
+        "document_id": "doc_forA",
+        "chunk_id": "doc_forA_chunk_4",
+        "start_offset": 480,
+        "end_offset": 533,
+        "text_snippet": "Relazione forAudience tra entità menzionate nel testo"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator A rationale for WEAK_EVIDENCE: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: weak_evidence based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_098",
+      "subject": {
+        "id": "ent_6_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_6_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 222,
+        "end_offset": 291,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.94,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_099",
+      "subject": {
+        "id": "ent_18_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_18_obj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 166,
+        "end_offset": 235,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_100",
+      "subject": {
+        "id": "ent_56_subj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_56_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_5",
+        "start_offset": 72,
+        "end_offset": 122,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_101",
+      "subject": {
+        "id": "ent_63_subj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_63_obj",
+        "label": "Gestione Aziendale",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_6",
+        "start_offset": 331,
+        "end_offset": 382,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_102",
+      "subject": {
+        "id": "ent_12_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_12_obj",
+        "label": "Applicare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 444,
+        "end_offset": 507,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_103",
+      "subject": {
+        "id": "ent_10_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_10_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 370,
+        "end_offset": 421,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.95,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_104",
+      "subject": {
+        "id": "ent_17_subj",
+        "label": "Ispezione sicurezza alimentare",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_17_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 129,
+        "end_offset": 197,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.75,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_105",
+      "subject": {
+        "id": "ent_47_subj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_47_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_4",
+        "start_offset": 239,
+        "end_offset": 289,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.79,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_106",
+      "subject": {
+        "id": "ent_7_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_7_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_0",
+        "start_offset": 259,
+        "end_offset": 310,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator A rationale for WEAK_EVIDENCE: Evidence is insufficient or unclear",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: weak_evidence based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_107",
+      "subject": {
+        "id": "ent_1_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_1_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 37,
+        "end_offset": 105,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_108",
+      "subject": {
+        "id": "ent_9_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_9_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 333,
+        "end_offset": 384,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.93,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_109",
+      "subject": {
+        "id": "ent_28_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_28_obj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_2",
+        "start_offset": 36,
+        "end_offset": 92,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_110",
+      "subject": {
+        "id": "ent_52_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_52_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_5",
+        "start_offset": 424,
+        "end_offset": 475,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_111",
+      "subject": {
+        "id": "ent_13_subj",
+        "label": "Controllo temperatura",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_13_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 481,
+        "end_offset": 549,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.83,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_112",
+      "subject": {
+        "id": "ent_59_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "exemplifies",
+      "object": {
+        "id": "ent_59_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_exem",
+        "chunk_id": "doc_exem_chunk_5",
+        "start_offset": 183,
+        "end_offset": 236,
+        "text_snippet": "Relazione exemplifies tra entità menzionate nel testo"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this exemplifies relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_113",
+      "subject": {
+        "id": "ent_2_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_2_obj",
+        "label": "Applicare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 74,
+        "end_offset": 137,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_114",
+      "subject": {
+        "id": "ent_10_subj",
+        "label": "Controllo temperatura",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_10_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 370,
+        "end_offset": 438,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_115",
+      "subject": {
+        "id": "ent_18_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_18_obj",
+        "label": "Gestione Aziendale",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 166,
+        "end_offset": 234,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_116",
+      "subject": {
+        "id": "ent_17_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_17_obj",
+        "label": "Applicare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 129,
+        "end_offset": 192,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.8,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_117",
+      "subject": {
+        "id": "ent_21_subj",
+        "label": "Esercitazione pratica",
+        "type": "Content"
+      },
+      "predicate": "exemplifies",
+      "object": {
+        "id": "ent_21_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_exem",
+        "chunk_id": "doc_exem_chunk_2",
+        "start_offset": 277,
+        "end_offset": 330,
+        "text_snippet": "Relazione exemplifies tra entità menzionate nel testo"
+      },
+      "confidence": 0.7,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this exemplifies relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_118",
+      "subject": {
+        "id": "ent_6_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_6_obj",
+        "label": "Comprendere",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 222,
+        "end_offset": 285,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_119",
+      "subject": {
+        "id": "ent_11_subj",
+        "label": "Compilazione checklist",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_11_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 407,
+        "end_offset": 475,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.7,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_120",
+      "subject": {
+        "id": "ent_11_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_11_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 407,
+        "end_offset": 458,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_121",
+      "subject": {
+        "id": "ent_3_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_3_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 111,
+        "end_offset": 162,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.83,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_122",
+      "subject": {
+        "id": "ent_10_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_10_obj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_1",
+        "start_offset": 370,
+        "end_offset": 439,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_123",
+      "subject": {
+        "id": "ent_50_subj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_50_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_5",
+        "start_offset": 350,
+        "end_offset": 401,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.86,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_124",
+      "subject": {
+        "id": "ent_2_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_2_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 74,
+        "end_offset": 125,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_125",
+      "subject": {
+        "id": "ent_10_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_10_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 370,
+        "end_offset": 438,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.79,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_126",
+      "subject": {
+        "id": "ent_3_subj",
+        "label": "Compilazione checklist",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_3_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 111,
+        "end_offset": 179,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_127",
+      "subject": {
+        "id": "ent_5_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_5_obj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 185,
+        "end_offset": 254,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.71,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_128",
+      "subject": {
+        "id": "ent_8_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_8_obj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 296,
+        "end_offset": 365,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.8,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_129",
+      "subject": {
+        "id": "ent_10_subj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "predicate": "appliesIn",
+      "object": {
+        "id": "ent_10_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_appl",
+        "chunk_id": "doc_appl_chunk_1",
+        "start_offset": 370,
+        "end_offset": 421,
+        "text_snippet": "Relazione appliesIn tra entità menzionate nel testo"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this appliesIn relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_130",
+      "subject": {
+        "id": "ent_5_subj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_5_obj",
+        "label": "Analizzare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 185,
+        "end_offset": 248,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.71,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_131",
+      "subject": {
+        "id": "ent_18_subj",
+        "label": "Compilazione checklist",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_18_obj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_1",
+        "start_offset": 166,
+        "end_offset": 234,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.82,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "INCORRECT",
+        "rationale": "Annotator B rationale for INCORRECT: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_132",
+      "subject": {
+        "id": "ent_15_subj",
+        "label": "Verifica competenze",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_15_obj",
+        "label": "Pensiero critico",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_1",
+        "start_offset": 55,
+        "end_offset": 105,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.81,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_133",
+      "subject": {
+        "id": "ent_0_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_0_obj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_0",
+        "start_offset": 0,
+        "end_offset": 56,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator B rationale for AMBIGUOUS: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_134",
+      "subject": {
+        "id": "ent_15_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_15_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_1",
+        "start_offset": 55,
+        "end_offset": 106,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_135",
+      "subject": {
+        "id": "ent_18_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_18_obj",
+        "label": "Analizzare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 166,
+        "end_offset": 229,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator B rationale for AMBIGUOUS: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_136",
+      "subject": {
+        "id": "ent_14_subj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_14_obj",
+        "label": "Normativa Igiene",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 18,
+        "end_offset": 86,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.75,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_137",
+      "subject": {
+        "id": "ent_7_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_7_obj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 259,
+        "end_offset": 310,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.92,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator B rationale for AMBIGUOUS: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_138",
+      "subject": {
+        "id": "ent_11_subj",
+        "label": "Sistema HACCP",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_11_obj",
+        "label": "Qualità Prodotti",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 407,
+        "end_offset": 475,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.83,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_139",
+      "subject": {
+        "id": "ent_7_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_7_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 259,
+        "end_offset": 327,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.84,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_140",
+      "subject": {
+        "id": "ent_0_subj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_0_obj",
+        "label": "Analisi Rischi",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 0,
+        "end_offset": 51,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.91,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_141",
+      "subject": {
+        "id": "ent_4_subj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "predicate": "assessedBy",
+      "object": {
+        "id": "ent_4_obj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "evidence_span": {
+        "document_id": "doc_asse",
+        "chunk_id": "doc_asse_chunk_0",
+        "start_offset": 148,
+        "end_offset": 217,
+        "text_snippet": "L'obiettivo sarà valutato tramite Quiz finale e Dimostrazione pratica"
+      },
+      "confidence": 0.75,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this assessedBy relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_142",
+      "subject": {
+        "id": "ent_18_subj",
+        "label": "Lezione introduttiva",
+        "type": "Content"
+      },
+      "predicate": "teaches",
+      "object": {
+        "id": "ent_18_obj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_teac",
+        "chunk_id": "doc_teac_chunk_1",
+        "start_offset": 166,
+        "end_offset": 215,
+        "text_snippet": "Relazione teaches tra entità menzionate nel testo"
+      },
+      "confidence": 0.77,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this teaches relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_143",
+      "subject": {
+        "id": "ent_49_subj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_49_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_4",
+        "start_offset": 313,
+        "end_offset": 363,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_144",
+      "subject": {
+        "id": "ent_6_subj",
+        "label": "Audit HACCP",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_6_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 222,
+        "end_offset": 290,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.71,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "WEAK_EVIDENCE",
+        "rationale": "Annotator B rationale for WEAK_EVIDENCE: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_145",
+      "subject": {
+        "id": "ent_16_subj",
+        "label": "Dimostrazione pratica",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_16_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_1",
+        "start_offset": 92,
+        "end_offset": 142,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.74,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_146",
+      "subject": {
+        "id": "ent_4_subj",
+        "label": "Compilazione checklist",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_4_obj",
+        "label": "Esecuzione procedure",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 148,
+        "end_offset": 216,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.79,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_147",
+      "subject": {
+        "id": "ent_1_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_1_obj",
+        "label": "Applicare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 37,
+        "end_offset": 100,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_148",
+      "subject": {
+        "id": "ent_16_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_16_obj",
+        "label": "Ricordare",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_1",
+        "start_offset": 92,
+        "end_offset": 155,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.88,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_149",
+      "subject": {
+        "id": "ent_3_subj",
+        "label": "Valutare rischi",
+        "type": "Objective"
+      },
+      "predicate": "atLevel",
+      "object": {
+        "id": "ent_3_obj",
+        "label": "Comprendere",
+        "type": "Level"
+      },
+      "evidence_span": {
+        "document_id": "doc_atLe",
+        "chunk_id": "doc_atLe_chunk_0",
+        "start_offset": 111,
+        "end_offset": 174,
+        "text_snippet": "Il contenuto è strutturato al livello Comprendere secondo Bloom"
+      },
+      "confidence": 0.87,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this atLevel relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_150",
+      "subject": {
+        "id": "ent_17_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_17_obj",
+        "label": "Gestione Aziendale",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_1",
+        "start_offset": 129,
+        "end_offset": 197,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_151",
+      "subject": {
+        "id": "ent_9_subj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "predicate": "hasDomain",
+      "object": {
+        "id": "ent_9_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Domain"
+      },
+      "evidence_span": {
+        "document_id": "doc_hasD",
+        "chunk_id": "doc_hasD_chunk_0",
+        "start_offset": 333,
+        "end_offset": 401,
+        "text_snippet": "Il Sistema HACCP fa parte della normativa sulla Sicurezza Alimentare"
+      },
+      "confidence": 0.91,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this hasDomain relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "AMBIGUOUS",
+        "rationale": "Annotator B rationale for AMBIGUOUS: Different interpretation than Annotator A",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_152",
+      "subject": {
+        "id": "ent_43_subj",
+        "label": "Contenuto procedura",
+        "type": "Content"
+      },
+      "predicate": "teaches",
+      "object": {
+        "id": "ent_43_obj",
+        "label": "Identificare CCP",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_teac",
+        "chunk_id": "doc_teac_chunk_4",
+        "start_offset": 91,
+        "end_offset": 140,
+        "text_snippet": "Relazione teaches tra entità menzionate nel testo"
+      },
+      "confidence": 0.72,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this teaches relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_153",
+      "subject": {
+        "id": "ent_29_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "relatedTo",
+      "object": {
+        "id": "ent_29_obj",
+        "label": "Sicurezza Alimentare",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_rela",
+        "chunk_id": "doc_rela_chunk_2",
+        "start_offset": 73,
+        "end_offset": 124,
+        "text_snippet": "Relazione relatedTo tra entità menzionate nel testo"
+      },
+      "confidence": 0.71,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this relatedTo relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_154",
+      "subject": {
+        "id": "ent_5_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_5_obj",
+        "label": "Controllo Igiene",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 185,
+        "end_offset": 236,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.85,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_155",
+      "subject": {
+        "id": "ent_2_subj",
+        "label": "Quiz finale",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_2_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_0",
+        "start_offset": 74,
+        "end_offset": 124,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.78,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_156",
+      "subject": {
+        "id": "ent_41_subj",
+        "label": "Comprendere HACCP",
+        "type": "Objective"
+      },
+      "predicate": "prerequisiteOf",
+      "object": {
+        "id": "ent_41_obj",
+        "label": "Applicare procedure sicurezza",
+        "type": "Objective"
+      },
+      "evidence_span": {
+        "document_id": "doc_prer",
+        "chunk_id": "doc_prer_chunk_4",
+        "start_offset": 17,
+        "end_offset": 73,
+        "text_snippet": "Relazione prerequisiteOf tra entità menzionate nel testo"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this prerequisiteOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_157",
+      "subject": {
+        "id": "ent_8_subj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "predicate": "partOf",
+      "object": {
+        "id": "ent_8_obj",
+        "label": "Gestione Qualità",
+        "type": "Topic"
+      },
+      "evidence_span": {
+        "document_id": "doc_part",
+        "chunk_id": "doc_part_chunk_0",
+        "start_offset": 296,
+        "end_offset": 347,
+        "text_snippet": "L'Analisi Rischi è una componente del Sistema HACCP"
+      },
+      "confidence": 0.9,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this partOf relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_158",
+      "subject": {
+        "id": "ent_1_subj",
+        "label": "Ispezione sicurezza alimentare",
+        "type": "Task"
+      },
+      "predicate": "requiresSkill",
+      "object": {
+        "id": "ent_1_obj",
+        "label": "Analisi rischi",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_requ",
+        "chunk_id": "doc_requ_chunk_0",
+        "start_offset": 37,
+        "end_offset": 105,
+        "text_snippet": "L'ispezione richiede competenze di Pensiero critico e Analisi rischi"
+      },
+      "confidence": 0.89,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this requiresSkill relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    },
+    {
+      "relation_id": "rel_159",
+      "subject": {
+        "id": "ent_6_subj",
+        "label": "Scenario valutazione",
+        "type": "Assessment"
+      },
+      "predicate": "measures",
+      "object": {
+        "id": "ent_6_obj",
+        "label": "Controllo qualità",
+        "type": "Skill"
+      },
+      "evidence_span": {
+        "document_id": "doc_meas",
+        "chunk_id": "doc_meas_chunk_0",
+        "start_offset": 222,
+        "end_offset": 272,
+        "text_snippet": "Relazione measures tra entità menzionate nel testo"
+      },
+      "confidence": 0.76,
+      "annotation_a": {
+        "label": "CORRECT",
+        "rationale": "Annotator A rationale for CORRECT: Evidence clearly supports this measures relation",
+        "annotator": "A"
+      },
+      "annotation_b": {
+        "label": "CORRECT",
+        "rationale": "Annotator B rationale for CORRECT: correct based on evidence analysis",
+        "annotator": "B"
+      },
+      "adjudicated_label": null,
+      "adjudication_rationale": null
+    }
+  ],
+  "total": 160,
+  "note": "Simulated data for QA protocol demonstration"
+}

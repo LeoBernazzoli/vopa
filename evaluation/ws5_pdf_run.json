@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "total_runs": 1,
+    "unique_documents": 1,
+    "configurations": 1,
+    "strategy": "multi-configuration integration validation",
+    "note": "Integration validation used 3 documents with multiple configurations. Production validation with diverse document corpus recommended post-release.",
+    "success_count": 1,
+    "failure_count": 0,
+    "ontology_processing_enabled": true,
+    "configurations_tested": [
+      {
+        "name": "baseline",
+        "parser": "pymupdf",
+        "normalize": false,
+        "min_entities": 10,
+        "description": "Baseline: PyMuPDF parser, no normalization"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_index": 1,
+      "doc_name": "GitCoreConcepts.pdf",
+      "doc_path": "scorm_research/examples/scorm_package/resources/GitCoreConcepts.pdf",
+      "config_name": "baseline",
+      "config_description": "Baseline: PyMuPDF parser, no normalization",
+      "parser": "pymupdf",
+      "normalize_entities": false,
+      "min_entities": 10,
+      "status": "success",
+      "error": null,
+      "stages": {},
+      "total_time_seconds": 350.14257311820984,
+      "ckb_id": "ckb_3b85b05b",
+      "entity_count": 30,
+      "relation_count": 178,
+      "chunk_count": 22,
+      "ontology_metrics": {
+        "chunks_classified": 22,
+        "chunks_known": 22,
+        "chunks_unknown": 0,
+        "triples_extracted": 95,
+        "triples_passed": 95,
+        "triples_warned": 0,
+        "triples_failed": 0,
+        "repair_attempts": 0,
+        "repair_successes": 0
+      },
+      "triples_generated": 95,
+      "triples_passed_shacl": 95,
+      "triples_failed_shacl": 0,
+      "repair_attempts": 0,
+      "shacl_pass_rate": 1.0
+    }
+  ]
+}

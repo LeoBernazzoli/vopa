@@ -1,0 +1,19 @@
+version: "1.0"
+description: "Task-to-model routing for V14 MVP"
+
+chat:
+  setup: "minimax/minimax-m2.5"
+  default: "minimax/minimax-m2.5"
+
+ingestion:
+  entity_extraction: "qwen/qwen3-30b-a3b-instruct-2507"
+  relation_extraction: "qwen/qwen3-30b-a3b-instruct-2507"
+
+ontology:
+  mapping: "qwen/qwen3-30b-a3b-instruct-2507"
+  verification: "deepseek/deepseek-v3.2"
+  repair: "deepseek/deepseek-v3.2"
+
+generation:
+  default: "qwen/qwen3-30b-a3b-instruct-2507"
+  quality: "deepseek/deepseek-v3.2"

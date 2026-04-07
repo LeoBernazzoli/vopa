@@ -1,0 +1,6 @@
+scorm_research/examples/scorm_package/README.md
+scorm_research/examples/scorm_package/resources/GitCoreConcepts.pdf
+scorm_research/examples/scorm_package/source/GitCoreConcepts.pdf
+tests/test_v14/fixtures/doc_haccp.md
+tests/test_v14/fixtures/doc_qualita.md
+tests/test_v14/fixtures/doc_sicurezza.md

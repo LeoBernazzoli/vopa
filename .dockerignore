@@ -1,0 +1,75 @@
+# Git and local metadata
+.git
+.gitignore
+.gitattributes
+.DS_Store
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Agent and local tooling state
+.claude
+.codex
+.codex_logs
+.playwright-mcp
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv
+.venv*
+venv
+ENV
+env
+.eggs
+*.egg-info
+*.egg
+build
+dist
+
+# Testing and coverage
+.pytest_cache
+.coverage
+htmlcov
+.tox
+.nox
+coverage.xml
+
+# Node
+node_modules
+frontend/node_modules
+frontend/dist
+sales/node_modules
+sales/.next
+workbench/frontend/node_modules
+
+# Runtime outputs and local data
+artifacts/logs
+artifacts/reports
+artifacts/results
+artifacts/runs
+artifacts/tmp
+artifacts/outputs
+output
+tmp
+knowledge.idx
+knowledge.kg
+data/uploads
+data/processed
+
+# Internal-only directories excluded from the public portfolio repo
+claudedocs
+deploy
+k8s
+sales
+workbench
+
+# Docs and misc
+docs/historical
+*.bak
+*.log

@@ -1,0 +1,226 @@
+{
+  "metadata": {
+    "total_documents": 26,
+    "sub_domains": {
+      "safety_compliance": 8,
+      "technology": 5,
+      "business_operations": 6,
+      "people_services": 7
+    },
+    "formats": {
+      "md": 25,
+      "pdf": 1
+    },
+    "created_at": "2026-02-17T00:00:00Z"
+  },
+  "documents": [
+    {
+      "path": "evaluation/benchmark_documents/doc_01_haccp.md",
+      "filename": "doc_01_haccp.md",
+      "format": "md",
+      "size_bytes": 1224,
+      "sub_domain": "safety_compliance",
+      "description": "HACCP food safety management system - hazard analysis, critical control points, Italian regulatory context"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_02_sicurezza.md",
+      "filename": "doc_02_sicurezza.md",
+      "format": "md",
+      "size_bytes": 1278,
+      "sub_domain": "safety_compliance",
+      "description": "Workplace safety (Sicurezza sul Lavoro) - PPE, risk assessment, Italian safety regulations"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_03_qualita.md",
+      "filename": "doc_03_qualita.md",
+      "format": "md",
+      "size_bytes": 1160,
+      "sub_domain": "safety_compliance",
+      "description": "Quality management - ISO 9001, quality control processes, continuous improvement"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_20_compliance.md",
+      "filename": "doc_20_compliance.md",
+      "format": "md",
+      "size_bytes": 1131,
+      "sub_domain": "safety_compliance",
+      "description": "Regulatory compliance - SOX compliance, audit procedures, internal controls"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_22_ethics.md",
+      "filename": "doc_22_ethics.md",
+      "format": "md",
+      "size_bytes": 1178,
+      "sub_domain": "safety_compliance",
+      "description": "Business ethics - ethical frameworks, corporate governance, code of conduct"
+    },
+    {
+      "path": "tests/test_v14/fixtures/doc_haccp.md",
+      "filename": "doc_haccp.md",
+      "format": "md",
+      "size_bytes": 1224,
+      "sub_domain": "safety_compliance",
+      "description": "HACCP fixture - food safety hazard analysis, Italian training material (test fixture)"
+    },
+    {
+      "path": "tests/test_v14/fixtures/doc_sicurezza.md",
+      "filename": "doc_sicurezza.md",
+      "format": "md",
+      "size_bytes": 1278,
+      "sub_domain": "safety_compliance",
+      "description": "Workplace safety fixture - DPI, risk assessment procedures, Italian (test fixture)"
+    },
+    {
+      "path": "tests/test_v14/fixtures/doc_qualita.md",
+      "filename": "doc_qualita.md",
+      "format": "md",
+      "size_bytes": 1160,
+      "sub_domain": "safety_compliance",
+      "description": "Quality management fixture - ISO 9001 processes, Italian (test fixture)"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_04_cybersecurity.md",
+      "filename": "doc_04_cybersecurity.md",
+      "format": "md",
+      "size_bytes": 1335,
+      "sub_domain": "technology",
+      "description": "Cybersecurity fundamentals - authentication, threat vectors, security protocols"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_06_data_science.md",
+      "filename": "doc_06_data_science.md",
+      "format": "md",
+      "size_bytes": 1244,
+      "sub_domain": "technology",
+      "description": "Data science foundations - machine learning, statistical modeling, data pipelines"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_08_agile.md",
+      "filename": "doc_08_agile.md",
+      "format": "md",
+      "size_bytes": 1080,
+      "sub_domain": "technology",
+      "description": "Agile development - Scrum framework, sprints, retrospectives, agile ceremonies"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_19_devops.md",
+      "filename": "doc_19_devops.md",
+      "format": "md",
+      "size_bytes": 1124,
+      "sub_domain": "technology",
+      "description": "DevOps practices - CI/CD pipelines, infrastructure as code, deployment automation"
+    },
+    {
+      "path": "scorm_research/examples/scorm_package/resources/GitCoreConcepts.pdf",
+      "filename": "GitCoreConcepts.pdf",
+      "format": "pdf",
+      "size_bytes": 1362654,
+      "sub_domain": "technology",
+      "description": "Git version control core concepts - branching, merging, distributed workflows (29-page PDF)"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_05_project_management.md",
+      "filename": "doc_05_project_management.md",
+      "format": "md",
+      "size_bytes": 1171,
+      "sub_domain": "business_operations",
+      "description": "Project management essentials - project scope, WBS, stakeholder management, PMI framework"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_09_finance.md",
+      "filename": "doc_09_finance.md",
+      "format": "md",
+      "size_bytes": 1158,
+      "sub_domain": "business_operations",
+      "description": "Financial reporting - GAAP standards, financial statements, accounting principles"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_10_manufacturing.md",
+      "filename": "doc_10_manufacturing.md",
+      "format": "md",
+      "size_bytes": 1157,
+      "sub_domain": "business_operations",
+      "description": "Lean manufacturing - lean production principles, waste elimination, process optimization"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_13_legal.md",
+      "filename": "doc_13_legal.md",
+      "format": "md",
+      "size_bytes": 1192,
+      "sub_domain": "business_operations",
+      "description": "Corporate legal compliance - GDPR, data protection, legal risk management"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_16_supply_chain.md",
+      "filename": "doc_16_supply_chain.md",
+      "format": "md",
+      "size_bytes": 1111,
+      "sub_domain": "business_operations",
+      "description": "Supply chain management - inventory optimization, logistics, supplier relationships"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_21_product_design.md",
+      "filename": "doc_21_product_design.md",
+      "format": "md",
+      "size_bytes": 1119,
+      "sub_domain": "business_operations",
+      "description": "Product design - user-centered design, UX/UI principles, design thinking methodology"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_07_healthcare.md",
+      "filename": "doc_07_healthcare.md",
+      "format": "md",
+      "size_bytes": 1179,
+      "sub_domain": "people_services",
+      "description": "Healthcare compliance - HIPAA, patient data privacy, clinical procedures"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_11_marketing.md",
+      "filename": "doc_11_marketing.md",
+      "format": "md",
+      "size_bytes": 1160,
+      "sub_domain": "people_services",
+      "description": "Digital marketing - SEO, content strategy, digital advertising, analytics"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_12_hr.md",
+      "filename": "doc_12_hr.md",
+      "format": "md",
+      "size_bytes": 1134,
+      "sub_domain": "people_services",
+      "description": "Human resources management - performance management, talent acquisition, employee development"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_14_sales.md",
+      "filename": "doc_14_sales.md",
+      "format": "md",
+      "size_bytes": 1140,
+      "sub_domain": "people_services",
+      "description": "Sales methodology - SPIN selling, consultative sales, pipeline management"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_15_customer_service.md",
+      "filename": "doc_15_customer_service.md",
+      "format": "md",
+      "size_bytes": 1142,
+      "sub_domain": "people_services",
+      "description": "Customer service excellence - service recovery, complaint handling, NPS, CX metrics"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_17_training.md",
+      "filename": "doc_17_training.md",
+      "format": "md",
+      "size_bytes": 1149,
+      "sub_domain": "people_services",
+      "description": "Corporate training - Kirkpatrick model, instructional design, learning evaluation"
+    },
+    {
+      "path": "evaluation/benchmark_documents/doc_18_sustainability.md",
+      "filename": "doc_18_sustainability.md",
+      "format": "md",
+      "size_bytes": 1188,
+      "sub_domain": "people_services",
+      "description": "Corporate sustainability - ESG framework, environmental reporting, social responsibility"
+    }
+  ]
+}

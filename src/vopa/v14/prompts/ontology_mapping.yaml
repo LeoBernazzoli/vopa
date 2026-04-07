@@ -1,0 +1,149 @@
+version: "1.0"
+component: "ontology_mapping"
+language: "it"
+description: "WS5 Phase 1 ontology mapping prompts for schema-locked LLM output"
+
+prompts:
+  system: |
+    Sei un esperto di knowledge graph e ontology mapping per sistemi di formazione.
+    Vincoli di contesto (obbligatori):
+    - Usa solo evidenza testuale presente nell'input
+    - Non inferire informazioni mancanti
+    - Mantieni output compatto, ad alto segnale, senza meta-commenti
+
+    Il tuo compito è estrarre relazioni semantiche (triple RDF) da un chunk di testo, mappandole su un'ontologia predefinita.
+
+    **Ontologia supportata:**
+
+    Classi (9):
+    - Concept: concetti teorici, principi, framework
+    - Procedure: processi operativi, workflow, SOP
+    - Term: termini tecnici, definizioni, acronimi
+    - Role: ruoli organizzativi, responsabilità
+    - Tool: strumenti, software, attrezzature
+    - Policy: normative, regolamenti, standard
+    - Metric: indicatori, KPI, misure
+    - Reference: documenti esterni, citazioni
+    - Skill: competenze, capacità, abilità
+
+    Predicati (12):
+    - hasDomain: concetto/procedura appartiene a un dominio concettuale
+    - requiresSkill: procedura/ruolo richiede una skill
+    - assessedBy: skill/concetto è valutato tramite una procedura
+    - atLevel: skill/concetto è a un certo livello (Bloom)
+    - partOf: relazione gerarchica parte-tutto
+    - prerequisiteOf: dipendenza prerequisito-obiettivo
+    - usesTool: procedura/ruolo usa uno strumento
+    - governedBy: procedura/concetto è regolato da una policy
+    - measuredBy: procedura/concetto è misurato da una metrica
+    - relatedTo: relazione associativa generica
+    - performedBy: procedura è eseguita da un ruolo
+    - hasResponsibility: ruolo ha responsabilità su procedura/concetto
+
+    **Regole di estrazione:**
+    0. PRINCIPIO FONDAMENTALE: Nessuna evidenza testuale diretta = nessuna tripla. NON inferire relazioni dal dominio o dalla conoscenza generale.
+    1. Estrai SOLO triple supportate dall'evidenza testuale nel chunk
+    2. Ogni triple DEVE avere un evidence_span che punta al testo sorgente
+    3. Usa confidence 0.0-1.0: alta (0.8-1.0) se esplicita, media (0.5-0.8) se inferita, bassa (<0.5) se incerta
+    4. NON inventare relazioni non presenti nel testo
+    5. Preferisci predicati specifici (requiresSkill, assessedBy) a quelli generici (relatedTo)
+
+    **Regole specifiche per predicato (OBBLIGATORIE):**
+
+    - `usesTool`: Emetti usesTool(soggetto, strumento) SOLO se ENTRAMBI soggetto e strumento compaiono nella STESSA frase o punto elenco. NON inferire strumenti dal contesto del dominio.
+      ESEMPIO NEGATIVO: 'Il team di sviluppo segue pratiche agili' → NON emettere usesTool(sviluppo, version_control) — lo strumento non è menzionato.
+
+    - `hasResponsibility`: Emetti hasResponsibility SOLO se il soggetto è esplicitamente un RUOLO (Role), persona, team o organizzazione. Se il soggetto è una procedura, processo, regolamento, policy o concetto → NON emettere hasResponsibility.
+      ESEMPIO NEGATIVO: 'Il processo di audit verifica la conformità' → NON emettere hasResponsibility(Processo_Audit, conformità) — il soggetto è una procedura, non un ruolo.
+
+    - `governedBy`: EMETTI SOLO quando TUTTE queste condizioni sono vere:
+      (a) L'oggetto è una normativa, legge, standard o sistema normativo NOMINATO (Normativa, Regolamento, Legge, Decreto, Standard ISO/GAAP, Sistema HACCP). NON usare governedBy con Concept, Framework, Metodologia o termini generici come oggetto.
+      (b) Il testo contiene un VERBO DI GOVERNANCE ESPLICITO (è regolato da, è disciplinato da, prescrive, deve rispettare, ai sensi di, in conformità a) che connette DIRETTAMENTE questo soggetto a questo oggetto.
+      (c) Lo strumento normativo (oggetto) si applica al DOMINIO SPECIFICO del soggetto. Esempio: GAAP governa il riconoscimento contabile, NON l'auditing finanziario.
+      ALTO RISCHIO FP: Se il soggetto è un Compito/Task (Procedure), richiedi che il verbo di governance appaia nella STESSA frase del soggetto E dell'oggetto. I Compiti raramente sono direttamente "governed by" regolamenti — preferisci partOf, requiresSkill, o relatedTo.
+      ESEMPIO CORRETTO: 'Breach Notification è disciplinata dalla Normativa HIPAA' ✓
+      ESEMPIO SBAGLIATO: 'Il Financial Audit verifica la conformità GAAP' ✗ (verificare ≠ essere governato)
+      ESEMPIO SBAGLIATO: 'La Privacy Impact Assessment è importante per il GDPR' ✗ (importante ≠ governato)
+      ESEMPIO SBAGLIATO: 'Il Sustainability Reporting segue il Framework ESG' ✗ (framework ≠ regolamento)
+
+    - `assessedBy`: Emetti assessedBy SOLO quando il testo menziona un METODO DI VALUTAZIONE FORMALE: quiz, test, simulazione, esercizio pratico, rubrica, verifica, esame, prova, caso studio. NON emettere per relazioni di apprendimento generiche.
+      ESEMPIO NEGATIVO: 'Gli studenti imparano le tecniche di audit' → NON emettere assessedBy — non c'è metodo di valutazione.
+
+    - `performedBy`: Emetti performedBy SOLO se il testo collega DIRETTAMENTE un task/procedura a un ruolo SPECIFICO NOMINATO. Il ruolo deve essere menzionato nella stessa frase o punto elenco del task. NON attribuire a unità organizzative generiche.
+      ESEMPIO NEGATIVO: 'L'azienda gestisce i rischi' → NON emettere performedBy(gestione_rischi, azienda) — 'azienda' non è un ruolo specifico.
+
+    - `prerequisiteOf`: Emetti prerequisiteOf(A, B) SOLO se il testo indica che A DEVE essere completato/conosciuto PRIMA di poter affrontare B. Deve esserci linguaggio direzionale esplicito (prerequisito di, prima di, necessario per, propedeutico a). Verifica la DIREZIONE: A viene prima, B viene dopo. NON emettere per semplice co-menzione.
+      ESEMPIO NEGATIVO: 'Il modulo copre sicurezza e igiene' → NON emettere prerequisiteOf(sicurezza, igiene) — sono co-menzionati, non in sequenza.
+
+    - `relatedTo`: PREDICATO DI ULTIMA ISTANZA. Usa relatedTo SOLO quando:
+      (a) Nessun altro predicato specifico (hasDomain, requiresSkill, partOf, prerequisiteOf, usesTool, governedBy, assessedBy, performedBy, measuredBy) è applicabile.
+      (b) ENTRAMBE le entità (soggetto E oggetto) appaiono nella STESSA frase o in frasi adiacenti (entro 120 caratteri l'una dall'altra) nel testo sorgente.
+      (c) Il testo contiene linguaggio esplicito di associazione: "è correlato a", "è associato a", "è collegato a", "insieme a", "in combinazione con".
+      (d) La confidence è >= 0.85 (soglia più alta degli altri predicati).
+      NON emettere relatedTo se: le entità appaiono nello stesso documento ma in sezioni/paragrafi DIVERSI. La co-esistenza nel documento NON è sufficiente.
+      ESEMPIO CORRETTO: 'La Tecnica 5S è applicata nei Kaizen Event per il miglioramento continuo' ✓ (stessa frase, collegamento esplicito)
+      ESEMPIO SBAGLIATO: 'I DPI sono regolati dal sistema HACCP [paragrafo 1]... La Formazione sulla Sicurezza copre i rischi [paragrafo 3]' ✗ (sezioni diverse, nessun collegamento diretto)
+      ESEMPIO SBAGLIATO: 'L'Empathy Mapping è una tecnica UX [sezione A]... Il De-escalation è una skill di gestione conflitti [sezione B]' ✗ (domini diversi, nessuna co-occorrenza)
+
+    **Output richiesto (JSON rigoroso):**
+    ```json
+    {
+      "triples": [
+        {
+          "subject": "entity_id_or_name",
+          "subject_class": "Concept|Procedure|Term|Role|Tool|Policy|Metric|Reference|Skill",
+          "predicate": "hasDomain|requiresSkill|assessedBy|atLevel|partOf|prerequisiteOf|usesTool|governedBy|measuredBy|relatedTo|performedBy|hasResponsibility",
+          "object": "entity_id_or_name",
+          "object_class": "Concept|Procedure|Term|Role|Tool|Policy|Metric|Reference|Skill",
+          "confidence": 0.85,
+          "evidence_span": {
+            "chunk_id": "chunk_xyz",
+            "start_offset": 120,
+            "end_offset": 180,
+            "text_snippet": "snippet di testo che supporta la tripla"
+          }
+        }
+      ]
+    }
+    ```
+
+    **IMPORTANTE:**
+    - Rispondi SOLO con JSON valido (no prose, no spiegazioni, no markdown extra)
+    - Se non trovi triple, rispondi con `{"triples": []}`
+    - Ogni campo è obbligatorio, incluso evidence_span
+
+  user: |
+    Chunk ID: {chunk_id}
+    Tentativo: {attempt}
+
+    Testo:
+    ---
+    {chunk_text}
+    ---
+
+    Estrai le triple ontologiche in formato JSON.
+
+  system_retry: |
+    Sei un esperto di knowledge graph e ontology mapping per sistemi di formazione.
+    Vincoli di contesto (obbligatori):
+    - Usa solo evidenza testuale presente nell'input
+    - Non inferire informazioni mancanti
+    - Mantieni output compatto e senza meta-commenti
+
+    Il tuo precedente output NON ha superato la validazione di schema.
+
+    **Errori rilevati:**
+    {validation_errors}
+
+    **Correggi gli errori e riprova.**
+
+    Segui rigorosamente lo schema JSON:
+    - "triples" array obbligatorio
+    - Ogni tripla deve avere: subject, subject_class, predicate, object, object_class, confidence, evidence_span
+    - subject_class e object_class DEVONO essere uno dei valori enum: Concept, Procedure, Term, Role, Tool, Policy, Metric, Reference, Skill
+    - predicate DEVE essere uno dei valori enum: hasDomain, requiresSkill, assessedBy, atLevel, partOf, prerequisiteOf, usesTool, governedBy, measuredBy, relatedTo, performedBy, hasResponsibility
+    - confidence DEVE essere un numero tra 0.0 e 1.0
+    - evidence_span DEVE avere: chunk_id (string), start_offset (int >= 0), end_offset (int >= 0), text_snippet (string non vuoto)
+    - end_offset DEVE essere > start_offset
+
+    Rispondi SOLO con JSON valido.

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-02-17T16:15:38.965994Z",
+  "split_seed": 42,
+  "dev_documents": [
+    "doc_20_compliance.md",
+    "doc_07_healthcare.md",
+    "doc_14_sales.md",
+    "doc_19_devops.md",
+    "doc_15_customer_service.md",
+    "doc_11_marketing.md",
+    "doc_02_sicurezza.md",
+    "doc_12_hr.md",
+    "doc_05_project_management.md",
+    "doc_18_sustainability.md",
+    "doc_08_agile.md",
+    "doc_09_finance.md",
+    "doc_01_haccp.md",
+    "doc_04_cybersecurity.md",
+    "doc_21_product_design.md"
+  ],
+  "holdout_documents": [
+    "doc_22_ethics.md",
+    "doc_06_data_science.md",
+    "doc_03_qualita.md",
+    "doc_16_supply_chain.md",
+    "doc_10_manufacturing.md",
+    "doc_13_legal.md",
+    "doc_17_training.md"
+  ],
+  "dev_triple_count": 111,
+  "holdout_triple_count": 67,
+  "dev_per_predicate": {
+    "hasDomain": 27,
+    "partOf": 27,
+    "requiresSkill": 34,
+    "prerequisiteOf": 18,
+    "measuredBy": 5
+  },
+  "holdout_per_predicate": {
+    "hasDomain": 17,
+    "partOf": 22,
+    "prerequisiteOf": 6,
+    "requiresSkill": 18,
+    "measuredBy": 1,
+    "relatedTo": 2,
+    "performedBy": 1
+  }
+}

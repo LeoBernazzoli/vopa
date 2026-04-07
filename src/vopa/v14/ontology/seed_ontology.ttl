@@ -1,0 +1,209 @@
+@prefix vopa: <http://vopa.ai/ontology/v1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ============================================================================
+# VOPA Ontology v1 - Seed Ontology for Educational/Training Domain
+# ============================================================================
+# Purpose: Capture knowledge graph structure for adaptive learning content
+# Scope: Educational domains (SOPs, training materials, policies, procedures)
+# Version: 1.0.0 (WS5 Phase 1)
+# ============================================================================
+
+# === Ontology Metadata ===
+
+vopa:VopaOntology a owl:Ontology ;
+    rdfs:label "VOPA Learning Content Ontology"@en ;
+    rdfs:comment "Ontology for representing educational content, learning objectives, skills, and assessments in the VOPA adaptive learning system."@en ;
+    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <http://vopa.ai/ontology/v1> .
+
+# ============================================================================
+# CLASS DEFINITIONS (9 classes)
+# ============================================================================
+
+# --- Core Educational Classes ---
+
+vopa:Domain a owl:Class ;
+    rdfs:label "Domain"@en ;
+    rdfs:comment "A broad subject area or knowledge domain (e.g., Food Safety, Quality Management, IT Security)."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Topic a owl:Class ;
+    rdfs:label "Topic"@en ;
+    rdfs:comment "A specific topic or subtopic within a domain (e.g., HACCP, Risk Assessment, Authentication Protocols)."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Objective a owl:Class ;
+    rdfs:label "Learning Objective"@en ;
+    rdfs:comment "A measurable learning goal or educational outcome (e.g., 'Understand HACCP principles', 'Apply risk assessment methodology')."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Skill a owl:Class ;
+    rdfs:label "Skill"@en ;
+    rdfs:comment "A competency, ability, or capability that can be developed through learning (e.g., 'Critical thinking', 'Procedure execution')."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Task a owl:Class ;
+    rdfs:label "Task"@en ;
+    rdfs:comment "A procedural task, activity, or action to be performed (e.g., 'Complete food safety inspection', 'Configure firewall rules')."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Assessment a owl:Class ;
+    rdfs:label "Assessment"@en ;
+    rdfs:comment "An evaluation or verification mechanism to measure learning (e.g., quiz question, practical demonstration, scenario-based check)."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Level a owl:Class ;
+    rdfs:label "Cognitive Level"@en ;
+    rdfs:comment "A level of cognitive complexity or difficulty, typically based on Bloom's Taxonomy (e.g., Remember, Understand, Apply, Analyze, Evaluate, Create)."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Audience a owl:Class ;
+    rdfs:label "Target Audience"@en ;
+    rdfs:comment "A learner profile or target audience segment (e.g., 'Entry-level employees', 'Food handlers', 'IT administrators')."@en ;
+    rdfs:subClassOf owl:Thing .
+
+vopa:Content a owl:Class ;
+    rdfs:label "Learning Content"@en ;
+    rdfs:comment "A unit of instructional content (e.g., lesson, module, beat, content point) that teaches concepts or procedures."@en ;
+    rdfs:subClassOf owl:Thing .
+
+# ============================================================================
+# PROPERTY DEFINITIONS (12 relations)
+# ============================================================================
+
+# --- Structural Relations ---
+
+vopa:hasDomain a owl:ObjectProperty ;
+    rdfs:label "has domain"@en ;
+    rdfs:comment "Links a Topic to its parent Domain (e.g., 'HACCP' hasDomain 'Food Safety')."@en ;
+    rdfs:domain vopa:Topic ;
+    rdfs:range vopa:Domain .
+
+vopa:partOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:comment "Hierarchical composition relation (e.g., Topic partOf Domain, Objective partOf Topic). Transitive."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+# --- Learning Relations ---
+
+vopa:requiresSkill a owl:ObjectProperty ;
+    rdfs:label "requires skill"@en ;
+    rdfs:comment "Indicates that a Task requires a specific Skill to be performed (e.g., 'Conduct audit' requiresSkill 'Analytical reasoning')."@en ;
+    rdfs:domain vopa:Task ;
+    rdfs:range vopa:Skill .
+
+vopa:assessedBy a owl:ObjectProperty ;
+    rdfs:label "assessed by"@en ;
+    rdfs:comment "Links an Objective to an Assessment that evaluates it (e.g., Objective assessedBy Quiz)."@en ;
+    rdfs:domain vopa:Objective ;
+    rdfs:range vopa:Assessment .
+
+vopa:atLevel a owl:ObjectProperty ;
+    rdfs:label "at level"@en ;
+    rdfs:comment "Specifies the cognitive level of an Objective or Content (e.g., Objective atLevel 'Apply')."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range vopa:Level .
+
+vopa:forAudience a owl:ObjectProperty ;
+    rdfs:label "for audience"@en ;
+    rdfs:comment "Indicates that Content is designed for a specific Audience (e.g., Content forAudience 'Entry-level')."@en ;
+    rdfs:domain vopa:Content ;
+    rdfs:range vopa:Audience .
+
+vopa:teaches a owl:ObjectProperty ;
+    rdfs:label "teaches"@en ;
+    rdfs:comment "Links Content to the Objective it addresses (e.g., Lesson teaches 'Understand HACCP')."@en ;
+    rdfs:domain vopa:Content ;
+    rdfs:range vopa:Objective .
+
+vopa:measures a owl:ObjectProperty ;
+    rdfs:label "measures"@en ;
+    rdfs:comment "Indicates that an Assessment measures a Skill (e.g., 'Practical demo' measures 'Procedure execution')."@en ;
+    rdfs:domain vopa:Assessment ;
+    rdfs:range vopa:Skill .
+
+# --- Semantic Relations ---
+
+vopa:prerequisiteOf a owl:ObjectProperty ;
+    rdfs:label "prerequisite of"@en ;
+    rdfs:comment "Specifies that one learning unit is a prerequisite for another (e.g., 'Basic hygiene' prerequisiteOf 'HACCP procedures'). Must not create cycles."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+vopa:relatedTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "related to"@en ;
+    rdfs:comment "General semantic relation between entities (e.g., 'Risk assessment' relatedTo 'Hazard analysis'). Symmetric."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+vopa:exemplifies a owl:ObjectProperty ;
+    rdfs:label "exemplifies"@en ;
+    rdfs:comment "Indicates that Content exemplifies a concept or principle (e.g., Case study exemplifies 'Risk assessment')."@en ;
+    rdfs:domain vopa:Content ;
+    rdfs:range owl:Thing .
+
+vopa:appliesIn a owl:ObjectProperty ;
+    rdfs:label "applies in"@en ;
+    rdfs:comment "Specifies the Domain in which a Skill is applied (e.g., 'Auditing' appliesIn 'Quality Management')."@en ;
+    rdfs:domain vopa:Skill ;
+    rdfs:range vopa:Domain .
+
+# ============================================================================
+# DATA PROPERTIES
+# ============================================================================
+
+vopa:label a owl:DatatypeProperty ;
+    rdfs:label "label"@en ;
+    rdfs:comment "Human-readable label for an entity."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+vopa:definition a owl:DatatypeProperty ;
+    rdfs:label "definition"@en ;
+    rdfs:comment "Textual definition or description of an entity."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+vopa:evidenceSpan a owl:DatatypeProperty ;
+    rdfs:label "evidence span"@en ;
+    rdfs:comment "Source text span providing grounding evidence for an entity or relation (format: 'doc_id:chunk_id:start-end')."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+vopa:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:comment "Confidence score for an extracted entity or relation (0.0-1.0)."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:float .
+
+vopa:bloomLevel a owl:DatatypeProperty ;
+    rdfs:label "Bloom level"@en ;
+    rdfs:comment "Bloom's taxonomy level as string (remember, understand, apply, analyze, evaluate, create)."@en ;
+    rdfs:domain vopa:Level ;
+    rdfs:range xsd:string .
+
+# ============================================================================
+# ANNOTATION PROPERTIES
+# ============================================================================
+
+vopa:extractedFrom a owl:AnnotationProperty ;
+    rdfs:label "extracted from"@en ;
+    rdfs:comment "Document source from which an entity or relation was extracted."@en .
+
+vopa:extractedAt a owl:AnnotationProperty ;
+    rdfs:label "extracted at"@en ;
+    rdfs:comment "Timestamp when the entity or relation was extracted."@en .
+
+vopa:extractionMethod a owl:AnnotationProperty ;
+    rdfs:label "extraction method"@en ;
+    rdfs:comment "Method used for extraction (e.g., 'LLM-mapping', 'deterministic-cooccurrence')."@en .
+
+# ============================================================================
+# END OF SEED ONTOLOGY
+# ============================================================================

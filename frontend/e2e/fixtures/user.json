@@ -1,0 +1,10 @@
+{
+  "sub": "test-user-001",
+  "email": "test@vopa.io",
+  "given_name": "Test",
+  "family_name": "User",
+  "name": "Test User",
+  "picture": "https://via.placeholder.com/64",
+  "urn:zitadel:iam:org:id": "org-001",
+  "urn:zitadel:iam:org:name": "Test Organization"
+}

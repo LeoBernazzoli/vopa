@@ -1,0 +1,87 @@
+# Secrets and local environment
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+!sales/.env.example
+
+# Agent and local tooling state
+.claude/
+.codex/
+.codex_logs/
+.playwright-mcp/
+
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+.venv*/
+venv/
+ENV/
+env/
+scorm_research/venv/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Frontend and app builds
+frontend/node_modules/
+frontend/dist/
+sales/node_modules/
+sales/.next/
+sales/out/
+workbench/frontend/node_modules/
+
+# Runtime and generated artifacts
+artifacts/logs/
+artifacts/reports/
+artifacts/results/
+artifacts/runs/
+artifacts/tmp/
+artifacts/outputs/
+evaluation/runs/
+output/
+tmp/
+knowledge.idx
+knowledge.kg
+
+# Uploaded or processed local data
+data/uploads/
+data/processed/
+
+# Private or internal-only directories excluded from the public portfolio repo
+claudedocs/
+deploy/
+k8s/
+sales/
+workbench/
+
+# Logs and databases
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

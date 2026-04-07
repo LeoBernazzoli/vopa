@@ -1,0 +1,1416 @@
+{
+  "annotator": "B",
+  "temperature": 0.3,
+  "model": "anthropic/claude-sonnet-4",
+  "count": 176,
+  "annotations": [
+    {
+      "triple_id": "t_000001",
+      "subject": "Authentication",
+      "predicate": "hasDomain",
+      "object": "Cybersecurity",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Multi-Factor Authentication",
+      "predicate": "partOf",
+      "object": "Authentication",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Security Assessment",
+      "predicate": "requiresSkill",
+      "object": "pensiero analitico",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Security Assessment",
+      "predicate": "requiresSkill",
+      "object": "comprensione delle minacce comuni",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "autenticazione di base",
+      "predicate": "prerequisiteOf",
+      "object": "MFA",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Password Policy",
+      "predicate": "hasDomain",
+      "object": "sicurezza informatica",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Security Assessment",
+      "predicate": "hasDomain",
+      "object": "sicurezza informatica",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "impact assessment",
+      "predicate": "hasDomain",
+      "object": "corporate sustainability",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "impact assessment",
+      "predicate": "measuredBy",
+      "object": "case study di valutazione ESG",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Sustainability Reporting",
+      "predicate": "requiresSkill",
+      "object": "data collection",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Sustainability Reporting",
+      "predicate": "requiresSkill",
+      "object": "stakeholder communication",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Impact Assessment",
+      "predicate": "hasDomain",
+      "object": "corporate sustainability",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "ESG Framework",
+      "predicate": "hasDomain",
+      "object": "Corporate Sustainability",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Carbon Footprint",
+      "predicate": "partOf",
+      "object": "ESG Framework",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Carbon Footprint",
+      "predicate": "prerequisiteOf",
+      "object": "riduzione emissioni",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "digital marketing",
+      "predicate": "measuredBy",
+      "object": "case study di Google Analytics",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Content Strategy",
+      "predicate": "requiresSkill",
+      "object": "strategic planning",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Content Strategy",
+      "predicate": "requiresSkill",
+      "object": "creative thinking",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Analytics Interpretation",
+      "predicate": "hasDomain",
+      "object": "digital marketing",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "SEO",
+      "predicate": "hasDomain",
+      "object": "Digital Marketing",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Keyword Research",
+      "predicate": "partOf",
+      "object": "SEO",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Keyword Research",
+      "predicate": "requiresSkill",
+      "object": "market analysis",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Keyword Research",
+      "predicate": "prerequisiteOf",
+      "object": "ottimizzazione dei contenuti",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Kirkpatrick Model",
+      "predicate": "hasDomain",
+      "object": "training and development",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Learning Objectives",
+      "predicate": "partOf",
+      "object": "design formativo",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Learning Objectives",
+      "predicate": "prerequisiteOf",
+      "object": "progettare un corso",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Training Delivery",
+      "predicate": "requiresSkill",
+      "object": "public speaking",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Training Delivery",
+      "predicate": "requiresSkill",
+      "object": "classroom management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Facilitation",
+      "predicate": "hasDomain",
+      "object": "corporate training",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Formazione Sicurezza",
+      "predicate": "requiresSkill",
+      "object": "conoscenza della valutazione dei rischi",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "selezione DPI appropriati",
+      "predicate": "prerequisiteOf",
+      "object": "valutazione dei rischi",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "piano di emergenza",
+      "predicate": "partOf",
+      "object": "gestione delle situazioni di emergenza sul lavoro",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "DPI",
+      "predicate": "partOf",
+      "object": "Sicurezza sul Lavoro",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Valutazione Rischi",
+      "predicate": "partOf",
+      "object": "Sicurezza sul Lavoro",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Valutazione Rischi",
+      "predicate": "prerequisiteOf",
+      "object": "DPI",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Service Recovery",
+      "predicate": "hasDomain",
+      "object": "customer service",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Empathy Mapping",
+      "predicate": "partOf",
+      "object": "Service Recovery",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Empathy Mapping",
+      "predicate": "prerequisiteOf",
+      "object": "Service Recovery",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Complaint Resolution",
+      "predicate": "requiresSkill",
+      "object": "emotional intelligence",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Complaint Resolution",
+      "predicate": "requiresSkill",
+      "object": "decision-making",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "De-escalation",
+      "predicate": "hasDomain",
+      "object": "customer service",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "stakeholder analysis",
+      "predicate": "partOf",
+      "object": "project scope management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "stakeholder analysis",
+      "predicate": "requiresSkill",
+      "object": "comunicazione",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "stakeholder analysis",
+      "predicate": "requiresSkill",
+      "object": "analisi",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Project Scope",
+      "predicate": "partOf",
+      "object": "Project Management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Work Breakdown Structure",
+      "predicate": "partOf",
+      "object": "Project Management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Work Breakdown Structure",
+      "predicate": "prerequisiteOf",
+      "object": "Project Scope",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "WBS",
+      "predicate": "prerequisiteOf",
+      "object": "project scope chiaro e approvato",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Risk Management",
+      "predicate": "requiresSkill",
+      "object": "valutazione del rischio",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Risk Management",
+      "predicate": "requiresSkill",
+      "object": "pensiero strategico",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "Stakeholder Analysis",
+      "predicate": "partOf",
+      "object": "project scope management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding data (\"comprendere i dati\") is necessary before applying feature engineering (\"Prima di applicare feature engineering, è necessario comprendere i\"), which directly supports the prerequisiteOf relationship."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Inventory Optimization",
+      "predicate": "hasDomain",
+      "object": "supply chain management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "ABC Analysis",
+      "predicate": "partOf",
+      "object": "Inventory Optimization",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "ABC Analysis",
+      "predicate": "prerequisiteOf",
+      "object": "Inventory Optimization",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Demand Forecasting",
+      "predicate": "requiresSkill",
+      "object": "statistical analysis",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Demand Forecasting",
+      "predicate": "requiresSkill",
+      "object": "market knowledge",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Negotiation",
+      "predicate": "hasDomain",
+      "object": "supplier negotiation",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "supplier negotiation skills",
+      "predicate": "hasDomain",
+      "object": "supply chain management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Performance Management",
+      "predicate": "hasDomain",
+      "object": "gestione risorse umane",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Goal Setting",
+      "predicate": "partOf",
+      "object": "Performance Management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Goal Setting",
+      "predicate": "prerequisiteOf",
+      "object": "valutare le performance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Feedback Delivery",
+      "predicate": "requiresSkill",
+      "object": "comunicazione interpersonale",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Feedback Delivery",
+      "predicate": "requiresSkill",
+      "object": "empatia",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Coaching Skills",
+      "predicate": "hasDomain",
+      "object": "gestione risorse umane",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Coaching Skills",
+      "predicate": "measuredBy",
+      "object": "eser",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Compliance Audit",
+      "predicate": "hasDomain",
+      "object": "SOX compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Compliance Audit",
+      "predicate": "requiresSkill",
+      "object": "audit methodology",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Compliance Audit",
+      "predicate": "requiresSkill",
+      "object": "regulatory knowledge",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Risk Assessment",
+      "predicate": "hasDomain",
+      "object": "regulatory compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Risk Assessment",
+      "predicate": "measuredBy",
+      "object": "case study",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "SOX (Sarbanes-Oxley Act)",
+      "predicate": "hasDomain",
+      "object": "financial compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "SOX (Sarbanes-Oxley Act)",
+      "predicate": "requiresSkill",
+      "object": "controlli interni",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "SOX (Sarbanes-Oxley Act)",
+      "predicate": "requiresSkill",
+      "object": "attestazioni del management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Internal Controls",
+      "predicate": "partOf",
+      "object": "SOX compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the reconciliation process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between the Reconciliation Process and contabilità."
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "SOX compliance",
+      "predicate": "prerequisiteOf",
+      "object": "certificare la SOX compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding data (\"comprendere i dati\") is necessary before applying feature engineering (\"Prima di applicare feature engineering, è necessario comprendere i\"), which directly supports the prerequisiteOf relationship."
+    },
+    {
+      "triple_id": "t_000012",
+      "subject": "internal controls robusti",
+      "predicate": "prerequisiteOf",
+      "object": "certificare la SOX compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text directly states that \"L'audit interno è condotto dal personale dell'organizzazione\" (internal audit is conducted by the organization's personnel), which perfectly supports the relationship that the audit interno procedure is performed by the personale dell'organizzazione role."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Ethics Reporting",
+      "predicate": "requiresSkill",
+      "object": "moral courage",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Ethics Reporting",
+      "predicate": "requiresSkill",
+      "object": "judgment",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Ethical Decision Making",
+      "predicate": "hasDomain",
+      "object": "business ethics",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "ethical decision making",
+      "predicate": "hasDomain",
+      "object": "business ethics",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "ethical decision making",
+      "predicate": "measuredBy",
+      "object": "case study di dilemmi etici complessi",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Ethical Framework",
+      "predicate": "hasDomain",
+      "object": "Business Ethics",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Conflict of Interest",
+      "predicate": "hasDomain",
+      "object": "Business Ethics",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Conflict of Interest",
+      "predicate": "partOf",
+      "object": "Ethical Framework",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Non Conformità",
+      "predicate": "hasDomain",
+      "object": "ISO 9001",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "gestione delle non conformità",
+      "predicate": "partOf",
+      "object": "sistema qualità ISO 9001",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "DPI",
+      "predicate": "hasDomain",
+      "object": "conformità qualità",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "gestione dei DPI",
+      "predicate": "partOf",
+      "object": "processi di conformità del sistema qualità",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "ISO 9001",
+      "predicate": "relatedTo",
+      "object": "Standard internazionale",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "ISO 9001",
+      "predicate": "relatedTo",
+      "object": "sistema di gestione della qualità",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Processo Audit",
+      "predicate": "hasDomain",
+      "object": "Gestione Qualità",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "audit interno",
+      "predicate": "partOf",
+      "object": "Processo Audit",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding data (\"comprendere i dati\") is necessary before applying feature engineering (\"Prima di applicare feature engineering, è necessario comprendere i\"), which directly supports the prerequisiteOf relationship."
+    },
+    {
+      "triple_id": "t_000012",
+      "subject": "audit interno",
+      "predicate": "performedBy",
+      "object": "personale dell'organizzazione",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text directly states that \"L'audit interno è condotto dal personale dell'organizzazione\" (internal audit is conducted by the organization's personnel), which perfectly supports the relationship that the audit interno procedure is performed by the personale dell'organizzazione role."
+    },
+    {
+      "triple_id": "t_000013",
+      "subject": "personale dell'organizzazione",
+      "predicate": "requiresSkill",
+      "object": "formazione secondo i requisiti ISO 9001",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that model evaluation includes metrics like accuracy, which directly supports that accuracy is a component (partOf) model evaluation."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "data processing agreement",
+      "predicate": "partOf",
+      "object": "obblighi GDPR",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Redigere DPA",
+      "predicate": "requiresSkill",
+      "object": "contract drafting",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Redigere DPA",
+      "predicate": "requiresSkill",
+      "object": "comprensione normativa",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "GDPR",
+      "predicate": "hasDomain",
+      "object": "privacy e protezione dati",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Data Subject Rights",
+      "predicate": "partOf",
+      "object": "GDPR",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "GDPR",
+      "predicate": "prerequisiteOf",
+      "object": "implementare correttamente i data subject rights",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "GDPR",
+      "predicate": "prerequisiteOf",
+      "object": "data subject rights",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Privacy Impact Assessment",
+      "predicate": "requiresSkill",
+      "object": "risk analysis",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Privacy Impact Assessment",
+      "predicate": "requiresSkill",
+      "object": "legal interpretation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "Data Processing Agreement",
+      "predicate": "partOf",
+      "object": "obblighi GDPR",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding data (\"comprendere i dati\") is necessary before applying feature engineering (\"Prima di applicare feature engineering, è necessario comprendere i\"), which directly supports the prerequisiteOf relationship."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Usability Testing",
+      "predicate": "requiresSkill",
+      "object": "test facilitation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Usability Testing",
+      "predicate": "requiresSkill",
+      "object": "observation skills",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Design Thinking",
+      "predicate": "hasDomain",
+      "object": "product design",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Design Thinking",
+      "predicate": "measuredBy",
+      "object": "workshop di problem-solving",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "User-Centered Design",
+      "predicate": "hasDomain",
+      "object": "product design",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "user research",
+      "predicate": "partOf",
+      "object": "User-Centered Design",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "user research",
+      "predicate": "prerequisiteOf",
+      "object": "progettare soluzioni",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Lean Production",
+      "predicate": "hasDomain",
+      "object": "manufacturing",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "5S Methodology",
+      "predicate": "partOf",
+      "object": "Lean Production",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Lean Production",
+      "predicate": "prerequisiteOf",
+      "object": "5S Methodology",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Kaizen Event",
+      "predicate": "requiresSkill",
+      "object": "problem-solving",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Kaizen Event",
+      "predicate": "requiresSkill",
+      "object": "lavoro di squadra",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Value Stream Mapping",
+      "predicate": "partOf",
+      "object": "lean production",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "mapping",
+      "predicate": "partOf",
+      "object": "lean production",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Creare value stream map",
+      "predicate": "requiresSkill",
+      "object": "process analysis",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Creare value stream map",
+      "predicate": "requiresSkill",
+      "object": "visual thinking",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the reconciliation process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between the Reconciliation Process and contabilità."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "cross-validation",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "cross-validation",
+      "predicate": "requiresSkill",
+      "object": "statistical thinking",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "Machine Learning",
+      "predicate": "hasDomain",
+      "object": "intelligenza artificiale",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "supervised learning",
+      "predicate": "partOf",
+      "object": "Machine Learning",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "unsupervised learning",
+      "predicate": "partOf",
+      "object": "Machine Learning",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "reinforcement learning",
+      "predicate": "partOf",
+      "object": "Machine Learning",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Machine Learning",
+      "predicate": "partOf",
+      "object": "intelligenza artificiale",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "Feature Engineering",
+      "predicate": "hasDomain",
+      "object": "Machine Learning",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Feature Engineering",
+      "predicate": "requiresSkill",
+      "object": "comprensione del dominio",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Feature Engineering",
+      "predicate": "requiresSkill",
+      "object": "competenze di trasformazione dei dati",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the reconciliation process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between the Reconciliation Process and contabilità."
+    },
+    {
+      "triple_id": "t_000011",
+      "subject": "comprendere i dati",
+      "predicate": "prerequisiteOf",
+      "object": "Feature Engineering",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding data (\"comprendere i dati\") is necessary before applying feature engineering (\"Prima di applicare feature engineering, è necessario comprendere i\"), which directly supports the prerequisiteOf relationship."
+    },
+    {
+      "triple_id": "t_000013",
+      "subject": "accuracy",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that model evaluation includes metrics like accuracy, which directly supports that accuracy is a component (partOf) model evaluation."
+    },
+    {
+      "triple_id": "t_000014",
+      "subject": "precision",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that model evaluation includes precision as one of its metrics, directly supporting that precision is a component (partOf) of model evaluation."
+    },
+    {
+      "triple_id": "t_000015",
+      "subject": "recall",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that model evaluation includes recall as one of its metrics, directly supporting that recall is a component (partOf) of model evaluation."
+    },
+    {
+      "triple_id": "t_000016",
+      "subject": "F1-score",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that model evaluation includes F1-score as one of its metrics, directly supporting that F1-score is a component (part) of the model evaluation procedure."
+    },
+    {
+      "triple_id": "t_000018",
+      "subject": "Cross-Validation",
+      "predicate": "partOf",
+      "object": "model evaluation",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that cross-validation is part of the model evaluation process (\"La cross-validation è parte del processo di model eva\"), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "HIPAA",
+      "predicate": "hasDomain",
+      "object": "healthcare compliance",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "HIPAA",
+      "predicate": "prerequisiteOf",
+      "object": "politiche di patient privacy",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Access Control",
+      "predicate": "requiresSkill",
+      "object": "gestione delle identità",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Access Control",
+      "predicate": "requiresSkill",
+      "object": "authorization management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Breach Notification",
+      "predicate": "partOf",
+      "object": "obblighi HIPAA",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "breach notification",
+      "predicate": "partOf",
+      "object": "obblighi HIPAA",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "eseguire una breach notification corretta",
+      "predicate": "requiresSkill",
+      "object": "conoscenza delle procedure HIPAA",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the reconciliation process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between the Reconciliation Process and contabilità."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "CI/CD Pipeline",
+      "predicate": "hasDomain",
+      "object": "DevOps",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Infrastructure as Code",
+      "predicate": "partOf",
+      "object": "CI/CD",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "CI/CD",
+      "predicate": "prerequisiteOf",
+      "object": "Infrastructure as Code",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Incident Response",
+      "predicate": "requiresSkill",
+      "object": "troubleshooting",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Incident Response",
+      "predicate": "requiresSkill",
+      "object": "crisis management",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Monitoring Skills",
+      "predicate": "hasDomain",
+      "object": "DevOps",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "DPI",
+      "predicate": "partOf",
+      "object": "sistema HACCP",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Sistema HACCP",
+      "predicate": "partOf",
+      "object": "sicurezza alimentare",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "analisi dei pericoli",
+      "predicate": "prerequisiteOf",
+      "object": "identificazione CCP",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "Monitoraggio CCP",
+      "predicate": "partOf",
+      "object": "sistema HACCP",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "analisi dei pericoli HACCP",
+      "predicate": "prerequisiteOf",
+      "object": "identificare i CCP",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Monitoraggio CCP",
+      "predicate": "requiresSkill",
+      "object": "personale formato",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000008",
+      "subject": "DPI",
+      "predicate": "partOf",
+      "object": "aree di produzione alimentare",
+      "verdict": "INCORRECT",
+      "justification": "INCORRECT. The predicate \"partOf\" suggests that DPI (personal protective equipment) is a component of food production areas, when in fact DPI are tools used within those areas rather than being part of the areas themselves."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Retrospective Facilitation",
+      "predicate": "requiresSkill",
+      "object": "facilitazione",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Retrospective Facilitation",
+      "predicate": "requiresSkill",
+      "object": "ascolto attivo",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "User Story Writing",
+      "predicate": "hasDomain",
+      "object": "agile development",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Scrum Framework",
+      "predicate": "hasDomain",
+      "object": "Agile Development",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Sprint Planning",
+      "predicate": "partOf",
+      "object": "Scrum Framework",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "Objection Handling",
+      "predicate": "requiresSkill",
+      "object": "active listening",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Objection Handling",
+      "predicate": "requiresSkill",
+      "object": "problem-solving",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "Negotiation Skills",
+      "predicate": "hasDomain",
+      "object": "vendite complesse",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "SPIN Selling",
+      "predicate": "hasDomain",
+      "object": "vendite consultive",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Discovery Call",
+      "predicate": "partOf",
+      "object": "SPIN Selling",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Discovery Call",
+      "predicate": "prerequisiteOf",
+      "object": "tecnica delle domande SPIN",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000001",
+      "subject": "GAAP",
+      "predicate": "hasDomain",
+      "object": "contabilità finanziaria",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that GAAP are standards \"nel dominio della contabilità finanziaria\" (in the domain of financial accounting), directly supporting the hasDomain relationship between GAAP and financial accounting."
+    },
+    {
+      "triple_id": "t_000002",
+      "subject": "Revenue Recognition",
+      "predicate": "partOf",
+      "object": "GAAP",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that \"revenue recognition è un componente chiave dei GAAP\" (revenue recognition is a key component of GAAP), which directly supports the partOf relationship between Revenue Recognition and GAAP."
+    },
+    {
+      "triple_id": "t_000003",
+      "subject": "GAAP",
+      "predicate": "prerequisiteOf",
+      "object": "Revenue Recognition",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that understanding GAAP is a prerequisite for correctly applying revenue recognition, which directly supports the prerequisiteOf relationship between GAAP and Revenue Recognition."
+    },
+    {
+      "triple_id": "t_000004",
+      "subject": "riconciliazione",
+      "predicate": "hasDomain",
+      "object": "contabilità",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between riconciliazione (reconciliation procedure) and contabilità (accounting)."
+    },
+    {
+      "triple_id": "t_000005",
+      "subject": "riconciliazione",
+      "predicate": "partOf",
+      "object": "audit finanziario",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the process (\"ocess\" appears to be a truncated \"process\") is part of the financial audit (\"è parte dell'audit finanziario\"), which directly supports the partOf relationship between riconciliazione (reconciliation) and audit finanziario."
+    },
+    {
+      "triple_id": "t_000006",
+      "subject": "Financial Audit",
+      "predicate": "requiresSkill",
+      "object": "analytical thinking",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires analytical thinking skills (\"Il financial audit richiede competenze di analytical thinking\"), which directly supports the requiresSkill relationship between Financial Audit and analytical thinking."
+    },
+    {
+      "triple_id": "t_000007",
+      "subject": "Financial Audit",
+      "predicate": "requiresSkill",
+      "object": "attenzione ai dettagli",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that financial audit requires \"attenzione ai dettagli\" (attention to detail), which directly supports the requiresSkill relationship between Financial Audit and this skill."
+    },
+    {
+      "triple_id": "t_000009",
+      "subject": "Reconciliation Process",
+      "predicate": "partOf",
+      "object": "audit finanziario",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states \"Il reconciliation process è parte dell'audit finanziario\" (The reconciliation process is part of the financial audit), which directly supports the partOf relationship between these two procedures."
+    },
+    {
+      "triple_id": "t_000010",
+      "subject": "Reconciliation Process",
+      "predicate": "hasDomain",
+      "object": "contabilità",
+      "verdict": "CORRECT",
+      "justification": "CORRECT\n\nThe evidence text explicitly states that the reconciliation process \"si applica nel dominio della contabilità\" (applies in the domain of accounting), which directly supports the hasDomain relationship between the Reconciliation Process and contabilità."
+    }
+  ]
+}

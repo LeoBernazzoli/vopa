@@ -34,10 +34,10 @@ const mockOidcUser = {
 };
 
 /**
- * Inject mock OIDC state into sessionStorage and intercept Zitadel
- * endpoints so the app believes the user is authenticated.
+ * Intercept the Zitadel endpoints the app talks to, including the login
+ * page, so no request leaves the test browser.
  */
-export async function loginAsMockUser(page: Page) {
+export async function mockOidcProvider(page: Page) {
   // ── Intercept OIDC discovery ──────────────────────────────────
   await page.route('**/.well-known/openid-configuration', (route) =>
     route.fulfill({
@@ -98,6 +98,19 @@ export async function loginAsMockUser(page: Page) {
   await page.route('**/silent-renew.html', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }),
   );
+
+  // ── Intercept the hosted login page ───────────────────────────
+  await page.route('**/oauth/v2/authorize**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>Login</body></html>' }),
+  );
+}
+
+/**
+ * Inject mock OIDC state into sessionStorage so the app believes the user
+ * is authenticated.
+ */
+export async function loginAsMockUser(page: Page) {
+  await mockOidcProvider(page);
 
   // ── Inject OIDC user into sessionStorage before page loads ────
   await page.addInitScript(

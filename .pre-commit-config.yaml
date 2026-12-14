@@ -27,7 +27,7 @@ repos:
 
   # Ruff - Fast Python linter and formatter (replaces flake8, isort, black)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
+    rev: v0.14.14  # keep in step with ruff in uv.lock
     hooks:
       # Linting
       - id: ruff

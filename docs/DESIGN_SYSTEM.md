@@ -646,10 +646,10 @@ Pattern puntinato decorativo per lo sfondo della dashboard:
 | `frontend/src/components/ui/FormatChip.tsx` | Chip selezionabile |
 | `frontend/src/components/ui/DragDropZone.tsx` | Zona drag & drop file |
 | `frontend/src/components/navigation/` | Sidebar, TopBar |
-| `frontend/src/components/studio/` | EditorHeader, LivePreview |
-| `frontend/src/components/chat/` | MessageBubble, FloatingChat |
+| `frontend/src/components/search/` | SearchDialog (Cmd+K) |
+| `frontend/src/components/studio/` | EditorHeader, EditorCanvas, editor a blocchi, LivePreview |
+| `frontend/src/components/chat/` | SuggestedAnswers |
 | `frontend/src/layouts/` | AppLayout |
-| `workbench/ui_prototypes/hr/hr_ui_peak_premium.html` | Prototipo design reference |
 
 ---
 

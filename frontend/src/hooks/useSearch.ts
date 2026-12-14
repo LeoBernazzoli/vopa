@@ -96,6 +96,8 @@ export function useSearch(): UseSearchReturn {
   // Debounced search
   useEffect(() => {
     if (!query.trim()) {
+      // Clearing the query cancels the pending search and its results.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setResults([]);
       setIsLoading(false);
       return;

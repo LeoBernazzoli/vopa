@@ -1172,7 +1172,7 @@ export function CourseStudioPage() {
   }, [loadCanonicalState, materialId]);
 
   /* ── Block editing handlers ── */
-  const handleStartEdit = useCallback((blockId: string, _content: string) => {
+  const handleStartEdit = useCallback((blockId: string) => {
     setEditingBlockId(blockId);
     setFocusedSectionId(null); // cancel any AI edit
   }, []);

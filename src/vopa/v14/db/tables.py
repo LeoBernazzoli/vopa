@@ -1,7 +1,7 @@
 """V14 SQLAlchemy ORM models for all CKB, config, blueprint, runtime, and progress tables.
 
-All tables are prefixed with 'v14_' to coexist with existing PCVM tables.
-Uses the same Base from pcvm.db.base for shared metadata.
+All tables are prefixed with 'v14_' so they can share a database with the
+backend's own tables.
 """
 
 from datetime import UTC, datetime
@@ -20,7 +20,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from pcvm.db.base import Base
+from vopa.v14.db.base import Base
 
 
 def _uuid() -> str:

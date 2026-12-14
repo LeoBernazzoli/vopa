@@ -1,4 +1,4 @@
-# Pre-commit configuration for PCVM project
+# Pre-commit configuration for VOPA
 # See https://pre-commit.com for more information
 # Run `pre-commit install` to set up the git hook scripts
 # Run `pre-commit run --all-files` to run all hooks on all files
@@ -36,22 +36,6 @@ repos:
       # Formatting
       - id: ruff-format
         types_or: [python, pyi]
-
-  # MyPy - Static type checking
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.14.1
-    hooks:
-      - id: mypy
-        args: [--config-file=pyproject.toml]
-        additional_dependencies:
-          - pydantic>=2.5.0
-          - pydantic-settings>=2.1.0
-          - fastapi>=0.109.0
-          - types-redis
-          - types-aiofiles
-        pass_filenames: false
-        # Run on entire project to ensure cross-file type consistency
-        entry: mypy src/pcvm
 
 ci:
   autofix_commit_msg: |

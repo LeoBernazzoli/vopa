@@ -15,7 +15,7 @@ Companies have manuals and internal procedures, but turning them into courses ta
 
 ## What it does
 
-1. **Builds a knowledge layer.** Each uploaded document (PDF, DOCX, Markdown, HTML or plain text) goes through the V15 extractor, which uses an LLM to pull out entities, relations and image descriptions. They are stored in a FalkorDB graph per document, next to the source chunks they came from, and merged into a knowledge base for the whole project.
+1. **Builds a knowledge layer.** Each uploaded document (PDF, DOCX, Markdown or HTML) goes through the V15 extractor, which uses an LLM to pull out entities, relations and image descriptions. They are stored in a FalkorDB graph per document, next to the source chunks they came from, and merged into a knowledge base for the whole project.
 2. **Configures the course in a chat.** The user picks documents and describes the course. The assistant works from a summary of the project's graph, asks the questions an instructional designer would ask, and proposes a configuration to approve. The API also offers a general chat that answers questions about the material with GraphRAG-SDK queries on the graph.
 3. **Plans, then writes.** VOPA orders the concepts by their prerequisite relations and groups them into modules. Once the user approves that structure, a background job generates every module and its assessments from the project knowledge base.
 4. **Checks the result.** A validator scores each generated course package from 0 to 100. At 70 or more the package passes. From 40 to 69 it goes through up to three critique-and-repair rounds. A package that scores below 40, or still has blocking problems after repair, stops the run and is flagged for human review. A separate coverage check scores how well the graph covers the topics the course asks for.
@@ -28,7 +28,7 @@ Companies have manuals and internal procedures, but turning them into courses ta
 
 ```mermaid
 flowchart TD
-    upload["Upload<br/>PDF, DOCX, MD, HTML, TXT"] --> files[("MinIO")]
+    upload["Upload<br/>PDF, DOCX, MD, HTML"] --> files[("Object storage")]
     files --> extract["ARQ worker: V15 extractor<br/>entities, relations, images<br/>(LLM through OpenRouter)"]
     extract --> kg[("FalkorDB<br/>one graph per document")]
     extract --> ckb[("Project knowledge base")]
@@ -54,7 +54,7 @@ The backend owns the product state: users, projects, documents, chat sessions, m
 |---|---|
 | API and jobs | Python 3.12, FastAPI, SQLAlchemy (async), Alembic, ARQ on Redis |
 | Knowledge | FalkorDB, GraphRAG-SDK, networkx, RDF with SHACL validation (rdflib, pySHACL) |
-| Storage | PostgreSQL with pgvector, MinIO |
+| Storage | PostgreSQL 16, S3-compatible object storage through the MinIO client |
 | LLMs | OpenRouter, with a model setting per task (`VOPA_MODEL_*` in `.env.example`) |
 | Export | WeasyPrint for PDF, python-pptx, python-docx, SCORM 1.2 and 2004 packaging |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, Zustand, TipTap |
@@ -87,7 +87,18 @@ npm run e2e
 
 ### Running the full application
 
-The application needs PostgreSQL with pgvector, Redis, MinIO, FalkorDB and an OpenRouter API key. Sign-in goes through Zitadel; with `LOCAL_PUBLIC_RUNTIME=true` and `VITE_LOCAL_PUBLIC_RUNTIME=true` the app skips it and uses a local user. `.env.example` lists every setting, `docker-compose.yml` defines the services, and `uv run alembic upgrade heads` applies the database migrations.
+The application needs PostgreSQL, Redis, S3-compatible object storage, FalkorDB and an OpenRouter API key. Sign-in goes through Zitadel; with `LOCAL_PUBLIC_RUNTIME=true` and `VITE_LOCAL_PUBLIC_RUNTIME=true` the app skips it and uses a local user.
+
+With Docker:
+
+```bash
+cp .env.example .env   # then put your OpenRouter key in OPENROUTER_API_KEY
+docker compose up -d --build
+```
+
+The app is then on http://localhost:3000 and the API on http://localhost:8001. A one-shot `migrate` service creates the tables before the API and the worker start. Object storage runs on [RustFS](https://github.com/rustfs/rustfs), an S3-compatible server, because MinIO no longer publishes container images; the backend reaches it through the same MinIO client. Zitadel starts only with the `auth` profile.
+
+Without Docker, `.env.example` lists every setting and `uv run alembic upgrade v2@head` creates the tables.
 
 ## Tests
 
@@ -102,13 +113,15 @@ The application needs PostgreSQL with pgvector, Redis, MinIO, FalkorDB and an Op
 ## Limitations
 
 - The interface is in Italian and designed for desktop screens.
-- Grounding is strongest for PDFs. Page-level source chunks and image extraction exist only for PDFs; Markdown, HTML and text files get plain text chunks, and DOCX files get entities and relations without source chunks.
+- Grounding is strongest for PDFs. Page-level source chunks and image extraction exist only for PDFs; Markdown and HTML files get plain text chunks, and DOCX files get entities and relations without source chunks.
+- The upload dialog also offers `.txt` and `.doc` files, but the API accepts only PDF, DOCX, Markdown and HTML and answers 415 Unsupported Media Type for the others.
 - In the editor chat, the "rewrite this section" action sends the section title while the endpoint expects the section's Markdown, so the backend rejects it. The endpoint also returns the rewritten text without saving it.
 - Some endpoints return placeholders: the project-level knowledge, graph and search endpoints return empty results, and the document knowledge summary has no chapter list. Deleting a document leaves its FalkorDB graph in place.
 - The coverage check runs on request and does not block generation. Usage quotas are modelled and tested, but no route enforces them.
 - `backend/services/langchain_tools.py` and `backend/services/quality_validator.py` belong to the target architecture described in `docs/` and are not connected to any route.
 - mypy still reports type errors, so CI does not run it.
-- The Docker setup (`Dockerfile`, `frontend/Dockerfile.frontend`, `docker-compose.yml`) has not been tested end to end with the current code, and nothing applies migrations at startup.
+- The Docker stack has been checked from an empty database up to the start of extraction: upload, storage, the job queue and the worker. Extraction, generation and export need an OpenRouter key and have not been run in Docker.
+- `migrations/` has a second root (`c2e845d0072a` to `v14_002`) with the earlier prototype's tables and the v14 core's own. The backend uses none of them, and they cannot be applied on top of its chain, because both create a `documents` table: upgrade to `v2@head`, not `heads`.
 
 ## Repository layout
 

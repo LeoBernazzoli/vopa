@@ -5,7 +5,7 @@ description = "Source-grounded AI system for learning asset generation"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "VOPA Team" }]
+authors = [{ name = "Leo Bernazzoli" }]
 dependencies = [
     # Web Framework
     "fastapi>=0.109.0",

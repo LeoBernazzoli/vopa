@@ -6,8 +6,8 @@ Runs 4 extraction passes (2 models x 2 chunk strategies), votes, filters.
 
 Usage:
     PYTHONPATH=src python scripts/experiments/vopa15/extract.py \
-        --text tests/test_v14/fixtures/stil_novo.md \
-        --tag stil_novo
+        --text tests/test_v14/fixtures/doc_haccp.md \
+        --tag haccp
 """
 
 import argparse

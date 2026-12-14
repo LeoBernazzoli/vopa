@@ -137,3 +137,5 @@ Some background documents are in Italian.
 ## License
 
 [MIT](LICENSE) © Leo Bernazzoli
+
+One test fixture keeps its own license: [`tests/test_v14/fixtures/doc_fotosintesi.md`](tests/test_v14/fixtures/doc_fotosintesi.md) is adapted from the Italian Wikipedia article [*Fotosintesi clorofilliana*](https://it.wikipedia.org/wiki/Fotosintesi_clorofilliana) (its text only), by Wikipedia contributors, and is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

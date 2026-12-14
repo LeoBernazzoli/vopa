@@ -1150,7 +1150,7 @@ async def regenerate_section(
     and the LLM response takes 3-8 seconds.
     """
     material = await _get_user_material(db, material_id, user.id)
-    module = await _get_module(db, material_id, module_id)
+    await _get_module(db, material_id, module_id)
 
     from backend.services.content_generator import regenerate_section as svc_regenerate_section
 
@@ -1190,7 +1190,7 @@ async def generate_block_endpoint(
     Synchronous — typically completes in 3-8 seconds.
     """
     material = await _get_user_material(db, material_id, user.id)
-    module = await _get_module(db, material_id, module_id)
+    await _get_module(db, material_id, module_id)
 
     # Load KG entities from the project (top 20 by importance_score)
     kg_summary = None

@@ -2,7 +2,11 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import TYPE_CHECKING
 from uuid import uuid4
+
+if TYPE_CHECKING:
+    from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 
 
 def generate_ckb_id() -> str:

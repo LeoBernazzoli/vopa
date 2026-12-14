@@ -194,7 +194,7 @@ def main():
             print("Non-interactive mode: continuing anyway")
 
     # Initialize store
-    store = create_sqlite_store()
+    create_sqlite_store()
 
     # Check for API key and initialize ontology components
     api_key = os.getenv("OPENROUTER_API_KEY")

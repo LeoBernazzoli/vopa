@@ -438,7 +438,6 @@ def build_split_manifest(docs: list[Path], triples: list[CapturedTriple]) -> dic
     random.seed(42)  # Reproducible split
 
     n_holdout = max(1, math.ceil(len(docs) * 0.30))
-    n_dev = len(docs) - n_holdout
 
     # Shuffle documents
     shuffled = sorted(docs, key=lambda d: d.name)  # deterministic order first

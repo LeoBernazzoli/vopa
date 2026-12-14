@@ -12,14 +12,8 @@ API:
 """
 import pytest
 
-# The filter module is created by R3 — skip gracefully if not yet available
-predicate_quality_filter = pytest.importorskip(
-    "vopa.v14.ontology.predicate_quality_filter",
-    reason="predicate_quality_filter module not yet available (waiting for R3)",
-)
-PredicateQualityFilter = predicate_quality_filter.PredicateQualityFilter
-
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
 from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 

@@ -505,7 +505,7 @@ class CourseGenerationPipeline:
 
             total_proposed += len(actions)
             repaired, logs = repairer.repair(best_package, actions)
-            applied = [l for l in logs if l.applied]
+            applied = [log for log in logs if log.applied]
             total_applied += len(applied)
 
             repair_log.append({
@@ -513,7 +513,7 @@ class CourseGenerationPipeline:
                 "actions_proposed": len(actions),
                 "actions_applied": len(applied),
                 "unfixable_codes": list(critique_result.unfixable_codes),
-                "details": [l.details for l in applied],
+                "details": [log.details for log in applied],
             })
 
             result = validator.validate(repaired)

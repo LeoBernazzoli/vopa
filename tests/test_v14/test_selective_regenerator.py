@@ -243,6 +243,7 @@ class TestSelectiveRegenerator:
         # But the skeleton should be new (different beat IDs since regeneration
         # creates new beats with new UUIDs)
         new_beat_ids = [b.id for b in result.modules[1].skeleton.beats]
+        assert set(new_beat_ids).isdisjoint(original_mod1_beat_ids)
         # The regenerated module has beats (skeleton_generator template fallback)
         assert len(result.modules[1].skeleton.beats) > 0
 

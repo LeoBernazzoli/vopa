@@ -359,7 +359,6 @@ class TestEditOperationApplier:
         pkg = _make_package(module_count=1)
         # Identify entity in first TEACH beat (sole entity)
         target_entity = pkg.modules[0].skeleton.beats[0].entity_ids[0]
-        beat_count_before = len(pkg.modules[0].skeleton.beats)
         applier = EditOperationApplier()
         edit = EditOperation(
             operation=EditOperationType.FORCE_EXCLUDE_TOPIC,

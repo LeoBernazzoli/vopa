@@ -12,6 +12,7 @@ from xml.dom import minidom
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
+from vopa.v14.rendering.export_factory import register_exporter
 from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
@@ -108,7 +109,7 @@ class SCORMExporter(ExporterProtocol):
             {
                 "identifier": f"manifest_{self._sanitize_identifier(package.metadata.title or 'course')}",
                 "version": "1.0",
-                "{%s}schemaLocation" % ns_xsi: (
+                f"{{{ns_xsi}}}schemaLocation": (
                     f"{ns_imscp} imscp_rootv1p1p2.xsd "
                     f"{ns_adlcp} adlcp_rootv1p2.xsd"
                 ),
@@ -131,12 +132,12 @@ class SCORMExporter(ExporterProtocol):
                 "identifierref": f"RES_{i}",
             }
             if i > 1:
-                item_attrib["{%s}prerequisites" % ns_adlcp] = f'module_{i-1}="completed"'
+                item_attrib[f"{{{ns_adlcp}}}prerequisites"] = f'module_{i-1}="completed"'
             item = ET.SubElement(organization, "item", item_attrib)
             ET.SubElement(item, "title").text = module.title or f"Modulo {i}"
 
             passing = int(round((module.assessment.passing_score if module.assessment else 0.7) * 100))
-            ET.SubElement(item, "{%s}masteryscore" % ns_adlcp).text = str(passing)
+            ET.SubElement(item, f"{{{ns_adlcp}}}masteryscore").text = str(passing)
 
             resource = ET.SubElement(
                 resources,
@@ -144,7 +145,7 @@ class SCORMExporter(ExporterProtocol):
                 {
                     "identifier": f"RES_{i}",
                     "type": "webcontent",
-                    "{%s}scormtype" % ns_adlcp: "sco",
+                    f"{{{ns_adlcp}}}scormtype": "sco",
                     "href": f"modules/module_{i}.html",
                 },
             )
@@ -157,7 +158,7 @@ class SCORMExporter(ExporterProtocol):
             {
                 "identifier": "shared_resources",
                 "type": "webcontent",
-                "{%s}scormtype" % ns_adlcp: "asset",
+                f"{{{ns_adlcp}}}scormtype": "asset",
             },
         )
         ET.SubElement(shared, "file", {"href": "css/style.css"})
@@ -542,8 +543,6 @@ function submitAssessment() {
         except Exception:
             return BeatType.TEACH
 
-
-from vopa.v14.rendering.export_factory import register_exporter
 
 try:
     register_exporter("scorm", SCORMExporter)

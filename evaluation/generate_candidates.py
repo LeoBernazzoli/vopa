@@ -32,7 +32,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 
-# OpenRouter adapter (from test_textbook_run.py)
+# OpenRouter adapter (from scripts/manual/run_textbook_pipeline.py)
 @dataclass
 class _TextBlock:
     text: str

@@ -178,7 +178,6 @@ class OntologyMappingClient:
 
         # Phase 1: Parse retry loop (max 2 attempts)
         parsed_data: dict[str, Any] | None = None
-        last_raw_response: str = ""
 
         for attempt in range(1, self.max_parse_retries + 1):
             metrics.parse_attempts = attempt
@@ -187,7 +186,6 @@ class OntologyMappingClient:
 
             try:
                 raw_response = self._call_llm(chunk_id, chunk_text, context, attempt)
-                last_raw_response = raw_response
                 parsed_data = self._parse_json(raw_response)
                 parsed_data = self._normalize_mapping_payload(
                     parsed_data=parsed_data,

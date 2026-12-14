@@ -106,6 +106,14 @@ target-version = "py312"
 select = ["E", "F", "I", "N", "W", "UP"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+# Standalone evaluation scripts load .env and extend sys.path before importing vopa.
+"evaluation/*.py" = ["E402"]
+
+[tool.ruff.lint.pep8-naming]
+# `G` is the conventional name for a networkx graph.
+extend-ignore-names = ["G"]
+
 [tool.mypy]
 python_version = "3.12"
 warn_return_any = true

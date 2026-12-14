@@ -6,6 +6,11 @@ Detects cycles in prerequisiteOf and partOf relations to ensure graph integrity.
 
 from dataclasses import dataclass
 
+# DFS node states used by CycleValidator._detect_cycles
+_WHITE = 0  # Unvisited
+_GRAY = 1  # Currently visiting (in DFS stack)
+_BLACK = 2  # Finished visiting
+
 
 @dataclass
 class CycleValidationResult:
@@ -90,25 +95,20 @@ class CycleValidator:
                 graph[source] = []
             graph[source].append(target)
 
-        # Track node states
-        WHITE = 0  # Unvisited
-        GRAY = 1   # Currently visiting (in DFS stack)
-        BLACK = 2  # Finished visiting
-
-        state: dict[str, int] = {node: WHITE for node in all_nodes}
+        state: dict[str, int] = {node: _WHITE for node in all_nodes}
         parent: dict[str, str] = {}
         cycles: list[list[str]] = []
 
         def dfs(node: str, path: list[str]) -> None:
             """DFS to detect cycles."""
-            state[node] = GRAY
+            state[node] = _GRAY
             path.append(node)
 
             for neighbor in graph.get(node, []):
-                if state[neighbor] == WHITE:
+                if state[neighbor] == _WHITE:
                     parent[neighbor] = node
                     dfs(neighbor, path)
-                elif state[neighbor] == GRAY:
+                elif state[neighbor] == _GRAY:
                     # Back edge found - cycle detected
                     # Extract cycle from path
                     cycle_start = path.index(neighbor)
@@ -116,11 +116,11 @@ class CycleValidator:
                     cycles.append(cycle)
 
             path.pop()
-            state[node] = BLACK
+            state[node] = _BLACK
 
         # Run DFS from all unvisited nodes
         for node in all_nodes:
-            if state[node] == WHITE:
+            if state[node] == _WHITE:
                 dfs(node, [])
 
         # Remove duplicate cycles (same cycle detected from different starting points)

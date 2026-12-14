@@ -322,9 +322,6 @@ def main():
 
     # 7. Build V2 golden set entries
 
-    # Map collected triples by triple_id for easy lookup
-    collected_by_id = {t["triple_id"]: t for t in post_filter}
-
     # Next ID counter after V1
     v1_max_id = max(int(e["id"].replace("rel_", "")) for e in v1_entries)
     next_id = v1_max_id + 1
@@ -401,7 +398,6 @@ def main():
     v1_disagree = golden_v1_raw.get("metadata", {}).get("agreement_stats", {}).get("disagree_count", 10)
     total_agree = v1_agree + agree_count
     total_disagree = v1_disagree + disagree_count
-    total_n = len(v1_entries) + len(new_triples)
 
     # Per-predicate kappa: merge V1 and V2
     v1_kappas = golden_v1_raw.get("metadata", {}).get("adjudication", {}).get("per_predicate_kappa", {})

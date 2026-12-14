@@ -295,7 +295,6 @@ def _group_into_modules(
         or (structure_val.get("max_modules", 20) if isinstance(structure_val, dict) else None)
         or 20
     )
-    target_duration = config.get("module_duration_min", MODULE_TARGET_MINUTES)
 
     modules: list[ModuleSpec] = []
     seen_entities: set[str] = set()

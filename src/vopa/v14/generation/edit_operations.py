@@ -89,9 +89,6 @@ class EditOperationApplier:
         new_title_a = edit.params.get("title_a", f"{module.title} (Parte 1)")
         new_title_b = edit.params.get("title_b", f"{module.title} (Parte 2)")
 
-        # Preserve module bloom level if set, otherwise use UNDERSTAND as default
-        module_bloom = getattr(module, "bloom_level", BloomLevel.UNDERSTAND)
-
         module_a = CourseModule(
             id=module.id,
             title=new_title_a,

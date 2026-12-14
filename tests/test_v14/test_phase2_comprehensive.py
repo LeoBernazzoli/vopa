@@ -254,8 +254,8 @@ class TestLouvainClustering:
     def test_prerequisites_between_clusters(self):
         """Clusters with prerequisite relations should have prerequisite_cluster_ids."""
         ckb = CompanyKnowledgeBase()
-        e1 = _make_entity(ckb, "Basics", eid="basic")
-        e2 = _make_entity(ckb, "Advanced", eid="advanced")
+        _make_entity(ckb, "Basics", eid="basic")
+        _make_entity(ckb, "Advanced", eid="advanced")
         _make_relation(ckb, "basic", "advanced", RelationType.PREREQUISITE)
 
         config = _make_config(max_modules=5)
@@ -272,9 +272,9 @@ class TestLouvainClustering:
         """Prerequisite clusters should come before dependent clusters."""
         ckb = CompanyKnowledgeBase()
         # Create a chain: A -> B -> C
-        ea = _make_entity(ckb, "A", eid="a")
-        eb = _make_entity(ckb, "B", eid="b")
-        ec = _make_entity(ckb, "C", eid="c")
+        _make_entity(ckb, "A", eid="a")
+        _make_entity(ckb, "B", eid="b")
+        _make_entity(ckb, "C", eid="c")
         _make_relation(ckb, "a", "b", RelationType.PREREQUISITE)
         _make_relation(ckb, "b", "c", RelationType.PREREQUISITE)
 

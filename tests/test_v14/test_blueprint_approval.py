@@ -109,7 +109,7 @@ def test_cli_blueprint_only_and_blueprint_input(tmp_path: Path) -> None:
     )
 
     store = SQLiteCKBStore(":memory:")
-    ckb_id = store.save(
+    store.save(
         ckb,
         CKBMetadata.from_ckb(ckb, name="bp-cli", source_filename="doc.md"),
     )

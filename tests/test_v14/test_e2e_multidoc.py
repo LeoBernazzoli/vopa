@@ -62,7 +62,7 @@ class TestE2EMultiDocMock:
 
     def test_entities_extracted_from_all_docs(self, mock_embeddings, sample_multidoc_config):
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
+        _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
 
         # Should have entities from all 3 docs
         assert len(ckb.entities) >= 6, (
@@ -80,7 +80,7 @@ class TestE2EMultiDocMock:
     def test_cross_doc_entity_reconciliation(self, mock_embeddings, sample_multidoc_config):
         """'Dispositivi DPI' appears in all 3 docs — should be reconciled to a single entity."""
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
+        _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
 
         # Find DPI entity by its multi-word canonical name
         dpi_entity = ckb.find_entity_by_name("Dispositivi DPI")

@@ -76,7 +76,7 @@ async def delete_project(project_id: uuid.UUID, user: CurrentUser, db: DB):
 async def list_project_documents(
     project_id: uuid.UUID, user: CurrentUser, db: DB
 ):
-    project = await _get_user_project(db, project_id, user.id)
+    await _get_user_project(db, project_id, user.id)
     from backend.models.document import Document
     from backend.models.project import ProjectDocument
     stmt = (

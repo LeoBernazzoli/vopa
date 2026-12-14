@@ -256,10 +256,6 @@ async def _research_module_data(
     graph_names = [f"kg_{doc_id}" for doc_id in document_ids]
 
     # Phase 1: Code fetch (wide net) — parallel
-    brief_concepts = []
-    if director_brief:
-        brief_concepts = director_brief.get("key_concepts_order", [])
-
     # GraphRAG query based on Director's brief (semantic, not generic)
     if director_brief and director_brief.get("teaching_brief"):
         graphrag_question = director_brief["teaching_brief"][:500]

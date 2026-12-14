@@ -2,7 +2,9 @@
 
 import pytest
 
+from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.entity_validator import EntityValidator
+from vopa.v14.ingestion.pipeline import IngestionPipeline
 
 
 def _make_entity(
@@ -112,9 +114,6 @@ class TestEntityValidator:
 # T6: Pipeline wiring for EntityValidator
 # ═══════════════════════════════════════════════════
 
-from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.ingestion.pipeline import IngestionPipeline
-
 
 class TestPipelineValidatorWiring:
     """T6: EntityValidator integration in IngestionPipeline."""
@@ -178,7 +177,7 @@ class TestPipelineValidatorWiring:
                 "_zone": "footnote",
             },
         ]
-        doc = pipeline.ingest_text(
+        pipeline.ingest_text(
             "Piano HACCP: Analisi dei rischi.",
             title="Zone Test",
             sections=sections,

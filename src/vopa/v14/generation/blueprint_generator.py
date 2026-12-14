@@ -522,7 +522,6 @@ class BlueprintGenerator:
                 pass
 
         # Template fallback
-        first_module = modules[0].title if modules else config.title
         return CourseArc(
             opening_hook=(
                 f"Immagina il tuo primo giorno nel ruolo di {config.audience.role}. "

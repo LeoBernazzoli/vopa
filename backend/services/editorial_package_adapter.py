@@ -204,8 +204,6 @@ def _apply_projection_document_to_package(
     opening_seen = False
     overview_seen = False
     intro_seen = False
-    objectives_seen = False
-    assessment_seen = False
     transition_seen = False
     closing_seen = False
     glossary_seen = False
@@ -241,7 +239,6 @@ def _apply_projection_document_to_package(
                 return ["objectives_count_mismatch"]
             for idx, objective_text in enumerate(parsed_objectives):
                 module.objectives[idx].statement = objective_text
-            objectives_seen = True
             _append_unique(mapping.native_patches_applied, "objectives")
             continue
 
@@ -253,7 +250,6 @@ def _apply_projection_document_to_package(
             for idx, question_text in enumerate(parsed_questions):
                 existing_questions[idx].question_text = question_text
             module.assessment.questions = existing_questions or None
-            assessment_seen = True
             _append_unique(mapping.native_patches_applied, "assessment_text")
             continue
 

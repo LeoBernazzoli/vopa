@@ -30,7 +30,7 @@ def test_pipeline_with_ontology_disabled():
     pipeline = IngestionPipeline(ckb, enable_ontology_processing=False)
 
     text = "Safety Training includes DPI usage and emergency procedures."
-    doc = pipeline.ingest_text(text, title="Safety Doc")
+    pipeline.ingest_text(text, title="Safety Doc")
 
     # Ontology metrics should be at zero (not processed)
     metrics = pipeline.get_ontology_metrics()

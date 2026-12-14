@@ -204,9 +204,6 @@ class SchemaValidator:
         """
         path = ".".join(str(p) for p in error.path) if error.path else "root"
 
-        # Extract field name for better error messages
-        field_name = error.path[-1] if error.path else "root"
-
         # Add context based on error type
         if error.validator == "enum":
             # Show valid enum values

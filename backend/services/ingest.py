@@ -827,7 +827,6 @@ async def run_ingestion_pipeline(document_id: str, pipeline_version: str = PIPEL
     doc_id = str(document_id)
     tmp_path: str | None = None
     image_assets: list[dict] = []
-    canonical_images = []
 
     try:
         # ----- Load document & mark as processing -----
@@ -847,7 +846,6 @@ async def run_ingestion_pipeline(document_id: str, pipeline_version: str = PIPEL
             # Capture fields before session closes
             minio_path = doc.minio_path
             doc_filename = doc.filename or "document.pdf"
-            doc_title = doc.original_filename or doc_filename
             doc_user_id = doc.user_id
             doc_mime = doc.mime_type or ""
 

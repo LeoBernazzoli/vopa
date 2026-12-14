@@ -244,7 +244,7 @@ class TestLLMSelection:
         )
         resolver.llm = spy_llm
 
-        scope = resolver.resolve(config)
+        resolver.resolve(config)
 
         # If there are more entities than budget, LLM should be called
         if len(ckb.entities) > 12:
@@ -257,7 +257,7 @@ class TestLLMSelection:
 
         spy_llm = MagicMock()
         resolver = ScopeResolver(ckb, llm=spy_llm)
-        scope = resolver.resolve(config)
+        resolver.resolve(config)
 
         spy_llm.generate_json.assert_not_called()
 

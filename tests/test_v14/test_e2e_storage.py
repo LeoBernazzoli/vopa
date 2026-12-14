@@ -71,7 +71,7 @@ class TestE2EStorageRoundTrip:
     def test_save_load_preserves_ckb(self):
         # 1. Ingest
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture(ckb)
+        _ingest_fixture(ckb)
         original_stats = ckb.stats()
 
         # 2. Save
@@ -99,7 +99,7 @@ class TestE2EStorageRoundTrip:
     def test_save_load_generate_produces_package(self):
         # 1. Ingest
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture(ckb)
+        _ingest_fixture(ckb)
 
         # 2. Save
         store = SQLiteCKBStore(":memory:")
@@ -123,7 +123,7 @@ class TestE2EStorageRoundTrip:
         """Verify that generating from direct CKB vs loaded CKB produces same structure."""
         # Ingest once
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture(ckb)
+        _ingest_fixture(ckb)
         doc_ids = list(ckb.documents.keys())
         config = _make_config(doc_ids)
 

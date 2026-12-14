@@ -132,7 +132,7 @@ def test_all_relations_covered(golden_set_data):
     """Test that all 12 ontology relations are represented."""
     golden_set = golden_set_data.get("golden_set", [])
 
-    ALL_RELATIONS = [
+    all_relations = [
         "hasDomain", "requiresSkill", "assessedBy", "atLevel", "partOf",
         "prerequisiteOf", "forAudience", "teaches", "measures",
         "relatedTo", "exemplifies", "appliesIn"
@@ -140,7 +140,7 @@ def test_all_relations_covered(golden_set_data):
 
     relations_present = set(item.get("predicate") for item in golden_set)
 
-    for rel in ALL_RELATIONS:
+    for rel in all_relations:
         assert rel in relations_present, f"Relation '{rel}' not present in golden set"
 
 

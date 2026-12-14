@@ -142,7 +142,7 @@ class TestEndToEnd:
     def test_simple_pipeline_runs(self, ckb):
         """Simple pipeline can ingest and generate without LLM."""
         ingestion = create_ingestion_pipeline(ckb=ckb)
-        generation = create_generation_pipeline(ckb=ckb)
+        create_generation_pipeline(ckb=ckb)
 
         # Ingest some content
         doc = ingestion.ingest_text(

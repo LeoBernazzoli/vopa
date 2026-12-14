@@ -528,7 +528,7 @@ class TestPipelineIntegration:
             top_k_entities=10,
         )
         text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-        doc = pipeline.ingest_text(text, title="HACCP Test")
+        pipeline.ingest_text(text, title="HACCP Test")
         assert len(ckb.entities) > 0
         assert len(ckb.chunks) > 0
 
@@ -542,7 +542,7 @@ class TestPipelineIntegration:
             normalize_entities=False,
         )
         text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-        doc = pipeline.ingest_text(text, title="HACCP Test")
+        pipeline.ingest_text(text, title="HACCP Test")
         assert len(ckb.entities) > 0
         assert len(ckb.chunks) > 0
 
@@ -567,7 +567,7 @@ class TestPipelineIntegration:
                 normalize_entities=normalize,
             )
             text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-            doc = pipeline.ingest_text(text, title="HACCP")
+            pipeline.ingest_text(text, title="HACCP")
             assert len(ckb.entities) > 0, f"normalize={normalize} produced 0 entities"
 
     def test_normalize_ckb_coherent(self):
@@ -780,7 +780,7 @@ class TestLLMSelection:
             llm=llm,
         )
         text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-        doc = pipeline.ingest_text(text, title="HACCP LLM")
+        pipeline.ingest_text(text, title="HACCP LLM")
         assert len(ckb.entities) > 0
         assert len(ckb.chunks) > 0
 

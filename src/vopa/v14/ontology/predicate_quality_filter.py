@@ -582,7 +582,6 @@ class PredicateQualityFilter:
 
         # Check object matches an assessment vehicle type
         object_lower = triple.object.lower().replace("_", " ")
-        object_words = [w for w in object_lower.split() if len(w) > 3]
 
         cue_found = any(cue in evidence for cue in ASSESSMENT_CUES) or any(
             cue in object_lower for cue in ASSESSMENT_CUES

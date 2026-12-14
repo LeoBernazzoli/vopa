@@ -490,7 +490,7 @@ class TestQ5PromptHardening:
     def test_practice_scenario_truncated(self):
         """LLM returns long values → scenario ≤300, task ≤150."""
         ckb = CompanyKnowledgeBase()
-        e1 = _make_entity(ckb, "Concetto Lungo", EntityType.CONCEPT)
+        _make_entity(ckb, "Concetto Lungo", EntityType.CONCEPT)
 
         mock_llm = MagicMock()
         mock_llm.generate_json.return_value = {

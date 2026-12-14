@@ -254,14 +254,13 @@ class TestImpactAnalyzer:
         # Create a fake operation type by using a string that doesn't match any enum
         # We can test with a valid enum but no handler by temporarily modifying dispatch
         # Instead, just verify the fallback by subclassing
-        edit = EditOperation(
+        EditOperation(
             operation=EditOperationType.SPLIT_MODULE,
             params={"module_idx": 0, "split_after_beat_idx": 0},
         )
 
         # Monkey-patch to test the unknown path
         analyzer = ImpactAnalyzer()
-        original_analyze = analyzer.analyze
 
         def patched_analyze(package, edit):
             # Bypass dispatch to hit the None handler path

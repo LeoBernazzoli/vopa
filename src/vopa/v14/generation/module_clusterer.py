@@ -675,7 +675,6 @@ class ModuleClusterer:
         )
 
         # Build position maps to check prerequisite preservation
-        orig_id_to_pos = {id(c): i for i, c in enumerate(clusters)}
         sorted_id_to_pos = {id(c): i for i, c in enumerate(sorted_clusters)}
 
         # Verify every cluster's prerequisites still appear before it

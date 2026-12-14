@@ -383,7 +383,7 @@ class TestPracticeScenario:
     def test_llm_practice_scenario_used(self):
         from unittest.mock import MagicMock
         ckb = CompanyKnowledgeBase()
-        e = _make_entity(ckb, "Sistema HACCP", EntityType.PROCEDURE)
+        _make_entity(ckb, "Sistema HACCP", EntityType.PROCEDURE)
         mock_llm = MagicMock()
         mock_llm.generate_json.return_value = {
             "scenario": "Sei il responsabile della sicurezza alimentare in un ristorante. Un cliente segnala un caso di intossicazione. Devi attivare le procedure HACCP per identificare il punto critico di controllo compromesso.",

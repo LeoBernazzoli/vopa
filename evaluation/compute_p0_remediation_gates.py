@@ -670,9 +670,6 @@ def main():
     print(f"Loading benchmark runs from {REMEDIATION_RUNS}...")
     runs_data = load_remediation_runs(REMEDIATION_RUNS)
 
-    print(f"Loading golden set from {GOLDEN_SET}...")
-    golden_data = load_golden_set(GOLDEN_SET)
-
     print("Analyzing benchmark runs...")
     totals, per_doc = analyze_remediation_runs(runs_data)
 

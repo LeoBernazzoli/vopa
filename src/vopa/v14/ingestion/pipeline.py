@@ -226,8 +226,6 @@ class SimpleRelationExtractor:
         relations: list[dict[str, Any]] = []
         lower_text = text.lower()
 
-        entity_names = {e.canonical_name.lower(): e for e in entities}
-
         for e1 in entities:
             for e2 in entities:
                 if e1.id == e2.id:

@@ -23,6 +23,14 @@ _BLOOM_INDEX = {level: idx for idx, level in enumerate(_BLOOM_ORDER)}
 
 MAX_ENTITIES_PER_TEACH = 3
 
+# Violation codes used by SkeletonValidator.classify_violations
+_BLOCKING_CODES = frozenset({"EMPTY_MODULES", "MISSING_OBJECTIVES"})
+_REPAIRABLE_CODES = frozenset({
+    "EMPTY_BEATS", "NO_TEACH_BEAT", "MISSING_TITLE",
+    "EXCESSIVE_TEACH_SIZE", "EMPTY_CONTENT_POINTS",
+    "ORPHAN_OBJECTIVE",
+})
+
 PLACEHOLDER_PATTERNS = [
     "Placeholder content",
     "Content about ",
@@ -128,18 +136,11 @@ class SkeletonValidator:
         - repairable: errors and warnings that the critic/repairer can handle
         - advisory: warnings that don't block publishing
         """
-        BLOCKING_CODES = {"EMPTY_MODULES", "MISSING_OBJECTIVES"}
-        REPAIRABLE_CODES = {
-            "EMPTY_BEATS", "NO_TEACH_BEAT", "MISSING_TITLE",
-            "EXCESSIVE_TEACH_SIZE", "EMPTY_CONTENT_POINTS",
-            "ORPHAN_OBJECTIVE",
-        }
-
         result: dict[str, list[Violation]] = {"blocking": [], "repairable": [], "advisory": []}
         for v in violations:
-            if v.severity == "critical" or v.code in BLOCKING_CODES:
+            if v.severity == "critical" or v.code in _BLOCKING_CODES:
                 result["blocking"].append(v)
-            elif v.code in REPAIRABLE_CODES:
+            elif v.code in _REPAIRABLE_CODES:
                 result["repairable"].append(v)
             else:
                 result["advisory"].append(v)

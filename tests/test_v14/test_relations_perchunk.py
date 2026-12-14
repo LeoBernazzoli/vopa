@@ -69,7 +69,7 @@ class TestPerChunkRelationExtraction:
             "Piano HACCP è collegato al Controllo Qualità.\n"
             "Controllo Qualità dipende dal Piano HACCP."
         )
-        doc = pipeline.ingest_text(text, title="Dedup Test")
+        pipeline.ingest_text(text, title="Dedup Test")
 
         # Count relations between same entity pair
         rel_pairs = set()

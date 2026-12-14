@@ -3234,6 +3234,7 @@ def _split_by_paragraphs(text: str, target_size: int = 3000) -> list[dict]:
     current_len = 0
     chunk_idx = 0
     chunk_start_pos: int = 0
+    last_para_end: int = 0
     search_from: int = 0
     chapter_id: int = 0
 
@@ -4986,8 +4987,8 @@ def filter_verbose_names(entities: list[dict], max_words: int = 10) -> list[dict
     v15.2.1: type-aware limits and sentence-like detection to reduce
     descriptive phrases that leaked as entities.
     """
-    STRONG_SUPPORT_MIN_VOTES = 15
-    STRONG_SUPPORT_MIN_CONF = 0.98
+    strong_support_min_votes = 15
+    strong_support_min_conf = 0.98
     result = []
     for e in entities:
         name = str(e.get("name", "")).strip()
@@ -5001,8 +5002,8 @@ def filter_verbose_names(entities: list[dict], max_words: int = 10) -> list[dict
         too_long = (len(words) > word_limit) or (char_len > char_limit)
         sentence_like = _is_sentence_like_entity_name(name)
         strong_support = (
-            int(e.get("vote_count", 0) or 0) >= STRONG_SUPPORT_MIN_VOTES
-            and float(e.get("confidence", 0.0) or 0.0) >= STRONG_SUPPORT_MIN_CONF
+            int(e.get("vote_count", 0) or 0) >= strong_support_min_votes
+            and float(e.get("confidence", 0.0) or 0.0) >= strong_support_min_conf
         )
 
         # Keep only strongly-supported labels for legal/procedural/reference types.
@@ -5028,7 +5029,7 @@ def filter_verbose_names(entities: list[dict], max_words: int = 10) -> list[dict
 
 def filter_metadata(entities: list[dict]) -> list[dict]:
     """Remove document metadata entities (ISBNs, licenses, publishers, emails, etc.)."""
-    NAME_PATTERNS = [
+    name_patterns = [
         r"isbn",
         r"cc\s*by",
         r"creative\s*commons",
@@ -5060,10 +5061,10 @@ def filter_metadata(entities: list[dict]) -> list[dict]:
         # Standalone short codes: "NB", single measurement units
         r"^(?:NB|kcal)$",
     ]
-    name_re = re.compile("|".join(NAME_PATTERNS), re.IGNORECASE)
+    name_re = re.compile("|".join(name_patterns), re.IGNORECASE)
 
     # Social media / platform exact matches (case-sensitive)
-    SOCIAL_EXACT = {"YouTube", "LinkedIn", "Telegram", "Facebook", "Instagram", "Twitter"}
+    social_exact = {"YouTube", "LinkedIn", "Telegram", "Facebook", "Instagram", "Twitter"}
 
     result = []
     for e in entities:
@@ -5077,7 +5078,7 @@ def filter_metadata(entities: list[dict]) -> list[dict]:
             logger.info("  Filtered long reference: '%s'", name[:60])
             continue
         # Filter entities that are just social media names
-        if name.strip() in SOCIAL_EXACT:
+        if name.strip() in social_exact:
             logger.info("  Filtered social media: '%s'", name)
             continue
         result.append(e)
@@ -5838,7 +5839,8 @@ def main():
             merged = cp["merged"]
             logger.info("Resumed step2_merge from checkpoint (%d entities)", len(merged))
         else:
-            logger.error("Cannot resume: checkpoint step2_merge not found"); sys.exit(1)
+            logger.error("Cannot resume: checkpoint step2_merge not found")
+            sys.exit(1)
     else:
         t_step = time.time()
         pre_merge = sum(len(r) for r in all_runs)
@@ -5863,7 +5865,8 @@ def main():
             synonym_merge_log = cp.get("synonym_merge_log", [])
             logger.info("Resumed step2_consolidate from checkpoint (%d entities)", len(merged))
         else:
-            logger.error("Cannot resume: checkpoint step2_consolidate not found"); sys.exit(1)
+            logger.error("Cannot resume: checkpoint step2_consolidate not found")
+            sys.exit(1)
     else:
         t_step = time.time()
         pre_consol = len(merged)
@@ -5945,7 +5948,8 @@ def main():
             merged = cp["merged"]
             logger.info("Resumed step2_filter from checkpoint (%d entities)", len(merged))
         else:
-            logger.error("Cannot resume: checkpoint step2_filter not found"); sys.exit(1)
+            logger.error("Cannot resume: checkpoint step2_filter not found")
+            sys.exit(1)
     else:
         t_step = time.time()
         pre_filter = len(merged)
@@ -5968,7 +5972,8 @@ def main():
             merged = cp["merged"]
             logger.info("Resumed step2_judge from checkpoint (%d entities)", len(merged))
         else:
-            logger.error("Cannot resume: checkpoint step2_judge not found"); sys.exit(1)
+            logger.error("Cannot resume: checkpoint step2_judge not found")
+            sys.exit(1)
     else:
         # G2.8: Check timeout before expensive LLM Judge step
         if time.time() > pipeline_deadline:
@@ -6003,7 +6008,8 @@ def main():
             merged = cp["merged"]
             logger.info("Resumed step2_cap from checkpoint (%d entities)", len(merged))
         else:
-            logger.error("Cannot resume: checkpoint step2_cap not found"); sys.exit(1)
+            logger.error("Cannot resume: checkpoint step2_cap not found")
+            sys.exit(1)
     else:
         t_step = time.time()
         pre_cap = len(merged)

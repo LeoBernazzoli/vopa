@@ -13,6 +13,7 @@ from pptx.util import Inches, Pt
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
+from vopa.v14.rendering.export_factory import register_exporter
 from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
@@ -375,8 +376,6 @@ class SlideExporter(ExporterProtocol):
         except Exception:
             return BeatType.TEACH
 
-
-from vopa.v14.rendering.export_factory import register_exporter
 
 try:
     register_exporter("slides", SlideExporter)

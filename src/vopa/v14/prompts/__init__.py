@@ -5,7 +5,6 @@ Loads YAML templates and renders them with variable substitution.
 
 import logging
 from pathlib import Path
-from typing import Optional
 
 import yaml
 

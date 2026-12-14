@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { vi } from 'vitest';
+import { afterEach, vi } from 'vitest';
 
 /* ── Mock oidc-client-ts ── */
 vi.mock('oidc-client-ts', () => {

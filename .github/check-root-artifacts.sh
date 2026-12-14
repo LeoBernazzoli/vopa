@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# O1.3: Root write policy check
-# Warns if new .log/.json/.html files appear in repository root.
+# Root write policy check: fails if .log/.json/.html outputs land in the
+# repository root instead of artifacts/.
 # Run as: bash .github/check-root-artifacts.sh
 set -euo pipefail
 

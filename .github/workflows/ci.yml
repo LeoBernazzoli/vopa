@@ -24,7 +24,8 @@ jobs:
         with:
           python-version-file: .python-version
 
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes no floating major tag, so pin a release.
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         run: uv sync --locked --extra dev
@@ -46,7 +47,9 @@ jobs:
 
   frontend:
     name: Frontend (TypeScript)
-    runs-on: ubuntu-latest
+    # Playwright 1.58 cannot install its browser dependencies on Ubuntu 26.04,
+    # which ubuntu-latest now points to.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend

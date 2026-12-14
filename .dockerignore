@@ -52,6 +52,8 @@ artifacts/results
 artifacts/runs
 artifacts/tmp
 artifacts/outputs
+scripts/experiments/vopa15/results
+evaluation/runs
 output
 tmp
 knowledge.idx

@@ -1,5 +1,4 @@
-# VOPA public backend image
-# The portfolio slice stays backend-first: one runtime, no parallel demo container.
+# VOPA backend image: the FastAPI app and the ARQ worker share it (see docker-compose.yml).
 
 FROM python:3.12-slim AS builder
 
@@ -55,8 +54,11 @@ COPY --chown=vopa:vopa src ./src
 COPY --chown=vopa:vopa pyproject.toml README.md ./
 COPY --chown=vopa:vopa alembic.ini ./alembic.ini
 COPY --chown=vopa:vopa migrations ./migrations
+# The ingestion pipeline runs the V15 extractor as a subprocess.
+COPY --chown=vopa:vopa scripts/experiments/vopa15/extract.py scripts/experiments/vopa15/render_graph_html.py ./scripts/experiments/vopa15/
 
-RUN mkdir -p /app/data/uploads /app/data/processed && chown -R vopa:vopa /app/data
+RUN mkdir -p /app/data/uploads /app/data/processed /app/artifacts/runs \
+    && chown -R vopa:vopa /app/data /app/artifacts /app/scripts
 
 USER vopa
 

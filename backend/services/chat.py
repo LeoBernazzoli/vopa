@@ -26,9 +26,7 @@ from backend.models.document import Document
 from backend.models.material import Material
 from backend.models.project import Project, ProjectDocument
 from backend.services.falkordb import (
-    get_chunks_by_ids,
     get_entities,
-    get_entity_evidence,
     get_relations,
 )
 from backend.services.graphrag import query_kg
@@ -289,86 +287,6 @@ def _format_kg_summary(entities: list[dict], relations: list[dict], doc_count: i
         parts.append("\nKey relationships:")
         for r in relations[:20]:
             parts.append(f"- {r['source']} —[{r['type']}]→ {r['target']}")
-
-    return "\n".join(parts)
-
-
-async def _retrieve_relevant_context(
-    user_message: str,
-    doc_ids: list[str],
-) -> str:
-    """Find entities and source chunks relevant to the user's question."""
-    graph_names = [f"kg_{did}" for did in doc_ids]
-
-    # Load all entities once
-    try:
-        all_entities = await asyncio.to_thread(get_entities, graph_names)
-    except Exception:
-        logger.warning("FalkorDB entity query failed", exc_info=True)
-        return ""
-
-    if not all_entities:
-        return ""
-
-    # Keyword matching: find entities mentioned in the message
-    msg_lower = user_message.lower()
-    matched = [
-        e
-        for e in all_entities
-        if e["name"].lower() in msg_lower
-        or any(a.lower() in msg_lower for a in (e.get("aliases") or []))
-    ]
-
-    # Fallback: partial word matching (words > 3 chars)
-    if not matched:
-        words = [w for w in msg_lower.split() if len(w) > 3]
-        if words:
-            matched = [e for e in all_entities if any(w in e["name"].lower() for w in words)]
-
-    matched = matched[:10]
-    if not matched:
-        return ""
-
-    # Retrieve evidence and chunks for matched entities
-    entity_names = [e["name"] for e in matched]
-    chunk_ids: list[str] = []
-    for e in matched:
-        chunk_ids.extend(e.get("chunk_ids") or [])
-    chunk_ids = list(set(chunk_ids))[:15]
-
-    try:
-        evidence, chunks = await asyncio.gather(
-            asyncio.to_thread(get_entity_evidence, graph_names, entity_names),
-            asyncio.to_thread(get_chunks_by_ids, graph_names, chunk_ids),
-        )
-    except Exception:
-        logger.warning("FalkorDB retrieval failed", exc_info=True)
-        evidence, chunks = [], []
-
-    # Format context
-    parts = ["### Relevant Knowledge"]
-    for e in matched:
-        line = f"**{e['name']}** ({e['type']})"
-        if e.get("definition"):
-            line += f" — {e['definition']}"
-        parts.append(line)
-
-    if evidence:
-        parts.append("\n### Relationships")
-        for ev in evidence[:15]:
-            line = f"- {ev['entity']} —[{ev['relation_type']}]→ {ev['related_entity']}"
-            if ev.get("evidence_text"):
-                line += f': "{ev["evidence_text"][:200]}"'
-            parts.append(line)
-
-    if chunks:
-        parts.append("\n### Source Excerpts")
-        seen: set[str] = set()
-        for ch in chunks:
-            text = ch["text"].strip()
-            if text and text not in seen:
-                seen.add(text)
-                parts.append(f"[Page {ch.get('page', '?')}] {text[:500]}")
 
     return "\n".join(parts)
 

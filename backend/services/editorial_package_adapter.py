@@ -1080,10 +1080,6 @@ def _normalize_heading(value: str) -> str:
     return _HEADING_NORMALIZER.sub(" ", (value or "").strip().lower())
 
 
-def _topic_after_prefix(heading: str) -> str:
-    return heading.split(":", 1)[1].strip() if ":" in heading else heading.strip()
-
-
 def _parse_typed_beat_heading(heading: str) -> tuple[BeatType, str] | None:
     cleaned = _clean_text(heading)
     match = _BEAT_HEADING_PREFIX_RE.match(cleaned)

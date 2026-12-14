@@ -10,7 +10,7 @@ dependencies = [
     # Web Framework
     "fastapi>=0.109.0",
     "uvicorn[standard]>=0.27.0",
-    "pydantic>=2.5.0",
+    "pydantic[email]>=2.5.0",
     "pydantic-settings>=2.1.0",
     # Database
     "sqlalchemy>=2.0.25",
@@ -18,8 +18,11 @@ dependencies = [
     "alembic>=1.13.0",
     "greenlet>=3.0.0",
     # Task Queue
+    "arq>=0.26.0",
     "celery>=5.3.6",
     "redis>=5.0.1,<7",
+    # Object Storage
+    "miniopy-async>=1.21.0",
     # Document Processing
     "PyMuPDF>=1.23.0",
     "pdfplumber>=0.10.0",
@@ -33,6 +36,7 @@ dependencies = [
     "Pillow>=10.0.0",
     "chardet>=5.0.0",
     "pyyaml>=6.0.0",
+    "weasyprint>=62.0",
     # NLP & ML
     "spacy>=3.7.0",
     "transformers>=4.36.0",

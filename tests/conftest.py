@@ -2,6 +2,13 @@ import os
 
 import pytest
 
+from backend.config import Settings
+
+# The backend reads .env from the working directory, and docker compose wants
+# one in the repository root. Keep a developer's .env out of the test run, so
+# settings come only from the environment and the defaults, as in CI.
+Settings.model_config["env_file"] = None
+
 _BASE_ENV = os.environ.copy()
 _RUNTIME_ENV_PREFIXES = ("PYTEST_",)
 

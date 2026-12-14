@@ -18,7 +18,6 @@ SKIP_PARTS = {
     "/.venv_test_iso/",
     "/node_modules/",
     "/.next/",
-    "/scorm_research/venv/",
     "/.git/",
 }
 CACHE_DIR_NAMES = {"__pycache__", ".pytest_cache", ".ruff_cache"}

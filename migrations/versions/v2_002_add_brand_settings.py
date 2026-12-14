@@ -18,6 +18,11 @@ depends_on = None
 
 
 def upgrade() -> None:
+    # v2_001 already creates this column, so on an empty database it exists by
+    # now; add it only to databases created before v2_001 included it.
+    columns = {column["name"] for column in sa.inspect(op.get_bind()).get_columns("materials")}
+    if "brand_settings" in columns:
+        return
     op.add_column(
         "materials",
         sa.Column("brand_settings", postgresql.JSONB(), nullable=True),

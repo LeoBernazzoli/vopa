@@ -1,94 +1,135 @@
 # VOPA
 
-Source-grounded AI system for learning asset generation, with production-oriented architecture, retrieval quality, and export reliability.
+[![CI](https://github.com/LeoBernazzoli/vopa/actions/workflows/ci.yml/badge.svg)](https://github.com/LeoBernazzoli/vopa/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Repository Positioning
+VOPA turns a company's own documents into training courses. It builds a knowledge graph from the files, lets the user shape the course in a chat, and generates lessons and quizzes grounded in those sources, with quality gates from retrieval to export.
 
-This repository is being shaped as a public portfolio derivative of the broader VOPA system.
+![The course editor: the setup chat and its source documents on the left, the generated module on the right](docs/images/vopa-editor.png)
 
-Its purpose is to show:
+<sub>The screenshots use made-up data. The interface is in Italian.</sub>
 
-- retrieval and knowledge-layer design
-- grounded generation
-- agentic, server-owned editing direction
-- quality gates and export reliability
-- production-oriented system architecture
+## What it does
 
-It is not meant to present a fake demo stack or a second architecture.
+1. **Builds a knowledge layer.** Each uploaded document (PDF, DOCX, Markdown, HTML or plain text) goes through the V15 extractor, which uses an LLM to pull out entities, relations and image descriptions. They are stored in a FalkorDB graph per document, next to the source chunks they came from, and merged into a knowledge base for the whole project.
+2. **Configures the course in a chat.** The user picks documents and describes the course. The assistant works from a summary of the project's graph, asks the questions an instructional designer would ask, and proposes a configuration to approve. The API also offers a general chat that answers questions about the material with GraphRAG-SDK queries on the graph.
+3. **Plans, then writes.** VOPA orders the concepts by their prerequisite relations and groups them into modules. Once the user approves that structure, a background job generates every module and its assessments from the project knowledge base.
+4. **Checks the result.** A validator scores each generated course package from 0 to 100. At 70 or more the package passes. From 40 to 69 it goes through up to three critique-and-repair rounds. A package that scores below 40, or still has blocking problems after repair, stops the run and is flagged for human review. A separate coverage check scores how well the graph covers the topics the course asks for.
+5. **Lets the user edit.** Modules open in a block editor, with the chat beside it for changes such as adding an exercise.
+6. **Exports.** PDF, DOCX, HTML5, PPTX, SCORM 1.2 and SCORM 2004. PPTX and SCORM are built from the canonical course package when the material has one, and the export gate refuses them while editor changes have not reached that package. Export is deterministic: it never calls an LLM.
 
-## Public Runnable Slice
+![The document library: upload area, filters and the processed documents](docs/images/vopa-documents.png)
 
-The public happy path is intentionally narrow:
+## How it works
 
-1. upload document
-2. ingestion
-3. knowledge layer
-4. configure training material through chat
-5. generate learning assets
-6. export `PDF`
+```mermaid
+flowchart TD
+    upload["Upload<br/>PDF, DOCX, MD, HTML, TXT"] --> files[("MinIO")]
+    files --> extract["ARQ worker: V15 extractor<br/>entities, relations, images<br/>(LLM through OpenRouter)"]
+    extract --> kg[("FalkorDB<br/>one graph per document")]
+    extract --> ckb[("Project knowledge base")]
+    kg --> chat["Course setup chat<br/>graph summary as context"]
+    chat --> structure["Module structure<br/>in prerequisite order"]
+    kg --> structure
+    structure -->|user approves| generate["ARQ worker: V14 generation<br/>modules and assessments"]
+    ckb --> generate
+    generate --> gate{"Quality gate<br/>score 0-100"}
+    gate -->|40 to 69| repair["Critique and repair<br/>up to 3 rounds"]
+    repair --> gate
+    gate -->|below 40 or still blocking| review["Run stops,<br/>flagged for review"]
+    gate -->|70 or more| package[("Canonical course package")]
+    package --> editor["Block editor and chat"]
+    editor --> exportgate{"Export gate"}
+    package --> exportgate
+    exportgate --> output["PDF, DOCX, HTML5,<br/>PPTX, SCORM"]
+```
 
-`PDF` is the runnable default for the public slice.
+The backend owns the product state: users, projects, documents, chat sessions, materials, jobs and exports. The domain core in `src/vopa/v14` owns the knowledge base, generation, the quality gate and the canonical exporters. Long-running work (ingestion, generation, single-module regeneration) runs in an ARQ worker and reports progress to the browser over server-sent events.
 
-`SCORM` and `PPTX` remain first-class outputs in the target architecture, codebase, and test strategy. They are not treated as side exports.
+| Layer | Technology |
+|---|---|
+| API and jobs | Python 3.12, FastAPI, SQLAlchemy (async), Alembic, ARQ on Redis |
+| Knowledge | FalkorDB, GraphRAG-SDK, networkx, RDF with SHACL validation (rdflib, pySHACL) |
+| Storage | PostgreSQL with pgvector, MinIO |
+| LLMs | OpenRouter, with a model setting per task (`VOPA_MODEL_*` in `.env.example`) |
+| Export | WeasyPrint for PDF, python-pptx, python-docx, SCORM 1.2 and 2004 packaging |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, Zustand, TipTap |
+| Sign-in | Zitadel over OpenID Connect with PKCE |
 
-## Production Target Architecture
+## Quickstart
 
-The target split for VOPA is:
+These steps need no external services: the backend tests run against SQLite and fakes, and the end-to-end tests drive the real frontend against a mocked API.
 
-- `src/vopa/v14` as the domain core
-- `backend/` as the product application layer
-- LangChain-oriented orchestration and tool calling in the application runtime
-- `FalkorDB + GraphRAG` as the retrieval projection layer
-
-Ownership stays explicit:
-
-- V15/V14 core owns ingestion intelligence, CKB, generation quality, selective regeneration, review logic, and canonical export quality
-- backend owns projects, documents, chat sessions, jobs, editor APIs, and export lifecycle
-- LangChain owns orchestration and tool calling, not the knowledge layer
-- FalkorDB/GraphRAG provide retrieval capability, not canonical truth
-
-## Quality Bar
-
-A result is only high-quality if it is:
-
-- source-true
-- pedagogically correct
-- structurally valid
-- editable without drift
-- export-faithful
-
-The working quality gates are:
-
-1. Knowledge gate
-2. Retrieval gate
-3. Generation gate
-4. Editing gate
-5. Export gate
-
-If save, reload, or export breaks the result, it is not production quality.
-
-## Canonical Documents
-
-- [Production Target Architecture](docs/production_target_architecture.md)
-- [Quality Result Definition](docs/quality_result_definition.md)
-- [V15 + LangChain + Backend Integration Blueprint](docs/v15_langchain_backend_integration_blueprint.md)
-- [Editor Agent Retrieval Pipeline Review](docs/editor_agent_retrieval_pipeline_review.md)
-
-## Current Status
-
-The repository is being cleaned into a public portfolio shape. The active direction is:
-
-- remove internal-only and local runtime material from the public tree
-- narrow the runnable setup to the PDF path
-- preserve the real production architecture in docs and code
-- harden canonical state, save/reload, and export behavior
-
-## Local Development
-
-Setup and Docker defaults are being narrowed to the public runnable slice.
-
-For now, use the project interpreter for tests:
+Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 22.12 or newer.
 
 ```bash
-python -m pytest -q
+git clone https://github.com/LeoBernazzoli/vopa.git
+cd vopa
+
+# Backend and domain core
+uv sync --locked --extra dev
+uv run ruff check .
+uv run pytest
+
+# Frontend
+cd frontend
+npm ci
+npm run lint
+npm run build
+npx vitest run
+npx playwright install chromium
+npm run e2e
 ```
+
+### Running the full application
+
+The application needs PostgreSQL with pgvector, Redis, MinIO, FalkorDB and an OpenRouter API key. Sign-in goes through Zitadel; with `LOCAL_PUBLIC_RUNTIME=true` and `VITE_LOCAL_PUBLIC_RUNTIME=true` the app skips it and uses a local user. `.env.example` lists every setting, `docker-compose.yml` defines the services, and `uv run alembic upgrade heads` applies the database migrations.
+
+## Tests
+
+| Suite | Covers | Command |
+|---|---|---|
+| Backend and core: pytest, about 2,000 tests | API routes on an in-memory SQLite database, structure building, the coverage check, image handling, export assembly, the V14 generation pipeline and its quality gate, ontology validation, the SCORM and slide exporters | `uv run pytest` |
+| Frontend unit: Vitest, about 180 tests | Pages, components, hooks, stores, the API client and the sign-in flow | `npx vitest run` |
+| End to end: Playwright, 22 tests | Sign-in redirect, navigation, dashboard, document library, materials, editor, export, search and settings in Chromium, against a mocked API | `npm run e2e` |
+
+[CI](.github/workflows/ci.yml) runs all three on every pull request, along with ruff (lint and format), ESLint, the TypeScript build and checks for broken documentation links and hard-coded paths.
+
+## Limitations
+
+- The interface is in Italian and designed for desktop screens.
+- Grounding is strongest for PDFs. Page-level source chunks and image extraction exist only for PDFs; Markdown, HTML and text files get plain text chunks, and DOCX files get entities and relations without source chunks.
+- In the editor chat, the "rewrite this section" action sends the section title while the endpoint expects the section's Markdown, so the backend rejects it. The endpoint also returns the rewritten text without saving it.
+- Some endpoints return placeholders: the project-level knowledge, graph and search endpoints return empty results, and the document knowledge summary has no chapter list. Deleting a document leaves its FalkorDB graph in place.
+- The coverage check runs on request and does not block generation. Usage quotas are modelled and tested, but no route enforces them.
+- `backend/services/langchain_tools.py` and `backend/services/quality_validator.py` belong to the target architecture described in `docs/` and are not connected to any route.
+- mypy still reports type errors, so CI does not run it.
+- The Docker setup (`Dockerfile`, `frontend/Dockerfile.frontend`, `docker-compose.yml`) has not been tested end to end with the current code, and nothing applies migrations at startup.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `backend/` | FastAPI application: routers, services, SQLAlchemy models and the ARQ worker |
+| `src/vopa/v14/` | Domain core: knowledge base, ontology mapping and SHACL validation, generation pipeline, quality gate, exporters and the `vopa-core` CLI |
+| `scripts/experiments/vopa15/` | The V15 knowledge-graph extractor that ingestion runs |
+| `frontend/` | React application with its Vitest and Playwright suites |
+| `migrations/` | Alembic migrations |
+| `tests/` | Backend and domain core tests |
+| `evaluation/` | Extraction benchmark: corpus, golden sets, gate scripts and reports |
+| `docs/` | Architecture, quality definition, design system and research notes |
+
+## Documentation
+
+[docs/README.md](docs/README.md) is the index. The main documents:
+
+- [Production target architecture](docs/production_target_architecture.md): which component owns what, and the three canonical forms (knowledge, course, editor).
+- [Quality result definition](docs/quality_result_definition.md): the five gates (knowledge, retrieval, generation, editing, export) a result has to pass.
+- [V15 and backend integration blueprint](docs/v15_langchain_backend_integration_blueprint.md): ownership and runtime contracts between the core, the backend, the tool-calling layer and FalkorDB.
+- [Editor and retrieval pipeline review](docs/editor_agent_retrieval_pipeline_review.md): where the runtime graph is leaner than the extraction output.
+
+Some background documents are in Italian.
+
+## License
+
+[MIT](LICENSE) © Leo Bernazzoli

@@ -73,8 +73,7 @@ def _build_course_package(ckb, mock_embeddings):
         ),
         scope=Scope(
             source_documents=[
-                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY)
-                for d in docs
+                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY) for d in docs
             ],
         ),
         structure=Structure(
@@ -167,7 +166,10 @@ class TestVoiceRendererTemplate:
                 # Find corresponding source beat
                 for module in package.modules:
                     for beat in module.skeleton.beats:
-                        if beat.id == vb.source_beat_id and beat.type in (BeatType.CHECK, BeatType.PRACTICE):
+                        if beat.id == vb.source_beat_id and beat.type in (
+                            BeatType.CHECK,
+                            BeatType.PRACTICE,
+                        ):
                             assert vb.interaction is not None, (
                                 f"CHECK/PRACTICE beat {beat.id} has no interaction"
                             )
@@ -248,6 +250,7 @@ class TestVoiceRendererLLM:
         class FailingLLM:
             def generate(self, *a, **kw):
                 raise RuntimeError("LLM unavailable")
+
             def generate_json(self, *a, **kw):
                 raise RuntimeError("LLM unavailable")
 

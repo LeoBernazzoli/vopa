@@ -206,7 +206,9 @@ class TestLLMAssessment:
 
         assert any(q.question_text == expected_text for q in assessment.questions)
 
-    def test_llm_question_prompt_includes_typed_regeneration_guidance(self, populated_ckb, config, blueprint):
+    def test_llm_question_prompt_includes_typed_regeneration_guidance(
+        self, populated_ckb, config, blueprint
+    ):
         ckb, _ = populated_ckb
         config.admin_instructions = AdminInstructions(
             regeneration_contract={
@@ -294,11 +296,13 @@ class TestKeyPoints:
         mock_llm = _make_mock_llm()
         mock_llm.generate_json.side_effect = [
             # First call: key_points, then wrong_answers, etc.
-            {"key_points": [
-                "Lo standard definisce requisiti di qualità",
-                "Il miglioramento continuo è il principio fondamentale",
-                "La soddisfazione del cliente è l'obiettivo primario",
-            ]},
+            {
+                "key_points": [
+                    "Lo standard definisce requisiti di qualità",
+                    "Il miglioramento continuo è il principio fondamentale",
+                    "La soddisfazione del cliente è l'obiettivo primario",
+                ]
+            },
         ] + [_make_mock_llm().generate_json.return_value] * 20
         gen = AssessmentGenerator(ckb, llm=mock_llm)
         assessment = gen.generate(blueprint.modules[0], config)
@@ -327,6 +331,7 @@ class TestKeyPoints:
         """Template fallback returns 2 points with entity+definition."""
         from vopa.v14.models.ckb import Entity
         from vopa.v14.models.enums import EntityType
+
         entity = Entity(
             canonical_name="ISO 9001",
             entity_type=EntityType.CONCEPT,
@@ -429,10 +434,12 @@ class TestV167AssessmentPromptAssertions:
 
     def test_no_scenario_lavorativo_in_question_user(self):
         from vopa.v14.prompts import prompt_manager
+
         text = prompt_manager.get("assessment", "question_user")
         assert "scenario lavorativo" not in text
 
     def test_audience_role_in_bloom_guide(self):
         from vopa.v14.prompts import prompt_manager
+
         text = prompt_manager.get("assessment", "question_user")
         assert "audience_role" in text or "{audience_role}" in text

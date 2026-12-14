@@ -39,11 +39,14 @@ from backend.models.enums import (
 # Enum values
 # ---------------------------------------------------------------------------
 
+
 class TestEnums:
     def test_document_status_values(self):
         assert set(DocumentStatus) == {
-            DocumentStatus.UPLOADED, DocumentStatus.PROCESSING,
-            DocumentStatus.READY, DocumentStatus.ERROR,
+            DocumentStatus.UPLOADED,
+            DocumentStatus.PROCESSING,
+            DocumentStatus.READY,
+            DocumentStatus.ERROR,
         }
 
     def test_material_status_values(self):
@@ -54,7 +57,12 @@ class TestEnums:
 
     def test_material_type_values(self):
         assert set(t.value for t in MaterialType) == {
-            "course", "quiz", "slides", "flashcards", "checklist", "map",
+            "course",
+            "quiz",
+            "slides",
+            "flashcards",
+            "checklist",
+            "map",
         }
 
     def test_session_type_values(self):
@@ -63,7 +71,10 @@ class TestEnums:
 
     def test_version_source_values(self):
         assert set(v.value for v in VersionSource) == {
-            "ai", "user", "ai_regenerate", "restore",
+            "ai",
+            "user",
+            "ai_regenerate",
+            "restore",
         }
 
     def test_user_role_values(self):
@@ -79,7 +90,10 @@ class TestEnums:
 
     def test_export_status_values(self):
         assert set(s.value for s in ExportStatus) == {
-            "pending", "processing", "ready", "error",
+            "pending",
+            "processing",
+            "ready",
+            "error",
         }
 
     def test_image_style_values(self):
@@ -88,7 +102,10 @@ class TestEnums:
 
     def test_config_status_values(self):
         assert set(s.value for s in ConfigStatus) == {
-            "collecting", "ready", "approved", "generating",
+            "collecting",
+            "ready",
+            "approved",
+            "generating",
         }
 
     def test_message_role_values(self):
@@ -102,6 +119,7 @@ class TestEnums:
 # ---------------------------------------------------------------------------
 # Model instantiation and defaults
 # ---------------------------------------------------------------------------
+
 
 class TestUserModel:
     async def test_create_user(self, db):

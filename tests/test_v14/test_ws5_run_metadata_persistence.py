@@ -257,7 +257,6 @@ class TestIngestionServiceIntegration:
         """Test run metadata can include SHACL shapes hash."""
         from pathlib import Path
 
-
         # Check if shacl_shapes.ttl exists
         shacl_path = Path(__file__).parent.parent.parent / "src/vopa/v14/ontology/shacl_shapes.ttl"
 
@@ -286,10 +285,17 @@ class TestAcceptanceCriteria:
 
         # All required table columns present
         required_fields = [
-            "id", "ckb_id", "run_type", "status", "started_at",
-            "ontology_uri", "ontology_version",
-            "shacl_version", "shacl_shapes_hash",
-            "triples_ingested", "triples_shacl_passed",
+            "id",
+            "ckb_id",
+            "run_type",
+            "status",
+            "started_at",
+            "ontology_uri",
+            "ontology_version",
+            "shacl_version",
+            "shacl_shapes_hash",
+            "triples_ingested",
+            "triples_shacl_passed",
             "component_versions",
         ]
 

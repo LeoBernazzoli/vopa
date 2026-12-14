@@ -3,6 +3,7 @@
 Verifies that ontology_mapping.yaml contains the required predicate-specific
 constraint rules for all 6 failing predicates (WS5 P0 remediation).
 """
+
 import pytest
 
 from vopa.v14.prompts import PromptManager
@@ -61,10 +62,16 @@ class TestUsesToolConstraint:
         """usesTool rule mentions co-occurrence requirement (same sentence/bullet)."""
         system = pm.get("ontology_mapping", "system")
         # The constraint should mention same sentence or bullet requirement
-        assert any(phrase in system for phrase in [
-            "stessa frase", "stesso punto elenco", "STESSA frase",
-            "stesso punto", "same sentence",
-        ])
+        assert any(
+            phrase in system
+            for phrase in [
+                "stessa frase",
+                "stesso punto elenco",
+                "STESSA frase",
+                "stesso punto",
+                "same sentence",
+            ]
+        )
 
 
 class TestHasResponsibilityConstraint:
@@ -92,9 +99,15 @@ class TestGovernedByConstraint:
     def test_governed_by_requires_normative_language(self, pm):
         """governedBy constraint mentions normative language requirement."""
         system = pm.get("ontology_mapping", "system")
-        assert any(phrase in system for phrase in [
-            "normativo", "normativa", "regolamento", "linguaggio normativo",
-        ])
+        assert any(
+            phrase in system
+            for phrase in [
+                "normativo",
+                "normativa",
+                "regolamento",
+                "linguaggio normativo",
+            ]
+        )
 
 
 class TestAssessedByConstraint:
@@ -108,9 +121,16 @@ class TestAssessedByConstraint:
     def test_assessed_by_requires_formal_assessment_vehicle(self, pm):
         """assessedBy constraint mentions formal assessment methods."""
         system = pm.get("ontology_mapping", "system")
-        assert any(phrase in system for phrase in [
-            "quiz", "test", "simulazione", "METODO DI VALUTAZIONE", "valutazione formale",
-        ])
+        assert any(
+            phrase in system
+            for phrase in [
+                "quiz",
+                "test",
+                "simulazione",
+                "METODO DI VALUTAZIONE",
+                "valutazione formale",
+            ]
+        )
 
 
 class TestPerformedByConstraint:
@@ -124,10 +144,17 @@ class TestPerformedByConstraint:
     def test_performed_by_requires_direct_binding(self, pm):
         """performedBy constraint requires direct task-to-role binding."""
         system = pm.get("ontology_mapping", "system")
-        assert any(phrase in system for phrase in [
-            "DIRETTAMENTE", "direttamente", "stessa frase", "stesso punto",
-            "same sentence", "directly",
-        ])
+        assert any(
+            phrase in system
+            for phrase in [
+                "DIRETTAMENTE",
+                "direttamente",
+                "stessa frase",
+                "stesso punto",
+                "same sentence",
+                "directly",
+            ]
+        )
 
 
 class TestPrerequisiteOfConstraint:
@@ -141,18 +168,32 @@ class TestPrerequisiteOfConstraint:
     def test_prerequisite_of_requires_directional_language(self, pm):
         """prerequisiteOf constraint requires directional language."""
         system = pm.get("ontology_mapping", "system")
-        assert any(phrase in system for phrase in [
-            "PRIMA", "prima di", "direzional", "propedeutico",
-            "directional",
-        ])
+        assert any(
+            phrase in system
+            for phrase in [
+                "PRIMA",
+                "prima di",
+                "direzional",
+                "propedeutico",
+                "directional",
+            ]
+        )
 
     def test_prerequisite_of_mentions_direction_check(self, pm):
         """prerequisiteOf constraint mentions verifying direction."""
         system = pm.get("ontology_mapping", "system")
-        assert any(phrase in system for phrase in [
-            "DIREZIONE", "direzione", "direction", "viene prima", "viene dopo",
-            "A viene prima", "Verifica la",
-        ])
+        assert any(
+            phrase in system
+            for phrase in [
+                "DIREZIONE",
+                "direzione",
+                "direction",
+                "viene prima",
+                "viene dopo",
+                "A viene prima",
+                "Verifica la",
+            ]
+        )
 
 
 class TestAllSixPredicateRulesPresent:
@@ -170,9 +211,7 @@ class TestAllSixPredicateRulesPresent:
             "prerequisiteOf",
         ]
         missing = [p for p in required_predicates if p not in system]
-        assert not missing, (
-            f"Missing predicate constraints in system prompt: {missing}"
-        )
+        assert not missing, f"Missing predicate constraints in system prompt: {missing}"
 
 
 class TestUserPromptRendering:

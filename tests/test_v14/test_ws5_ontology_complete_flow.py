@@ -32,6 +32,7 @@ from vopa.v14.ontology.shacl_validator import ValidationResult
 @dataclass
 class MockMappingOutput:
     """Mock output from mapping client."""
+
     triples: list[OntologyTriple]
     metrics: Mock
 

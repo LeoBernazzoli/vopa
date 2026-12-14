@@ -83,24 +83,21 @@ class VoiceRenderer:
         package: CoursePackage,
         voice_config: VoiceDeliveryConfig,
     ) -> str:
-        module_list = "\n".join(
-            f"- {m.title}" for m in package.modules
-        )
-        persona_part = (
-            f"\nPersona: {voice_config.agent_name}"
-            + (f" - {voice_config.persona_description}" if voice_config.persona_description else "")
+        module_list = "\n".join(f"- {m.title}" for m in package.modules)
+        persona_part = f"\nPersona: {voice_config.agent_name}" + (
+            f" - {voice_config.persona_description}" if voice_config.persona_description else ""
         )
         department_part = ""
         assumed_knowledge_part = ""
         if package.learner_context.assumed_knowledge:
-            assumed_knowledge_part = (
-                "Conoscenze pregresse: "
-                + ", ".join(package.learner_context.assumed_knowledge)
+            assumed_knowledge_part = "Conoscenze pregresse: " + ", ".join(
+                package.learner_context.assumed_knowledge
             )
 
         system_prompt = prompt_manager.get("voice_rendering", "system_prompt_llm_system")
         user_prompt = prompt_manager.render(
-            "voice_rendering", "system_prompt_llm_user",
+            "voice_rendering",
+            "system_prompt_llm_user",
             title=package.metadata.title,
             audience_role=package.learner_context.role,
             audience_seniority=package.learner_context.seniority.value,
@@ -123,7 +120,11 @@ class VoiceRenderer:
         package: CoursePackage,
         voice_config: VoiceDeliveryConfig,
     ) -> str:
-        tone_key = f"tone_{voice_config.pacing}" if voice_config.pacing in ("friendly", "professional", "coaching", "formal") else "tone_professional"
+        tone_key = (
+            f"tone_{voice_config.pacing}"
+            if voice_config.pacing in ("friendly", "professional", "coaching", "formal")
+            else "tone_professional"
+        )
         try:
             tone_instruction = prompt_manager.get("voice_rendering", tone_key)
         except KeyError:
@@ -139,7 +140,8 @@ class VoiceRenderer:
         department_part = ""
 
         return prompt_manager.render(
-            "voice_rendering", "system_prompt_template",
+            "voice_rendering",
+            "system_prompt_template",
             title=package.metadata.title,
             persona_part=persona_part,
             audience_role=package.learner_context.role,
@@ -187,9 +189,10 @@ class VoiceRenderer:
         module: CourseModule,
         voice_config: VoiceDeliveryConfig,
     ) -> str:
-        objectives_text = "\n".join(
-            f"- {obj.statement}" for obj in module.objectives
-        ) or "Nessun obiettivo specificato."
+        objectives_text = (
+            "\n".join(f"- {obj.statement}" for obj in module.objectives)
+            or "Nessun obiettivo specificato."
+        )
 
         entity_names = []
         for eid in module.retrieval_context.primary_entity_ids:
@@ -207,7 +210,8 @@ class VoiceRenderer:
 
         system_prompt = prompt_manager.get("voice_rendering", "module_prompt_system")
         user_prompt = prompt_manager.render(
-            "voice_rendering", "module_prompt_user",
+            "voice_rendering",
+            "module_prompt_user",
             title=module.title,
             audience_role="learner",
             audience_seniority="mid",
@@ -230,9 +234,10 @@ class VoiceRenderer:
         module: CourseModule,
         voice_config: VoiceDeliveryConfig,
     ) -> str:
-        objectives_text = "\n".join(
-            f"- {obj.statement}" for obj in module.objectives
-        ) or "Nessun obiettivo specificato."
+        objectives_text = (
+            "\n".join(f"- {obj.statement}" for obj in module.objectives)
+            or "Nessun obiettivo specificato."
+        )
 
         entity_names = []
         for eid in module.retrieval_context.primary_entity_ids:
@@ -242,7 +247,8 @@ class VoiceRenderer:
         concepts_text = ", ".join(entity_names) or "Concetti del modulo"
 
         return prompt_manager.render(
-            "voice_rendering", "module_prompt_template",
+            "voice_rendering",
+            "module_prompt_template",
             title=module.title,
             audience_role="learner",
             audience_seniority="mid",
@@ -301,7 +307,8 @@ class VoiceRenderer:
 
         system_prompt = prompt_manager.get("voice_rendering", "directive_system")
         user_prompt = prompt_manager.render(
-            "voice_rendering", "directive_user",
+            "voice_rendering",
+            "directive_user",
             beat_type=beat.type.value,
             topic=beat.topic,
             content_text=content_text,
@@ -376,7 +383,8 @@ class VoiceRenderer:
 
         system_prompt = prompt_manager.get("voice_rendering", "interaction_system")
         user_prompt = prompt_manager.render(
-            "voice_rendering", "interaction_user",
+            "voice_rendering",
+            "interaction_user",
             beat_type=beat.type.value,
             prompt_text=prompt_text,
             expected_answer=expected_answer,

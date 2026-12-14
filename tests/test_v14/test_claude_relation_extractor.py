@@ -20,31 +20,37 @@ class MockResponse:
         self.content = [MockTextBlock(text)]
 
 
-SAMPLE_RELATIONS_JSON = json.dumps([
-    {
-        "source_name": "Analisi dei Pericoli",
-        "target_name": "HACCP",
-        "relation_type": "prerequisite",
-        "confidence": 0.85,
-        "evidence_text": "L'analisi dei pericoli è un prerequisito per l'HACCP",
-        "prerequisite_strength": "hard",
-    },
-    {
-        "source_name": "HACCP",
-        "target_name": "Analisi dei Pericoli",
-        "relation_type": "uses",
-        "confidence": 0.75,
-        "evidence_text": "L'HACCP utilizza l'analisi dei pericoli",
-        "prerequisite_strength": None,
-    },
-])
+SAMPLE_RELATIONS_JSON = json.dumps(
+    [
+        {
+            "source_name": "Analisi dei Pericoli",
+            "target_name": "HACCP",
+            "relation_type": "prerequisite",
+            "confidence": 0.85,
+            "evidence_text": "L'analisi dei pericoli è un prerequisito per l'HACCP",
+            "prerequisite_strength": "hard",
+        },
+        {
+            "source_name": "HACCP",
+            "target_name": "Analisi dei Pericoli",
+            "relation_type": "uses",
+            "confidence": 0.75,
+            "evidence_text": "L'HACCP utilizza l'analisi dei pericoli",
+            "prerequisite_strength": None,
+        },
+    ]
+)
 
 
 @pytest.fixture
 def entities():
     return [
         Entity(canonical_name="HACCP", entity_type=EntityType.CONCEPT, definition="Sistema HACCP"),
-        Entity(canonical_name="Analisi dei Pericoli", entity_type=EntityType.PROCEDURE, definition="Identificazione rischi"),
+        Entity(
+            canonical_name="Analisi dei Pericoli",
+            entity_type=EntityType.PROCEDURE,
+            definition="Identificazione rischi",
+        ),
     ]
 
 
@@ -100,26 +106,34 @@ class TestExtractRelations:
         assert result == []
 
     def test_filters_invalid_entity_names(self, mock_client, entities):
-        bad_json = json.dumps([{
-            "source_name": "NonExistent",
-            "target_name": "HACCP",
-            "relation_type": "related_to",
-            "confidence": 0.5,
-            "evidence_text": "test",
-            "prerequisite_strength": None,
-        }])
+        bad_json = json.dumps(
+            [
+                {
+                    "source_name": "NonExistent",
+                    "target_name": "HACCP",
+                    "relation_type": "related_to",
+                    "confidence": 0.5,
+                    "evidence_text": "test",
+                    "prerequisite_strength": None,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(bad_json)
         extractor = ClaudeRelationExtractor(client=mock_client)
         result = extractor.extract_relations(entities, "text", "doc-1")
         assert len(result) == 0  # Filtered out
 
     def test_validates_relation_type(self, mock_client, entities):
-        bad_json = json.dumps([{
-            "source_name": "HACCP",
-            "target_name": "Analisi dei Pericoli",
-            "relation_type": "invalid_type",
-            "confidence": 0.5,
-        }])
+        bad_json = json.dumps(
+            [
+                {
+                    "source_name": "HACCP",
+                    "target_name": "Analisi dei Pericoli",
+                    "relation_type": "invalid_type",
+                    "confidence": 0.5,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(bad_json)
         extractor = ClaudeRelationExtractor(client=mock_client)
         result = extractor.extract_relations(entities, "text", "doc-1")
@@ -131,11 +145,14 @@ class TestFallback:
         mock_client.messages.create.side_effect = Exception("API error")
         mock_fallback = MagicMock()
         mock_fallback.extract_relations.return_value = [
-            {"source_name": "A", "target_name": "B", "relation_type": "related_to", "confidence": 0.5}
+            {
+                "source_name": "A",
+                "target_name": "B",
+                "relation_type": "related_to",
+                "confidence": 0.5,
+            }
         ]
-        extractor = ClaudeRelationExtractor(
-            client=mock_client, fallback_extractor=mock_fallback
-        )
+        extractor = ClaudeRelationExtractor(client=mock_client, fallback_extractor=mock_fallback)
         result = extractor.extract_relations(entities, "text", "doc-1")
         assert len(result) == 1
 
@@ -156,14 +173,18 @@ class TestNewRelationTypes:
     """Test the new relation types: example_of, causes, contrasts_with."""
 
     def test_example_of_type(self, mock_client, entities):
-        rel_json = json.dumps([{
-            "source_name": "Analisi dei Pericoli",
-            "target_name": "HACCP",
-            "relation_type": "example_of",
-            "confidence": 0.80,
-            "evidence_text": "L'analisi dei pericoli è un esempio di procedura HACCP",
-            "prerequisite_strength": None,
-        }])
+        rel_json = json.dumps(
+            [
+                {
+                    "source_name": "Analisi dei Pericoli",
+                    "target_name": "HACCP",
+                    "relation_type": "example_of",
+                    "confidence": 0.80,
+                    "evidence_text": "L'analisi dei pericoli è un esempio di procedura HACCP",
+                    "prerequisite_strength": None,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(rel_json)
         extractor = ClaudeRelationExtractor(client=mock_client)
         result = extractor.extract_relations(entities, "text", "doc-1")
@@ -171,14 +192,18 @@ class TestNewRelationTypes:
         assert result[0]["relation_type"] == "example_of"
 
     def test_causes_type(self, mock_client, entities):
-        rel_json = json.dumps([{
-            "source_name": "Analisi dei Pericoli",
-            "target_name": "HACCP",
-            "relation_type": "causes",
-            "confidence": 0.70,
-            "evidence_text": "L'analisi porta all'implementazione HACCP",
-            "prerequisite_strength": None,
-        }])
+        rel_json = json.dumps(
+            [
+                {
+                    "source_name": "Analisi dei Pericoli",
+                    "target_name": "HACCP",
+                    "relation_type": "causes",
+                    "confidence": 0.70,
+                    "evidence_text": "L'analisi porta all'implementazione HACCP",
+                    "prerequisite_strength": None,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(rel_json)
         extractor = ClaudeRelationExtractor(client=mock_client)
         result = extractor.extract_relations(entities, "text", "doc-1")
@@ -186,14 +211,18 @@ class TestNewRelationTypes:
         assert result[0]["relation_type"] == "causes"
 
     def test_contrasts_with_type(self, mock_client, entities):
-        rel_json = json.dumps([{
-            "source_name": "HACCP",
-            "target_name": "Analisi dei Pericoli",
-            "relation_type": "contrasts_with",
-            "confidence": 0.65,
-            "evidence_text": "Approcci diversi alla sicurezza",
-            "prerequisite_strength": None,
-        }])
+        rel_json = json.dumps(
+            [
+                {
+                    "source_name": "HACCP",
+                    "target_name": "Analisi dei Pericoli",
+                    "relation_type": "contrasts_with",
+                    "confidence": 0.65,
+                    "evidence_text": "Approcci diversi alla sicurezza",
+                    "prerequisite_strength": None,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(rel_json)
         extractor = ClaudeRelationExtractor(client=mock_client)
         result = extractor.extract_relations(entities, "text", "doc-1")
@@ -202,14 +231,18 @@ class TestNewRelationTypes:
 
     def test_new_types_no_prerequisite_strength(self, mock_client, entities):
         """New relation types should have prerequisite_strength = None."""
-        rel_json = json.dumps([{
-            "source_name": "HACCP",
-            "target_name": "Analisi dei Pericoli",
-            "relation_type": "example_of",
-            "confidence": 0.80,
-            "evidence_text": "test",
-            "prerequisite_strength": "hard",
-        }])
+        rel_json = json.dumps(
+            [
+                {
+                    "source_name": "HACCP",
+                    "target_name": "Analisi dei Pericoli",
+                    "relation_type": "example_of",
+                    "confidence": 0.80,
+                    "evidence_text": "test",
+                    "prerequisite_strength": "hard",
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(rel_json)
         extractor = ClaudeRelationExtractor(client=mock_client)
         result = extractor.extract_relations(entities, "text", "doc-1")

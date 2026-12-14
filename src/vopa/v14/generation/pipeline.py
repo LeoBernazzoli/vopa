@@ -54,6 +54,7 @@ class QualityGateError(Exception):
         requires_human_review: Always True when this is raised.
         metadata: Full quality gate metadata dict.
     """
+
     def __init__(self, message: str, blocking_reasons: list[str], metadata: dict):
         super().__init__(message)
         self.blocking_reasons = blocking_reasons
@@ -169,9 +170,7 @@ class CourseGenerationPipeline:
         logger.info("Phase 1: Scope Resolution")
         resolved_scope = self.scope_resolver.resolve(config)
         if instructions and not instructions.is_empty():
-            resolved_scope = self.admin_compiler.apply_to_scope(
-                instructions, resolved_scope
-            )
+            resolved_scope = self.admin_compiler.apply_to_scope(instructions, resolved_scope)
 
         if not resolved_scope.included_entity_ids:
             raise ValueError(
@@ -192,13 +191,9 @@ class CourseGenerationPipeline:
 
         # Phase 3: Blueprint Generation (2-3 LLM calls or 0)
         logger.info("Phase 3: Blueprint Generation")
-        blueprint = self.blueprint_generator.generate(
-            clusters, resolved_scope, config
-        )
+        blueprint = self.blueprint_generator.generate(clusters, resolved_scope, config)
         if instructions and not instructions.is_empty():
-            blueprint = self.admin_compiler.apply_to_blueprint(
-                instructions, blueprint
-            )
+            blueprint = self.admin_compiler.apply_to_blueprint(instructions, blueprint)
 
         # Store topic groups on blueprint modules for downstream use
         for i, cluster in enumerate(clusters):
@@ -242,10 +237,7 @@ class CourseGenerationPipeline:
             from vopa.v14.generation.output_profiles import register_profile
 
             custom_profile_name = f"admin_custom_{config.id[:8]}"
-            register_profile(
-                custom_profile_name,
-                instructions.custom_profile
-            )
+            register_profile(custom_profile_name, instructions.custom_profile)
             effective_config = deepcopy(config)
             effective_config.output_format = custom_profile_name
 
@@ -263,12 +255,16 @@ class CourseGenerationPipeline:
             # Phase 4: Skeleton Generation (1-2 LLM calls per module)
             p4_t0 = time.monotonic()
             logger.info(f"Phase 4: Skeleton Generation ({total_modules} modules)")
+
             def _build_module(i: int):
                 module_bp = blueprint.modules[i]
                 # Pass topic groups if available
-                topic_groups = getattr(module_bp, 'topic_groups', None)
+                topic_groups = getattr(module_bp, "topic_groups", None)
                 return self.skeleton_generator.generate_module(
-                    module_bp, effective_config, i, total_modules,
+                    module_bp,
+                    effective_config,
+                    i,
+                    total_modules,
                     topic_groups=topic_groups,
                 )
 
@@ -281,9 +277,7 @@ class CourseGenerationPipeline:
 
             # Phase 4b: Module pattern diversity
             profile_beats = set(profile.get("beat_sequence", []))
-            SkeletonGenerator.diversify_module_patterns(
-                modules, profile_beats=profile_beats
-            )
+            SkeletonGenerator.diversify_module_patterns(modules, profile_beats=profile_beats)
             for module in modules:
                 assign_stable_beat_ids(module)
 
@@ -291,6 +285,7 @@ class CourseGenerationPipeline:
             p5_t0 = time.monotonic()
             if profile.get("assessment", True):
                 logger.info(f"Phase 5: Assessment Generation ({total_modules} modules)")
+
                 def _build_assessment(i: int):
                     module_bp = blueprint.modules[i]
                     return self.assessment_generator.generate(module_bp, effective_config)
@@ -346,50 +341,58 @@ class CourseGenerationPipeline:
                 continue
             # Importance: based on number of relations (degree centrality)
             degree = sum(
-                1 for r in self.ckb.relations.values()
+                1
+                for r in self.ckb.relations.values()
                 if r.source_entity_id == eid or r.target_entity_id == eid
             )
             total = max(len(self.ckb.relations), 1)
             importance = min(degree / total + 0.3, 1.0)
 
-            nodes.append(ConceptMapNode(
-                entity_id=eid,
-                canonical_name=entity.canonical_name,
-                entity_type=entity.entity_type,
-                definition=entity.definition,
-                importance=round(importance, 2),
-            ))
+            nodes.append(
+                ConceptMapNode(
+                    entity_id=eid,
+                    canonical_name=entity.canonical_name,
+                    entity_type=entity.entity_type,
+                    definition=entity.definition,
+                    importance=round(importance, 2),
+                )
+            )
 
         # Edges from relations where both endpoints are in scope
         edges = []
         for relation in self.ckb.relations.values():
-            if (relation.source_entity_id in included_ids
-                    and relation.target_entity_id in included_ids):
+            if (
+                relation.source_entity_id in included_ids
+                and relation.target_entity_id in included_ids
+            ):
                 source = self.ckb.get_entity(relation.source_entity_id)
                 target = self.ckb.get_entity(relation.target_entity_id)
                 if source and target:
-                    edges.append(ConceptMapEdge(
-                        from_entity=source.canonical_name,
-                        to_entity=target.canonical_name,
-                        relation=relation.relation_type.value,
-                        label=relation.evidence_text[:80] if relation.evidence_text else relation.relation_type.value,
-                    ))
+                    edges.append(
+                        ConceptMapEdge(
+                            from_entity=source.canonical_name,
+                            to_entity=target.canonical_name,
+                            relation=relation.relation_type.value,
+                            label=relation.evidence_text[:80]
+                            if relation.evidence_text
+                            else relation.relation_type.value,
+                        )
+                    )
 
         # Clusters from blueprint modules
         clusters = []
         for module_bp in blueprint.modules:
-            module_entity_ids = [
-                eid for eid in module_bp.entity_ids if eid in included_ids
-            ]
+            module_entity_ids = [eid for eid in module_bp.entity_ids if eid in included_ids]
             if module_entity_ids:
-                clusters.append(ConceptMapCluster(
-                    name=module_bp.title,
-                    entity_ids=module_entity_ids,
-                ))
+                clusters.append(
+                    ConceptMapCluster(
+                        name=module_bp.title,
+                        entity_ids=module_entity_ids,
+                    )
+                )
 
         logger.info(
-            f"Concept map: {len(nodes)} nodes, {len(edges)} edges, "
-            f"{len(clusters)} clusters"
+            f"Concept map: {len(nodes)} nodes, {len(edges)} edges, {len(clusters)} clusters"
         )
 
         return ConceptMapPackage(
@@ -400,9 +403,7 @@ class CourseGenerationPipeline:
             clusters=clusters,
         )
 
-    def generate_full(
-        self, config: CourseConfig
-    ) -> CoursePackage | ConceptMapPackage:
+    def generate_full(self, config: CourseConfig) -> CoursePackage | ConceptMapPackage:
         """Generate the complete package in one shot (no blueprint checkpoint).
 
         Convenience method for testing and automated workflows.
@@ -415,9 +416,7 @@ class CourseGenerationPipeline:
             blueprint.status = BlueprintStatus.APPROVED
         return self.generate_package(config, blueprint)
 
-    def generate(
-        self, config: CourseConfig
-    ) -> CoursePackage | ConceptMapPackage:
+    def generate(self, config: CourseConfig) -> CoursePackage | ConceptMapPackage:
         """Backward-compatible alias used by CLI/services."""
         return self.generate_full(config)
 
@@ -495,9 +494,7 @@ class CourseGenerationPipeline:
 
             # Check for unfixable issues
             if critique_result.unfixable_codes:
-                logger.warning(
-                    f"Unfixable violations: {critique_result.unfixable_codes}"
-                )
+                logger.warning(f"Unfixable violations: {critique_result.unfixable_codes}")
 
             if not actions:
                 logger.info("No repair actions available, stopping repair loop")
@@ -508,20 +505,21 @@ class CourseGenerationPipeline:
             applied = [log for log in logs if log.applied]
             total_applied += len(applied)
 
-            repair_log.append({
-                "iteration": iteration + 1,
-                "actions_proposed": len(actions),
-                "actions_applied": len(applied),
-                "unfixable_codes": list(critique_result.unfixable_codes),
-                "details": [log.details for log in applied],
-            })
+            repair_log.append(
+                {
+                    "iteration": iteration + 1,
+                    "actions_proposed": len(actions),
+                    "actions_applied": len(applied),
+                    "unfixable_codes": list(critique_result.unfixable_codes),
+                    "details": [log.details for log in applied],
+                }
+            )
 
             result = validator.validate(repaired)
             gate_meta["repair_iterations"] = iteration + 1
 
             logger.info(
-                f"Post-repair: verdict={result.verdict.value}, "
-                f"score={result.score.total:.1f}"
+                f"Post-repair: verdict={result.verdict.value}, score={result.score.total:.1f}"
             )
 
             if result.score.total >= best_score:
@@ -543,19 +541,14 @@ class CourseGenerationPipeline:
         gate_meta["actions_applied"] = total_applied
 
         # Check for placeholder content (repair artifacts)
-        has_placeholders = any(
-            v.code == "PLACEHOLDER_CONTENT" for v in final_result.violations
-        )
+        has_placeholders = any(v.code == "PLACEHOLDER_CONTENT" for v in final_result.violations)
 
         # Determine final disposition
         classified = SkeletonValidator.classify_violations(final_result.violations)
         has_blocking = len(classified["blocking"]) > 0
 
         if final_result.verdict == QualityVerdict.FAIL or has_blocking:
-            blocking = [
-                f"[{v.severity}] {v.code}: {v.description}"
-                for v in classified["blocking"]
-            ]
+            blocking = [f"[{v.severity}] {v.code}: {v.description}" for v in classified["blocking"]]
             if not blocking:
                 blocking = [
                     f"[{v.severity}] {v.code}: {v.description}"
@@ -663,13 +656,15 @@ class CourseGenerationPipeline:
         if not package.generation_metadata:
             package.generation_metadata = {}
         package.generation_metadata.setdefault("impact_log", [])
-        package.generation_metadata["impact_log"].append({
-            "operation": edit.operation.value,
-            "impacted_modules": impact.impacted_modules,
-            "impacted_objectives": impact.impacted_objectives,
-            "impacted_beats": impact.impacted_beats,
-            "safe_to_regenerate_scoped": impact.safe_to_regenerate_scoped,
-        })
+        package.generation_metadata["impact_log"].append(
+            {
+                "operation": edit.operation.value,
+                "impacted_modules": impact.impacted_modules,
+                "impacted_objectives": impact.impacted_objectives,
+                "impacted_beats": impact.impacted_beats,
+                "safe_to_regenerate_scoped": impact.safe_to_regenerate_scoped,
+            }
+        )
 
         # 5. Selective regeneration
         regenerator = SelectiveRegenerator(self.ckb, llm=self.llm)

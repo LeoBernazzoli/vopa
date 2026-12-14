@@ -21,7 +21,12 @@ def upgrade() -> None:
     # ── USERS ──
     op.create_table(
         "users",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("zitadel_user_id", sa.String(255), nullable=False),
         sa.Column("zitadel_org_id", sa.String(255), nullable=True),
         sa.Column("email", sa.String(255), nullable=False),
@@ -32,8 +37,18 @@ def upgrade() -> None:
         sa.Column("role", sa.String(20), server_default=sa.text("'user'"), nullable=False),
         sa.Column("is_active", sa.Boolean(), server_default=sa.text("true"), nullable=False),
         sa.Column("last_login_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("zitadel_user_id"),
         sa.UniqueConstraint("email"),
@@ -49,9 +64,21 @@ def upgrade() -> None:
         sa.Column("default_tone", sa.String(50), nullable=True),
         sa.Column("default_level", sa.String(50), nullable=True),
         sa.Column("ui_theme", sa.String(20), server_default=sa.text("'light'"), nullable=False),
-        sa.Column("notifications_enabled", sa.Boolean(), server_default=sa.text("true"), nullable=False),
-        sa.Column("preferences_json", postgresql.JSONB(), server_default=sa.text("'{}'::jsonb"), nullable=True),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "notifications_enabled", sa.Boolean(), server_default=sa.text("true"), nullable=False
+        ),
+        sa.Column(
+            "preferences_json",
+            postgresql.JSONB(),
+            server_default=sa.text("'{}'::jsonb"),
+            nullable=True,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("user_id"),
     )
@@ -59,7 +86,12 @@ def upgrade() -> None:
     # ── DOCUMENTS ──
     op.create_table(
         "documents",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("org_id", sa.String(255), nullable=True),
         sa.Column("filename", sa.String(500), nullable=False),
@@ -77,9 +109,16 @@ def upgrade() -> None:
         sa.Column("image_count", sa.Integer(), server_default=sa.text("0"), nullable=True),
         sa.Column("classification", postgresql.JSONB(), nullable=True),
         sa.Column("detected_language", sa.String(10), nullable=True),
-        sa.Column("search_language", sa.String(20), server_default=sa.text("'simple'"), nullable=True),
+        sa.Column(
+            "search_language", sa.String(20), server_default=sa.text("'simple'"), nullable=True
+        ),
         sa.Column("pipeline_version", sa.String(20), nullable=True),
-        sa.Column("uploaded_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "uploaded_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=True,
+        ),
         sa.Column("processing_started_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("processed_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("search_vector", postgresql.TSVECTOR(), nullable=True),
@@ -94,7 +133,12 @@ def upgrade() -> None:
     # ── PROJECTS ──
     op.create_table(
         "projects",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("org_id", sa.String(255), nullable=True),
         sa.Column("title", sa.String(500), nullable=False),
@@ -102,8 +146,18 @@ def upgrade() -> None:
         sa.Column("cover_image_url", sa.String(1000), nullable=True),
         sa.Column("document_count", sa.Integer(), server_default=sa.text("0"), nullable=True),
         sa.Column("material_count", sa.Integer(), server_default=sa.text("0"), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -115,7 +169,9 @@ def upgrade() -> None:
         "project_documents",
         sa.Column("project_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("document_id", postgresql.UUID(as_uuid=True), nullable=False),
-        sa.Column("added_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "added_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.ForeignKeyConstraint(["project_id"], ["projects.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["document_id"], ["documents.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("project_id", "document_id"),
@@ -124,7 +180,12 @@ def upgrade() -> None:
     # ── MATERIALS ──  (created before chat_sessions because chat_sessions references materials)
     op.create_table(
         "materials",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("project_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("org_id", sa.String(255), nullable=True),
@@ -140,14 +201,30 @@ def upgrade() -> None:
         sa.Column("module_count", sa.Integer(), server_default=sa.text("0"), nullable=True),
         sa.Column("total_duration_minutes", sa.Integer(), nullable=True),
         sa.Column("chat_session_id", postgresql.UUID(as_uuid=True), nullable=True),
-        sa.Column("source_document_ids", postgresql.ARRAY(postgresql.UUID(as_uuid=True)), nullable=True),
-        sa.Column("layout_preset", sa.String(50), server_default=sa.text("'editorial'"), nullable=True),
-        sa.Column("search_language", sa.String(20), server_default=sa.text("'simple'"), nullable=True),
+        sa.Column(
+            "source_document_ids", postgresql.ARRAY(postgresql.UUID(as_uuid=True)), nullable=True
+        ),
+        sa.Column(
+            "layout_preset", sa.String(50), server_default=sa.text("'editorial'"), nullable=True
+        ),
+        sa.Column(
+            "search_language", sa.String(20), server_default=sa.text("'simple'"), nullable=True
+        ),
         sa.Column("generation_stats", postgresql.JSONB(), nullable=True),
         sa.Column("brand_settings", postgresql.JSONB(), nullable=True),
         sa.Column("search_vector", postgresql.TSVECTOR(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.ForeignKeyConstraint(["project_id"], ["projects.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
@@ -160,17 +237,26 @@ def upgrade() -> None:
     # ── CHAT SESSIONS ──
     op.create_table(
         "chat_sessions",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("project_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("title", sa.String(500), nullable=True),
-        sa.Column("session_type", sa.String(30), server_default=sa.text("'general'"), nullable=True),
+        sa.Column(
+            "session_type", sa.String(30), server_default=sa.text("'general'"), nullable=True
+        ),
         sa.Column("config_state", postgresql.JSONB(), nullable=True),
         sa.Column("config_status", sa.String(20), nullable=True),
         sa.Column("material_id", postgresql.UUID(as_uuid=True), nullable=True),
         sa.Column("message_count", sa.Integer(), server_default=sa.text("0"), nullable=True),
         sa.Column("last_message_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.ForeignKeyConstraint(["project_id"], ["projects.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["material_id"], ["materials.id"]),
@@ -196,13 +282,20 @@ def upgrade() -> None:
     # ── CHAT MESSAGES ──
     op.create_table(
         "chat_messages",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("session_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("role", sa.String(20), nullable=False),
         sa.Column("content", sa.Text(), nullable=False),
         sa.Column("message_type", sa.String(30), server_default=sa.text("'text'"), nullable=True),
         sa.Column("metadata", postgresql.JSONB(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.ForeignKeyConstraint(["session_id"], ["chat_sessions.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -211,7 +304,12 @@ def upgrade() -> None:
     # ── MATERIAL MODULES ──
     op.create_table(
         "material_modules",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("material_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("order_index", sa.Integer(), nullable=False),
         sa.Column("title", sa.String(500), nullable=False),
@@ -222,20 +320,39 @@ def upgrade() -> None:
         sa.Column("source_chunk_ids", postgresql.ARRAY(sa.Text()), nullable=True),
         sa.Column("duration_minutes", sa.Integer(), nullable=True),
         sa.Column("bloom_level", sa.String(30), nullable=True),
-        sa.Column("is_manually_edited", sa.Boolean(), server_default=sa.text("false"), nullable=True),
+        sa.Column(
+            "is_manually_edited", sa.Boolean(), server_default=sa.text("false"), nullable=True
+        ),
         sa.Column("search_vector", postgresql.TSVECTOR(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.ForeignKeyConstraint(["material_id"], ["materials.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("idx_modules_material", "material_modules", ["material_id", "order_index"])
-    op.create_index("idx_modules_search", "material_modules", ["search_vector"], postgresql_using="gin")
+    op.create_index(
+        "idx_modules_search", "material_modules", ["search_vector"], postgresql_using="gin"
+    )
 
     # ── MODULE VERSIONS ──
     op.create_table(
         "module_versions",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("module_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("version_number", sa.Integer(), nullable=False),
         sa.Column("source", sa.String(30), nullable=False),
@@ -244,7 +361,9 @@ def upgrade() -> None:
         sa.Column("assessment", postgresql.JSONB(), nullable=True),
         sa.Column("restored_from", sa.Integer(), nullable=True),
         sa.Column("instructions", sa.Text(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.ForeignKeyConstraint(["module_id"], ["material_modules.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -259,7 +378,12 @@ def upgrade() -> None:
     # ── EXPORTS ──
     op.create_table(
         "exports",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("material_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("format", sa.String(20), nullable=False),
@@ -268,7 +392,9 @@ def upgrade() -> None:
         sa.Column("minio_path", sa.String(1000), nullable=True),
         sa.Column("file_size_bytes", sa.BigInteger(), nullable=True),
         sa.Column("download_count", sa.Integer(), server_default=sa.text("0"), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.Column("completed_at", sa.DateTime(timezone=True), nullable=True),
         sa.ForeignKeyConstraint(["material_id"], ["materials.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
@@ -279,7 +405,12 @@ def upgrade() -> None:
     # ── JOBS ──
     op.create_table(
         "jobs",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("job_type", sa.String(50), nullable=False),
         sa.Column("status", sa.String(20), server_default=sa.text("'queued'"), nullable=True),
@@ -290,7 +421,9 @@ def upgrade() -> None:
         sa.Column("document_id", postgresql.UUID(as_uuid=True), nullable=True),
         sa.Column("material_id", postgresql.UUID(as_uuid=True), nullable=True),
         sa.Column("export_id", postgresql.UUID(as_uuid=True), nullable=True),
-        sa.Column("queued_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "queued_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.Column("started_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("completed_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("metadata", postgresql.JSONB(), nullable=True),
@@ -311,7 +444,12 @@ def upgrade() -> None:
     # ── AI IMAGES ──
     op.create_table(
         "ai_images",
-        sa.Column("id", postgresql.UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
+        sa.Column(
+            "id",
+            postgresql.UUID(as_uuid=True),
+            server_default=sa.text("gen_random_uuid()"),
+            nullable=False,
+        ),
         sa.Column("user_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("prompt", sa.Text(), nullable=False),
         sa.Column("style", sa.String(50), nullable=True),
@@ -321,7 +459,9 @@ def upgrade() -> None:
         sa.Column("file_size_bytes", sa.BigInteger(), nullable=True),
         sa.Column("material_id", postgresql.UUID(as_uuid=True), nullable=True),
         sa.Column("module_id", postgresql.UUID(as_uuid=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["material_id"], ["materials.id"], ondelete="SET NULL"),
         sa.ForeignKeyConstraint(["module_id"], ["material_modules.id"], ondelete="SET NULL"),
@@ -341,14 +481,27 @@ def upgrade() -> None:
         sa.Column("max_users", sa.Integer(), nullable=True),
         sa.Column("max_projects", sa.Integer(), nullable=True),
         sa.Column("current_documents", sa.Integer(), server_default=sa.text("0"), nullable=True),
-        sa.Column("current_storage_bytes", sa.BigInteger(), server_default=sa.text("0"), nullable=True),
-        sa.Column("current_generations_this_month", sa.Integer(), server_default=sa.text("0"), nullable=True),
-        sa.Column("current_tokens_this_month", sa.BigInteger(), server_default=sa.text("0"), nullable=True),
+        sa.Column(
+            "current_storage_bytes", sa.BigInteger(), server_default=sa.text("0"), nullable=True
+        ),
+        sa.Column(
+            "current_generations_this_month",
+            sa.Integer(),
+            server_default=sa.text("0"),
+            nullable=True,
+        ),
+        sa.Column(
+            "current_tokens_this_month", sa.BigInteger(), server_default=sa.text("0"), nullable=True
+        ),
         sa.Column("current_users", sa.Integer(), server_default=sa.text("0"), nullable=True),
         sa.Column("month_reset_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("plan_name", sa.String(50), server_default=sa.text("'unlimited'"), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.PrimaryKeyConstraint("org_id"),
     )
 
@@ -364,7 +517,9 @@ def upgrade() -> None:
         sa.Column("ip_address", postgresql.INET(), nullable=True),
         sa.Column("user_agent", sa.String(500), nullable=True),
         sa.Column("details", postgresql.JSONB(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=True
+        ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="SET NULL"),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -451,7 +606,14 @@ def upgrade() -> None:
         $$ LANGUAGE plpgsql;
     """)
 
-    for table in ("users", "projects", "materials", "material_modules", "org_quotas", "user_preferences"):
+    for table in (
+        "users",
+        "projects",
+        "materials",
+        "material_modules",
+        "org_quotas",
+        "user_preferences",
+    ):
         op.execute(f"""
             CREATE TRIGGER trig_{table}_updated_at
                 BEFORE UPDATE ON {table}
@@ -462,7 +624,14 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     # Drop triggers first
-    for table in ("users", "projects", "materials", "material_modules", "org_quotas", "user_preferences"):
+    for table in (
+        "users",
+        "projects",
+        "materials",
+        "material_modules",
+        "org_quotas",
+        "user_preferences",
+    ):
         op.execute(f"DROP TRIGGER IF EXISTS trig_{table}_updated_at ON {table};")
 
     op.execute("DROP TRIGGER IF EXISTS trig_modules_search ON material_modules;")

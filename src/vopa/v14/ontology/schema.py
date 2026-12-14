@@ -401,6 +401,8 @@ def triples_to_graph(triples: list[OntologyTriple]) -> Graph:
         # Add confidence as typed literal (required by SHACL BC3)
         if triple.confidence is not None:
             confidence_uri = URIRef(f"{VOPA}confidence")
-            graph.add((subject_uri, confidence_uri, Literal(float(triple.confidence), datatype=XSD.float)))
+            graph.add(
+                (subject_uri, confidence_uri, Literal(float(triple.confidence), datatype=XSD.float))
+            )
 
     return graph

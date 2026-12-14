@@ -67,9 +67,7 @@ class CrossDocValidator:
                 continue
 
             representative = {
-                doc_id: max(texts, key=len)
-                for doc_id, texts in per_doc_text.items()
-                if texts
+                doc_id: max(texts, key=len) for doc_id, texts in per_doc_text.items() if texts
             }
             doc_ids = sorted(representative.keys())
             if len(doc_ids) < 2:
@@ -132,9 +130,7 @@ class CrossDocValidator:
                 other = self.ckb.get_entity(other_id)
                 if not other:
                     continue
-                relation_doc_ids.update(
-                    s.document_id for s in other.sources if s.document_id
-                )
+                relation_doc_ids.update(s.document_id for s in other.sources if s.document_id)
 
             if not relation_doc_ids or relation_doc_ids.issubset(doc_ids):
                 orphans.append(entity.id)

@@ -7,6 +7,7 @@ API note:
     pf.filter(triples) → (accepted: list[OntologyTriple], rejected: list[dict])
     rejected[i] = {triple: dict, reason_code: str, reason_detail: str, rejection_timestamp: str}
 """
+
 import pytest
 
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
@@ -73,6 +74,7 @@ def detector():
 # Golden-set false positive patterns (from ws5_final_golden_set.json)
 # ---------------------------------------------------------------------------
 
+
 class TestGoldenSetFalsePositives:
     """Each test corresponds to a false-positive triple from the golden set."""
 
@@ -111,9 +113,7 @@ class TestGoldenSetFalsePositives:
             predicate=OntologyPredicate.HAS_RESPONSIBILITY,
             obj="Non Conformità",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "Il Processo Audit identifica e gestisce le Non Conformità."
-            ),
+            evidence_text=("Il Processo Audit identifica e gestisce le Non Conformità."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -155,9 +155,7 @@ class TestGoldenSetFalsePositives:
             predicate=OntologyPredicate.GOVERNED_BY,
             obj="Concetto Authentication",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "La Password Policy si basa su principi di autenticazione."
-            ),
+            evidence_text=("La Password Policy si basa su principi di autenticazione."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -200,9 +198,7 @@ class TestGoldenSetFalsePositives:
             predicate=OntologyPredicate.PREREQUISITE_OF,
             obj="Concetto Authentication",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "La Tecnica MFA si basa sui concetti fondamentali di autenticazione."
-            ),
+            evidence_text=("La Tecnica MFA si basa sui concetti fondamentali di autenticazione."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -222,9 +218,7 @@ class TestGoldenSetFalsePositives:
             predicate=OntologyPredicate.PERFORMED_BY,
             obj="Responsabile Sicurezza",
             object_class=OntologyClass.ROLE,
-            evidence_text=(
-                "La formazione sulla sicurezza copre DPI e procedure di emergenza."
-            ),
+            evidence_text=("La formazione sulla sicurezza copre DPI e procedure di emergenza."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -236,6 +230,7 @@ class TestGoldenSetFalsePositives:
 # ---------------------------------------------------------------------------
 # Contradiction detector catches type mismatches
 # ---------------------------------------------------------------------------
+
 
 class TestContradictionDetectorTypeMismatches:
     """ContradictionDetector catches hasResponsibility and performedBy violations."""
@@ -256,9 +251,7 @@ class TestContradictionDetectorTypeMismatches:
         assert report.has_errors, (
             "hasResponsibility with Procedure subject should generate a type mismatch error"
         )
-        assert any(
-            "hasResponsibility" in c.description for c in report.contradictions
-        )
+        assert any("hasResponsibility" in c.description for c in report.contradictions)
 
     def test_contradiction_catches_performed_by_type_mismatch(self, detector):
         """ContradictionDetector flags performedBy with non-Procedure subject."""
@@ -282,6 +275,7 @@ class TestContradictionDetectorTypeMismatches:
 # Strong predicates not regressed
 # ---------------------------------------------------------------------------
 
+
 class TestStrongPredicatesNotRegressed:
     """hasDomain and requiresSkill precision must not be affected."""
 
@@ -293,9 +287,7 @@ class TestStrongPredicatesNotRegressed:
             predicate=OntologyPredicate.HAS_DOMAIN,
             obj="Concetto Sicurezza Alimentare",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "Il sistema HACCP appartiene al dominio della sicurezza alimentare."
-            ),
+            evidence_text=("Il sistema HACCP appartiene al dominio della sicurezza alimentare."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_accepted(triple, accepted), (
@@ -326,6 +318,7 @@ class TestStrongPredicatesNotRegressed:
 # Batch filtering stats
 # ---------------------------------------------------------------------------
 
+
 class TestBatchFilteringStats:
     """All 6 P0 predicates filtered in a batch → correct stats."""
 
@@ -340,9 +333,7 @@ class TestBatchFilteringStats:
                 predicate=OntologyPredicate.USES_TOOL,
                 obj="Vulnerability Scanner",
                 object_class=OntologyClass.TOOL,
-                evidence_text=(
-                    "Il Compito Security Assessment verifica la conformità della rete."
-                ),
+                evidence_text=("Il Compito Security Assessment verifica la conformità della rete."),
             ),
             # hasResponsibility: Procedure subject
             _make_triple(
@@ -351,9 +342,7 @@ class TestBatchFilteringStats:
                 predicate=OntologyPredicate.HAS_RESPONSIBILITY,
                 obj="Non Conformità",
                 object_class=OntologyClass.CONCEPT,
-                evidence_text=(
-                    "Il Processo Audit identifica le Non Conformità."
-                ),
+                evidence_text=("Il Processo Audit identifica le Non Conformità."),
             ),
             # governedBy: no normative language
             _make_triple(
@@ -362,9 +351,7 @@ class TestBatchFilteringStats:
                 predicate=OntologyPredicate.GOVERNED_BY,
                 obj="Concetto Authentication",
                 object_class=OntologyClass.CONCEPT,
-                evidence_text=(
-                    "La Password Policy si basa su principi di autenticazione."
-                ),
+                evidence_text=("La Password Policy si basa su principi di autenticazione."),
             ),
             # assessedBy: non-assessment vehicle
             _make_triple(
@@ -373,9 +360,7 @@ class TestBatchFilteringStats:
                 predicate=OntologyPredicate.ASSESSED_BY,
                 obj="Punto Critico CCP",
                 object_class=OntologyClass.CONCEPT,
-                evidence_text=(
-                    "La Procedura Monitoraggio analizza i Punti Critici."
-                ),
+                evidence_text=("La Procedura Monitoraggio analizza i Punti Critici."),
             ),
             # performedBy: role not in evidence
             _make_triple(
@@ -384,9 +369,7 @@ class TestBatchFilteringStats:
                 predicate=OntologyPredicate.PERFORMED_BY,
                 obj="Responsabile Sicurezza",
                 object_class=OntologyClass.ROLE,
-                evidence_text=(
-                    "La formazione sulla sicurezza copre i DPI e le procedure."
-                ),
+                evidence_text=("La formazione sulla sicurezza copre i DPI e le procedure."),
             ),
             # prerequisiteOf: no directional keyword
             _make_triple(
@@ -395,9 +378,7 @@ class TestBatchFilteringStats:
                 predicate=OntologyPredicate.PREREQUISITE_OF,
                 obj="Compito Demand Forecasting",
                 object_class=OntologyClass.PROCEDURE,
-                evidence_text=(
-                    "Il testo associa ABC analysis all'ottimizzazione dell'inventario."
-                ),
+                evidence_text=("Il testo associa ABC analysis all'ottimizzazione dell'inventario."),
             ),
         ]
         accepted, rejected = pf.filter(false_positives)

@@ -8,21 +8,75 @@ from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
 
 # Sample entity results for mock extractors
 RUN_1 = [
-    {"canonical_name": "ISO 9001", "entity_type": "concept", "definition": "Standard qualita", "aliases": [], "confidence": 0.9},
-    {"canonical_name": "Audit Interno", "entity_type": "procedure", "definition": "Processo di verifica", "aliases": ["audit"], "confidence": 0.8},
-    {"canonical_name": "Hallucination Entity", "entity_type": "concept", "definition": "Non esiste", "aliases": [], "confidence": 0.4},
+    {
+        "canonical_name": "ISO 9001",
+        "entity_type": "concept",
+        "definition": "Standard qualita",
+        "aliases": [],
+        "confidence": 0.9,
+    },
+    {
+        "canonical_name": "Audit Interno",
+        "entity_type": "procedure",
+        "definition": "Processo di verifica",
+        "aliases": ["audit"],
+        "confidence": 0.8,
+    },
+    {
+        "canonical_name": "Hallucination Entity",
+        "entity_type": "concept",
+        "definition": "Non esiste",
+        "aliases": [],
+        "confidence": 0.4,
+    },
 ]
 
 RUN_2 = [
-    {"canonical_name": "ISO 9001", "entity_type": "concept", "definition": "Standard internazionale per la gestione qualita", "aliases": ["9001"], "confidence": 0.85},
-    {"canonical_name": "Audit Interno", "entity_type": "procedure", "definition": "Verifica interna", "aliases": ["internal audit"], "confidence": 0.75},
-    {"canonical_name": "Non Conformita", "entity_type": "concept", "definition": "Mancato requisito", "aliases": [], "confidence": 0.7},
+    {
+        "canonical_name": "ISO 9001",
+        "entity_type": "concept",
+        "definition": "Standard internazionale per la gestione qualita",
+        "aliases": ["9001"],
+        "confidence": 0.85,
+    },
+    {
+        "canonical_name": "Audit Interno",
+        "entity_type": "procedure",
+        "definition": "Verifica interna",
+        "aliases": ["internal audit"],
+        "confidence": 0.75,
+    },
+    {
+        "canonical_name": "Non Conformita",
+        "entity_type": "concept",
+        "definition": "Mancato requisito",
+        "aliases": [],
+        "confidence": 0.7,
+    },
 ]
 
 RUN_3 = [
-    {"canonical_name": "ISO 9001", "entity_type": "concept", "definition": "Standard ISO per qualita", "aliases": ["ISO"], "confidence": 0.95},
-    {"canonical_name": "Audit Interno", "entity_type": "procedure", "definition": "Audit condotto internamente per valutare conformita ai requisiti", "aliases": [], "confidence": 0.85},
-    {"canonical_name": "Non Conformita", "entity_type": "concept", "definition": "Deviazione dai requisiti specificati", "aliases": ["NC"], "confidence": 0.65},
+    {
+        "canonical_name": "ISO 9001",
+        "entity_type": "concept",
+        "definition": "Standard ISO per qualita",
+        "aliases": ["ISO"],
+        "confidence": 0.95,
+    },
+    {
+        "canonical_name": "Audit Interno",
+        "entity_type": "procedure",
+        "definition": "Audit condotto internamente per valutare conformita ai requisiti",
+        "aliases": [],
+        "confidence": 0.85,
+    },
+    {
+        "canonical_name": "Non Conformita",
+        "entity_type": "concept",
+        "definition": "Deviazione dai requisiti specificati",
+        "aliases": ["NC"],
+        "confidence": 0.65,
+    },
 ]
 
 

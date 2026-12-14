@@ -4,6 +4,7 @@ from enum import Enum
 
 # === CKB Enums ===
 
+
 class DocumentStatus(str, Enum):
     PENDING = "pending"
     PROCESSING = "processing"
@@ -63,6 +64,7 @@ class HierarchyType(str, Enum):
 
 class ZoneType(str, Enum):
     """Layout zone type from document parser (e.g., dots.ocr)."""
+
     MAIN_CONTENT = "main_content"
     HEADING = "heading"
     FOOTNOTE = "footnote"
@@ -73,6 +75,7 @@ class ZoneType(str, Enum):
 
 
 # === Course Config Enums ===
+
 
 class CourseStatus(str, Enum):
     DRAFT = "draft"
@@ -143,6 +146,7 @@ class AssessmentStyle(str, Enum):
 
 # === Blueprint Enums ===
 
+
 class BlueprintStatus(str, Enum):
     DRAFT = "draft"
     APPROVED = "approved"
@@ -150,6 +154,7 @@ class BlueprintStatus(str, Enum):
 
 
 # === Runtime Package Enums ===
+
 
 class HookType(str, Enum):
     SCENARIO = "scenario"
@@ -212,6 +217,7 @@ class FallbackApproach(str, Enum):
 
 
 # === Learner Progress Enums ===
+
 
 class LearnerProgressStatus(str, Enum):
     IN_PROGRESS = "in_progress"

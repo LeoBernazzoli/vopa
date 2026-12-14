@@ -90,9 +90,7 @@ class TestGroundingScorer:
         """Non-overlapping evidence spans should have no penalty."""
         scorer = GroundingScorer()
         target = EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")
-        others = [
-            EvidenceSpan(text="b" * 100, start_char=200, end_char=300, chunk_id="c1")
-        ]
+        others = [EvidenceSpan(text="b" * 100, start_char=200, end_char=300, chunk_id="c1")]
         result = scorer.score_relation(target, others)
 
         assert result.span_overlap_penalty == 0.0
@@ -103,9 +101,7 @@ class TestGroundingScorer:
         scorer = GroundingScorer()
         target = EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")
         # 50% overlap (50 chars out of 100)
-        others = [
-            EvidenceSpan(text="b" * 100, start_char=50, end_char=150, chunk_id="c1")
-        ]
+        others = [EvidenceSpan(text="b" * 100, start_char=50, end_char=150, chunk_id="c1")]
         result = scorer.score_relation(target, others)
 
         # Should have overlap penalty since 50% > 30% threshold
@@ -118,9 +114,7 @@ class TestGroundingScorer:
         scorer = GroundingScorer()
         target = EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")
         # 100% overlap
-        others = [
-            EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")
-        ]
+        others = [EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")]
         result = scorer.score_relation(target, others)
 
         # Should have high overlap penalty
@@ -133,9 +127,7 @@ class TestGroundingScorer:
         scorer = GroundingScorer()
         target = EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")
         # Same char positions but different chunk
-        others = [
-            EvidenceSpan(text="b" * 100, start_char=0, end_char=100, chunk_id="c2")
-        ]
+        others = [EvidenceSpan(text="b" * 100, start_char=0, end_char=100, chunk_id="c2")]
         result = scorer.score_relation(target, others)
 
         # No penalty since different chunks
@@ -146,9 +138,7 @@ class TestGroundingScorer:
         scorer = GroundingScorer()
         target = EvidenceSpan(text="a" * 100, start_char=0, end_char=100, chunk_id="c1")
         # 20% overlap (20 chars)
-        others = [
-            EvidenceSpan(text="b" * 100, start_char=80, end_char=180, chunk_id="c1")
-        ]
+        others = [EvidenceSpan(text="b" * 100, start_char=80, end_char=180, chunk_id="c1")]
         result = scorer.score_relation(target, others)
 
         # Should have no penalty (below threshold)

@@ -74,6 +74,7 @@ def _rejection_code(triple: OntologyTriple, rejected: list[dict]) -> str | None:
 # Test 1: Procedure + Skill → rejected (should use requiresSkill)
 # ---------------------------------------------------------------------------
 
+
 def test_procedure_skill_demoted_to_requires_skill():
     """Procedure → relatedTo → Skill should be rejected: use requiresSkill."""
     pf = PredicateQualityFilter()
@@ -94,6 +95,7 @@ def test_procedure_skill_demoted_to_requires_skill():
 # ---------------------------------------------------------------------------
 # Test 2: Procedure + Tool → rejected (should use usesTool)
 # ---------------------------------------------------------------------------
+
 
 def test_procedure_tool_demoted_to_uses_tool():
     """Procedure → relatedTo → Tool should be rejected: use usesTool."""
@@ -116,6 +118,7 @@ def test_procedure_tool_demoted_to_uses_tool():
 # Test 3: Concept + Concept → accepted (no specific predicate available)
 # ---------------------------------------------------------------------------
 
+
 def test_concept_concept_relatedto_accepted():
     """Concept → relatedTo → Concept: no specific predicate, relatedTo is OK."""
     pf = PredicateQualityFilter()
@@ -133,6 +136,7 @@ def test_concept_concept_relatedto_accepted():
 # ---------------------------------------------------------------------------
 # Test 4: Procedure + Concept → accepted (relatedTo OK for generic pairing)
 # ---------------------------------------------------------------------------
+
 
 def test_procedure_concept_relatedto_accepted():
     """Procedure → relatedTo → Concept: no specific predicate, relatedTo is OK."""
@@ -154,6 +158,7 @@ def test_procedure_concept_relatedto_accepted():
 # and Concept+Policy are. So Role+Policy should be accepted.
 # ---------------------------------------------------------------------------
 
+
 def test_role_policy_relatedto_accepted():
     """Role → relatedTo → Policy: not in demotion map, relatedTo is acceptable."""
     pf = PredicateQualityFilter()
@@ -172,6 +177,7 @@ def test_role_policy_relatedto_accepted():
 # ---------------------------------------------------------------------------
 # Test 6: Role + Skill → rejected (should use requiresSkill)
 # ---------------------------------------------------------------------------
+
 
 def test_role_skill_demoted_to_requires_skill():
     """Role → relatedTo → Skill should be rejected: use requiresSkill."""
@@ -194,6 +200,7 @@ def test_role_skill_demoted_to_requires_skill():
 # Test 7: Concept + Metric → rejected (should use measuredBy)
 # ---------------------------------------------------------------------------
 
+
 def test_concept_metric_demoted_to_measured_by():
     """Concept → relatedTo → Metric should be rejected: use measuredBy."""
     pf = PredicateQualityFilter()
@@ -214,6 +221,7 @@ def test_concept_metric_demoted_to_measured_by():
 # ---------------------------------------------------------------------------
 # Test 8: Role + Procedure → rejected (should use hasResponsibility)
 # ---------------------------------------------------------------------------
+
 
 def test_role_procedure_demoted_to_has_responsibility():
     """Role → relatedTo → Procedure should be rejected: use hasResponsibility."""
@@ -236,6 +244,7 @@ def test_role_procedure_demoted_to_has_responsibility():
 # Test 9: Skill + Procedure → rejected (should use assessedBy)
 # ---------------------------------------------------------------------------
 
+
 def test_skill_procedure_demoted_to_assessed_by():
     """Skill → relatedTo → Procedure should be rejected: use assessedBy."""
     pf = PredicateQualityFilter()
@@ -257,6 +266,7 @@ def test_skill_procedure_demoted_to_assessed_by():
 # Test 10: Standalone _check_relatedto_demotion method test
 # ---------------------------------------------------------------------------
 
+
 def test_check_relatedto_demotion_direct_call():
     """Direct call to _check_relatedto_demotion returns correct code and detail."""
     pf = PredicateQualityFilter()
@@ -277,6 +287,7 @@ def test_check_relatedto_demotion_direct_call():
 # Test 11: _check_relatedto_demotion accepts genuinely associative pair
 # ---------------------------------------------------------------------------
 
+
 def test_check_relatedto_demotion_accepts_generic_pair():
     """Direct call: Term+Concept pair not in demotion map → accepted."""
     pf = PredicateQualityFilter()
@@ -294,6 +305,7 @@ def test_check_relatedto_demotion_accepts_generic_pair():
 # ---------------------------------------------------------------------------
 # Test 12: SPECIFIC_PREDICATE_MAP covers all expected class pairs
 # ---------------------------------------------------------------------------
+
 
 def test_specific_predicate_map_contains_expected_keys():
     """SPECIFIC_PREDICATE_MAP must contain the required class-pair entries."""
@@ -322,6 +334,7 @@ def test_specific_predicate_map_contains_expected_keys():
 # OntologyMappingClient._demote_relatedto_triples() tests
 # Layer 2: post-extraction demotion in mapping_client.py
 # ===========================================================================
+
 
 def _make_triple_any_pred(
     subject: str,
@@ -353,6 +366,7 @@ def _make_triple_any_pred(
 # Test 13: _demote_relatedto_triples removes Procedure+Skill relatedTo
 # ---------------------------------------------------------------------------
 
+
 def test_mapping_client_demotes_procedure_skill():
     """_demote_relatedto_triples: Procedure+Skill relatedTo → removed, demoted record returned."""
     triple = _make_triple_any_pred(
@@ -374,6 +388,7 @@ def test_mapping_client_demotes_procedure_skill():
 # Test 14: _demote_relatedto_triples keeps non-relatedTo triples unchanged
 # ---------------------------------------------------------------------------
 
+
 def test_mapping_client_keeps_non_relatedto():
     """_demote_relatedto_triples: non-relatedTo triple is not touched."""
     triple = _make_triple_any_pred(
@@ -393,6 +408,7 @@ def test_mapping_client_keeps_non_relatedto():
 # Test 15: _demote_relatedto_triples keeps relatedTo for non-mapped class pairs
 # ---------------------------------------------------------------------------
 
+
 def test_mapping_client_keeps_generic_relatedto():
     """_demote_relatedto_triples: Concept+Concept relatedTo — not in map, kept."""
     triple = _make_triple_any_pred(
@@ -411,6 +427,7 @@ def test_mapping_client_keeps_generic_relatedto():
 # ---------------------------------------------------------------------------
 # Test 16: _demote_relatedto_triples processes mixed batch correctly
 # ---------------------------------------------------------------------------
+
 
 def test_mapping_client_mixed_batch():
     """_demote_relatedto_triples: mixed batch — demotes where applicable, keeps others."""
@@ -455,6 +472,7 @@ def test_mapping_client_mixed_batch():
 # Test 17: _demote_relatedto_triples records include chunk_id and class info
 # ---------------------------------------------------------------------------
 
+
 def test_mapping_client_demoted_record_fields():
     """_demote_relatedto_triples: demoted record contains all required fields."""
     triple = _make_triple_any_pred(
@@ -480,6 +498,7 @@ def test_mapping_client_demoted_record_fields():
 # ---------------------------------------------------------------------------
 # Test 18: _demote_relatedto_triples handles empty list
 # ---------------------------------------------------------------------------
+
 
 def test_mapping_client_empty_list():
     """_demote_relatedto_triples: empty input → empty outputs."""

@@ -131,10 +131,12 @@ class VoiceBeat:
 
     source_beat_id: str = ""
     agent_directive: str = ""
-    pacing: dict = field(default_factory=lambda: {
-        "duration_seconds": 60,
-        "pause_after": False,
-    })
+    pacing: dict = field(
+        default_factory=lambda: {
+            "duration_seconds": 60,
+            "pause_after": False,
+        }
+    )
     interaction: BeatInteraction | None = None
 
 

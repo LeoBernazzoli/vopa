@@ -60,7 +60,9 @@ class TestServicesExecution:
     def test_service_round_trip(self):
         store = SQLiteCKBStore(":memory:")
         ingest_service = create_ingestion_service(store=store, normalize_entities=False)
-        ckb_id = ingest_service.ingest_and_save(str(FIXTURES_DIR / "doc_qualita.md"), name="svc-roundtrip")
+        ckb_id = ingest_service.ingest_and_save(
+            str(FIXTURES_DIR / "doc_qualita.md"), name="svc-roundtrip"
+        )
         ckb, _ = store.load(ckb_id)
 
         generation_service = create_generation_service(store=store)

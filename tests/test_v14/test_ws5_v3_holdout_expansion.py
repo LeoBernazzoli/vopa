@@ -39,16 +39,22 @@ class TestGoldenSetPerformedBy:
 
     def test_performedby_correct_entries_gte_15(self):
         gs = _load_json("ws5_v3_golden_set.json")
-        pby_correct = [e for e in gs["golden_set"]
-                       if e["predicate"] == "performedBy" and e["label"] == "CORRECT"]
+        pby_correct = [
+            e
+            for e in gs["golden_set"]
+            if e["predicate"] == "performedBy" and e["label"] == "CORRECT"
+        ]
         assert len(pby_correct) >= 15
 
     def test_performedby_has_new_doc_entries(self):
         gs = _load_json("ws5_v3_golden_set.json")
         new_doc_ids = {f"doc_{i}" for i in range(23, 31)}
-        pby_new = [e for e in gs["golden_set"]
-                   if e["predicate"] == "performedBy"
-                   and any(d in (e.get("document_id") or "") for d in new_doc_ids)]
+        pby_new = [
+            e
+            for e in gs["golden_set"]
+            if e["predicate"] == "performedBy"
+            and any(d in (e.get("document_id") or "") for d in new_doc_ids)
+        ]
         assert len(pby_new) >= 8, f"Only {len(pby_new)} performedBy entries for new docs"
 
 
@@ -61,16 +67,20 @@ class TestGoldenSetRelatedTo:
 
     def test_relatedto_correct_entries_gte_15(self):
         gs = _load_json("ws5_v3_golden_set.json")
-        rto_correct = [e for e in gs["golden_set"]
-                       if e["predicate"] == "relatedTo" and e["label"] == "CORRECT"]
+        rto_correct = [
+            e for e in gs["golden_set"] if e["predicate"] == "relatedTo" and e["label"] == "CORRECT"
+        ]
         assert len(rto_correct) >= 15
 
     def test_relatedto_has_new_doc_entries(self):
         gs = _load_json("ws5_v3_golden_set.json")
         new_doc_ids = {f"doc_{i}" for i in range(23, 31)}
-        rto_new = [e for e in gs["golden_set"]
-                   if e["predicate"] == "relatedTo"
-                   and any(d in (e.get("document_id") or "") for d in new_doc_ids)]
+        rto_new = [
+            e
+            for e in gs["golden_set"]
+            if e["predicate"] == "relatedTo"
+            and any(d in (e.get("document_id") or "") for d in new_doc_ids)
+        ]
         assert len(rto_new) >= 8, f"Only {len(rto_new)} relatedTo entries for new docs"
 
 

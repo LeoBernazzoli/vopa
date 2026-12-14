@@ -37,6 +37,7 @@ class DocumentUploadResponse(BaseModel):
 
 class DocumentProgress(BaseModel):
     """SSE event for document processing progress."""
+
     step: str
     stage: str
     progress: int  # 0-100

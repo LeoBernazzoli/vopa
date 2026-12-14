@@ -120,8 +120,7 @@ class AdaptiveParser:
         # Step 4: Build sections
         sections = self._build_sections(page_texts)
         raw_text = "\n\n".join(
-            page_texts[p] for p in sorted(page_texts.keys())
-            if page_texts[p].strip()
+            page_texts[p] for p in sorted(page_texts.keys()) if page_texts[p].strip()
         )
 
         # Build report
@@ -134,11 +133,13 @@ class AdaptiveParser:
                 method = "scanned_unresolved"
             else:
                 method = "pymupdf"
-            per_page.append(PageInfo(
-                page_num=page_num,
-                method=method,
-                chars_extracted=len(page_texts[page_num]),
-            ))
+            per_page.append(
+                PageInfo(
+                    page_num=page_num,
+                    method=method,
+                    chars_extracted=len(page_texts[page_num]),
+                )
+            )
 
         self._report = ParseReport(
             total_pages=len(page_texts),
@@ -252,9 +253,7 @@ class AdaptiveParser:
             return text_blocks
         return text_primary
 
-    def _classify_pages(
-        self, page_texts: dict[int, str]
-    ) -> tuple[list[int], list[int]]:
+    def _classify_pages(self, page_texts: dict[int, str]) -> tuple[list[int], list[int]]:
         """Classify pages as text or scanned.
 
         Returns (text_pages, scanned_pages) as lists of page numbers.
@@ -270,15 +269,12 @@ class AdaptiveParser:
 
         if scanned_pages:
             logger.info(
-                f"Classified {len(text_pages)} text pages, "
-                f"{len(scanned_pages)} scanned pages"
+                f"Classified {len(text_pages)} text pages, {len(scanned_pages)} scanned pages"
             )
 
         return text_pages, scanned_pages
 
-    def _ocr_pages(
-        self, filepath: str, pages: list[int]
-    ) -> dict[int, str]:
+    def _ocr_pages(self, filepath: str, pages: list[int]) -> dict[int, str]:
         """OCR scanned pages. Returns page_number → text.
 
         Tries local MLX backend first. If unavailable, logs warning and
@@ -344,9 +340,7 @@ class AdaptiveParser:
 
         return {}
 
-    def _ocr_via_dotsocr(
-        self, filepath: str, pages: list[int]
-    ) -> dict[int, str]:
+    def _ocr_via_dotsocr(self, filepath: str, pages: list[int]) -> dict[int, str]:
         """OCR scanned pages via dots.ocr service backend.
 
         Returns page_number -> extracted text.
@@ -377,9 +371,7 @@ class AdaptiveParser:
                 logger.warning("OCR failed for page %s via %s: %s", page_num, self.ocr_backend, e)
         return results
 
-    def _ocr_mistral(
-        self, filepath: str, pages: list[int]
-    ) -> dict[int, str]:
+    def _ocr_mistral(self, filepath: str, pages: list[int]) -> dict[int, str]:
         """OCR scanned pages via Mistral OCR API backend.
 
         Makes a single API call for all scanned pages (efficient: one upload).
@@ -424,9 +416,7 @@ class AdaptiveParser:
 
         return results
 
-    def _ocr_mlx(
-        self, filepath: str, pages: list[int]
-    ) -> dict[int, str] | None:
+    def _ocr_mlx(self, filepath: str, pages: list[int]) -> dict[int, str] | None:
         """OCR via MLX (Apple Silicon) with dots.ocr 4-bit quantized model.
 
         Returns None if MLX is not available.
@@ -442,9 +432,7 @@ class AdaptiveParser:
         logger.info("MLX available but dots.ocr model not loaded")
         return None
 
-    def _build_sections(
-        self, page_texts: dict[int, str]
-    ) -> list[dict[str, Any]]:
+    def _build_sections(self, page_texts: dict[int, str]) -> list[dict[str, Any]]:
         """Build sections from page texts."""
         sections: list[dict[str, Any]] = []
 
@@ -453,10 +441,12 @@ class AdaptiveParser:
             if not text:
                 continue
 
-            sections.append({
-                "content": text,
-                "heading": f"Page {page_num}",
-                "page": page_num,
-            })
+            sections.append(
+                {
+                    "content": text,
+                    "heading": f"Page {page_num}",
+                    "page": page_num,
+                }
+            )
 
         return sections

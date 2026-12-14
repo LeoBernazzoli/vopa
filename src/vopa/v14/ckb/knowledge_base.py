@@ -87,6 +87,7 @@ class CompanyKnowledgeBase:
         self.serving_policy_enforcer = serving_policy_enforcer
         if self.serving_policy_enforcer is None:
             from vopa.v14.ontology.serving_policy import create_serving_policy_enforcer
+
             self.serving_policy_enforcer = create_serving_policy_enforcer()
 
     # === Entity Type Definitions ===
@@ -122,7 +123,9 @@ class CompanyKnowledgeBase:
             uploaded_by=uploaded_by,
             language=language,
             content_hash=content_hash,
-            format=DocumentFormat(format_str) if format_str in [f.value for f in DocumentFormat] else DocumentFormat.PDF,
+            format=DocumentFormat(format_str)
+            if format_str in [f.value for f in DocumentFormat]
+            else DocumentFormat.PDF,
         )
         self.documents[doc.id] = doc
         self._doc_entity_index[doc.id] = []
@@ -179,10 +182,12 @@ class CompanyKnowledgeBase:
 
     def find_entities_by_type(self, entity_type: Any) -> list[Entity]:
         """Find entities by type with serving policy enforcement."""
-        type_str = entity_type.value if hasattr(entity_type, 'value') else str(entity_type)
+        type_str = entity_type.value if hasattr(entity_type, "value") else str(entity_type)
         return [
-            e for e in self.entities.values()
-            if (e.entity_type.value if hasattr(e.entity_type, 'value') else str(e.entity_type)) == type_str
+            e
+            for e in self.entities.values()
+            if (e.entity_type.value if hasattr(e.entity_type, "value") else str(e.entity_type))
+            == type_str
             and self._is_entity_servable(e)
         ]
 
@@ -190,7 +195,8 @@ class CompanyKnowledgeBase:
         """Find entities for document with serving policy enforcement."""
         entity_ids = self._doc_entity_index.get(doc_id, [])
         return [
-            self.entities[eid] for eid in entity_ids
+            self.entities[eid]
+            for eid in entity_ids
             if eid in self.entities and self._is_entity_servable(self.entities[eid])
         ]
 
@@ -295,8 +301,11 @@ class CompanyKnowledgeBase:
             # Gate 4: LLM verification for uncertain matches (0.70-threshold)
             if best_match and best_sim >= 0.70 and llm_provider:
                 if self._llm_verify_same_concept(
-                    llm_provider, canonical_name, definition,
-                    best_match.canonical_name, best_match.definition or "",
+                    llm_provider,
+                    canonical_name,
+                    definition,
+                    best_match.canonical_name,
+                    best_match.definition or "",
                 ):
                     return self._merge_entity(
                         best_match,
@@ -322,9 +331,7 @@ class CompanyKnowledgeBase:
         if source:
             entity.definition_source = source.document_id
             entity.winning_source_id = source.document_id
-            self._doc_priority_index[source.document_id] = self._normalize_priority(
-                source_priority
-            )
+            self._doc_priority_index[source.document_id] = self._normalize_priority(source_priority)
         return self.add_entity(entity)
 
     def _merge_entity(
@@ -351,7 +358,10 @@ class CompanyKnowledgeBase:
         # Add new aliases
         if aliases:
             for alias in aliases:
-                if alias not in existing.aliases and alias.lower() != existing.canonical_name.lower():
+                if (
+                    alias not in existing.aliases
+                    and alias.lower() != existing.canonical_name.lower()
+                ):
                     existing.aliases.append(alias)
                     self._alias_index[alias.lower()] = existing.id
 
@@ -451,9 +461,12 @@ class CompanyKnowledgeBase:
         def_a_part = f" (definizione: {def_a})" if def_a else ""
         def_b_part = f" (definizione: {def_b})" if def_b else ""
         user_prompt = prompt_manager.render(
-            "reconciliation", "verify_user",
-            name_a=name_a, def_a_part=def_a_part,
-            name_b=name_b, def_b_part=def_b_part,
+            "reconciliation",
+            "verify_user",
+            name_a=name_a,
+            def_a_part=def_a_part,
+            name_b=name_b,
+            def_b_part=def_b_part,
         )
         try:
             result = llm_provider.generate(system_prompt, user_prompt, max_tokens=10)
@@ -478,7 +491,8 @@ class CompanyKnowledgeBase:
     def get_relations_for_entity(self, entity_id: str) -> list[Relation]:
         """Get all relations involving an entity with serving policy enforcement."""
         return [
-            r for r in self.relations.values()
+            r
+            for r in self.relations.values()
             if (r.source_entity_id == entity_id or r.target_entity_id == entity_id)
             and self._is_relation_servable(r)
         ]
@@ -493,7 +507,8 @@ class CompanyKnowledgeBase:
             and self._is_relation_servable(r)
         ]
         return [
-            self.entities[pid] for pid in prereq_ids
+            self.entities[pid]
+            for pid in prereq_ids
             if pid in self.entities and self._is_entity_servable(self.entities[pid])
         ]
 
@@ -507,7 +522,8 @@ class CompanyKnowledgeBase:
             and self._is_relation_servable(r)
         ]
         return [
-            self.entities[did] for did in dep_ids
+            self.entities[did]
+            for did in dep_ids
             if did in self.entities and self._is_entity_servable(self.entities[did])
         ]
 
@@ -576,7 +592,9 @@ class CompanyKnowledgeBase:
                 # Find usage example from sources
                 usage_example = None
                 if entity.sources:
-                    usage_example = entity.sources[0].raw_text[:200] if entity.sources[0].raw_text else None
+                    usage_example = (
+                        entity.sources[0].raw_text[:200] if entity.sources[0].raw_text else None
+                    )
 
                 entry = GlossaryEntry(
                     term=entity.canonical_name,
@@ -616,11 +634,7 @@ class CompanyKnowledgeBase:
         node = self.hierarchy.get(entity_id)
         if not node:
             return []
-        return [
-            self.hierarchy[cid]
-            for cid in node.children_ids
-            if cid in self.hierarchy
-        ]
+        return [self.hierarchy[cid] for cid in node.children_ids if cid in self.hierarchy]
 
     def build_hierarchy_from_relations(self) -> None:
         """Build hierarchy tree from part_of relations."""
@@ -827,8 +841,7 @@ class CompanyKnowledgeBase:
 
             # Co-occurrence RELATED_TO edges are weak signal — down-weight them
             is_cooccurrence = (
-                relation.relation_type == RelationType.RELATED_TO
-                and relation.confidence <= 0.3
+                relation.relation_type == RelationType.RELATED_TO and relation.confidence <= 0.3
             )
             weight = 0.1 if is_cooccurrence else relation.confidence
 
@@ -840,10 +853,7 @@ class CompanyKnowledgeBase:
                 G.add_edge(src, tgt, weight=weight)
 
         if G.number_of_edges() == 0:
-            logger.debug(
-                "compute_importance_scores: graph has no edges, "
-                "assigning uniform scores"
-            )
+            logger.debug("compute_importance_scores: graph has no edges, assigning uniform scores")
             uniform = 1.0 / len(self.entities)
             for entity in self.entities.values():
                 entity.importance_score = uniform
@@ -861,9 +871,7 @@ class CompanyKnowledgeBase:
                 entity.importance_score = uniform
             return
         except Exception as exc:
-            logger.warning(
-                "compute_importance_scores: unexpected error (%s), skipping", exc
-            )
+            logger.warning("compute_importance_scores: unexpected error (%s), skipping", exc)
             return
 
         for entity_id, score in scores.items():

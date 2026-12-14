@@ -25,7 +25,9 @@ class DocumentImageAsset(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     image_id: Mapped[str] = mapped_column(String(64), nullable=False)
     page: Mapped[int] = mapped_column(Integer, nullable=False)
-    image_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default=text("0"))
+    image_index: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=text("0")
+    )
     chapter_id: Mapped[str | None] = mapped_column(String(255))
     section_id: Mapped[str | None] = mapped_column(String(255))
     heading: Mapped[str | None] = mapped_column(String(1000))
@@ -36,7 +38,9 @@ class DocumentImageAsset(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         UUID(as_uuid=True),
         ForeignKey("document_image_assets.id", ondelete="SET NULL"),
     )
-    occurrence_count: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default=text("1"))
+    occurrence_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default=text("1")
+    )
     occurrences: Mapped[list | None] = mapped_column(JSONB)
     decorative_candidate: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=text("false")
@@ -44,7 +48,9 @@ class DocumentImageAsset(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     minio_path: Mapped[str] = mapped_column(String(1000), nullable=False)
     artifact_path: Mapped[str | None] = mapped_column(String(1000))
-    mime_type: Mapped[str] = mapped_column(String(100), nullable=False, default="image/png", server_default=text("'image/png'"))
+    mime_type: Mapped[str] = mapped_column(
+        String(100), nullable=False, default="image/png", server_default=text("'image/png'")
+    )
     width: Mapped[int | None] = mapped_column(Integer)
     height: Mapped[int | None] = mapped_column(Integer)
 
@@ -63,7 +69,9 @@ class DocumentImageAsset(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     nearby_text_window: Mapped[str | None] = mapped_column(Text)
 
     document: Mapped["Document"] = relationship(back_populates="image_assets")  # noqa: F821
-    duplicate_of: Mapped["DocumentImageAsset | None"] = relationship(remote_side="DocumentImageAsset.id")
+    duplicate_of: Mapped["DocumentImageAsset | None"] = relationship(
+        remote_side="DocumentImageAsset.id"
+    )
 
     __table_args__ = (
         Index("idx_doc_image_assets_document", "document_id"),

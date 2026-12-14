@@ -2,7 +2,6 @@
 Tests for cycle detection in ontology relations.
 """
 
-
 from vopa.v14.ontology.cycle_validator import CycleValidator
 
 

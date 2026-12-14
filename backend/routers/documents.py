@@ -101,9 +101,7 @@ async def upload_document(
 
     # Enqueue ARQ job for pipeline processing
     settings = get_settings()
-    pool: ArqRedis = await create_pool(
-        _redis_settings_from_url(settings.arq_redis_url)
-    )
+    pool: ArqRedis = await create_pool(_redis_settings_from_url(settings.arq_redis_url))
     job = await pool.enqueue_job("process_document", str(doc.id), pipeline_version)
     await pool.aclose()
 
@@ -136,12 +134,11 @@ async def get_document_download_url(
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_document(
-    document_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO
-):
+async def delete_document(document_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO):
     doc = await _get_user_document(db, document_id, user.id)
     # Delete from MinIO
     from backend.config import get_settings
+
     settings = get_settings()
     await storage_svc.delete_file(minio, settings.minio_documents_bucket, doc.minio_path)
     # TODO: Delete KG from FalkorDB
@@ -157,9 +154,7 @@ async def reprocess_document(document_id: uuid.UUID, user: CurrentUser, db: DB):
     await db.commit()
 
     settings = get_settings()
-    pool: ArqRedis = await create_pool(
-        _redis_settings_from_url(settings.arq_redis_url)
-    )
+    pool: ArqRedis = await create_pool(_redis_settings_from_url(settings.arq_redis_url))
     requested_pipeline = doc.pipeline_version or "15.3"
     job = await pool.enqueue_job("process_document", str(doc.id), requested_pipeline)
     await pool.aclose()
@@ -187,6 +182,7 @@ async def document_progress(document_id: uuid.UUID, user: CurrentUser, db: DB):
 
 # ----- Knowledge Graph sub-endpoints -----
 
+
 @router.get("/{document_id}/knowledge", response_model=KnowledgeSummary)
 async def knowledge_summary(document_id: uuid.UUID, user: CurrentUser, db: DB):
     doc = await _get_user_document(db, document_id, user.id)
@@ -209,10 +205,7 @@ async def knowledge_entities(document_id: uuid.UUID, user: CurrentUser, db: DB):
             id=e["name"],
             name=e["name"],
             entity_type=e.get("type", "unknown"),
-            properties={
-                k: v for k, v in e.items()
-                if k not in ("name", "type", "graph") and v
-            },
+            properties={k: v for k, v in e.items() if k not in ("name", "type", "graph") and v},
         )
         for e in raw
     ]
@@ -229,8 +222,7 @@ async def knowledge_relations(document_id: uuid.UUID, user: CurrentUser, db: DB)
             target_id=r["target"],
             relation_type=r.get("type", "relates_to"),
             properties={
-                k: v for k, v in r.items()
-                if k not in ("source", "target", "type", "graph") and v
+                k: v for k, v in r.items() if k not in ("source", "target", "type", "graph") and v
             },
         )
         for r in raw
@@ -263,8 +255,7 @@ async def knowledge_graph(document_id: uuid.UUID, user: CurrentUser, db: DB):
         asyncio.to_thread(fdb_get_relations, [graph_name]),
     )
     nodes = [
-        {"id": e["name"], "label": e["name"], "type": e.get("type", "unknown")}
-        for e in entities
+        {"id": e["name"], "label": e["name"], "type": e.get("type", "unknown")} for e in entities
     ]
     edges = [
         {"source": r["source"], "target": r["target"], "label": r.get("type", "")}
@@ -280,9 +271,7 @@ async def knowledge_images(document_id: uuid.UUID, user: CurrentUser, db: DB):
     client = fdb_get_client()
     graph = client.select_graph(graph_name)
     try:
-        result = await asyncio.to_thread(
-            lambda: graph.query("MATCH (i:Image) RETURN i").result_set
-        )
+        result = await asyncio.to_thread(lambda: graph.query("MATCH (i:Image) RETURN i").result_set)
         return [
             {
                 "description": row[0].properties.get("description", ""),
@@ -304,9 +293,7 @@ async def knowledge_search(
 ):
     _ = await _get_user_document(db, document_id, user.id)
     graph_name = f"kg_{document_id}"
-    raw = await asyncio.to_thread(
-        fdb_get_entities, [graph_name], {"name_contains": q}
-    )
+    raw = await asyncio.to_thread(fdb_get_entities, [graph_name], {"name_contains": q})
     return [
         {
             "name": e["name"],
@@ -319,12 +306,9 @@ async def knowledge_search(
 
 # ----- Helpers -----
 
-async def _get_user_document(
-    db, document_id: uuid.UUID, user_id: uuid.UUID
-) -> Document:
-    stmt = select(Document).where(
-        Document.id == document_id, Document.user_id == user_id
-    )
+
+async def _get_user_document(db, document_id: uuid.UUID, user_id: uuid.UUID) -> Document:
+    stmt = select(Document).where(Document.id == document_id, Document.user_id == user_id)
     result = await db.execute(stmt)
     doc = result.scalar_one_or_none()
     if doc is None:

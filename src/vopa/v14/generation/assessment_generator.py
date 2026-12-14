@@ -94,14 +94,10 @@ class AssessmentGenerator:
             question_text = self._bloom_question(obj, entity, chunks, config)
 
             # Generate wrong answers
-            wrong_answers = self._generate_wrong_answers(
-                obj, entity, question_text, config
-            )
+            wrong_answers = self._generate_wrong_answers(obj, entity, question_text, config)
 
             # Key points for correct answer (semantic concepts, >=3 words each)
-            key_points = self._generate_key_points(
-                entity, question_text, obj.bloom_level, config
-            )
+            key_points = self._generate_key_points(entity, question_text, obj.bloom_level, config)
 
             question = AssessmentQuestion(
                 bloom_level=obj.bloom_level,
@@ -109,9 +105,7 @@ class AssessmentGenerator:
                 question_text=question_text,
                 evaluation={
                     "correct_answer_key_points": key_points,
-                    "acceptable_variations": self._cap_variations(
-                        entity.aliases if entity else []
-                    ),
+                    "acceptable_variations": self._cap_variations(entity.aliases if entity else []),
                     "common_wrong_answers": [
                         {
                             "pattern": wa.pattern,
@@ -136,7 +130,7 @@ class AssessmentGenerator:
             logger.warning(
                 "Truncating %d aliases to %d", len(aliases), self.MAX_ACCEPTABLE_VARIATIONS
             )
-        return list(aliases)[:self.MAX_ACCEPTABLE_VARIATIONS]
+        return list(aliases)[: self.MAX_ACCEPTABLE_VARIATIONS]
 
     def _generate_key_points(
         self,
@@ -149,11 +143,9 @@ class AssessmentGenerator:
 
         Uses LLM if available, falls back to template.
         """
-        if self.llm and entity and hasattr(entity, 'canonical_name'):
+        if self.llm and entity and hasattr(entity, "canonical_name"):
             try:
-                return self._generate_key_points_llm(
-                    entity, question_text, bloom_level, config
-                )
+                return self._generate_key_points_llm(entity, question_text, bloom_level, config)
             except Exception:
                 logger.warning("LLM key points failed, using template")
 
@@ -169,9 +161,10 @@ class AssessmentGenerator:
         """Generate key points using LLM."""
         system_prompt = prompt_manager.get("assessment", "key_points_system")
         user_prompt = prompt_manager.render(
-            "assessment", "key_points_user",
+            "assessment",
+            "key_points_user",
             entity_name=entity.canonical_name,
-            entity_definition=getattr(entity, 'definition', '') or '',
+            entity_definition=getattr(entity, "definition", "") or "",
             question_text=question_text,
             bloom_level=bloom_level.value,
             audience_role=config.audience.role,
@@ -196,9 +189,9 @@ class AssessmentGenerator:
     def _generate_key_points_template(entity: object | None) -> list[str]:
         """Generate key points using template (fallback)."""
         key_points = []
-        if entity and hasattr(entity, 'canonical_name'):
+        if entity and hasattr(entity, "canonical_name"):
             key_points.append(f"Il concetto di {entity.canonical_name}")
-            if hasattr(entity, 'definition') and entity.definition:
+            if hasattr(entity, "definition") and entity.definition:
                 defn = entity.definition.strip()
                 if len(defn.split()) >= 3:
                     key_points.append(defn)
@@ -217,10 +210,14 @@ class AssessmentGenerator:
 
         Uses LLM if available, falls back to template.
         """
-        name = entity.canonical_name if entity and hasattr(entity, 'canonical_name') else "questo concetto"
+        name = (
+            entity.canonical_name
+            if entity and hasattr(entity, "canonical_name")
+            else "questo concetto"
+        )
 
         # Try LLM path
-        if self.llm and entity and hasattr(entity, 'canonical_name'):
+        if self.llm and entity and hasattr(entity, "canonical_name"):
             try:
                 return self._bloom_question_llm(objective, entity, chunks, config)
             except Exception:
@@ -252,16 +249,21 @@ class AssessmentGenerator:
             chunk_context = chunks[0].content[:300]
 
         entity_type = ""
-        if hasattr(entity, 'entity_type'):
-            entity_type = entity.entity_type.value if hasattr(entity.entity_type, 'value') else str(entity.entity_type)
+        if hasattr(entity, "entity_type"):
+            entity_type = (
+                entity.entity_type.value
+                if hasattr(entity.entity_type, "value")
+                else str(entity.entity_type)
+            )
 
         system_prompt = prompt_manager.get("assessment", "question_system")
         user_prompt = prompt_manager.render(
-            "assessment", "question_user",
+            "assessment",
+            "question_user",
             bloom_level=objective.bloom_level.value,
             objective=objective.statement,
             entity_name=entity.canonical_name,
-            entity_definition=getattr(entity, 'definition', '') or '',
+            entity_definition=getattr(entity, "definition", "") or "",
             entity_type=entity_type,
             audience_role=config.audience.role,
             audience_seniority=config.audience.seniority.value,
@@ -298,14 +300,14 @@ class AssessmentGenerator:
 
         Uses LLM if available, falls back to template with diversified categories.
         """
-        name = entity.canonical_name if entity and hasattr(entity, 'canonical_name') else "il concetto"
+        name = (
+            entity.canonical_name if entity and hasattr(entity, "canonical_name") else "il concetto"
+        )
 
         # Try LLM path
-        if self.llm and entity and hasattr(entity, 'canonical_name'):
+        if self.llm and entity and hasattr(entity, "canonical_name"):
             try:
-                return self._generate_wrong_answers_llm(
-                    entity, question_text, config
-                )
+                return self._generate_wrong_answers_llm(entity, question_text, config)
             except Exception:
                 logger.warning("LLM wrong answers generation failed, using template")
 
@@ -313,22 +315,36 @@ class AssessmentGenerator:
         wrong_answers: list[WrongAnswer] = []
 
         # Rotate through misconception categories
-        cat1 = self.MISCONCEPTION_ROTATION[self._misconception_counter % len(self.MISCONCEPTION_ROTATION)]
+        cat1 = self.MISCONCEPTION_ROTATION[
+            self._misconception_counter % len(self.MISCONCEPTION_ROTATION)
+        ]
         self._misconception_counter += 1
-        cat2 = self.MISCONCEPTION_ROTATION[self._misconception_counter % len(self.MISCONCEPTION_ROTATION)]
+        cat2 = self.MISCONCEPTION_ROTATION[
+            self._misconception_counter % len(self.MISCONCEPTION_ROTATION)
+        ]
         self._misconception_counter += 1
 
-        wrong_answers.append(WrongAnswer(
-            pattern=prompt_manager.render("assessment", "wrong_terminology_pattern", name=name),
-            misconception_type=cat1,
-            correction_hint=prompt_manager.render("assessment", "wrong_terminology_hint", name=name),
-        ))
+        wrong_answers.append(
+            WrongAnswer(
+                pattern=prompt_manager.render("assessment", "wrong_terminology_pattern", name=name),
+                misconception_type=cat1,
+                correction_hint=prompt_manager.render(
+                    "assessment", "wrong_terminology_hint", name=name
+                ),
+            )
+        )
 
-        wrong_answers.append(WrongAnswer(
-            pattern=prompt_manager.render("assessment", "wrong_oversimplification_pattern", name=name),
-            misconception_type=cat2,
-            correction_hint=prompt_manager.render("assessment", "wrong_oversimplification_hint", name=name),
-        ))
+        wrong_answers.append(
+            WrongAnswer(
+                pattern=prompt_manager.render(
+                    "assessment", "wrong_oversimplification_pattern", name=name
+                ),
+                misconception_type=cat2,
+                correction_hint=prompt_manager.render(
+                    "assessment", "wrong_oversimplification_hint", name=name
+                ),
+            )
+        )
 
         return wrong_answers
 
@@ -340,15 +356,20 @@ class AssessmentGenerator:
     ) -> list[WrongAnswer]:
         """Generate wrong answers using LLM."""
         entity_type = ""
-        if hasattr(entity, 'entity_type'):
-            entity_type = entity.entity_type.value if hasattr(entity.entity_type, 'value') else str(entity.entity_type)
+        if hasattr(entity, "entity_type"):
+            entity_type = (
+                entity.entity_type.value
+                if hasattr(entity.entity_type, "value")
+                else str(entity.entity_type)
+            )
 
         system_prompt = prompt_manager.get("assessment", "wrong_answers_system")
         user_prompt = prompt_manager.render(
-            "assessment", "wrong_answers_user",
+            "assessment",
+            "wrong_answers_user",
             question_text=question_text,
             entity_name=entity.canonical_name,
-            entity_definition=getattr(entity, 'definition', '') or '',
+            entity_definition=getattr(entity, "definition", "") or "",
             entity_type=entity_type,
             audience_role=config.audience.role,
             audience_seniority=config.audience.seniority.value,
@@ -362,7 +383,13 @@ class AssessmentGenerator:
         result = self.llm.generate_json(system_prompt, user_prompt, max_tokens=800)
 
         # Parse result - expect a list of dicts
-        items = result if isinstance(result, list) else result.get("items", []) if isinstance(result, dict) else []
+        items = (
+            result
+            if isinstance(result, list)
+            else result.get("items", [])
+            if isinstance(result, dict)
+            else []
+        )
         if not isinstance(items, list) or not items:
             raise ValueError("LLM returned no wrong answer items")
 
@@ -377,11 +404,13 @@ class AssessmentGenerator:
             if cat_str not in valid_categories:
                 cat_str = "terminology_confusion"
 
-            wrong_answers.append(WrongAnswer(
-                pattern=str(item.get("pattern", "")),
-                misconception_type=MisconceptionCategory(cat_str),
-                correction_hint=str(item.get("correction_hint", "")),
-            ))
+            wrong_answers.append(
+                WrongAnswer(
+                    pattern=str(item.get("pattern", "")),
+                    misconception_type=MisconceptionCategory(cat_str),
+                    correction_hint=str(item.get("correction_hint", "")),
+                )
+            )
 
         if not wrong_answers:
             raise ValueError("No valid wrong answers parsed from LLM response")
@@ -413,9 +442,7 @@ class AssessmentGenerator:
         config: CourseConfig,
     ) -> ConversationalCriteria:
         """Generate conversational criteria using LLM."""
-        objectives_text = "\n".join(
-            f"- {obj.statement}" for obj in blueprint.objectives
-        )
+        objectives_text = "\n".join(f"- {obj.statement}" for obj in blueprint.objectives)
 
         entities_parts = []
         for obj in blueprint.objectives:
@@ -428,7 +455,8 @@ class AssessmentGenerator:
 
         system_prompt = prompt_manager.get("assessment", "criteria_system")
         user_prompt = prompt_manager.render(
-            "assessment", "criteria_user",
+            "assessment",
+            "criteria_user",
             objectives_text=objectives_text,
             entities_text=entities_text,
             audience_role=config.audience.role,
@@ -471,7 +499,9 @@ class AssessmentGenerator:
 
             if entity:
                 name = entity.canonical_name
-                indicators.append(prompt_manager.render("assessment", "criteria_uses_term", name=name))
+                indicators.append(
+                    prompt_manager.render("assessment", "criteria_uses_term", name=name)
+                )
                 if entity.definition:
                     indicators.append(
                         prompt_manager.render("assessment", "criteria_demonstrates", name=name)

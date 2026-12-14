@@ -47,22 +47,21 @@ class OpenAIEmbeddingProvider:
         # Single batch — no threading overhead needed
         if len(texts) <= MAX_BATCH_SIZE:
             response = self.client.embeddings.create(
-                input=texts, model=self.model,
+                input=texts,
+                model=self.model,
             )
             sorted_data = sorted(response.data, key=lambda x: x.index)
             return [d.embedding for d in sorted_data]
 
         # Multiple batches — fire all in parallel
-        batches = [
-            (i, texts[i : i + MAX_BATCH_SIZE])
-            for i in range(0, len(texts), MAX_BATCH_SIZE)
-        ]
+        batches = [(i, texts[i : i + MAX_BATCH_SIZE]) for i in range(0, len(texts), MAX_BATCH_SIZE)]
 
         results: dict[int, list[list[float]]] = {}
 
         def _embed_one_batch(idx: int, batch: list[str]) -> tuple[int, list[list[float]]]:
             response = self.client.embeddings.create(
-                input=batch, model=self.model,
+                input=batch,
+                model=self.model,
             )
             sorted_data = sorted(response.data, key=lambda x: x.index)
             return idx, [d.embedding for d in sorted_data]

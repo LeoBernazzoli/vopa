@@ -19,6 +19,7 @@ logger = logging.getLogger(__name__)
 
 class EditError(Exception):
     """Raised when an edit operation fails."""
+
     pass
 
 
@@ -55,19 +56,21 @@ class EditOperationApplier:
         split_after = edit.params["split_after_beat_idx"]
 
         if idx < 0 or idx >= len(pkg.modules):
-            raise EditError(f"Module index {idx} out of range (0-{len(pkg.modules)-1})")
+            raise EditError(f"Module index {idx} out of range (0-{len(pkg.modules) - 1})")
 
         module = pkg.modules[idx]
         beats = module.skeleton.beats if module.skeleton else []
 
         if split_after < 0 or split_after >= len(beats) - 1:
-            raise EditError(f"split_after_beat_idx {split_after} invalid for module with {len(beats)} beats")
+            raise EditError(
+                f"split_after_beat_idx {split_after} invalid for module with {len(beats)} beats"
+            )
 
         before = {"module_idx": idx, "title": module.title, "beat_count": len(beats)}
 
         # Split beats
-        beats_a = beats[:split_after + 1]
-        beats_b = beats[split_after + 1:]
+        beats_a = beats[: split_after + 1]
+        beats_b = beats[split_after + 1 :]
 
         # Split objectives based on entity overlap
         entity_ids_a = set()
@@ -111,11 +114,11 @@ class EditOperationApplier:
             b.sequence = i
 
         # Replace module with two new ones
-        pkg.modules[idx:idx+1] = [module_a, module_b]
+        pkg.modules[idx : idx + 1] = [module_a, module_b]
 
         after = {
             "module_a": {"idx": idx, "title": new_title_a, "beat_count": len(beats_a)},
-            "module_b": {"idx": idx+1, "title": new_title_b, "beat_count": len(beats_b)},
+            "module_b": {"idx": idx + 1, "title": new_title_b, "beat_count": len(beats_b)},
         }
         return before, after
 
@@ -189,7 +192,7 @@ class EditOperationApplier:
         # Move beats containing this entity
         moved_beats = []
         remaining_beats = []
-        for beat in (from_mod.skeleton.beats if from_mod.skeleton else []):
+        for beat in from_mod.skeleton.beats if from_mod.skeleton else []:
             if entity_id in (beat.entity_ids or []):
                 moved_beats.append(beat)
             else:
@@ -270,7 +273,9 @@ class EditOperationApplier:
         after = {"module_idx": idx, "bloom_level": target_bloom.value}
         return before, after
 
-    def _apply_replace_beat_visual_asset(self, pkg: CoursePackage, edit: EditOperation) -> tuple[dict, dict]:
+    def _apply_replace_beat_visual_asset(
+        self, pkg: CoursePackage, edit: EditOperation
+    ) -> tuple[dict, dict]:
         module, beat = self._resolve_module_and_beat(pkg, edit)
         before = {
             "module_idx": edit.params["module_idx"],
@@ -303,7 +308,9 @@ class EditOperationApplier:
         }
         return before, after
 
-    def _apply_suppress_beat_visual_asset(self, pkg: CoursePackage, edit: EditOperation) -> tuple[dict, dict]:
+    def _apply_suppress_beat_visual_asset(
+        self, pkg: CoursePackage, edit: EditOperation
+    ) -> tuple[dict, dict]:
         _module, beat = self._resolve_module_and_beat(pkg, edit)
         before = {
             "beat_id": beat.id,
@@ -319,7 +326,9 @@ class EditOperationApplier:
         }
         return before, after
 
-    def _apply_enable_auto_beat_visual_asset(self, pkg: CoursePackage, edit: EditOperation) -> tuple[dict, dict]:
+    def _apply_enable_auto_beat_visual_asset(
+        self, pkg: CoursePackage, edit: EditOperation
+    ) -> tuple[dict, dict]:
         _module, beat = self._resolve_module_and_beat(pkg, edit)
         before = {
             "beat_id": beat.id,
@@ -336,7 +345,9 @@ class EditOperationApplier:
         return before, after
 
     @staticmethod
-    def _resolve_module_and_beat(pkg: CoursePackage, edit: EditOperation) -> tuple[CourseModule, Beat]:
+    def _resolve_module_and_beat(
+        pkg: CoursePackage, edit: EditOperation
+    ) -> tuple[CourseModule, Beat]:
         module_idx = int(edit.params["module_idx"])
         if module_idx < 0 or module_idx >= len(pkg.modules):
             raise EditError(f"Module index {module_idx} out of range")
@@ -364,11 +375,13 @@ class EditOperationApplier:
             type=BeatType.TEACH,
             bloom_level=BloomLevel.UNDERSTAND,
             entity_ids=[entity_id],
-            content_points=[ContentPoint(
-                point=f"Content for {entity_id}",
-                source_chunk_id="",
-                entity_ids=[entity_id],
-            )],
+            content_points=[
+                ContentPoint(
+                    point=f"Content for {entity_id}",
+                    source_chunk_id="",
+                    entity_ids=[entity_id],
+                )
+            ],
             estimated_duration_seconds=90,
         )
 
@@ -423,8 +436,7 @@ class EditOperationApplier:
 
         # Remove objectives that only reference this entity
         module.objectives = [
-            o for o in module.objectives
-            if not (set(o.entity_ids or []) == {entity_id})
+            o for o in module.objectives if not (set(o.entity_ids or []) == {entity_id})
         ]
         # Remove entity from objectives that reference multiple entities
         for obj in module.objectives:
@@ -438,7 +450,9 @@ class EditOperationApplier:
         }
         return before, after
 
-    def _apply_regenerate_module(self, pkg: CoursePackage, edit: EditOperation) -> tuple[dict, dict]:
+    def _apply_regenerate_module(
+        self, pkg: CoursePackage, edit: EditOperation
+    ) -> tuple[dict, dict]:
         """Mark a module for regeneration, with optional scoped semantics."""
         idx = edit.params["module_idx"]
         scope = str(edit.params.get("regeneration_scope") or "full_module")

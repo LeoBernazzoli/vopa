@@ -76,11 +76,13 @@ def _make_module(title="Module A", entity_ids=None, beat_count=4):
     beats = []
     for i in range(beat_count - 2):
         eid = eids[i % len(eids)]
-        beats.append(_make_beat(
-            type=BeatType.TEACH,
-            entity_ids=[eid],
-            sequence=i,
-        ))
+        beats.append(
+            _make_beat(
+                type=BeatType.TEACH,
+                entity_ids=[eid],
+                sequence=i,
+            )
+        )
     beats.append(_make_beat(type=BeatType.CHECK, entity_ids=eids[:1], sequence=beat_count - 2))
     beats.append(_make_beat(type=BeatType.RECAP, entity_ids=eids, sequence=beat_count - 1))
 
@@ -99,7 +101,7 @@ def _make_package(module_count=2):
     """Build a minimal CoursePackage with N modules."""
     modules = []
     for i in range(module_count):
-        eids = [f"e{i*2+1}", f"e{i*2+2}"]
+        eids = [f"e{i * 2 + 1}", f"e{i * 2 + 2}"]
         modules.append(_make_module(title=f"Module {i}", entity_ids=eids, beat_count=4))
     return CoursePackage(
         modules=modules,
@@ -288,9 +290,7 @@ class TestEditOperationApplier:
 
     def test_merge_modules(self):
         pkg = _make_package(module_count=3)
-        original_beat_count = sum(
-            len(m.skeleton.beats) for m in [pkg.modules[0], pkg.modules[1]]
-        )
+        original_beat_count = sum(len(m.skeleton.beats) for m in [pkg.modules[0], pkg.modules[1]])
         applier = EditOperationApplier()
         edit = EditOperation(
             operation=EditOperationType.MERGE_MODULES,
@@ -348,10 +348,7 @@ class TestEditOperationApplier:
         before, after = applier.apply(pkg, edit)
         assert len(pkg.modules[0].skeleton.beats) == beat_count_before + 1
         # New beat should be TEACH with the entity
-        new_beat_ids = [
-            b for b in pkg.modules[0].skeleton.beats
-            if "e_new" in (b.entity_ids or [])
-        ]
+        new_beat_ids = [b for b in pkg.modules[0].skeleton.beats if "e_new" in (b.entity_ids or [])]
         assert len(new_beat_ids) == 1
         assert new_beat_ids[0].type == BeatType.TEACH
 

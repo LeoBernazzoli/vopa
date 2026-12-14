@@ -77,9 +77,7 @@ async def resolve_visual_asset_refs(
     include_presigned_url: bool = False,
 ) -> dict[str, ResolvedVisualAsset]:
     document_image_asset_ids = [
-        _document_image_asset_id(item)
-        for item in refs_or_ids
-        if _document_image_asset_id(item)
+        _document_image_asset_id(item) for item in refs_or_ids if _document_image_asset_id(item)
     ]
     if not document_image_asset_ids:
         return {}
@@ -96,10 +94,7 @@ async def resolve_visual_asset_refs(
         DocumentImageAsset.id.in_([uuid.UUID(item) for item in unique_ids])
     )
     result = await db.execute(stmt)
-    records = {
-        str(record.id): record
-        for record in result.scalars().all()
-    }
+    records = {str(record.id): record for record in result.scalars().all()}
 
     resolved: dict[str, ResolvedVisualAsset] = {}
     for item in refs_or_ids:
@@ -149,9 +144,7 @@ async def _resolve_record(
                 release()
 
     caption = _clean_optional_text(
-        getattr(ref, "caption", None)
-        or record.heading
-        or record.description_short
+        getattr(ref, "caption", None) or record.heading or record.description_short
     )
     alt_text = _clean_optional_text(
         getattr(ref, "alt_text", None)

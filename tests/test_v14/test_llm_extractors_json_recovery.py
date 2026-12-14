@@ -22,7 +22,9 @@ class MockLLM:
 
 
 class _FallbackEntityExtractor:
-    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, object]]:
+    def extract_entities(
+        self, text: str, section: str, document_id: str
+    ) -> list[dict[str, object]]:
         return [
             {
                 "canonical_name": "Fallback Concept",

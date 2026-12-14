@@ -34,6 +34,7 @@ EXPORT_PRESIGNED_EXPIRY = timedelta(hours=24)
 # Helpers
 # ---------------------------------------------------------------------------
 
+
 def _json_serial(obj: object) -> str:
     """JSON serializer for objects not serializable by default."""
     if isinstance(obj, (datetime,)):
@@ -63,6 +64,7 @@ def _dump_json(obj: object) -> bytes:
 # Data export
 # ---------------------------------------------------------------------------
 
+
 async def export_user_data(
     user_id: uuid.UUID,
     db: AsyncSession,
@@ -91,31 +93,23 @@ async def export_user_data(
             zf.writestr("preferences.json", _dump_json(_to_dict(prefs)))
 
         # -- Documents (metadata + files from MinIO) --
-        docs_result = await db.execute(
-            select(Document).where(Document.user_id == user_id)
-        )
+        docs_result = await db.execute(select(Document).where(Document.user_id == user_id))
         documents = docs_result.scalars().all()
         for doc in documents:
             prefix = f"documents/{doc.id}"
             zf.writestr(f"{prefix}/metadata.json", _dump_json(_to_dict(doc)))
             # Download original file from MinIO
             try:
-                response = await minio.get_object(
-                    settings.minio_documents_bucket, doc.minio_path
-                )
+                response = await minio.get_object(settings.minio_documents_bucket, doc.minio_path)
                 file_data = await response.read()
                 await response.close()
                 await response.release()
                 zf.writestr(f"{prefix}/{doc.original_filename}", file_data)
             except Exception:
-                logger.warning(
-                    "Could not download file for doc %s: %s", doc.id, doc.minio_path
-                )
+                logger.warning("Could not download file for doc %s: %s", doc.id, doc.minio_path)
 
         # -- Projects --
-        projects_result = await db.execute(
-            select(Project).where(Project.user_id == user_id)
-        )
+        projects_result = await db.execute(select(Project).where(Project.user_id == user_id))
         projects = projects_result.scalars().all()
         for proj in projects:
             zf.writestr(f"projects/{proj.id}.json", _dump_json(_to_dict(proj)))
@@ -124,9 +118,7 @@ async def export_user_data(
         materials_result = await db.execute(
             select(Material)
             .where(Material.user_id == user_id)
-            .options(
-                selectinload(Material.modules).selectinload(MaterialModule.versions)
-            )
+            .options(selectinload(Material.modules).selectinload(MaterialModule.versions))
         )
         materials = materials_result.scalars().all()
         for mat in materials:
@@ -150,9 +142,7 @@ async def export_user_data(
             zf.writestr(f"chat_sessions/{session.id}.json", _dump_json(session_data))
 
         # -- Exports --
-        exports_result = await db.execute(
-            select(Export).where(Export.user_id == user_id)
-        )
+        exports_result = await db.execute(select(Export).where(Export.user_id == user_id))
         exports = exports_result.scalars().all()
         if exports:
             zf.writestr(
@@ -161,9 +151,7 @@ async def export_user_data(
             )
 
         # -- AI Images --
-        images_result = await db.execute(
-            select(AIImage).where(AIImage.user_id == user_id)
-        )
+        images_result = await db.execute(select(AIImage).where(AIImage.user_id == user_id))
         images = images_result.scalars().all()
         if images:
             zf.writestr(
@@ -184,9 +172,7 @@ async def export_user_data(
 
         # -- Audit logs --
         audit_result = await db.execute(
-            select(AuditLog)
-            .where(AuditLog.user_id == user_id)
-            .order_by(AuditLog.created_at)
+            select(AuditLog).where(AuditLog.user_id == user_id).order_by(AuditLog.created_at)
         )
         audit_logs = audit_result.scalars().all()
         if audit_logs:
@@ -221,6 +207,7 @@ async def export_user_data(
 # Soft delete (30-day grace period)
 # ---------------------------------------------------------------------------
 
+
 async def delete_user_account(
     user_id: uuid.UUID,
     db: AsyncSession,
@@ -242,13 +229,15 @@ async def delete_user_account(
     user.avatar_url = None
 
     # Audit log (anonymized reference)
-    db.add(AuditLog(
-        user_id=user_id,
-        action="gdpr.account_soft_delete",
-        resource_type="user",
-        resource_id=user_id,
-        details={"note": "User requested account deletion. 30-day grace period started."},
-    ))
+    db.add(
+        AuditLog(
+            user_id=user_id,
+            action="gdpr.account_soft_delete",
+            resource_type="user",
+            resource_id=user_id,
+            details={"note": "User requested account deletion. 30-day grace period started."},
+        )
+    )
 
     await db.commit()
     logger.info("Soft-deleted user %s", user_id)
@@ -257,6 +246,7 @@ async def delete_user_account(
 # ---------------------------------------------------------------------------
 # Hard delete (permanent)
 # ---------------------------------------------------------------------------
+
 
 async def hard_delete_user(
     user_id: uuid.UUID,
@@ -274,9 +264,7 @@ async def hard_delete_user(
     zitadel_user_id = user.zitadel_user_id
 
     # -- 1. Delete MinIO files: documents --
-    docs_result = await db.execute(
-        select(Document).where(Document.user_id == user_id)
-    )
+    docs_result = await db.execute(select(Document).where(Document.user_id == user_id))
     documents = docs_result.scalars().all()
     falkordb_graph_ids: list[str] = []
     for doc in documents:
@@ -288,9 +276,7 @@ async def hard_delete_user(
             logger.warning("Failed to delete MinIO doc %s", doc.minio_path)
 
     # -- 2. Delete MinIO files: images --
-    images_result = await db.execute(
-        select(AIImage).where(AIImage.user_id == user_id)
-    )
+    images_result = await db.execute(select(AIImage).where(AIImage.user_id == user_id))
     images = images_result.scalars().all()
     for img in images:
         try:
@@ -311,9 +297,7 @@ async def hard_delete_user(
                 logger.warning("Failed to delete MinIO document image %s", img.minio_path)
 
     # -- 3. Delete MinIO files: exports --
-    exports_result = await db.execute(
-        select(Export).where(Export.user_id == user_id)
-    )
+    exports_result = await db.execute(select(Export).where(Export.user_id == user_id))
     exports = exports_result.scalars().all()
     for exp in exports:
         if exp.minio_path:
@@ -325,7 +309,9 @@ async def hard_delete_user(
     # -- 4. Delete MinIO GDPR exports --
     try:
         gdpr_prefix = f"gdpr-exports/{user_id}/"
-        objects = minio.list_objects(settings.minio_exports_bucket, prefix=gdpr_prefix, recursive=True)
+        objects = minio.list_objects(
+            settings.minio_exports_bucket, prefix=gdpr_prefix, recursive=True
+        )
         async for obj in objects:
             await minio.remove_object(settings.minio_exports_bucket, obj.object_name)
     except Exception:
@@ -341,21 +327,21 @@ async def hard_delete_user(
     # -- 6. Delete all PostgreSQL records (cascade from user) --
     # Nullify audit log user_id references first (ON DELETE SET NULL)
     await db.execute(
-        AuditLog.__table__.update()
-        .where(AuditLog.user_id == user_id)
-        .values(user_id=None)
+        AuditLog.__table__.update().where(AuditLog.user_id == user_id).values(user_id=None)
     )
 
     # Final audit log entry (anonymized — no user_id)
-    db.add(AuditLog(
-        user_id=None,
-        action="gdpr.account_hard_delete",
-        resource_type="user",
-        details={
-            "note": "User permanently deleted (GDPR). All data removed.",
-            "anonymized_ref": str(user_id),
-        },
-    ))
+    db.add(
+        AuditLog(
+            user_id=None,
+            action="gdpr.account_hard_delete",
+            resource_type="user",
+            details={
+                "note": "User permanently deleted (GDPR). All data removed.",
+                "anonymized_ref": str(user_id),
+            },
+        )
+    )
 
     # Delete user — CASCADE will clean up documents, projects, materials, etc.
     await db.delete(user)
@@ -408,13 +394,16 @@ async def _delete_zitadel_user(settings, zitadel_user_id: str) -> None:
         else:
             logger.error(
                 "Failed to delete Zitadel user %s: %d %s",
-                zitadel_user_id, resp.status_code, resp.text,
+                zitadel_user_id,
+                resp.status_code,
+                resp.text,
             )
 
 
 # ---------------------------------------------------------------------------
 # Scheduled: check pending deletions
 # ---------------------------------------------------------------------------
+
 
 async def check_pending_deletions(
     db: AsyncSession,

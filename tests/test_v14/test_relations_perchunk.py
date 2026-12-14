@@ -1,6 +1,5 @@
 """Tests for per-chunk relation extraction and co-occurrence relations."""
 
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import IngestionPipeline
 from vopa.v14.models.enums import RelationType
@@ -87,20 +86,22 @@ class TestPerChunkRelationExtraction:
         from vopa.v14.models.ckb import Entity
         from vopa.v14.models.enums import EntityType
 
-        e1 = ckb.add_entity(Entity(
-            canonical_name="Procedura Alpha",
-            entity_type=EntityType.PROCEDURE,
-            definition="Prima procedura del processo.",
-        ))
-        e2 = ckb.add_entity(Entity(
-            canonical_name="Procedura Beta",
-            entity_type=EntityType.PROCEDURE,
-            definition="Seconda procedura del processo.",
-        ))
-
-        doc = ckb.register_document(
-            filename="test.txt", title="Test", content_hash="fallback123"
+        e1 = ckb.add_entity(
+            Entity(
+                canonical_name="Procedura Alpha",
+                entity_type=EntityType.PROCEDURE,
+                definition="Prima procedura del processo.",
+            )
         )
+        e2 = ckb.add_entity(
+            Entity(
+                canonical_name="Procedura Beta",
+                entity_type=EntityType.PROCEDURE,
+                definition="Seconda procedura del processo.",
+            )
+        )
+
+        doc = ckb.register_document(filename="test.txt", title="Test", content_hash="fallback123")
         text = "Procedura Alpha è collegata alla Procedura Beta nel processo produttivo."
 
         # Call without chunks (fallback)
@@ -123,8 +124,7 @@ class TestCooccurrenceRelations:
 
         # Find RELATED_TO relations
         related_to = [
-            r for r in ckb.relations.values()
-            if r.relation_type == RelationType.RELATED_TO
+            r for r in ckb.relations.values() if r.relation_type == RelationType.RELATED_TO
         ]
         # Should have co-occurrence relations since entities share chunks
         assert len(related_to) > 0
@@ -134,9 +134,9 @@ class TestCooccurrenceRelations:
         ckb, pipeline, doc = _build_pipeline_with_entities()
 
         cooccurrence = [
-            r for r in ckb.relations.values()
-            if r.relation_type == RelationType.RELATED_TO
-            and r.confidence == 0.3
+            r
+            for r in ckb.relations.values()
+            if r.relation_type == RelationType.RELATED_TO and r.confidence == 0.3
         ]
         # At least some should be co-occurrence (confidence=0.3)
         if len(ckb.relations) > 0:
@@ -150,16 +150,20 @@ class TestCooccurrenceRelations:
         from vopa.v14.models.ckb import Chunk, Entity, Relation
         from vopa.v14.models.enums import EntityType
 
-        e1 = ckb.add_entity(Entity(
-            canonical_name="Entita Uno",
-            entity_type=EntityType.CONCEPT,
-            definition="Prima entità di test.",
-        ))
-        e2 = ckb.add_entity(Entity(
-            canonical_name="Entita Due",
-            entity_type=EntityType.CONCEPT,
-            definition="Seconda entità di test.",
-        ))
+        e1 = ckb.add_entity(
+            Entity(
+                canonical_name="Entita Uno",
+                entity_type=EntityType.CONCEPT,
+                definition="Prima entità di test.",
+            )
+        )
+        e2 = ckb.add_entity(
+            Entity(
+                canonical_name="Entita Due",
+                entity_type=EntityType.CONCEPT,
+                definition="Seconda entità di test.",
+            )
+        )
 
         # Add an existing RELATED_TO relation
         existing_rel = Relation(
@@ -197,15 +201,15 @@ class TestCooccurrenceRelations:
         from vopa.v14.models.ckb import Chunk, Entity
         from vopa.v14.models.enums import EntityType
 
-        e1 = ckb.add_entity(Entity(
-            canonical_name="Solo Entity",
-            entity_type=EntityType.CONCEPT,
-            definition="An entity alone in a chunk.",
-        ))
-
-        doc = ckb.register_document(
-            filename="test.txt", title="Test", content_hash="single_ent"
+        e1 = ckb.add_entity(
+            Entity(
+                canonical_name="Solo Entity",
+                entity_type=EntityType.CONCEPT,
+                definition="An entity alone in a chunk.",
+            )
         )
+
+        doc = ckb.register_document(filename="test.txt", title="Test", content_hash="single_ent")
 
         chunk = Chunk(
             document_id=doc.id,
@@ -224,20 +228,22 @@ class TestCooccurrenceRelations:
         from vopa.v14.models.ckb import Chunk, Entity
         from vopa.v14.models.enums import EntityType
 
-        e1 = ckb.add_entity(Entity(
-            canonical_name="Entity Alpha",
-            entity_type=EntityType.CONCEPT,
-            definition="First deterministic test entity.",
-        ))
-        e2 = ckb.add_entity(Entity(
-            canonical_name="Entity Beta",
-            entity_type=EntityType.CONCEPT,
-            definition="Second deterministic test entity.",
-        ))
-
-        doc = ckb.register_document(
-            filename="test.txt", title="Test", content_hash="deterministic"
+        e1 = ckb.add_entity(
+            Entity(
+                canonical_name="Entity Alpha",
+                entity_type=EntityType.CONCEPT,
+                definition="First deterministic test entity.",
+            )
         )
+        e2 = ckb.add_entity(
+            Entity(
+                canonical_name="Entity Beta",
+                entity_type=EntityType.CONCEPT,
+                definition="Second deterministic test entity.",
+            )
+        )
+
+        doc = ckb.register_document(filename="test.txt", title="Test", content_hash="deterministic")
 
         chunk = Chunk(
             document_id=doc.id,

@@ -91,7 +91,9 @@ class _OpenRouterMessages:
     def __init__(self, openai_client: openai.OpenAI):
         self._client = openai_client
 
-    def create(self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list) -> _AnthropicLikeResponse:
+    def create(
+        self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list
+    ) -> _AnthropicLikeResponse:
         oai_messages = [{"role": "system", "content": system}]
         for msg in messages:
             oai_messages.append({"role": msg["role"], "content": msg["content"]})
@@ -107,8 +109,10 @@ class _OpenRouterMessages:
                 return _AnthropicLikeResponse(content=[_TextBlock(text=text)])
             except Exception as e:
                 if attempt < 2:
-                    wait = 2 ** attempt
-                    logger.warning(f"OpenRouter call failed (attempt {attempt+1}/3): {e}, retrying in {wait}s...")
+                    wait = 2**attempt
+                    logger.warning(
+                        f"OpenRouter call failed (attempt {attempt + 1}/3): {e}, retrying in {wait}s..."
+                    )
                     time.sleep(wait)
                 else:
                     raise
@@ -142,15 +146,19 @@ def extract_pdf_pages(pdf_path: str, start_page: int, end_page: int) -> list[dic
         page = doc[page_num]
         text = page.get_text()
         if text.strip():
-            sections.append({
-                "content": text.strip(),
-                "heading": f"Pagina {page_num + 1}",
-                "page": page_num + 1,
-                "level": 1,
-            })
+            sections.append(
+                {
+                    "content": text.strip(),
+                    "heading": f"Pagina {page_num + 1}",
+                    "page": page_num + 1,
+                    "level": 1,
+                }
+            )
     doc.close()
 
-    logger.info(f"Extracted {len(sections)} pages from {pdf_path} (pages {start_page}-{end_page} of {total_pages})")
+    logger.info(
+        f"Extracted {len(sections)} pages from {pdf_path} (pages {start_page}-{end_page} of {total_pages})"
+    )
     return sections
 
 
@@ -255,7 +263,11 @@ def ingestion_report(ckb: CompanyKnowledgeBase, elapsed: float) -> str:
         lines.append("| # | Name | Type | Definition |")
         lines.append("|---|------|------|------------|")
         for i, entity in enumerate(ckb.entities.values(), 1):
-            etype = entity.entity_type.value if hasattr(entity.entity_type, "value") else str(entity.entity_type)
+            etype = (
+                entity.entity_type.value
+                if hasattr(entity.entity_type, "value")
+                else str(entity.entity_type)
+            )
             defn = (entity.definition or "")[:80].replace("|", "\\|")
             lines.append(f"| {i} | {entity.canonical_name} | {etype} | {defn} |")
         lines.append("")
@@ -271,7 +283,9 @@ def ingestion_report(ckb: CompanyKnowledgeBase, elapsed: float) -> str:
             tgt = ckb.get_entity(rel.target_entity_id)
             src_name = src.canonical_name if src else rel.source_entity_id[:8]
             tgt_name = tgt.canonical_name if tgt else rel.target_entity_id[:8]
-            lines.append(f"| {src_name} → {tgt_name} | {rel.relation_type.value if hasattr(rel.relation_type, 'value') else rel.relation_type} |")
+            lines.append(
+                f"| {src_name} → {tgt_name} | {rel.relation_type.value if hasattr(rel.relation_type, 'value') else rel.relation_type} |"
+            )
         lines.append("")
 
     # Chunk stats
@@ -299,12 +313,15 @@ def generation_report(package, blueprint, elapsed: float) -> str:
     lines.append("### Blueprint")
     lines.append("")
     for i, mod_bp in enumerate(blueprint.modules, 1):
-        lines.append(f"{i}. **{mod_bp.title}** — {len(mod_bp.entity_ids)} entities, "
-                     f"~{mod_bp.estimated_duration_minutes} min")
+        lines.append(
+            f"{i}. **{mod_bp.title}** — {len(mod_bp.entity_ids)} entities, "
+            f"~{mod_bp.estimated_duration_minutes} min"
+        )
     lines.append("")
 
     # Bloom distribution summary
     from collections import Counter
+
     lines.append("### Bloom Distribution")
     lines.append("")
     lines.append("| Module | Beat Bloom Pattern | Distinct Levels |")
@@ -319,23 +336,35 @@ def generation_report(package, blueprint, elapsed: float) -> str:
         lines.append(f"| {i} | {pattern_str} | {len(bloom_counts)} |")
         all_patterns.append(frozenset(bloom_counts.items()))
     lines.append("")
-    lines.append(f"**Distinct patterns across modules**: {len(set(all_patterns))}/{len(all_patterns)}")
+    lines.append(
+        f"**Distinct patterns across modules**: {len(set(all_patterns))}/{len(all_patterns)}"
+    )
     lines.append("")
 
     # Per-module beats
     lines.append("### Module Details")
     lines.append("")
     for i, mod in enumerate(package.modules, 1):
-        beat_types = [b.type.value if hasattr(b.type, "value") else str(b.type) for b in mod.skeleton.beats]
+        beat_types = [
+            b.type.value if hasattr(b.type, "value") else str(b.type) for b in mod.skeleton.beats
+        ]
         lines.append(f"#### Module {i}: {mod.title}")
         lines.append(f"- Beats: {' → '.join(beat_types)}")
         lines.append(f"- Duration: ~{mod.estimated_duration_minutes} min")
 
         # Sample TEACH content
-        teach_beats = [b for b in mod.skeleton.beats if (b.type.value if hasattr(b.type, "value") else str(b.type)) == "teach"]
+        teach_beats = [
+            b
+            for b in mod.skeleton.beats
+            if (b.type.value if hasattr(b.type, "value") else str(b.type)) == "teach"
+        ]
         if teach_beats:
             topic = teach_beats[0].topic or "(no topic)"
-            points = [cp.point for cp in teach_beats[0].content_points[:2]] if teach_beats[0].content_points else []
+            points = (
+                [cp.point for cp in teach_beats[0].content_points[:2]]
+                if teach_beats[0].content_points
+                else []
+            )
             lines.append(f"- Teach topic: _{topic}_")
             for p in points:
                 lines.append(f"  - {p[:120]}")
@@ -344,12 +373,15 @@ def generation_report(package, blueprint, elapsed: float) -> str:
         if mod.assessment and mod.assessment.questions:
             lines.append(f"- Questions: {len(mod.assessment.questions)}")
             for q in mod.assessment.questions[:2]:
-                bloom = q.bloom_level.value if hasattr(q.bloom_level, "value") else str(q.bloom_level)
+                bloom = (
+                    q.bloom_level.value if hasattr(q.bloom_level, "value") else str(q.bloom_level)
+                )
                 lines.append(f"  - [{bloom}] {q.question_text[:100]}")
         lines.append("")
 
     # Assessment bloom distribution
     from collections import Counter as _Counter
+
     lines.append("### Assessment Bloom Distribution")
     lines.append("")
     lines.append("| Module | Questions | Bloom Levels | Distinct |")
@@ -421,7 +453,9 @@ def quality_checks_report(ckb: CompanyKnowledgeBase, package, entity_type_defs) 
 
     status = "PASS" if len(nel_testo_entities) == 0 else "FAIL"
     lines.append(f"### Paraphrase Prefixes: {status}")
-    lines.append(f"Found {len(nel_testo_entities)} definitions starting with 'Nel testo' or similar.")
+    lines.append(
+        f"Found {len(nel_testo_entities)} definitions starting with 'Nel testo' or similar."
+    )
     if nel_testo_entities:
         for name, defn in nel_testo_entities:
             lines.append(f"  - **{name}**: _{defn}_")
@@ -455,7 +489,9 @@ def quality_checks_report(ckb: CompanyKnowledgeBase, package, entity_type_defs) 
     type_blooms = {d.bloom_default for d in entity_type_defs}
     status = "PASS" if len(type_blooms) >= 3 else "FAIL"
     lines.append(f"### Entity Type Bloom Diversity: {status}")
-    lines.append(f"Distinct bloom_default values: {len(type_blooms)} ({', '.join(sorted(type_blooms))})")
+    lines.append(
+        f"Distinct bloom_default values: {len(type_blooms)} ({', '.join(sorted(type_blooms))})"
+    )
     lines.append("")
 
     # ── Check 5: Assessment bloom diversity ──
@@ -464,16 +500,21 @@ def quality_checks_report(ckb: CompanyKnowledgeBase, package, entity_type_defs) 
     for mod in package.modules:
         if mod.assessment and mod.assessment.questions:
             for q in mod.assessment.questions:
-                bloom = q.bloom_level.value if hasattr(q.bloom_level, "value") else str(q.bloom_level)
+                bloom = (
+                    q.bloom_level.value if hasattr(q.bloom_level, "value") else str(q.bloom_level)
+                )
                 all_q_blooms.add(bloom)
                 total_questions += 1
     status = "PASS" if len(all_q_blooms) >= 2 else "FAIL"
     lines.append(f"### Assessment Bloom Diversity: {status}")
-    lines.append(f"{total_questions} questions across {len(all_q_blooms)} distinct bloom levels ({', '.join(sorted(all_q_blooms))})")
+    lines.append(
+        f"{total_questions} questions across {len(all_q_blooms)} distinct bloom levels ({', '.join(sorted(all_q_blooms))})"
+    )
     lines.append("")
 
     # ── Check 6: Beat bloom pattern diversity ──
     from collections import Counter
+
     beat_patterns = []
     for mod in package.modules:
         bloom_counts = Counter(
@@ -482,9 +523,15 @@ def quality_checks_report(ckb: CompanyKnowledgeBase, package, entity_type_defs) 
         )
         beat_patterns.append(frozenset(bloom_counts.items()))
     distinct_patterns = len(set(beat_patterns))
-    status = "PASS" if distinct_patterns >= 3 or distinct_patterns >= len(beat_patterns) * 0.6 else "WARN"
+    status = (
+        "PASS"
+        if distinct_patterns >= 3 or distinct_patterns >= len(beat_patterns) * 0.6
+        else "WARN"
+    )
     lines.append(f"### Beat Bloom Pattern Diversity: {status}")
-    lines.append(f"{distinct_patterns}/{len(beat_patterns)} distinct beat bloom patterns across modules")
+    lines.append(
+        f"{distinct_patterns}/{len(beat_patterns)} distinct beat bloom patterns across modules"
+    )
     lines.append("")
 
     # ── Summary ──
@@ -494,7 +541,10 @@ def quality_checks_report(ckb: CompanyKnowledgeBase, package, entity_type_defs) 
         ("Raw text artifacts", len(raw_text_beats) == 0),
         ("Entity type bloom diversity", len(type_blooms) >= 3),
         ("Assessment bloom diversity", len(all_q_blooms) >= 2),
-        ("Beat bloom pattern diversity", distinct_patterns >= 3 or distinct_patterns >= len(beat_patterns) * 0.6),
+        (
+            "Beat bloom pattern diversity",
+            distinct_patterns >= 3 or distinct_patterns >= len(beat_patterns) * 0.6,
+        ),
     ]
     passed = sum(1 for _, ok in checks if ok)
     lines.append(f"### Summary: {passed}/{len(checks)} checks passed")
@@ -558,11 +608,7 @@ def _extract_one_section(extractor, section: dict, document_id: str) -> list[dic
 def _extract_relations_for_chunk(relation_extractor, chunk, entity_by_id, document_id):
     """Extract relations from a single chunk (thread-safe LLM call)."""
     chunk_entity_ids = set(chunk.entity_ids)
-    chunk_entities = [
-        entity_by_id[eid]
-        for eid in chunk_entity_ids
-        if eid in entity_by_id
-    ]
+    chunk_entities = [entity_by_id[eid] for eid in chunk_entity_ids if eid in entity_by_id]
     if len(chunk_entities) < 2:
         return []
     try:
@@ -608,7 +654,12 @@ def parallel_ingest(
     )
     ckb.update_document_status(doc.id, DocumentStatus.PROCESSING)
 
-    parsed = {"title": title, "sections": sections, "raw_text": raw_text, "page_count": len(sections)}
+    parsed = {
+        "title": title,
+        "sections": sections,
+        "raw_text": raw_text,
+        "page_count": len(sections),
+    }
 
     # ── Stage 2: Parallel entity extraction ──
     all_entities = []
@@ -629,7 +680,9 @@ def parallel_ingest(
                 all_entities.extend(entities)
                 completed += 1
                 if completed % 10 == 0 or completed == total:
-                    logger.info(f"  Entity extraction: {completed}/{total} sections done ({len(all_entities)} entities so far)")
+                    logger.info(
+                        f"  Entity extraction: {completed}/{total} sections done ({len(all_entities)} entities so far)"
+                    )
             except Exception as e:
                 completed += 1
                 logger.warning(f"  Entity extraction failed for {section.get('heading', '?')}: {e}")
@@ -657,8 +710,7 @@ def parallel_ingest(
             all_entities, parsed, doc, config=config
         )
         logger.info(
-            f"Stage 3.6 done: {pre_normalize_count} → {len(reconciled)} entities "
-            f"(normalized)"
+            f"Stage 3.6 done: {pre_normalize_count} → {len(reconciled)} entities (normalized)"
         )
 
     # Chunk & index — disable sequential embedding, do parallel after
@@ -671,27 +723,39 @@ def parallel_ingest(
 
     # Parallel embeddings — all at once
     if embedding_provider and chunks:
-        logger.info(f"Stage 4b: Parallel embedding {len(chunks)} chunks with {max_workers} workers...")
+        logger.info(
+            f"Stage 4b: Parallel embedding {len(chunks)} chunks with {max_workers} workers..."
+        )
+
         def _embed_chunk(chunk):
             try:
                 chunk.embedding = embedding_provider.embed(chunk.content[:2000])
             except Exception as e:
                 logger.warning(f"Embedding failed for chunk {chunk.id[:8]}: {e}")
             return chunk
+
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
             list(pool.map(_embed_chunk, chunks))
         logger.info(f"Stage 4b done: embeddings for {len(chunks)} chunks")
 
     logger.info("Stage 5: Extracting relations (per-chunk, parallel)...")
     entity_by_id = {e.id: e for e in reconciled}
-    qualifying_chunks = [c for c in chunks if len(set(c.entity_ids) & set(entity_by_id.keys())) >= 2]
+    qualifying_chunks = [
+        c for c in chunks if len(set(c.entity_ids) & set(entity_by_id.keys())) >= 2
+    ]
     logger.info(f"  {len(qualifying_chunks)} chunks qualify for relation extraction (>=2 entities)")
 
     all_raw_relations = []
     done_rel = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
         futures = {
-            pool.submit(_extract_relations_for_chunk, pipeline.relation_extractor, chunk, entity_by_id, doc.id): chunk
+            pool.submit(
+                _extract_relations_for_chunk,
+                pipeline.relation_extractor,
+                chunk,
+                entity_by_id,
+                doc.id,
+            ): chunk
             for chunk in qualifying_chunks
         }
         for future in concurrent.futures.as_completed(futures):
@@ -700,7 +764,9 @@ def parallel_ingest(
                 all_raw_relations.extend(rels)
                 done_rel += 1
                 if done_rel % 20 == 0 or done_rel == len(qualifying_chunks):
-                    logger.info(f"  Relation extraction: {done_rel}/{len(qualifying_chunks)} chunks done ({len(all_raw_relations)} raw relations)")
+                    logger.info(
+                        f"  Relation extraction: {done_rel}/{len(qualifying_chunks)} chunks done ({len(all_raw_relations)} raw relations)"
+                    )
             except Exception as e:
                 done_rel += 1
                 logger.warning(f"  Relation extraction chunk failed: {e}")
@@ -708,6 +774,7 @@ def parallel_ingest(
     # Deduplicate and persist (sequential — modifies CKB)
     from vopa.v14.models.ckb import Relation
     from vopa.v14.models.enums import PrerequisiteStrength, RelationType
+
     seen_pairs = set()
     new_relations = 0
     for raw in all_raw_relations:
@@ -823,7 +890,9 @@ def parallel_generate_package(gen_pipeline, config, blueprint, max_workers=1000)
 
     total = len(blueprint.modules)
     total_objectives = sum(len(bp.objectives) for bp in blueprint.modules)
-    logger.info(f"Parallel generation: {total} modules, {total_objectives} objectives, {max_workers} workers")
+    logger.info(
+        f"Parallel generation: {total} modules, {total_objectives} objectives, {max_workers} workers"
+    )
 
     assess_gen = gen_pipeline.assessment_generator
     skel_gen = gen_pipeline.skeleton_generator
@@ -835,7 +904,7 @@ def parallel_generate_package(gen_pipeline, config, blueprint, max_workers=1000)
         # ── Phase 4: Skeleton — all modules at once ──
         skel_futures = {}
         for i, bp in enumerate(blueprint.modules):
-            topic_groups = getattr(bp, 'topic_groups', None)
+            topic_groups = getattr(bp, "topic_groups", None)
             fut = pool.submit(skel_gen.generate_module, bp, config, i, total, topic_groups)
             skel_futures[fut] = i
 
@@ -862,9 +931,9 @@ def parallel_generate_package(gen_pipeline, config, blueprint, max_workers=1000)
             try:
                 module = future.result()
                 modules[idx] = module
-                logger.info(f"  Skeleton {idx+1}/{total} done: {module.title}")
+                logger.info(f"  Skeleton {idx + 1}/{total} done: {module.title}")
             except Exception as e:
-                logger.error(f"  Skeleton {idx+1}/{total} failed: {e}")
+                logger.error(f"  Skeleton {idx + 1}/{total} failed: {e}")
                 raise
 
         # ── Collect question results ──
@@ -922,20 +991,61 @@ def main():
     parser.add_argument("--pdf", required=True, help="Path to the PDF file")
     parser.add_argument("--pages", default="52-107", help="Page range, e.g. 52-107")
     parser.add_argument("--output-dir", default="reports", help="Output directory")
-    parser.add_argument("--title", default=None, help="Course title (auto-detected from filename if omitted)")
+    parser.add_argument(
+        "--title", default=None, help="Course title (auto-detected from filename if omitted)"
+    )
     parser.add_argument("--max-modules", type=int, default=5, help="Max modules to generate")
-    parser.add_argument("--k-voting", type=int, default=3, help="K-voting rounds (1=single pass, >1=consensus voting)")
-    parser.add_argument("--extraction-model", default=MODEL_QUALITY, help=f"OpenRouter model for extraction (default: {MODEL_QUALITY})")
-    parser.add_argument("--generation-model", default=MODEL_QUALITY, help=f"OpenRouter model for generation (default: {MODEL_QUALITY})")
-    parser.add_argument("--embedding-model", default=EMBEDDING_MODEL, help=f"Embedding model via OpenRouter (default: {EMBEDDING_MODEL})")
-    parser.add_argument("--concurrency", type=int, default=100, help="Max parallel API calls for entity extraction (default: 100)")
-    parser.add_argument("--output-format", default="full_course",
-                        choices=["full_course", "exercises_only", "concept_map", "remedial", "deep_dive", "summary"],
-                        help="Output format profile (default: full_course)")
-    parser.add_argument("--parser", default="pymupdf", choices=["pymupdf", "adaptive", "mistral", "dotsocr"],
-                        help="Document parser (pymupdf=basic, adaptive=PyMuPDF+OCR fallback, mistral=Mistral OCR, dotsocr=VLM)")
-    parser.add_argument("--admin-instructions", default="",
-                        help="Admin instructions injected into the generation prompt")
+    parser.add_argument(
+        "--k-voting",
+        type=int,
+        default=3,
+        help="K-voting rounds (1=single pass, >1=consensus voting)",
+    )
+    parser.add_argument(
+        "--extraction-model",
+        default=MODEL_QUALITY,
+        help=f"OpenRouter model for extraction (default: {MODEL_QUALITY})",
+    )
+    parser.add_argument(
+        "--generation-model",
+        default=MODEL_QUALITY,
+        help=f"OpenRouter model for generation (default: {MODEL_QUALITY})",
+    )
+    parser.add_argument(
+        "--embedding-model",
+        default=EMBEDDING_MODEL,
+        help=f"Embedding model via OpenRouter (default: {EMBEDDING_MODEL})",
+    )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=100,
+        help="Max parallel API calls for entity extraction (default: 100)",
+    )
+    parser.add_argument(
+        "--output-format",
+        default="full_course",
+        choices=[
+            "full_course",
+            "exercises_only",
+            "concept_map",
+            "remedial",
+            "deep_dive",
+            "summary",
+        ],
+        help="Output format profile (default: full_course)",
+    )
+    parser.add_argument(
+        "--parser",
+        default="pymupdf",
+        choices=["pymupdf", "adaptive", "mistral", "dotsocr"],
+        help="Document parser (pymupdf=basic, adaptive=PyMuPDF+OCR fallback, mistral=Mistral OCR, dotsocr=VLM)",
+    )
+    parser.add_argument(
+        "--admin-instructions",
+        default="",
+        help="Admin instructions injected into the generation prompt",
+    )
     args = parser.parse_args()
 
     # Parse page range
@@ -962,6 +1072,7 @@ def main():
     if args.parser in ("adaptive", "mistral"):
         try:
             from vopa.v14.ingestion.adaptive_parser import AdaptiveParser
+
             ocr_backend = "mistral" if args.parser == "mistral" else "local"
             doc_parser = AdaptiveParser(ocr_backend=ocr_backend)
             logger.info(f"Using AdaptiveParser (ocr_backend={ocr_backend})")
@@ -970,6 +1081,7 @@ def main():
     elif args.parser == "dotsocr":
         try:
             from vopa.v14.ingestion.dotsocr_parser import DotsOCRParser
+
             doc_parser = DotsOCRParser(backend="replicate")
             logger.info("Using DotsOCRParser (replicate backend)")
         except ImportError as e:
@@ -995,8 +1107,7 @@ def main():
     discoverer = EntityTypeDiscoverer(client=or_adapter, model=extraction_model)
     # Use only main_content sections for type discovery (skip footnotes, captions)
     discovery_sections = [
-        s for s in sections[:10]
-        if not s.get("_zone") or s.get("_zone") == "main_content"
+        s for s in sections[:10] if not s.get("_zone") or s.get("_zone") == "main_content"
     ]
     sample_text = "\n\n".join(s["content"] for s in discovery_sections)
     entity_type_defs = discoverer.discover(
@@ -1007,7 +1118,9 @@ def main():
         focus_areas="tutti gli argomenti del testo",
         difficulty="base",
     )
-    logger.info(f"Discovered {len(entity_type_defs)} entity types: {[d.name for d in entity_type_defs]}")
+    logger.info(
+        f"Discovered {len(entity_type_defs)} entity types: {[d.name for d in entity_type_defs]}"
+    )
 
     # ── 2. Build config (needed for normalize stage during ingestion) ──
     config = CourseConfig(
@@ -1046,7 +1159,16 @@ def main():
 
     # Create LLM for normalizer (same model as extraction)
     ingestion_llm = ClaudeLLMProvider(client=or_adapter, model=extraction_model)
-    ingestion = create_ingestion(ckb, or_adapter, or_key, k_voting=args.k_voting, extraction_model=extraction_model, embedding_model=embedding_model, parser=doc_parser, llm=ingestion_llm)
+    ingestion = create_ingestion(
+        ckb,
+        or_adapter,
+        or_key,
+        k_voting=args.k_voting,
+        extraction_model=extraction_model,
+        embedding_model=embedding_model,
+        parser=doc_parser,
+        llm=ingestion_llm,
+    )
 
     t0 = time.time()
     doc = parallel_ingest(
@@ -1083,6 +1205,7 @@ def main():
     logger.info(f"Blueprint: {len(blueprint.modules)} modules")
 
     from vopa.v14.models.enums import BlueprintStatus
+
     blueprint.status = BlueprintStatus.APPROVED
     package = parallel_generate_package(generation, config, blueprint, max_workers=1000)
     generation_elapsed = time.time() - t1
@@ -1142,7 +1265,9 @@ def main():
             # Validate SCORM package
             validator = SCORMValidator()
             scorm_validation = validator.validate(scorm_path)
-            logger.info(f"SCORM validation: valid={scorm_validation.valid}, errors={len(scorm_validation.errors)}, warnings={len(scorm_validation.warnings)}")
+            logger.info(
+                f"SCORM validation: valid={scorm_validation.valid}, errors={len(scorm_validation.errors)}, warnings={len(scorm_validation.warnings)}"
+            )
         except Exception as e:
             logger.error(f"SCORM export failed: {e}")
 
@@ -1157,7 +1282,9 @@ def main():
             logger.error(f"Slides export failed: {e}")
 
         export_elapsed = time.time() - t3
-        logger.info(f"All exports complete in {export_elapsed:.1f}s ({len(export_results)}/3 succeeded)")
+        logger.info(
+            f"All exports complete in {export_elapsed:.1f}s ({len(export_results)}/3 succeeded)"
+        )
 
     except ImportError as e:
         logger.warning(f"Export modules not available ({e}), skipping V18 exports")
@@ -1219,27 +1346,31 @@ def main():
 
     # Export report (V18)
     if export_results:
-        report_lines.extend([
-            "",
-            "## V18 Export Report",
-            "",
-            f"- **Processing time**: {export_elapsed:.1f}s",
-            f"- **Formats exported**: {len(export_results)}/3",
-            "",
-            "| Format | Size | Output |",
-            "|--------|------|--------|",
-        ])
+        report_lines.extend(
+            [
+                "",
+                "## V18 Export Report",
+                "",
+                f"- **Processing time**: {export_elapsed:.1f}s",
+                f"- **Formats exported**: {len(export_results)}/3",
+                "",
+                "| Format | Size | Output |",
+                "|--------|------|--------|",
+            ]
+        )
         for fmt, result in sorted(export_results.items()):
             size_kb = result.file_size_bytes / 1024
             report_lines.append(f"| {fmt} | {size_kb:.1f} KB | `{result.output_path}` |")
 
         if scorm_validation is not None:
-            report_lines.extend([
-                "",
-                f"- **SCORM validation**: {'PASS' if scorm_validation.valid else 'FAIL'}",
-                f"- **SCORM errors**: {len(scorm_validation.errors)}",
-                f"- **SCORM warnings**: {len(scorm_validation.warnings)}",
-            ])
+            report_lines.extend(
+                [
+                    "",
+                    f"- **SCORM validation**: {'PASS' if scorm_validation.valid else 'FAIL'}",
+                    f"- **SCORM errors**: {len(scorm_validation.errors)}",
+                    f"- **SCORM warnings**: {len(scorm_validation.warnings)}",
+                ]
+            )
             if scorm_validation.metadata:
                 report_lines.append(f"- **SCORM metadata**: {scorm_validation.metadata}")
     report_md = "\n".join(report_lines)

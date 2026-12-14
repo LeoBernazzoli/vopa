@@ -202,7 +202,11 @@ def build_document_ckb_from_v15_result(
                 definition=str(item.get("definition", "") or ""),
                 definition_source=document_id,
                 winning_source_id=document_id,
-                aliases=[str(alias).strip() for alias in (item.get("aliases") or []) if str(alias).strip()],
+                aliases=[
+                    str(alias).strip()
+                    for alias in (item.get("aliases") or [])
+                    if str(alias).strip()
+                ],
                 sources=sources,
                 confidence=float(item.get("confidence", 0.0) or 0.0),
                 importance_score=float(item.get("importance_score", 0.0) or 0.0),
@@ -303,7 +307,9 @@ def merge_document_ckb_into_project(
             confidence=entity.confidence,
             source_priority="primary",
         )
-        merged.importance_score = max(float(merged.importance_score or 0.0), float(entity.importance_score or 0.0))
+        merged.importance_score = max(
+            float(merged.importance_score or 0.0), float(entity.importance_score or 0.0)
+        )
         merged.confidence = max(float(merged.confidence or 0.0), float(entity.confidence or 0.0))
         entity_id_map[entity.id] = merged.id
 
@@ -375,11 +381,7 @@ def remove_document_from_ckb(
 
     removed_entity_ids: set[str] = set()
     for entity_id, entity in list(working.entities.items()):
-        entity.sources = [
-            source
-            for source in entity.sources
-            if source.document_id != document_id
-        ]
+        entity.sources = [source for source in entity.sources if source.document_id != document_id]
         if entity.definition_source == document_id:
             entity.definition_source = entity.sources[0].document_id if entity.sources else ""
         if entity.winning_source_id == document_id:
@@ -398,9 +400,7 @@ def remove_document_from_ckb(
 
     for chunk in working.chunks.values():
         chunk.entity_ids = [
-            entity_id
-            for entity_id in chunk.entity_ids
-            if entity_id in working.entities
+            entity_id for entity_id in chunk.entity_ids if entity_id in working.entities
         ]
 
     working.rebuild_glossary()

@@ -67,13 +67,9 @@ class ScopeResolver:
         if len(all_entity_ids) > budget:
             candidate_ids = sorted(all_entity_ids)
             if self.llm:
-                all_entity_ids = set(
-                    self._llm_select_entities(candidate_ids, budget, config)
-                )
+                all_entity_ids = set(self._llm_select_entities(candidate_ids, budget, config))
             else:
-                all_entity_ids = set(
-                    self._deterministic_select(candidate_ids, budget)
-                )
+                all_entity_ids = set(self._deterministic_select(candidate_ids, budget))
 
         # Step 5: Expand with prerequisites (transitive)
         expanded = self.ckb.get_entity_ids_with_prerequisites(list(all_entity_ids))
@@ -231,11 +227,22 @@ class ScopeResolver:
         """
         lower = text.lower()
         textbook_keywords = [
-            "libro di testo", "manuale scolastico", "capitolo",
-            "esercizi", "unità didattica", "lezione",
-            "studente", "studenti", "scuola", "liceo",
-            "compito", "verifica", "interrogazione",
-            "paragrafo", "volume", "pagina",
+            "libro di testo",
+            "manuale scolastico",
+            "capitolo",
+            "esercizi",
+            "unità didattica",
+            "lezione",
+            "studente",
+            "studenti",
+            "scuola",
+            "liceo",
+            "compito",
+            "verifica",
+            "interrogazione",
+            "paragrafo",
+            "volume",
+            "pagina",
         ]
         matches = sum(1 for kw in textbook_keywords if kw in lower)
         if matches >= 2:

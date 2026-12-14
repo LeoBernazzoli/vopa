@@ -92,7 +92,9 @@ class ClaudeLLMProvider:
                 except TypeError as e:
                     if "timeout" in str(e):
                         # Client doesn't support timeout parameter (e.g., OpenRouter)
-                        logger.debug("Client doesn't support timeout parameter, proceeding without it")
+                        logger.debug(
+                            "Client doesn't support timeout parameter, proceeding without it"
+                        )
                         response = self.client.messages.create(**create_kwargs)
                     else:
                         raise
@@ -107,7 +109,12 @@ class ClaudeLLMProvider:
                 last_error = e
                 error_str = str(e).lower()
                 # Retry on rate limit or server errors
-                if "rate" in error_str or "overloaded" in error_str or "529" in error_str or "500" in error_str:
+                if (
+                    "rate" in error_str
+                    or "overloaded" in error_str
+                    or "529" in error_str
+                    or "500" in error_str
+                ):
                     delay = self.retry_base_delay * (2**attempt)
                     logger.warning(
                         "Anthropic API error (attempt %d/%d), retrying in %.1fs: %s",
@@ -137,7 +144,9 @@ class ClaudeLLMProvider:
         try:
             result = json.loads(text)
         except json.JSONDecodeError as e:
-            raise ValueError(f"Failed to parse JSON from LLM response: {e}\nResponse: {text[:500]}") from e
+            raise ValueError(
+                f"Failed to parse JSON from LLM response: {e}\nResponse: {text[:500]}"
+            ) from e
 
         if not isinstance(result, dict):
             # If it's a list, wrap it

@@ -116,9 +116,7 @@ class PackageAssembler:
         )
         return package
 
-    def _build_generation_metadata(
-        self, modules: list[CourseModule], config: CourseConfig
-    ) -> dict:
+    def _build_generation_metadata(self, modules: list[CourseModule], config: CourseConfig) -> dict:
         """Build statistics about the generation run."""
         total_beats = 0
         bloom_counts: dict[str, int] = {}
@@ -128,7 +126,11 @@ class PackageAssembler:
         for module in modules:
             for beat in module.skeleton.beats:
                 total_beats += 1
-                bloom_val = beat.bloom_level.value if hasattr(beat.bloom_level, 'value') else str(beat.bloom_level)
+                bloom_val = (
+                    beat.bloom_level.value
+                    if hasattr(beat.bloom_level, "value")
+                    else str(beat.bloom_level)
+                )
                 bloom_counts[bloom_val] = bloom_counts.get(bloom_val, 0) + 1
                 total_content_points += len(beat.content_points)
                 total_entities.update(beat.entity_ids)
@@ -143,9 +145,7 @@ class PackageAssembler:
             "bloom_distribution": bloom_counts,
         }
 
-    def _generate_opening(
-        self, blueprint: CourseBlueprint, config: CourseConfig
-    ) -> CourseOpening:
+    def _generate_opening(self, blueprint: CourseBlueprint, config: CourseConfig) -> CourseOpening:
         """Generate course opening."""
         if self.llm:
             try:
@@ -162,7 +162,8 @@ class PackageAssembler:
         module_titles = [m.title for m in blueprint.modules]
         system_prompt = prompt_manager.get("package", "opening_system")
         user_prompt = prompt_manager.render(
-            "package", "opening_user",
+            "package",
+            "opening_user",
             title=config.title,
             audience_role=config.audience.role,
             audience_seniority=config.audience.seniority.value,
@@ -188,8 +189,7 @@ class PackageAssembler:
         """Generate course opening using templates (fallback)."""
         module_titles = [m.title for m in blueprint.modules]
         overview = (
-            f"In questo corso vedremo {len(module_titles)} argomenti: "
-            f"{', '.join(module_titles)}."
+            f"In questo corso vedremo {len(module_titles)} argomenti: {', '.join(module_titles)}."
         )
 
         total_duration = blueprint.estimated_duration_minutes
@@ -202,9 +202,7 @@ class PackageAssembler:
             estimated_time_announcement=time_announcement,
         )
 
-    def _generate_closing(
-        self, modules: list[CourseModule], config: CourseConfig
-    ) -> CourseClosing:
+    def _generate_closing(self, modules: list[CourseModule], config: CourseConfig) -> CourseClosing:
         """Generate course closing."""
         if self.llm:
             try:
@@ -225,7 +223,8 @@ class PackageAssembler:
 
         system_prompt = prompt_manager.get("package", "closing_system")
         user_prompt = prompt_manager.render(
-            "package", "closing_user",
+            "package",
+            "closing_user",
             title=config.title,
             audience_role=config.audience.role,
             audience_seniority=config.audience.seniority.value,
@@ -258,8 +257,10 @@ class PackageAssembler:
         return CourseClosing(
             summary_points=summary_points[:5],
             closing_message=prompt_manager.render(
-                "package", "closing_message_template",
-                title=config.title, audience_role=config.audience.role,
+                "package",
+                "closing_message_template",
+                title=config.title,
+                audience_role=config.audience.role,
             ),
             next_steps=prompt_manager.get("package", "closing_next_steps_default"),
         )
@@ -280,9 +281,7 @@ class PackageAssembler:
             # Validate TEACH beats have content_points
             for beat in module.skeleton.beats:
                 if beat.type == BeatType.TEACH and not beat.content_points:
-                    issues.append(
-                        f"Module {module.id}: TEACH beat {beat.id} has no content_points"
-                    )
+                    issues.append(f"Module {module.id}: TEACH beat {beat.id} has no content_points")
 
             # Validate entity/chunk refs exist in CKB
             for eid in module.retrieval_context.primary_entity_ids:

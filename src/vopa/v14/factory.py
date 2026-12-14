@@ -92,7 +92,7 @@ def create_ingestion_pipeline(
     shacl_validator: Any = None,
     cycle_validator: Any = None,
     repair_loop: Any = None,
-    ) -> IngestionPipeline:
+) -> IngestionPipeline:
     """Create a configured IngestionPipeline.
 
     Args:
@@ -139,6 +139,7 @@ def create_ingestion_pipeline(
         # Wrap with K-voting if requested
         if k_voting > 1:
             from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
+
             entity_extractor = KVotingEntityExtractor(
                 base_extractor=base_entity_extractor,
                 k=k_voting,
@@ -175,8 +176,7 @@ def create_ingestion_pipeline(
             fallback_extractor=SimpleRelationExtractor(),
         )
         logger.info(
-            "Ingestion pipeline: OpenRouter extractors "
-            "(entities=%s, relations=%s)",
+            "Ingestion pipeline: OpenRouter extractors (entities=%s, relations=%s)",
             routing.ingestion_entity_extraction,
             routing.ingestion_relation_extraction,
         )
@@ -188,6 +188,7 @@ def create_ingestion_pipeline(
     # Set up embedding provider if client provided
     if openai_client is not None:
         from vopa.v14.ingestion.openai_embedding_provider import OpenAIEmbeddingProvider
+
         embedding_provider = OpenAIEmbeddingProvider(
             client=openai_client,
             model=embedding_model,
@@ -198,6 +199,7 @@ def create_ingestion_pipeline(
     predicate_verifier_llm = None
     if anthropic_client is not None and normalize_entities:
         from vopa.v14.llm.claude_provider import ClaudeLLMProvider
+
         llm = ClaudeLLMProvider(client=anthropic_client)
     elif openrouter_api_key and normalize_entities:
         llm = OpenRouterLLMProvider(
@@ -299,6 +301,7 @@ def create_generation_pipeline(
 
     if anthropic_client is not None:
         from vopa.v14.llm.claude_provider import ClaudeLLMProvider
+
         llm = ClaudeLLMProvider(client=anthropic_client)
         logger.info("Generation pipeline: Claude LLM provider")
     elif openrouter_api_key:
@@ -337,6 +340,7 @@ def create_voice_renderer(
 
     if anthropic_client is not None:
         from vopa.v14.llm.claude_provider import ClaudeLLMProvider
+
         llm = ClaudeLLMProvider(client=anthropic_client)
         logger.info("Voice renderer: Claude LLM provider")
     else:

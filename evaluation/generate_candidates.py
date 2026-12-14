@@ -49,7 +49,9 @@ class _OpenRouterMessages:
     def __init__(self, openai_client: openai.OpenAI):
         self._client = openai_client
 
-    def create(self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list) -> _AnthropicLikeResponse:
+    def create(
+        self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list
+    ) -> _AnthropicLikeResponse:
         oai_messages = [{"role": "system", "content": system}]
         for msg in messages:
             oai_messages.append({"role": msg["role"], "content": msg["content"]})
@@ -74,6 +76,7 @@ class OpenRouterAdapter:
         )
         self.messages = _OpenRouterMessages(self._openai)
 
+
 FIXTURES_DIR = Path("tests/test_v14/fixtures")
 OUTPUT_FILE = Path("evaluation/candidate_relations.json")
 
@@ -85,7 +88,9 @@ def load_fixture_docs():
         path = FIXTURES_DIR / file
         with open(path, encoding="utf-8") as f:
             content = f.read()
-        docs.append({"id": file, "title": file.replace("_", " ").replace(".md", ""), "content": content})
+        docs.append(
+            {"id": file, "title": file.replace("_", " ").replace(".md", ""), "content": content}
+        )
     return docs
 
 
@@ -98,7 +103,7 @@ def chunk_text(text: str, chunk_size: int = 500, overlap: int = 100):
         chunk = text[start:end]
         if chunk.strip():
             chunks.append(chunk)
-        start += (chunk_size - overlap)
+        start += chunk_size - overlap
     return chunks
 
 
@@ -132,12 +137,12 @@ def main():
 
         for i, chunk_content in enumerate(chunks):
             chunk_id = f"{doc['id']}_chunk_{i}"
-            logger.info(f"  Mapping chunk {i+1}/{len(chunks)}...")
+            logger.info(f"  Mapping chunk {i + 1}/{len(chunks)}...")
 
             result = mapping_client.map_chunk_to_triples(
                 chunk_id=chunk_id,
                 chunk_text=chunk_content,
-                context={"document_id": doc["id"], "document_title": doc["title"]}
+                context={"document_id": doc["id"], "document_title": doc["title"]},
             )
 
             if result and result.metrics.final_result.value == "success":
@@ -147,34 +152,41 @@ def main():
                         "subject": {
                             "id": triple.subject,
                             "label": triple.subject,
-                            "type": triple.subject_class.value
+                            "type": triple.subject_class.value,
                         },
                         "predicate": triple.predicate.value,
                         "object": {
                             "id": triple.object,
                             "label": triple.object,
-                            "type": triple.object_class.value
+                            "type": triple.object_class.value,
                         },
                         "evidence_span": {
                             "document_id": doc["id"],
                             "chunk_id": triple.evidence_span.chunk_id,
                             "start_offset": triple.evidence_span.start_offset,
                             "end_offset": triple.evidence_span.end_offset,
-                            "text_snippet": triple.evidence_span.text_snippet
+                            "text_snippet": triple.evidence_span.text_snippet,
                         },
                         "confidence": triple.confidence,
-                        "source": "ontology_mapping_client"
+                        "source": "ontology_mapping_client",
                     }
                     all_candidates.append(candidate)
-                logger.info(f"  Extracted {len(result.triples)} triples from chunk {i+1}")
+                logger.info(f"  Extracted {len(result.triples)} triples from chunk {i + 1}")
             else:
-                logger.warning(f"  Mapping failed for chunk {i+1}: {result.metrics.final_result.value if result else 'no result'}")
+                logger.warning(
+                    f"  Mapping failed for chunk {i + 1}: {result.metrics.final_result.value if result else 'no result'}"
+                )
 
     # Save candidates
     logger.info(f"Extracted {len(all_candidates)} total candidate relations")
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump({"candidates": all_candidates, "total": len(all_candidates)}, f, indent=2, ensure_ascii=False)
+        json.dump(
+            {"candidates": all_candidates, "total": len(all_candidates)},
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
 
     logger.info(f"Saved candidates to {OUTPUT_FILE}")
 

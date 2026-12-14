@@ -30,8 +30,7 @@ def _add_entity(
         entity_type="concept",
         definition=f"Definizione di {name}",
         sources=[
-            EntitySource(document_id=doc_id, raw_text=raw_text)
-            for doc_id, raw_text in sources
+            EntitySource(document_id=doc_id, raw_text=raw_text) for doc_id, raw_text in sources
         ],
     )
     return ckb.add_entity(entity)

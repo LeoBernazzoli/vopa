@@ -54,8 +54,7 @@ def _make_config(doc_ids: list[str]) -> CourseConfig:
         ),
         scope=Scope(
             source_documents=[
-                ScopeDocument(document_id=did, priority=DocumentPriority.PRIMARY)
-                for did in doc_ids
+                ScopeDocument(document_id=did, priority=DocumentPriority.PRIMARY) for did in doc_ids
             ],
         ),
         structure=Structure(
@@ -77,7 +76,9 @@ class TestE2EStorageRoundTrip:
         # 2. Save
         store = SQLiteCKBStore(":memory:")
         metadata = CKBMetadata.from_ckb(
-            ckb, name="test-roundtrip", source_filename="fixtures",
+            ckb,
+            name="test-roundtrip",
+            source_filename="fixtures",
         )
         ckb_id = store.save(ckb, metadata)
 

@@ -60,9 +60,7 @@ class TestListMessages:
         assert resp.status_code == 200
         assert resp.json() == []
 
-    async def test_list_messages_returns_chronological(
-        self, client, db, test_user, test_project
-    ):
+    async def test_list_messages_returns_chronological(self, client, db, test_user, test_project):
         session = ChatSession(
             project_id=test_project.id,
             user_id=test_user.id,
@@ -71,10 +69,14 @@ class TestListMessages:
         await db.flush()
 
         msg1 = ChatMessage(
-            session_id=session.id, role="user", content="Hello",
+            session_id=session.id,
+            role="user",
+            content="Hello",
         )
         msg2 = ChatMessage(
-            session_id=session.id, role="assistant", content="Hi there!",
+            session_id=session.id,
+            role="assistant",
+            content="Hi there!",
         )
         db.add_all([msg1, msg2])
         await db.commit()
@@ -89,9 +91,7 @@ class TestListMessages:
 
 
 class TestConfigState:
-    async def test_config_state_general_session_rejected(
-        self, client, db, test_user, test_project
-    ):
+    async def test_config_state_general_session_rejected(self, client, db, test_user, test_project):
         session = ChatSession(
             project_id=test_project.id,
             user_id=test_user.id,
@@ -104,9 +104,7 @@ class TestConfigState:
         resp = await client.get(f"/api/v1/chat/sessions/{session.id}/config")
         assert resp.status_code == 400
 
-    async def test_config_state_configuration_session(
-        self, client, db, test_user, test_project
-    ):
+    async def test_config_state_configuration_session(self, client, db, test_user, test_project):
         session = ChatSession(
             project_id=test_project.id,
             user_id=test_user.id,
@@ -139,10 +137,10 @@ class TestSendMessage:
         await db.refresh(session)
 
         config_payload = (
-            '<config_proposal>'
+            "<config_proposal>"
             '{"material_type":"course","title":"Generated Course","target_audience":"Developers",'
             '"total_duration_minutes":60,"module_count":3}'
-            '</config_proposal>'
+            "</config_proposal>"
         )
 
         async def fake_stream_llm_response(*args, **kwargs):
@@ -188,9 +186,7 @@ class TestSendMessage:
 
 
 class TestApproveConfig:
-    async def test_approve_not_configuration_session(
-        self, client, db, test_user, test_project
-    ):
+    async def test_approve_not_configuration_session(self, client, db, test_user, test_project):
         session = ChatSession(
             project_id=test_project.id,
             user_id=test_user.id,
@@ -200,14 +196,10 @@ class TestApproveConfig:
         await db.commit()
         await db.refresh(session)
 
-        resp = await client.post(
-            f"/api/v1/chat/sessions/{session.id}/config/approve"
-        )
+        resp = await client.post(f"/api/v1/chat/sessions/{session.id}/config/approve")
         assert resp.status_code == 400
 
-    async def test_approve_no_config_collected(
-        self, client, db, test_user, test_project
-    ):
+    async def test_approve_no_config_collected(self, client, db, test_user, test_project):
         session = ChatSession(
             project_id=test_project.id,
             user_id=test_user.id,
@@ -219,14 +211,10 @@ class TestApproveConfig:
         await db.commit()
         await db.refresh(session)
 
-        resp = await client.post(
-            f"/api/v1/chat/sessions/{session.id}/config/approve"
-        )
+        resp = await client.post(f"/api/v1/chat/sessions/{session.id}/config/approve")
         assert resp.status_code == 400
 
-    async def test_approve_creates_material(
-        self, client, db, test_user, test_project
-    ):
+    async def test_approve_creates_material(self, client, db, test_user, test_project):
         session = ChatSession(
             project_id=test_project.id,
             user_id=test_user.id,
@@ -245,9 +233,7 @@ class TestApproveConfig:
         await db.commit()
         await db.refresh(session)
 
-        resp = await client.post(
-            f"/api/v1/chat/sessions/{session.id}/config/approve"
-        )
+        resp = await client.post(f"/api/v1/chat/sessions/{session.id}/config/approve")
         assert resp.status_code == 202
         body = resp.json()
         assert "material_id" in body
@@ -292,18 +278,14 @@ class TestApproveConfig:
         await db.commit()
         await db.refresh(session)
 
-        resp = await client.post(
-            f"/api/v1/chat/sessions/{session.id}/config/approve"
-        )
+        resp = await client.post(f"/api/v1/chat/sessions/{session.id}/config/approve")
         assert resp.status_code == 202
 
         await db.refresh(session)
         assert session.config_status == "approved"
         assert session.config_state["current_config"]["title"] == "Recovered Course"
 
-    async def test_bootstrapped_configuration_session_can_be_approved(
-        self, db
-    ):
+    async def test_bootstrapped_configuration_session_can_be_approved(self, db):
         from backend.routers import chat
         from backend.services.dev_bootstrap import ensure_local_public_runtime_context
 
@@ -338,9 +320,7 @@ class TestApproveConfig:
             transport=ASGITransport(app=app),
             base_url="http://test",
         ) as client:
-            resp = await client.post(
-                f"/api/v1/chat/sessions/{session.id}/config/approve"
-            )
+            resp = await client.post(f"/api/v1/chat/sessions/{session.id}/config/approve")
 
         assert resp.status_code == 202
         body = resp.json()

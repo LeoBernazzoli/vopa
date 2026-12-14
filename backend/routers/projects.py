@@ -20,11 +20,8 @@ router = APIRouter(prefix="/api/v1/projects", tags=["projects"])
 @router.get("", response_model=list[ProjectRead])
 async def list_projects(user: CurrentUser, db: DB):
     from backend.models.project import Project
-    stmt = (
-        select(Project)
-        .where(Project.user_id == user.id)
-        .order_by(Project.updated_at.desc())
-    )
+
+    stmt = select(Project).where(Project.user_id == user.id).order_by(Project.updated_at.desc())
     result = await db.execute(stmt)
     return result.scalars().all()
 
@@ -32,6 +29,7 @@ async def list_projects(user: CurrentUser, db: DB):
 @router.post("", response_model=ProjectRead, status_code=status.HTTP_201_CREATED)
 async def create_project(body: ProjectCreate, user: CurrentUser, db: DB):
     from backend.models.project import Project
+
     project = Project(
         user_id=user.id,
         org_id=user.zitadel_org_id,
@@ -51,9 +49,7 @@ async def get_project(project_id: uuid.UUID, user: CurrentUser, db: DB):
 
 
 @router.put("/{project_id}", response_model=ProjectRead)
-async def update_project(
-    project_id: uuid.UUID, body: ProjectUpdate, user: CurrentUser, db: DB
-):
+async def update_project(project_id: uuid.UUID, body: ProjectUpdate, user: CurrentUser, db: DB):
     project = await _get_user_project(db, project_id, user.id)
     update_data = body.model_dump(exclude_unset=True)
     for key, value in update_data.items():
@@ -72,13 +68,13 @@ async def delete_project(project_id: uuid.UUID, user: CurrentUser, db: DB):
 
 # ----- Project documents -----
 
+
 @router.get("/{project_id}/documents")
-async def list_project_documents(
-    project_id: uuid.UUID, user: CurrentUser, db: DB
-):
+async def list_project_documents(project_id: uuid.UUID, user: CurrentUser, db: DB):
     await _get_user_project(db, project_id, user.id)
     from backend.models.document import Document
     from backend.models.project import ProjectDocument
+
     stmt = (
         select(Document)
         .join(ProjectDocument, Document.id == ProjectDocument.document_id)
@@ -110,9 +106,7 @@ async def add_documents_to_project(
     owned_docs_result = await db.execute(owned_docs_stmt)
     owned_doc_ids = {row[0] for row in owned_docs_result.all()}
 
-    missing_doc_ids = [
-        str(doc_id) for doc_id in requested_doc_ids if doc_id not in owned_doc_ids
-    ]
+    missing_doc_ids = [str(doc_id) for doc_id in requested_doc_ids if doc_id not in owned_doc_ids]
     if missing_doc_ids:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -126,9 +120,7 @@ async def add_documents_to_project(
     existing_links_result = await db.execute(existing_links_stmt)
     existing_doc_ids = {row[0] for row in existing_links_result.all()}
 
-    new_doc_ids = [
-        doc_id for doc_id in requested_doc_ids if doc_id not in existing_doc_ids
-    ]
+    new_doc_ids = [doc_id for doc_id in requested_doc_ids if doc_id not in existing_doc_ids]
     for doc_id in new_doc_ids:
         pd = ProjectDocument(project_id=project_id, document_id=doc_id)
         db.add(pd)
@@ -138,14 +130,13 @@ async def add_documents_to_project(
     await db.commit()
 
 
-@router.delete(
-    "/{project_id}/documents/{doc_id}", status_code=status.HTTP_204_NO_CONTENT
-)
+@router.delete("/{project_id}/documents/{doc_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def remove_document_from_project(
     project_id: uuid.UUID, doc_id: uuid.UUID, user: CurrentUser, db: DB
 ):
     project = await _get_user_project(db, project_id, user.id)
     from backend.models.project import ProjectDocument
+
     stmt = delete(ProjectDocument).where(
         ProjectDocument.project_id == project_id,
         ProjectDocument.document_id == doc_id,
@@ -156,6 +147,7 @@ async def remove_document_from_project(
 
 
 # ----- Project knowledge (cross-document) -----
+
 
 @router.get("/{project_id}/knowledge")
 async def project_knowledge(project_id: uuid.UUID, user: CurrentUser, db: DB):
@@ -172,15 +164,14 @@ async def project_knowledge_graph(project_id: uuid.UUID, user: CurrentUser, db: 
 
 
 @router.get("/{project_id}/knowledge/search")
-async def project_knowledge_search(
-    project_id: uuid.UUID, q: str, user: CurrentUser, db: DB
-):
+async def project_knowledge_search(project_id: uuid.UUID, q: str, user: CurrentUser, db: DB):
     _ = await _get_user_project(db, project_id, user.id)
     # TODO: Vector search cross-document in FalkorDB
     return []
 
 
 # ----- Project materials -----
+
 
 @router.get("/{project_id}/materials", response_model=list[MaterialRead])
 async def list_project_materials(
@@ -192,9 +183,8 @@ async def list_project_materials(
 ):
     _ = await _get_user_project(db, project_id, user.id)
     from backend.models.material import Material
-    stmt = select(Material).where(
-        Material.project_id == project_id, Material.user_id == user.id
-    )
+
+    stmt = select(Material).where(Material.project_id == project_id, Material.user_id == user.id)
     if material_type:
         stmt = stmt.where(Material.material_type == material_type)
     if material_status:
@@ -206,6 +196,7 @@ async def list_project_materials(
 
 # ----- Chat sessions for project -----
 
+
 @router.get("/{project_id}/chat/sessions")
 async def list_project_chat_sessions(
     project_id: uuid.UUID,
@@ -215,6 +206,7 @@ async def list_project_chat_sessions(
 ):
     _ = await _get_user_project(db, project_id, user.id)
     from backend.models.chat import ChatSession
+
     stmt = select(ChatSession).where(
         ChatSession.project_id == project_id, ChatSession.user_id == user.id
     )
@@ -234,6 +226,7 @@ async def create_chat_session(
 ):
     _ = await _get_user_project(db, project_id, user.id)
     from backend.models.chat import ChatSession
+
     session = ChatSession(
         project_id=project_id,
         user_id=user.id,
@@ -247,15 +240,13 @@ async def create_chat_session(
 
 # ----- Helpers -----
 
+
 async def _get_user_project(db, project_id: uuid.UUID, user_id: uuid.UUID):
     from backend.models.project import Project
-    stmt = select(Project).where(
-        Project.id == project_id, Project.user_id == user_id
-    )
+
+    stmt = select(Project).where(Project.id == project_id, Project.user_id == user_id)
     result = await db.execute(stmt)
     project = result.scalar_one_or_none()
     if project is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Project not found"
-        )
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
     return project

@@ -100,12 +100,17 @@ def _make_linked_module(entity_id="e1", title="Linked Module"):
     b = _beat(entity_ids=[entity_id], beat_id=beat_id)
     q = _question(objective_id=obj_id, q_id=q_id)
 
-    return _module(
-        beats=[b],
-        objectives=[obj],
-        questions=[q],
-        title=title,
-    ), obj_id, beat_id, q_id
+    return (
+        _module(
+            beats=[b],
+            objectives=[obj],
+            questions=[q],
+            title=title,
+        ),
+        obj_id,
+        beat_id,
+        q_id,
+    )
 
 
 # ── TestImpactAnalyzer ──

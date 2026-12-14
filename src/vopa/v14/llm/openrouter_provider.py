@@ -62,7 +62,17 @@ class OpenRouterLLMProvider:
                 error_text = str(exc).lower()
                 retryable = any(
                     marker in error_text
-                    for marker in ("rate", "timeout", "temporar", "overload", "429", "500", "502", "503", "504")
+                    for marker in (
+                        "rate",
+                        "timeout",
+                        "temporar",
+                        "overload",
+                        "429",
+                        "500",
+                        "502",
+                        "503",
+                        "504",
+                    )
                 )
                 if retryable and attempt < self.max_retries - 1:
                     delay = self.retry_base_delay * (2**attempt)

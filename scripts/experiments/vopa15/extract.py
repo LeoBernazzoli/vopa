@@ -53,8 +53,14 @@ CHECKPOINT_SCHEMA_VERSION = "1.0"
 
 # G2.6: Checkpoint steps in pipeline order (for --resume-from)
 CHECKPOINT_STEPS = [
-    "step0", "step1", "step2_merge", "step2_consolidate",
-    "step2_filter", "step2_judge", "step2_cap", "relations",
+    "step0",
+    "step1",
+    "step2_merge",
+    "step2_consolidate",
+    "step2_filter",
+    "step2_judge",
+    "step2_cap",
+    "relations",
 ]
 
 
@@ -201,8 +207,14 @@ def _looks_like_index_or_boilerplate(chunk: str) -> bool:
         return True
     head = text[:180].lower()
     index_heads = (
-        "indice", "sommario", "table of contents", "contents", "appendice",
-        "bibliografia", "copyright", "all rights reserved",
+        "indice",
+        "sommario",
+        "table of contents",
+        "contents",
+        "appendice",
+        "bibliografia",
+        "copyright",
+        "all rights reserved",
     )
     if any(h in head for h in index_heads):
         return True
@@ -283,7 +295,7 @@ def _build_step0_sample(text: str, budget_units: int, seed: int) -> str:
     }
     selected: list[dict] = []
     for z in ("start", "middle", "end"):
-        selected.extend([u for _, _, u in by_zone[z][:target[z]]])
+        selected.extend([u for _, _, u in by_zone[z][: target[z]]])
 
     # Fill missing budget with best remaining candidates.
     if len(selected) < budget_units:
@@ -320,7 +332,8 @@ def classify_document(text: str, api_key: str, input_mode: str = "md") -> dict:
     from vopa.v14.llm.openrouter_provider import OpenRouterLLMProvider
 
     classifier = OpenRouterLLMProvider(
-        api_key=api_key, model="google/gemini-2.5-flash",
+        api_key=api_key,
+        model="google/gemini-2.5-flash",
         timeout=adaptive_call_timeout(14000),
     )
     threshold = _mode_conf_threshold(input_mode)
@@ -353,12 +366,20 @@ def classify_document(text: str, api_key: str, input_mode: str = "md") -> dict:
             round1["step0_rounds"] = 1
             logger.info(
                 "Document classified (round1): type=%s domain=%s/%s level=%s conf=%.2f thr=%.2f",
-                round1.get("document_type"), round1.get("domain"), round1.get("sub_domain"),
-                round1.get("level"), conf, threshold,
+                round1.get("document_type"),
+                round1.get("domain"),
+                round1.get("sub_domain"),
+                round1.get("level"),
+                conf,
+                threshold,
             )
             return round1
 
-        logger.warning("Step0 round1 low confidence: %.2f < %.2f, retrying with extended sample", conf, threshold)
+        logger.warning(
+            "Step0 round1 low confidence: %.2f < %.2f, retrying with extended sample",
+            conf,
+            threshold,
+        )
         round2 = _classify_once(_build_step0_sample(text, STEP0_RETRY_UNITS, seed=29))
         conf2 = float(round2.get("confidence", 0.0) or 0.0)
         if conf2 >= threshold:
@@ -367,8 +388,12 @@ def classify_document(text: str, api_key: str, input_mode: str = "md") -> dict:
             round2["step0_rounds"] = 2
             logger.info(
                 "Document classified (round2): type=%s domain=%s/%s level=%s conf=%.2f thr=%.2f",
-                round2.get("document_type"), round2.get("domain"), round2.get("sub_domain"),
-                round2.get("level"), conf2, threshold,
+                round2.get("document_type"),
+                round2.get("domain"),
+                round2.get("sub_domain"),
+                round2.get("level"),
+                conf2,
+                threshold,
             )
             return round2
 
@@ -404,8 +429,14 @@ def classify_document(text: str, api_key: str, input_mode: str = "md") -> dict:
 # ── Relation Extraction ─────────────────────────────────────────────
 
 RELATION_TYPES = {
-    "is_a", "part_of", "prerequisite", "causes", "uses", "example_of",
-    "contrasts_with", "related_to",
+    "is_a",
+    "part_of",
+    "prerequisite",
+    "causes",
+    "uses",
+    "example_of",
+    "contrasts_with",
+    "related_to",
 }
 LOCAL_GRANULAR_STRATEGIES = {"per-section", "group-2", "structural"}
 GLOBAL_ONLY_STRATEGIES = {"group-5", "whole-text"}
@@ -581,8 +612,16 @@ Output SOLO JSON array di stringhe:
 """
 
 STYLE_HINT_KEYWORDS = (
-    "stil", "stile", "corrente", "movimento", "scuola", "poesia",
-    "letteratura", "romanzo", "cortese", "cortesia",
+    "stil",
+    "stile",
+    "corrente",
+    "movimento",
+    "scuola",
+    "poesia",
+    "letteratura",
+    "romanzo",
+    "cortese",
+    "cortesia",
 )
 
 
@@ -711,7 +750,9 @@ def _entity_anchor(entity: dict) -> int:
     return min(starts) if starts else 10**12
 
 
-def _best_definition_span(entity: dict, text: str, radius: int = 220, max_chars: int = 420) -> dict | None:
+def _best_definition_span(
+    entity: dict, text: str, radius: int = 220, max_chars: int = 420
+) -> dict | None:
     """Find a grounded excerpt for an entity definition using provenance and mention matching."""
     if not text:
         return None
@@ -795,7 +836,7 @@ def _sliding_batches(items: list[dict], size: int, overlap: int) -> list[list[di
     step = max(1, size - overlap)
     out = []
     for i in range(0, len(items), step):
-        batch = items[i:i + size]
+        batch = items[i : i + size]
         if len(batch) >= 2:
             out.append(batch)
         if i + size >= len(items):
@@ -807,11 +848,11 @@ def _dedup_batches_by_names(batches: list[list[dict]]) -> list[list[dict]]:
     seen: set[tuple[str, ...]] = set()
     out: list[list[dict]] = []
     for batch in batches:
-        names = tuple(sorted({
-            _rel_norm(str(e.get("name", "")))
-            for e in batch
-            if str(e.get("name", "")).strip()
-        }))
+        names = tuple(
+            sorted(
+                {_rel_norm(str(e.get("name", ""))) for e in batch if str(e.get("name", "")).strip()}
+            )
+        )
         if len(names) < 2:
             continue
         if names in seen:
@@ -821,8 +862,9 @@ def _dedup_batches_by_names(batches: list[list[dict]]) -> list[list[dict]]:
     return out
 
 
-def _batch_text_window(batch: list[dict], text_len: int, min_chars: int = 10000,
-                       max_chars: int = 25000, pad: int = 900) -> tuple[int, int]:
+def _batch_text_window(
+    batch: list[dict], text_len: int, min_chars: int = 10000, max_chars: int = 25000, pad: int = 900
+) -> tuple[int, int]:
     starts: list[int] = []
     ends: list[int] = []
     for e in batch:
@@ -880,7 +922,9 @@ def _chapter_text_window(
                 starts.append(s)
                 ends.append(t)
     if not starts:
-        return _batch_text_window(entities, text_len, min_chars=min_chars, max_chars=max_chars, pad=pad)
+        return _batch_text_window(
+            entities, text_len, min_chars=min_chars, max_chars=max_chars, pad=pad
+        )
     lo = max(0, min(starts) - pad)
     hi = min(text_len, max(ends) + pad)
     target = max(min_chars, min(max_chars, hi - lo))
@@ -915,11 +959,7 @@ def _build_chapter_context_hints(
     by_chapter: dict[int, list[dict]] = defaultdict(list)
     for e in entities:
         by_chapter[_entity_primary_chapter(e)].append(e)
-    chapter_items = [
-        (ch, grp)
-        for ch, grp in by_chapter.items()
-        if len(grp) >= 3
-    ]
+    chapter_items = [(ch, grp) for ch, grp in by_chapter.items() if len(grp) >= 3]
     chapter_items.sort(key=lambda kv: (-len(kv[1]), kv[0]))
     chapter_items = chapter_items[:8]
     if not chapter_items:
@@ -932,11 +972,15 @@ def _build_chapter_context_hints(
     hints: dict[int, dict] = {}
 
     def run_one(chapter_id: int, group: list[dict]) -> tuple[int, dict]:
-        start, end = _chapter_text_window(group, len(text), chapter_id, min_chars=6000, max_chars=18000, pad=900)
+        start, end = _chapter_text_window(
+            group, len(text), chapter_id, min_chars=6000, max_chars=18000, pad=900
+        )
         chapter_slice = text[start:end]
         entity_list = "\n".join(
             f"- {e.get('name', '')} ({e.get('type', '?')}): {(e.get('definition') or '')[:140]}"
-            for e in sorted(group, key=lambda x: (-int(x.get("vote_count", 0)), _entity_anchor(x)))[:40]
+            for e in sorted(group, key=lambda x: (-int(x.get("vote_count", 0)), _entity_anchor(x)))[
+                :40
+            ]
         )
         user_prompt = (
             f"<chapter_id>{chapter_id}</chapter_id>\n"
@@ -960,14 +1004,18 @@ def _build_chapter_context_hints(
             for p in pairs[:20]:
                 if not isinstance(p, dict):
                     continue
-                cleaned_pairs.append({
-                    "source_name": str(p.get("source_name", "")).strip(),
-                    "target_name": str(p.get("target_name", "")).strip(),
-                    "hint_type": str(p.get("hint_type", "related_to")).strip().lower(),
-                })
+                cleaned_pairs.append(
+                    {
+                        "source_name": str(p.get("source_name", "")).strip(),
+                        "target_name": str(p.get("target_name", "")).strip(),
+                        "hint_type": str(p.get("hint_type", "related_to")).strip().lower(),
+                    }
+                )
             return chapter_id, {
                 "chapter_theme": str(payload.get("chapter_theme", "")).strip()[:220],
-                "core_axes": [str(x).strip()[:120] for x in payload.get("core_axes", []) if str(x).strip()][:8],
+                "core_axes": [
+                    str(x).strip()[:120] for x in payload.get("core_axes", []) if str(x).strip()
+                ][:8],
                 "priority_pairs": cleaned_pairs,
             }
         except Exception as exc:
@@ -1006,8 +1054,9 @@ def _clean_evidence_text(text: str, max_chars: int = RELATION_EVIDENCE_MAX_CHARS
     return text
 
 
-def _validated_relation(item: dict, name_lookup: dict[str, str], source_step: str,
-                        require_text_evidence: bool) -> dict | None:
+def _validated_relation(
+    item: dict, name_lookup: dict[str, str], source_step: str, require_text_evidence: bool
+) -> dict | None:
     if not isinstance(item, dict):
         return None
     src = _canonical_entity_name(item.get("source_name", ""), name_lookup)
@@ -1053,8 +1102,11 @@ def _relation_score(rel: dict) -> tuple[int, int, float]:
     step = str(rel.get("source_step", ""))
     step_rank = 0
     if step in {
-        "step_3_local", "step_3a_intra_section", "step_3b_intra_chapter",
-        "step_3c_cross_chapter", "step_3d_semantic_neighbors",
+        "step_3_local",
+        "step_3a_intra_section",
+        "step_3b_intra_chapter",
+        "step_3c_cross_chapter",
+        "step_3d_semantic_neighbors",
     }:
         step_rank = 3
     elif step == "step_4c_completion":
@@ -1272,13 +1324,13 @@ def _extract_relations_from_batches(
             "<document_context>\n"
             f"{doc_context}\n"
             "</document_context>\n"
-            f"<batch_scope step=\"{source_step}\" chapter_id=\"{chapter_id}\" chars=\"{start}:{end}\">\n"
+            f'<batch_scope step="{source_step}" chapter_id="{chapter_id}" chars="{start}:{end}">\n'
             f"<chapter_context_map>{chapter_hint_text}</chapter_context_map>\n"
             "</batch_scope>\n"
             "<source_text>\n"
             f"{text_slice}\n"
             "</source_text>\n"
-            f"<entities count=\"{len(batch)}\">\n{entity_list}\n</entities>"
+            f'<entities count="{len(batch)}">\n{entity_list}\n</entities>'
         )
         try:
             raw = llm.generate(
@@ -1369,8 +1421,12 @@ def _build_hierarchical_relation_batches(entities: list[dict]) -> dict[str, list
     chapter_bridge_batches: list[list[dict]] = []
     chapter_ids = sorted(by_chapter.keys())
     for left, right in zip(chapter_ids, chapter_ids[1:]):
-        left_group = sorted(by_chapter[left], key=lambda e: (-int(e.get("vote_count", 0)), _entity_anchor(e)))[:10]
-        right_group = sorted(by_chapter[right], key=lambda e: (-int(e.get("vote_count", 0)), _entity_anchor(e)))[:10]
+        left_group = sorted(
+            by_chapter[left], key=lambda e: (-int(e.get("vote_count", 0)), _entity_anchor(e))
+        )[:10]
+        right_group = sorted(
+            by_chapter[right], key=lambda e: (-int(e.get("vote_count", 0)), _entity_anchor(e))
+        )[:10]
         merged_group = list({id(x): x for x in (left_group + right_group)}.values())
         if len(merged_group) >= 3:
             ordered = sorted(merged_group, key=_entity_anchor)
@@ -1389,14 +1445,16 @@ def _build_hierarchical_relation_batches(entities: list[dict]) -> dict[str, list
     # lexical/definition overlap + chapter-neighbor relevance.
     candidate_pool: list[dict] = []
     for i, a in enumerate(top_entities):
-        for b in top_entities[i + 1:]:
+        for b in top_entities[i + 1 :]:
             chapter_a = _entity_primary_chapter(a)
             chapter_b = _entity_primary_chapter(b)
             if chapter_a == chapter_b:
                 continue
             if not _types_compatible(str(a.get("type", "")), str(b.get("type", ""))):
                 continue
-            shared_name = _name_tokens(str(a.get("name", ""))) & _name_tokens(str(b.get("name", "")))
+            shared_name = _name_tokens(str(a.get("name", ""))) & _name_tokens(
+                str(b.get("name", ""))
+            )
             shared_ctx = _entity_context_tokens(a) & _entity_context_tokens(b)
             near_chapter = abs(chapter_a - chapter_b) == 1
             structural_pair = (
@@ -1408,7 +1466,7 @@ def _build_hierarchical_relation_batches(entities: list[dict]) -> dict[str, list
     if not candidate_pool:
         # Safety net: keep a lightweight cross-chapter sample for recall.
         for i, a in enumerate(top_entities):
-            for b in top_entities[i + 1:]:
+            for b in top_entities[i + 1 :]:
                 chapter_a = _entity_primary_chapter(a)
                 chapter_b = _entity_primary_chapter(b)
                 if chapter_a == chapter_b:
@@ -1421,7 +1479,9 @@ def _build_hierarchical_relation_batches(entities: list[dict]) -> dict[str, list
                     candidate_pool.extend([a, b])
     if candidate_pool:
         uniq_cross = list({id(x): x for x in candidate_pool}.values())
-        ordered_cross = sorted(uniq_cross, key=lambda e: (-int(e.get("vote_count", 0)), _entity_anchor(e)))
+        ordered_cross = sorted(
+            uniq_cross, key=lambda e: (-int(e.get("vote_count", 0)), _entity_anchor(e))
+        )
         cross_batches.extend(_sliding_batches(ordered_cross, size=16, overlap=4))
 
     section_all = _dedup_batches_by_names(section_batches + section_context_batches)
@@ -1478,41 +1538,72 @@ def _build_semantic_neighbor_batches(entities: list[dict], top_k: int = 5) -> li
     return _dedup_batches_by_names(out)
 
 
-def _extract_local_relations(entities: list[dict], text: str, doc_context: str, api_key: str) -> list[dict]:
+def _extract_local_relations(
+    entities: list[dict], text: str, doc_context: str, api_key: str
+) -> list[dict]:
     """Backward-compatible local relation extraction entrypoint."""
     batches = _build_hierarchical_relation_batches(entities)
     semantic_batches = _build_semantic_neighbor_batches(entities, top_k=5)
     chapter_hints = _build_chapter_context_hints(entities, text, doc_context, api_key)
     logger.info(
         "Step 3 batches: section=%d chapter=%d cross=%d semantic=%d chapter_maps=%d",
-        len(batches["section"]), len(batches["chapter"]), len(batches["cross"]),
-        len(semantic_batches), len(chapter_hints),
+        len(batches["section"]),
+        len(batches["chapter"]),
+        len(batches["cross"]),
+        len(semantic_batches),
+        len(chapter_hints),
     )
     rel_a = _extract_relations_from_batches(
-        batches["section"], entities, text, doc_context, api_key, source_step="step_3a_intra_section",
+        batches["section"],
+        entities,
+        text,
+        doc_context,
+        api_key,
+        source_step="step_3a_intra_section",
         chapter_hints=chapter_hints,
     )
     rel_b = _extract_relations_from_batches(
-        batches["chapter"], entities, text, doc_context, api_key, source_step="step_3b_intra_chapter",
+        batches["chapter"],
+        entities,
+        text,
+        doc_context,
+        api_key,
+        source_step="step_3b_intra_chapter",
         chapter_hints=chapter_hints,
     )
     rel_c = _extract_relations_from_batches(
-        batches["cross"], entities, text, doc_context, api_key, source_step="step_3c_cross_chapter",
+        batches["cross"],
+        entities,
+        text,
+        doc_context,
+        api_key,
+        source_step="step_3c_cross_chapter",
         chapter_hints=chapter_hints,
     )
     rel_d = _extract_relations_from_batches(
-        semantic_batches, entities, text, doc_context, api_key, source_step="step_3d_semantic_neighbors",
+        semantic_batches,
+        entities,
+        text,
+        doc_context,
+        api_key,
+        source_step="step_3d_semantic_neighbors",
         chapter_hints=chapter_hints,
     )
     all_relations = _dedup_relations_prefer_evidence(rel_a + rel_b + rel_c + rel_d)
     logger.info(
         "Step 3 hierarchical relations: section=%d chapter=%d cross=%d semantic=%d -> %d",
-        len(rel_a), len(rel_b), len(rel_c), len(rel_d), len(all_relations),
+        len(rel_a),
+        len(rel_b),
+        len(rel_c),
+        len(rel_d),
+        len(all_relations),
     )
     return all_relations
 
 
-def _infer_global_spine_relations(entities: list[dict], text: str, doc_context: str, api_key: str) -> list[dict]:
+def _infer_global_spine_relations(
+    entities: list[dict], text: str, doc_context: str, api_key: str
+) -> list[dict]:
     """Step 4.A: infer macro backbone relations from hubs/global entities."""
     if len(entities) < 2:
         return []
@@ -1533,7 +1624,7 @@ def _infer_global_spine_relations(entities: list[dict], text: str, doc_context: 
         )
         user_prompt = (
             f"<document_context>{doc_context}</document_context>\n"
-            f"<global_entities count=\"{len(batch)}\">\n{entity_list}\n</global_entities>"
+            f'<global_entities count="{len(batch)}">\n{entity_list}\n</global_entities>'
         )
         try:
             raw = llm.generate(
@@ -1546,8 +1637,10 @@ def _infer_global_spine_relations(entities: list[dict], text: str, doc_context: 
             out = []
             for item in items:
                 rel = _validated_relation(
-                    item, name_lookup=name_lookup,
-                    source_step="step_4a_spine", require_text_evidence=True
+                    item,
+                    name_lookup=name_lookup,
+                    source_step="step_4a_spine",
+                    require_text_evidence=True,
                 )
                 if rel is not None:
                     out.append(rel)
@@ -1561,12 +1654,20 @@ def _infer_global_spine_relations(entities: list[dict], text: str, doc_context: 
         futures = [pool.submit(run_batch, b) for b in batches]
         for f in as_completed(futures):
             all_relations.extend(f.result())
-    logger.info("Step 4.A global spine: %d batches -> %d raw relations", len(batches), len(all_relations))
+    logger.info(
+        "Step 4.A global spine: %d batches -> %d raw relations", len(batches), len(all_relations)
+    )
     return _dedup_relations_prefer_evidence(all_relations)
 
 
-def _infer_orphan_relations(orphans: list[dict], hubs: list[dict], text: str, doc_context: str,
-                            api_key: str, aggressive: bool) -> list[dict]:
+def _infer_orphan_relations(
+    orphans: list[dict],
+    hubs: list[dict],
+    text: str,
+    doc_context: str,
+    api_key: str,
+    aggressive: bool,
+) -> list[dict]:
     """Step 4.B: integrate orphan nodes with orphan-first policy."""
     if len(orphans) < 2:
         return []
@@ -1583,7 +1684,8 @@ def _infer_orphan_relations(orphans: list[dict], hubs: list[dict], text: str, do
     def run_pack(orphan_pack: list[dict]) -> list[dict]:
         pack_entities = orphan_pack + hub_context
         start, end = _batch_text_window(
-            pack_entities, len(text),
+            pack_entities,
+            len(text),
             min_chars=6000 if aggressive else 4500,
             max_chars=16000 if aggressive else 12000,
             pad=800,
@@ -1599,7 +1701,7 @@ def _infer_orphan_relations(orphans: list[dict], hubs: list[dict], text: str, do
         )
         user_prompt = (
             f"<document_context>{doc_context}</document_context>\n"
-            f"<text_window chars=\"{start}:{end}\">\n{text_slice}\n</text_window>\n"
+            f'<text_window chars="{start}:{end}">\n{text_slice}\n</text_window>\n'
             f"<orphan_entities>\n{orphan_list}\n</orphan_entities>\n"
             f"<hub_entities>\n{hub_list}\n</hub_entities>"
         )
@@ -1614,8 +1716,10 @@ def _infer_orphan_relations(orphans: list[dict], hubs: list[dict], text: str, do
             out = []
             for item in items:
                 rel = _validated_relation(
-                    item, name_lookup=name_lookup,
-                    source_step="step_4b_orphan", require_text_evidence=True
+                    item,
+                    name_lookup=name_lookup,
+                    source_step="step_4b_orphan",
+                    require_text_evidence=True,
                 )
                 if rel is not None:
                     out.append(rel)
@@ -1628,11 +1732,15 @@ def _infer_orphan_relations(orphans: list[dict], hubs: list[dict], text: str, do
     all_relations: list[dict] = []
     for p in packs:
         all_relations.extend(run_pack(p))
-    logger.info("Step 4.B orphan integration: %d packs -> %d raw relations", len(packs), len(all_relations))
+    logger.info(
+        "Step 4.B orphan integration: %d packs -> %d raw relations", len(packs), len(all_relations)
+    )
     return _dedup_relations_prefer_evidence(all_relations)
 
 
-def _judge_relations(relations: list[dict], api_key: str, model_key: str = "gemini-flash") -> list[dict]:
+def _judge_relations(
+    relations: list[dict], api_key: str, model_key: str = "gemini-flash"
+) -> list[dict]:
     """Step 5 judge: semantic pruning before graph finalization."""
     if not relations:
         return relations
@@ -1641,7 +1749,7 @@ def _judge_relations(relations: list[dict], api_key: str, model_key: str = "gemi
     judge = OpenRouterLLMProvider(
         api_key=api_key, model=MODELS[model_key], timeout=adaptive_call_timeout(9000)
     )
-    batches = [relations[i:i + 50] for i in range(0, len(relations), 50)]
+    batches = [relations[i : i + 50] for i in range(0, len(relations), 50)]
 
     def run_batch(batch: list[dict]) -> set[int]:
         payload = [{"idx": i, **r} for i, r in enumerate(batch)]
@@ -1701,7 +1809,10 @@ def _judge_relations_consensus(relations: list[dict], api_key: str) -> tuple[lis
     }
     logger.info(
         "Step 5 relation consensus: in=%d judgeA=%d judgeB=%d out=%d",
-        len(relations), stats["judge_a"], stats["judge_b"], stats["kept_consensus"],
+        len(relations),
+        stats["judge_a"],
+        stats["judge_b"],
+        stats["kept_consensus"],
     )
     return consensus, stats
 
@@ -1750,7 +1861,9 @@ def infer_external_prerequisites(hubs: list[dict], doc_context: str, api_key: st
 
 def _repair_prerequisite_cycles(relations: list[dict]) -> list[dict]:
     """Step 5 DAG checker: remove weakest prerequisite edge per detected cycle."""
-    prereq_indices = [i for i, r in enumerate(relations) if r.get("relation_type") == "prerequisite"]
+    prereq_indices = [
+        i for i, r in enumerate(relations) if r.get("relation_type") == "prerequisite"
+    ]
     if len(prereq_indices) < 2:
         return relations
 
@@ -1842,7 +1955,8 @@ def enrich_role_style_relations(entities: list[dict], relations: list[dict]) -> 
     """Conservative fallback to reduce isolated role nodes using provenance overlap."""
     role_entities = [e for e in entities if normalize_entity_type(e.get("type")) == "actor"]
     style_entities = [
-        e for e in entities
+        e
+        for e in entities
         if normalize_entity_type(e.get("type")) in {"concept", "source"} and _is_style_like(e)
     ]
     if not role_entities or not style_entities:
@@ -1887,23 +2001,27 @@ def enrich_role_style_relations(entities: list[dict], relations: list[dict]) -> 
         if best_target is None or best_score < 4.0:
             continue
 
-        added.append({
-            "source_name": role_name,
-            "target_name": best_target["name"],
-            "relation_type": "related_to",
-            "confidence": 0.72,
-            "evidence_text": "Co-occorrenza nel medesimo segmento testuale con concetto di stile/corrente.",
-            "prerequisite_strength": None,
-            "source_step": "step_4b_orphan",
-            "has_text_evidence": True,
-            "judge_validated": False,
-        })
+        added.append(
+            {
+                "source_name": role_name,
+                "target_name": best_target["name"],
+                "relation_type": "related_to",
+                "confidence": 0.72,
+                "evidence_text": "Co-occorrenza nel medesimo segmento testuale con concetto di stile/corrente.",
+                "prerequisite_strength": None,
+                "source_step": "step_4b_orphan",
+                "has_text_evidence": True,
+                "judge_validated": False,
+            }
+        )
     if added:
         logger.info("Relation enrichment: added %d fallback role-style links", len(added))
     return _dedup_relations_prefer_evidence(relations + added)
 
 
-def _phrase_fallback_relations(entities: list[dict], relations: list[dict], text: str) -> list[dict]:
+def _phrase_fallback_relations(
+    entities: list[dict], relations: list[dict], text: str
+) -> list[dict]:
     """Phrase-level fallback for isolated entities using explicit sentence evidence."""
     if not text or len(entities) < 2:
         return []
@@ -1924,8 +2042,7 @@ def _phrase_fallback_relations(entities: list[dict], relations: list[dict], text
     isolated = ranked_isolated[:30]
     # Keep very high-structure nodes even when vote_count is low.
     high_structure_tail = [
-        e for e in ranked_isolated[30:]
-        if float(e.get("structural_signal", 0.35) or 0.35) >= 0.90
+        e for e in ranked_isolated[30:] if float(e.get("structural_signal", 0.35) or 0.35) >= 0.90
     ][:120]
     if high_structure_tail:
         seen_ids = {id(x) for x in isolated}
@@ -1934,18 +2051,25 @@ def _phrase_fallback_relations(entities: list[dict], relations: list[dict], text
                 isolated.append(e)
                 seen_ids.add(id(e))
 
-    sentences = [s.strip() for s in re.split(r"(?<=[\.\!\?])\s+", text) if s and len(s.strip()) >= 35]
+    sentences = [
+        s.strip() for s in re.split(r"(?<=[\.\!\?])\s+", text) if s and len(s.strip()) >= 35
+    ]
     if not sentences:
         return []
 
     style_like = [
-        e for e in entities
+        e
+        for e in entities
         if "stilnov" in _compact_name_key(str(e.get("name", "")))
         or "stilnovo" in _compact_name_key(str(e.get("name", "")))
         or "stil novo" in str(e.get("name", "")).lower()
     ]
     existing = {
-        (str(r.get("source_name", "")).lower(), str(r.get("target_name", "")).lower(), str(r.get("relation_type", "")))
+        (
+            str(r.get("source_name", "")).lower(),
+            str(r.get("target_name", "")).lower(),
+            str(r.get("relation_type", "")),
+        )
         for r in relations
     }
     additions: list[dict] = []
@@ -1982,7 +2106,11 @@ def _phrase_fallback_relations(entities: list[dict], relations: list[dict], text
                 continue
             cand_compact = _compact_name_key(cand_name)
             overlap = _jaccard_similarity(_name_tokens(cand_name), sent_tokens)
-            lexical_hit = cand_compact and len(cand_compact) >= 5 and cand_compact in _compact_name_key(matched_sentence)
+            lexical_hit = (
+                cand_compact
+                and len(cand_compact) >= 5
+                and cand_compact in _compact_name_key(matched_sentence)
+            )
             if not lexical_hit and overlap < 0.10:
                 continue
             score = (
@@ -2004,17 +2132,19 @@ def _phrase_fallback_relations(entities: list[dict], relations: list[dict], text
         key = (source["name"].lower(), iso_name.lower(), relation_type)
         if key in existing:
             continue
-        additions.append({
-            "source_name": source["name"],
-            "target_name": iso_name,
-            "relation_type": relation_type,
-            "confidence": 0.74,
-            "evidence_text": matched_sentence[:350],
-            "prerequisite_strength": None,
-            "source_step": "step_4d_phrase_fallback",
-            "has_text_evidence": True,
-            "judge_validated": False,
-        })
+        additions.append(
+            {
+                "source_name": source["name"],
+                "target_name": iso_name,
+                "relation_type": relation_type,
+                "confidence": 0.74,
+                "evidence_text": matched_sentence[:350],
+                "prerequisite_strength": None,
+                "source_step": "step_4d_phrase_fallback",
+                "has_text_evidence": True,
+                "judge_validated": False,
+            }
+        )
         existing.add(key)
 
     return _dedup_relations_prefer_evidence(additions)
@@ -2029,10 +2159,7 @@ def _completion_pass_isolated(
 ) -> list[dict]:
     """v15.2.1 completion pass: reconnect high-importance isolated nodes."""
     degree = _relation_degree_by_name(relations)
-    isolated = [
-        e for e in entities
-        if degree.get(str(e.get("name", "")), 0) == 0
-    ]
+    isolated = [e for e in entities if degree.get(str(e.get("name", "")), 0) == 0]
     if not isolated:
         return []
 
@@ -2096,7 +2223,9 @@ def _run_relation_coverage_rounds(
     api_key: str,
     mode: str,
 ) -> tuple[list[dict], dict]:
-    target = RELATION_QUALITY_TARGETS.get(mode, RELATION_QUALITY_TARGETS[RELATION_QUALITY_MODE_DEFAULT])
+    target = RELATION_QUALITY_TARGETS.get(
+        mode, RELATION_QUALITY_TARGETS[RELATION_QUALITY_MODE_DEFAULT]
+    )
     max_rounds = 2 if mode == "b" else 3
     rounds = 0
     working = list(relations)
@@ -2106,14 +2235,18 @@ def _run_relation_coverage_rounds(
         rounds += 1
         hubs = _relation_hubs(entities, working, ratio=0.22 if mode == "c" else 0.20)
         orphans = _type_aware_orphan_entities(entities, working)
-        step4b = _infer_orphan_relations(
-            orphans,
-            hubs,
-            text,
-            doc_context,
-            api_key,
-            aggressive=True,
-        ) if orphans else []
+        step4b = (
+            _infer_orphan_relations(
+                orphans,
+                hubs,
+                text,
+                doc_context,
+                api_key,
+                aggressive=True,
+            )
+            if orphans
+            else []
+        )
         step4c = _completion_pass_isolated(entities, working, text, doc_context, api_key)
         before = len(working)
         working = _dedup_relations_prefer_evidence(working + step4b + step4c)
@@ -2138,7 +2271,9 @@ def _run_relation_coverage_rounds(
     }
 
 
-def _attach_relation_contract_fields(relations: list[dict], entities: list[dict], doc_id: str) -> list[dict]:
+def _attach_relation_contract_fields(
+    relations: list[dict], entities: list[dict], doc_id: str
+) -> list[dict]:
     name_to_id = {
         _rel_norm(e.get("name", "")): str(e.get("entity_id", ""))
         for e in entities
@@ -2154,12 +2289,14 @@ def _attach_relation_contract_fields(relations: list[dict], entities: list[dict]
         rel["source_entity_id"] = src_id
         rel["target_entity_id"] = tgt_id
         rel["source_doc_id"] = doc_id
-        base = "|".join([
-            src_id,
-            tgt_id,
-            str(rel.get("relation_type", "")),
-            str(rel.get("source_step", "")),
-        ])
+        base = "|".join(
+            [
+                src_id,
+                tgt_id,
+                str(rel.get("relation_type", "")),
+                str(rel.get("source_step", "")),
+            ]
+        )
         rel["id"] = hashlib.sha256(base.encode("utf-8")).hexdigest()[:16]
         out.append(rel)
     return out
@@ -2229,11 +2366,12 @@ def extract_relations(
     # entities with no prerequisite signal in Step 3 still need global backbone review.
     prereq_blind = sorted(
         [
-            e for e in entities
+            e
+            for e in entities
             if degree_by_type.get(e.get("name", ""), {}).get("prerequisite", 0) == 0
         ],
         key=lambda e: (-int(e.get("vote_count", 0)), -float(e.get("confidence", 0.0))),
-    )[:max(8, int(round(len(entities) * 0.15)))]
+    )[: max(8, int(round(len(entities) * 0.15)))]
     step4a_candidates = []
     seen_names = set()
     for e in hubs + global_entities + prereq_blind:
@@ -2509,7 +2647,9 @@ def build_entity_user_prompt(
     objective = _profile_value(profile, "learning_intent", "course_objective", default="")
     audience_role = _profile_value(profile, "learning_intent", "audience_role", default="")
     course_owner = _profile_value(profile, "learning_intent", "course_owner", default="")
-    operational_context = _profile_value(profile, "learning_intent", "operational_context", default="")
+    operational_context = _profile_value(
+        profile, "learning_intent", "operational_context", default=""
+    )
     strictness = _profile_value(profile, "constraints", "strictness", default="balanced")
     selection_level = "section"
 
@@ -2549,8 +2689,15 @@ def build_entity_user_prompt(
         "</section>"
     )
 
+
 VALID_TYPES = {
-    "concept", "process", "actor", "artifact", "norm", "measure", "source",
+    "concept",
+    "process",
+    "actor",
+    "artifact",
+    "norm",
+    "measure",
+    "source",
 }
 
 LEGACY_TO_L1_TYPE = {
@@ -2709,7 +2856,9 @@ def _heading_score(line: dict, body_font: float, dominant_color: int | None) -> 
     return score
 
 
-def _classify_page_type(lines: list[dict], page_text: str, has_toc_pattern: bool) -> tuple[str, float]:
+def _classify_page_type(
+    lines: list[dict], page_text: str, has_toc_pattern: bool
+) -> tuple[str, float]:
     """Heuristic page typing used by v15.2.1 structure profile."""
     clean_lines = [re.sub(r"\s+", " ", str(x.get("text", ""))).strip() for x in lines]
     clean_lines = [ln for ln in clean_lines if ln]
@@ -2811,7 +2960,7 @@ def _vision_classify_page_type(page, line_hints: list[dict], api_key: str) -> di
     system_prompt = (
         "Classifica una pagina documento in UNA classe tra: "
         "toc/index, chapter_start, section_content, exercise, figure_table, appendix, other. "
-        "Rispondi solo JSON: {\"page_type\":\"...\",\"confidence\":0.0-1.0,\"signals\":[\"...\"]}."
+        'Rispondi solo JSON: {"page_type":"...","confidence":0.0-1.0,"signals":["..."]}.'
     )
     user_text = (
         "Valuta layout visivo + testo OCR/parziale.\n"
@@ -2835,7 +2984,10 @@ def _vision_classify_page_type(page, line_hints: list[dict], api_key: str) -> di
                     "role": "user",
                     "content": [
                         {"type": "text", "text": user_text},
-                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}},
+                        {
+                            "type": "image_url",
+                            "image_url": {"url": f"data:image/png;base64,{image_b64}"},
+                        },
                     ],
                 },
             ],
@@ -2849,7 +3001,15 @@ def _vision_classify_page_type(page, line_hints: list[dict], api_key: str) -> di
     if not payload:
         return None
     page_type = str(payload.get("page_type", "")).strip().lower()
-    allowed = {"toc/index", "chapter_start", "section_content", "exercise", "figure_table", "appendix", "other"}
+    allowed = {
+        "toc/index",
+        "chapter_start",
+        "section_content",
+        "exercise",
+        "figure_table",
+        "appendix",
+        "other",
+    }
     if page_type not in allowed:
         return None
     try:
@@ -2881,6 +3041,7 @@ def _apply_vision_page_typing_fallback(
 
     try:
         import fitz  # type: ignore
+
         doc = fitz.open(str(file_path))
     except Exception as exc:
         logger.warning("Vision page typing disabled: cannot open PDF for images (%s)", exc)
@@ -2893,12 +3054,16 @@ def _apply_vision_page_typing_fallback(
             page_no = int(row.get("page", 0) or 0)
             if page_no <= 0 or page_no > len(doc):
                 continue
-            vision = _vision_classify_page_type(doc[page_no - 1], page_lines.get(page_no, []), api_key)
+            vision = _vision_classify_page_type(
+                doc[page_no - 1], page_lines.get(page_no, []), api_key
+            )
             if not vision:
                 continue
             current_conf = float(row.get("confidence", 0.0) or 0.0)
             vision_conf = float(vision.get("confidence", 0.0) or 0.0)
-            if vision_conf < max(VISION_PAGE_MIN_ACCEPT_CONFIDENCE, current_conf + VISION_PAGE_OVERRIDE_MARGIN):
+            if vision_conf < max(
+                VISION_PAGE_MIN_ACCEPT_CONFIDENCE, current_conf + VISION_PAGE_OVERRIDE_MARGIN
+            ):
                 continue
             old_type = str(row.get("page_type", "other"))
             new_type = str(vision.get("page_type", old_type))
@@ -2910,13 +3075,15 @@ def _apply_vision_page_typing_fallback(
             row["signals"]["vision_model"] = VISION_MODEL_PRIMARY
             row["signals"]["vision_confidence"] = round(vision_conf, 3)
             row["signals"]["vision_notes"] = vision.get("signals", [])
-            overrides.append({
-                "page": page_no,
-                "from_type": old_type,
-                "to_type": new_type,
-                "from_confidence": round(current_conf, 3),
-                "to_confidence": round(vision_conf, 3),
-            })
+            overrides.append(
+                {
+                    "page": page_no,
+                    "from_type": old_type,
+                    "to_type": new_type,
+                    "from_confidence": round(current_conf, 3),
+                    "to_confidence": round(vision_conf, 3),
+                }
+            )
     finally:
         doc.close()
     return page_typing, overrides
@@ -2942,7 +3109,9 @@ def _apply_offsets_from_raw_text(raw_text: str, sections: list[dict]) -> list[di
     return out
 
 
-def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallback: bool = True) -> tuple[str, list[dict], dict]:
+def _pdf_structure_sections(
+    file_path: Path, api_key: str = "", use_vision_fallback: bool = True
+) -> tuple[str, list[dict], dict]:
     """Extract PDF text with structure/style signals (heading, level, index filtering)."""
     try:
         import fitz  # type: ignore
@@ -2989,12 +3158,14 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
                     size = max(sizes) if sizes else 10.0
                     font_sizes.append(size)
                     color = colors[0] if colors else None
-                    lines.append({
-                        "text": line_text,
-                        "size": size,
-                        "bold": bold,
-                        "color": color,
-                    })
+                    lines.append(
+                        {
+                            "text": line_text,
+                            "size": size,
+                            "bold": bold,
+                            "color": color,
+                        }
+                    )
             page_lines[page_idx] = lines
     finally:
         doc.close()
@@ -3016,15 +3187,17 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
             page_text,
             has_toc_pattern=(page_idx in toc_pages),
         )
-        page_typing.append({
-            "page": page_idx,
-            "page_type": page_type,
-            "confidence": round(float(confidence), 3),
-            "signals": {
-                "line_count": len(p_lines),
-                "toc_pattern": page_idx in toc_pages,
-            },
-        })
+        page_typing.append(
+            {
+                "page": page_idx,
+                "page_type": page_type,
+                "confidence": round(float(confidence), 3),
+                "signals": {
+                    "line_count": len(p_lines),
+                    "toc_pattern": page_idx in toc_pages,
+                },
+            }
+        )
 
     vision_overrides: list[dict] = []
     if use_vision_fallback:
@@ -3039,7 +3212,10 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
 
     final_toc_pages: set[int] = set(toc_pages)
     for row in page_typing:
-        if str(row.get("page_type", "")) == "toc/index" and float(row.get("confidence", 0.0) or 0.0) >= 0.85:
+        if (
+            str(row.get("page_type", "")) == "toc/index"
+            and float(row.get("confidence", 0.0) or 0.0) >= 0.85
+        ):
             final_toc_pages.add(int(row.get("page", 0) or 0))
 
     sections: list[dict] = []
@@ -3058,11 +3234,13 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
         for ln in page_lines.get(page_idx, []):
             score = _heading_score(ln, body_font=body_font, dominant_color=dominant_color)
             if score >= PDF_HEADING_SCORE_THRESHOLD:
-                heading_candidates.append({
-                    "text": ln["text"],
-                    "score": score,
-                    "level": _infer_heading_level(ln["text"]),
-                })
+                heading_candidates.append(
+                    {
+                        "text": ln["text"],
+                        "score": score,
+                        "level": _infer_heading_level(ln["text"]),
+                    }
+                )
         # Keep deterministic order by appearance, de-duplicated by normalized text
         seen = set()
         ordered_heads: list[dict] = []
@@ -3084,15 +3262,17 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
                 content = "\n".join(buf).strip()
                 if content:
                     section_idx += 1
-                    sections.append({
-                        "content": content,
-                        "heading": current_heading,
-                        "page": page_idx,
-                        "level": current_level,
-                        "structural_signal": current_signal,
-                        "chapter_id": chapter_idx,
-                        "section_id": section_idx,
-                    })
+                    sections.append(
+                        {
+                            "content": content,
+                            "heading": current_heading,
+                            "page": page_idx,
+                            "level": current_level,
+                            "structural_signal": current_signal,
+                            "chapter_id": chapter_idx,
+                            "section_id": section_idx,
+                        }
+                    )
                 current_heading = line
                 current_level = int(head["level"])
                 if current_level <= 1:
@@ -3104,15 +3284,17 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
         content = "\n".join(buf).strip()
         if content:
             section_idx += 1
-            sections.append({
-                "content": content,
-                "heading": current_heading,
-                "page": page_idx,
-                "level": current_level,
-                "structural_signal": current_signal,
-                "chapter_id": chapter_idx,
-                "section_id": section_idx,
-            })
+            sections.append(
+                {
+                    "content": content,
+                    "heading": current_heading,
+                    "page": page_idx,
+                    "level": current_level,
+                    "structural_signal": current_signal,
+                    "chapter_id": chapter_idx,
+                    "section_id": section_idx,
+                }
+            )
 
     raw_text = "\n\n".join(filtered_page_texts).strip()
     if not raw_text:
@@ -3133,10 +3315,8 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
         "vision_model_primary": VISION_MODEL_PRIMARY,
         "vision_overrides": vision_overrides,
         "heading_coverage": round(
-            (
-                sum(1 for s in sections if str(s.get("heading", "")).strip())
-                / max(1, len(sections))
-            ) * 100.0,
+            (sum(1 for s in sections if str(s.get("heading", "")).strip()) / max(1, len(sections)))
+            * 100.0,
             2,
         ),
         "outline_confidence": round(
@@ -3145,15 +3325,19 @@ def _pdf_structure_sections(file_path: Path, api_key: str = "", use_vision_fallb
                 0.45
                 + (0.30 * (len(sections) / max(1, len(page_texts))))
                 + (0.25 * (1.0 - (len(final_toc_pages) / max(1, len(page_texts)))))
-                + (0.20 * (
-                    sum(float(p.get("confidence", 0.0) or 0.0) for p in page_typing)
-                    / max(1, len(page_typing))
-                )),
+                + (
+                    0.20
+                    * (
+                        sum(float(p.get("confidence", 0.0) or 0.0) for p in page_typing)
+                        / max(1, len(page_typing))
+                    )
+                ),
             ),
             3,
         ),
     }
     return raw_text, sections, parser_meta
+
 
 def split_sections(text: str) -> list[dict]:
     """Split text into sections with character offsets into the original text (D08/D15).
@@ -3180,16 +3364,20 @@ def split_sections(text: str) -> list[dict]:
                 found = text.find(content, section_content_start)
                 cs = found if found != -1 else section_content_start
                 section_id += 1
-                sections.append({
-                    "content": content,
-                    "heading": current_heading,
-                    "chunk_start": cs,
-                    "chunk_end": cs + len(content),
-                    "level": _infer_heading_level(current_heading),
-                    "structural_signal": _markdown_structural_signal(_infer_heading_level(current_heading)),
-                    "chapter_id": chapter_id,
-                    "section_id": section_id,
-                })
+                sections.append(
+                    {
+                        "content": content,
+                        "heading": current_heading,
+                        "chunk_start": cs,
+                        "chunk_end": cs + len(content),
+                        "level": _infer_heading_level(current_heading),
+                        "structural_signal": _markdown_structural_signal(
+                            _infer_heading_level(current_heading)
+                        ),
+                        "chapter_id": chapter_id,
+                        "section_id": section_id,
+                    }
+                )
             current_heading = heading_match.group(2).strip()
             if _infer_heading_level(current_heading) <= 1:
                 chapter_id += 1
@@ -3204,20 +3392,26 @@ def split_sections(text: str) -> list[dict]:
         found = text.find(content, section_content_start)
         cs = found if found != -1 else section_content_start
         section_id += 1
-        sections.append({
-            "content": content,
-            "heading": current_heading,
-            "chunk_start": cs,
-            "chunk_end": cs + len(content),
-            "level": _infer_heading_level(current_heading),
-            "structural_signal": _markdown_structural_signal(_infer_heading_level(current_heading)),
-            "chapter_id": chapter_id,
-            "section_id": section_id,
-        })
+        sections.append(
+            {
+                "content": content,
+                "heading": current_heading,
+                "chunk_start": cs,
+                "chunk_end": cs + len(content),
+                "level": _infer_heading_level(current_heading),
+                "structural_signal": _markdown_structural_signal(
+                    _infer_heading_level(current_heading)
+                ),
+                "chapter_id": chapter_id,
+                "section_id": section_id,
+            }
+        )
 
     # Fallback: if we got ≤2 sections and any is >6000 chars, split by paragraphs
     if len(sections) <= 2 and any(len(s["content"]) > 6000 for s in sections):
-        logger.info("Few headings found (%d sections), falling back to paragraph chunking", len(sections))
+        logger.info(
+            "Few headings found (%d sections), falling back to paragraph chunking", len(sections)
+        )
         sections = _split_by_paragraphs(text)
 
     return sections
@@ -3251,16 +3445,18 @@ def _split_by_paragraphs(text: str, target_size: int = 3000) -> list[dict]:
 
         if current_len + len(para) > target_size and current_chunk:
             chunk_idx += 1
-            sections.append({
-                "content": "\n\n".join(current_chunk),
-                "heading": f"Sezione {chunk_idx}",
-                "chunk_start": chunk_start_pos,
-                "chunk_end": last_para_end,
-                "level": 2,
-                "structural_signal": 0.42,
-                "chapter_id": chapter_id,
-                "section_id": chunk_idx,
-            })
+            sections.append(
+                {
+                    "content": "\n\n".join(current_chunk),
+                    "heading": f"Sezione {chunk_idx}",
+                    "chunk_start": chunk_start_pos,
+                    "chunk_end": last_para_end,
+                    "level": 2,
+                    "structural_signal": 0.42,
+                    "chapter_id": chapter_id,
+                    "section_id": chunk_idx,
+                }
+            )
             current_chunk = []
             current_len = 0
             chunk_start_pos = para_pos
@@ -3273,19 +3469,24 @@ def _split_by_paragraphs(text: str, target_size: int = 3000) -> list[dict]:
 
     if current_chunk:
         chunk_idx += 1
-        sections.append({
-            "content": "\n\n".join(current_chunk),
-            "heading": f"Sezione {chunk_idx}",
-            "chunk_start": chunk_start_pos,
-            "chunk_end": last_para_end,
-            "level": 2,
-            "structural_signal": 0.42,
-            "chapter_id": chapter_id,
-            "section_id": chunk_idx,
-        })
+        sections.append(
+            {
+                "content": "\n\n".join(current_chunk),
+                "heading": f"Sezione {chunk_idx}",
+                "chunk_start": chunk_start_pos,
+                "chunk_end": last_para_end,
+                "level": 2,
+                "structural_signal": 0.42,
+                "chapter_id": chapter_id,
+                "section_id": chunk_idx,
+            }
+        )
 
-    logger.info("Paragraph chunking: %d chunks (avg %d chars)",
-                len(sections), sum(len(s["content"]) for s in sections) // max(len(sections), 1))
+    logger.info(
+        "Paragraph chunking: %d chunks (avg %d chars)",
+        len(sections),
+        sum(len(s["content"]) for s in sections) // max(len(sections), 1),
+    )
     return sections
 
 
@@ -3297,29 +3498,34 @@ def group_sections(sections: list[dict], group_size: int) -> list[dict]:
     """
     groups = []
     for i in range(0, len(sections), group_size):
-        chunk = sections[i:i + group_size]
+        chunk = sections[i : i + group_size]
         combined = "\n\n".join(
-            f"## {s['heading']}\n{s['content']}" if s['heading'] else s['content']
-            for s in chunk
+            f"## {s['heading']}\n{s['content']}" if s["heading"] else s["content"] for s in chunk
         )
-        headings = [s['heading'] for s in chunk if s['heading']]
-        groups.append({
-            "content": combined,
-            "heading": " / ".join(headings) if headings else "(grouped)",
-            "chunk_start": chunk[0].get("chunk_start", 0),
-            "chunk_end": chunk[-1].get("chunk_end", 0),
-            "level": min(int(s.get("level", 2) or 2) for s in chunk),
-            "structural_signal": max(float(s.get("structural_signal", 0.35) or 0.35) for s in chunk),
-            "chapter_id": chunk[0].get("chapter_id", 0),
-            "section_id": f"{chunk[0].get('section_id', i + 1)}-{chunk[-1].get('section_id', i + len(chunk))}",
-        })
+        headings = [s["heading"] for s in chunk if s["heading"]]
+        groups.append(
+            {
+                "content": combined,
+                "heading": " / ".join(headings) if headings else "(grouped)",
+                "chunk_start": chunk[0].get("chunk_start", 0),
+                "chunk_end": chunk[-1].get("chunk_end", 0),
+                "level": min(int(s.get("level", 2) or 2) for s in chunk),
+                "structural_signal": max(
+                    float(s.get("structural_signal", 0.35) or 0.35) for s in chunk
+                ),
+                "chapter_id": chunk[0].get("chapter_id", 0),
+                "section_id": f"{chunk[0].get('section_id', i + 1)}-{chunk[-1].get('section_id', i + len(chunk))}",
+            }
+        )
     return groups
 
 
 # ── LLM Calling ─────────────────────────────────────────────────────
 
+
 def create_llm(model_key: str, api_key: str, timeout: float = 120.0):
     from vopa.v14.llm.openrouter_provider import OpenRouterLLMProvider
+
     return OpenRouterLLMProvider(api_key=api_key, model=MODELS[model_key], timeout=timeout)
 
 
@@ -3338,10 +3544,14 @@ def extract_section(
     system_prompt = build_entity_system_prompt(prompt_variant)
     user_prompt = build_entity_user_prompt(section, doc_meta, prompt_variant, profile_config)
     # Use more tokens for larger sections (whole-text strategy)
-    max_tok = 8000 if len(section['content']) > 10000 else 4000
+    max_tok = 8000 if len(section["content"]) > 10000 else 4000
     try:
-        raw = llm.generate(system_prompt=system_prompt, user_prompt=user_prompt,
-                           max_tokens=max_tok, temperature=0.0)
+        raw = llm.generate(
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            max_tokens=max_tok,
+            temperature=0.0,
+        )
         entities = parse_entities(raw)
         # Stamp provenance onto each entity (G2.4)
         for e in entities:
@@ -3392,7 +3602,7 @@ def parse_entities(raw: str) -> list[dict]:
             elif ch == "]":
                 depth -= 1
                 if depth == 0:
-                    cleaned = cleaned[start:i + 1]
+                    cleaned = cleaned[start : i + 1]
                     break
 
     cleaned = re.sub(r",(\s*[\]}])", r"\1", cleaned)
@@ -3421,19 +3631,22 @@ def parse_entities(raw: str) -> list[dict]:
         etype = normalize_entity_type(raw_etype)
 
         aliases = [str(a) for a in item.get("aliases", []) if isinstance(a, str)][:5]
-        entities.append({
-            "name": str(item["canonical_name"]),
-            "type": etype,
-            "legacy_type": legacy_entity_type(etype),
-            "definition": str(item.get("definition", "")),
-            "aliases": aliases,
-            "confidence": max(0.0, min(1.0, confidence)),
-        })
+        entities.append(
+            {
+                "name": str(item["canonical_name"]),
+                "type": etype,
+                "legacy_type": legacy_entity_type(etype),
+                "definition": str(item.get("definition", "")),
+                "aliases": aliases,
+                "confidence": max(0.0, min(1.0, confidence)),
+            }
+        )
 
     return entities
 
 
 # ── Dedup & Vote ────────────────────────────────────────────────────
+
 
 def dedup(entities: list[dict]) -> list[dict]:
     """Deduplicate entities within a single run, merging provenances (G2.4)."""
@@ -3474,7 +3687,9 @@ def dedup(entities: list[dict]) -> list[dict]:
     return sorted(seen.values(), key=lambda x: -x["confidence"])
 
 
-def vote_merge(runs: list[list[dict]], min_votes: int = 3, run_labels: list[str] | None = None) -> list[dict]:
+def vote_merge(
+    runs: list[list[dict]], min_votes: int = 3, run_labels: list[str] | None = None
+) -> list[dict]:
     """Merge extraction runs with substring-aware fuzzy grouping.
 
     Naming variants like "principi HACCP" and "Sette principi HACCP" are merged
@@ -3590,7 +3805,9 @@ def vote_merge(runs: list[list[dict]], min_votes: int = 3, run_labels: list[str]
 
     absorbed_in_2b = len(absorbed) - absorbed_before
     if absorbed_in_2b:
-        logger.info("Fuzzy vote grouping (token-overlap): merged %d naming variants", absorbed_in_2b)
+        logger.info(
+            "Fuzzy vote grouping (token-overlap): merged %d naming variants", absorbed_in_2b
+        )
 
     # Build model membership map for consensus voting
     model_sets: dict[str, set[int]] = {}
@@ -3632,7 +3849,9 @@ def vote_merge(runs: list[list[dict]], min_votes: int = 3, run_labels: list[str]
                 if _norm(e["name"]) != _norm(best["name"]):
                     all_aliases.add(e["name"])
                 all_provs.extend(e.get("_provenances", []))
-                max_structural = max(max_structural, float(e.get("structural_signal", 0.35) or 0.35))
+                max_structural = max(
+                    max_structural, float(e.get("structural_signal", 0.35) or 0.35)
+                )
             all_aliases.discard(best["name"])
             best = best.copy()
             best["aliases"] = list(all_aliases)[:7]
@@ -3649,6 +3868,7 @@ def vote_merge(runs: list[list[dict]], min_votes: int = 3, run_labels: list[str]
 
 
 # ── Consolidation & Capping ────────────────────────────────────
+
 
 def _norm(s: str) -> str:
     """Normalize for consolidation: lowercase, strip accents."""
@@ -3675,8 +3895,12 @@ def _dedup_provenances(provs: list[dict], cap: int = 20) -> list[dict]:
     seen: set[tuple] = set()
     result: list[dict] = []
     for p in provs:
-        key = (p.get("chunk_start", 0), p.get("chunk_end", 0),
-               p.get("model", ""), p.get("strategy", ""))
+        key = (
+            p.get("chunk_start", 0),
+            p.get("chunk_end", 0),
+            p.get("model", ""),
+            p.get("strategy", ""),
+        )
         if key not in seen:
             seen.add(key)
             result.append(p)
@@ -3749,7 +3973,7 @@ def compute_coverage_gap(text: str, entities: list[dict]) -> dict:
             start = max(0, prov.get("chunk_start", 0))
             end = min(text_len, prov.get("chunk_end", 0))
             if start < end:
-                covered[start:end] = b'\x01' * (end - start)
+                covered[start:end] = b"\x01" * (end - start)
 
     covered_chars = sum(covered)
     uncovered_chars = text_len - covered_chars
@@ -3818,7 +4042,8 @@ def _canonical_key_strong(name: str) -> str:
 def _name_tokens(name: str) -> set[str]:
     stop = {"del", "della", "dello", "delle", "degli", "dei", "the", "and", "con", "per"}
     return {
-        tok for tok in re.findall(r"[a-z0-9]+", _canonical_key_strong(name))
+        tok
+        for tok in re.findall(r"[a-z0-9]+", _canonical_key_strong(name))
         if len(tok) >= 3 and tok not in stop
     }
 
@@ -3827,8 +4052,19 @@ def _entity_context_tokens(entity: dict) -> set[str]:
     base = f"{entity.get('name', '')} {entity.get('definition', '')}".strip()
     tokens = _name_tokens(base)
     stop = {
-        "questo", "questa", "quello", "quella", "nella", "nelle", "nello",
-        "sulla", "sulle", "dalla", "dalle", "degli", "delle",
+        "questo",
+        "questa",
+        "quello",
+        "quella",
+        "nella",
+        "nelle",
+        "nello",
+        "sulla",
+        "sulle",
+        "dalla",
+        "dalle",
+        "degli",
+        "delle",
     }
     return {t for t in tokens if t not in stop}
 
@@ -3997,7 +4233,9 @@ def similarity_resolver_v2(
     review_queue: list[dict] = []
     counters = {"merge": 0, "review": 0, "no_merge": 0}
 
-    for (i, j), shared_count in sorted(candidate_shared.items(), key=lambda x: (-x[1], x[0][0], x[0][1])):
+    for (i, j), shared_count in sorted(
+        candidate_shared.items(), key=lambda x: (-x[1], x[0][0], x[0][1])
+    ):
         a = entities[i]
         b = entities[j]
         if not _types_compatible(str(a.get("type", "")), str(b.get("type", ""))):
@@ -4005,7 +4243,9 @@ def similarity_resolver_v2(
             continue
 
         sim = _name_similarity(str(a.get("name", "")), str(b.get("name", "")))
-        same_key = _canonical_key_strong(str(a.get("name", ""))) == _canonical_key_strong(str(b.get("name", "")))
+        same_key = _canonical_key_strong(str(a.get("name", ""))) == _canonical_key_strong(
+            str(b.get("name", ""))
+        )
         chapter_overlap = bool(_entity_chapter_ids(a) & _entity_chapter_ids(b))
         prov_overlap = _has_provenance_overlap(a, b)
         section_overlap = bool(_entity_section_keys(a) & _entity_section_keys(b))
@@ -4054,30 +4294,33 @@ def similarity_resolver_v2(
             and (chapter_overlap or prov_overlap or alias_overlap or context_sim >= 0.30)
         ):
             decision = "merge"
-        elif (
-            (merge_score >= review_threshold and (shared_count >= 1 or context_sim >= 0.25))
-            or (sim >= 0.86 and shared_count >= 1)
+        elif (merge_score >= review_threshold and (shared_count >= 1 or context_sim >= 0.25)) or (
+            sim >= 0.86 and shared_count >= 1
         ):
             decision = "review"
 
         counters[decision] += 1
         if decision == "merge":
             union(i, j)
-            events.append({
-                "decision": "merge",
-                "left": a.get("name"),
-                "right": b.get("name"),
-                "confidence": round(max(sim, 0.97 if same_key else sim), 3),
-                "evidence": evidence,
-                "reversible": True,
-            })
+            events.append(
+                {
+                    "decision": "merge",
+                    "left": a.get("name"),
+                    "right": b.get("name"),
+                    "confidence": round(max(sim, 0.97 if same_key else sim), 3),
+                    "evidence": evidence,
+                    "reversible": True,
+                }
+            )
         elif decision == "review":
-            review_queue.append({
-                "decision": "review",
-                "left": a.get("name"),
-                "right": b.get("name"),
-                "evidence": evidence,
-            })
+            review_queue.append(
+                {
+                    "decision": "review",
+                    "left": a.get("name"),
+                    "right": b.get("name"),
+                    "evidence": evidence,
+                }
+            )
 
     clusters: dict[int, list[dict]] = defaultdict(list)
     for idx, ent in enumerate(entities):
@@ -4133,7 +4376,9 @@ def consolidate_entities(entities: list[dict]) -> list[dict]:
             else:
                 matched = False
                 alias_match = False
-                shorter, longer = (name_i, name_j) if len(name_i) <= len(name_j) else (name_j, name_i)
+                shorter, longer = (
+                    (name_i, name_j) if len(name_i) <= len(name_j) else (name_j, name_i)
+                )
 
                 # 1. Alias-based matching — DISABLED
                 # LLM-generated aliases are unreliable (e.g., "citosina" listed as alias
@@ -4153,7 +4398,9 @@ def consolidate_entities(entities: list[dict]) -> list[dict]:
                 # 3. Morphological stem substring check (opt-in via USE_MORPH_STEM)
                 if not matched and USE_MORPH_STEM:
                     stem_j = _morph_stem(entities[j]["name"])
-                    shorter_s, longer_s = (stem_i, stem_j) if len(stem_i) <= len(stem_j) else (stem_j, stem_i)
+                    shorter_s, longer_s = (
+                        (stem_i, stem_j) if len(stem_i) <= len(stem_j) else (stem_j, stem_i)
+                    )
                     if len(shorter_s) >= 4 and shorter_s in longer_s:
                         idx = longer_s.find(shorter_s)
                         before_ok = idx == 0 or not longer_s[idx - 1].isalnum()
@@ -4186,9 +4433,11 @@ def consolidate_entities(entities: list[dict]) -> list[dict]:
             if not both_actor:
                 absorb_candidate = entities[j] if len(name_i) >= len(name_j) else entities[i]
                 keep_candidate = entities[i] if len(name_i) >= len(name_j) else entities[j]
-                if (absorb_candidate.get("vote_count", 0) >= 4
-                        and keep_candidate.get("vote_count", 0) >= 4
-                        and len(shorter) / len(longer) < 0.75):
+                if (
+                    absorb_candidate.get("vote_count", 0) >= 4
+                    and keep_candidate.get("vote_count", 0) >= 4
+                    and len(shorter) / len(longer) < 0.75
+                ):
                     continue
 
             # Merge: keep entity with longer canonical name
@@ -4208,12 +4457,8 @@ def consolidate_entities(entities: list[dict]) -> list[dict]:
             keep_e["aliases"] = list(aliases)[:7]
 
             # Keep best confidence; SUM vote counts (G1.2 fix: was max, should aggregate)
-            keep_e["confidence"] = max(
-                keep_e.get("confidence", 0), absorb_e.get("confidence", 0)
-            )
-            keep_e["vote_count"] = (
-                keep_e.get("vote_count", 0) + absorb_e.get("vote_count", 0)
-            )
+            keep_e["confidence"] = max(keep_e.get("confidence", 0), absorb_e.get("confidence", 0))
+            keep_e["vote_count"] = keep_e.get("vote_count", 0) + absorb_e.get("vote_count", 0)
             keep_e["structural_signal"] = max(
                 float(keep_e.get("structural_signal", 0.35) or 0.35),
                 float(absorb_e.get("structural_signal", 0.35) or 0.35),
@@ -4226,8 +4471,7 @@ def consolidate_entities(entities: list[dict]) -> list[dict]:
             absorbed[absorb_idx] = True
 
     result = [e for i, e in enumerate(entities) if not absorbed[i]]
-    logger.info("Consolidation: %d -> %d entities (merged %d)",
-                n, len(result), sum(absorbed))
+    logger.info("Consolidation: %d -> %d entities (merged %d)", n, len(result), sum(absorbed))
     return result
 
 
@@ -4324,8 +4568,9 @@ def synonym_resolver(entities: list[dict], api_key: str) -> tuple[list[dict], li
     llm = OpenRouterLLMProvider(
         api_key=api_key, model=MODELS["gemini-flash"], timeout=adaptive_call_timeout(12000)
     )
-    batches = _sliding_batches(sorted(entities, key=lambda e: (e.get("type", ""), e.get("name", ""))),
-                               size=80, overlap=20)
+    batches = _sliding_batches(
+        sorted(entities, key=lambda e: (e.get("type", ""), e.get("name", ""))), size=80, overlap=20
+    )
 
     for batch in batches:
         payload = [
@@ -4363,7 +4608,9 @@ def synonym_resolver(entities: list[dict], api_key: str) -> tuple[list[dict], li
                 continue
             if not isinstance(members, list):
                 continue
-            group_names = [canonical] + [m for m in members if isinstance(m, str) and m in by_name and m != canonical]
+            group_names = [canonical] + [
+                m for m in members if isinstance(m, str) and m in by_name and m != canonical
+            ]
             if len(group_names) < 2:
                 continue
 
@@ -4375,13 +4622,15 @@ def synonym_resolver(entities: list[dict], api_key: str) -> tuple[list[dict], li
             root = canonical
             for n in group_names[1:]:
                 union(root, n, preferred_root=root)
-            merge_log.append({
-                "merged_into": canonical,
-                "absorbed": group_names[1:],
-                "reason": str(g.get("reason", "")).strip(),
-                "confidence": confidence,
-                "reversible": True,
-            })
+            merge_log.append(
+                {
+                    "merged_into": canonical,
+                    "absorbed": group_names[1:],
+                    "reason": str(g.get("reason", "")).strip(),
+                    "confidence": confidence,
+                    "reversible": True,
+                }
+            )
 
     clusters: dict[str, list[dict]] = {}
     for n in names:
@@ -4396,8 +4645,12 @@ def synonym_resolver(entities: list[dict], api_key: str) -> tuple[list[dict], li
         merged_count += len(cluster) - 1
         merged.append(_merge_synonym_cluster(cluster, canonical_name=root_name))
 
-    logger.info("Step 2.5 synonym resolver: %d -> %d entities (merged %d)",
-                len(entities), len(merged), merged_count)
+    logger.info(
+        "Step 2.5 synonym resolver: %d -> %d entities (merged %d)",
+        len(entities),
+        len(merged),
+        merged_count,
+    )
     return merged, merge_log
 
 
@@ -4420,7 +4673,10 @@ def _is_weak_definition(entity: dict) -> bool:
         return True
     d_l = d.lower()
     weak_prefixes = (
-        "è una cosa", "e una cosa", "è un elemento", "e un elemento",
+        "è una cosa",
+        "e una cosa",
+        "è un elemento",
+        "e un elemento",
         "elemento strutturale del documento",
     )
     return any(d_l.startswith(p) for p in weak_prefixes)
@@ -4478,7 +4734,9 @@ def enrich_definitions(entities: list[dict], text: str, api_key: str) -> int:
                 entities[idx]["definition"] = new_def
                 changed += 1
     if changed:
-        logger.info("Step 2.7 definition enrichment: updated %d/%d weak definitions", changed, len(weak_idx))
+        logger.info(
+            "Step 2.7 definition enrichment: updated %d/%d weak definitions", changed, len(weak_idx)
+        )
     return changed
 
 
@@ -4490,6 +4748,7 @@ def structural_extraction(text: str) -> list[dict]:
     Very conservative — only extracts from clear structural patterns.
     """
     import re
+
     entities = []
     seen = set()
 
@@ -4506,21 +4765,24 @@ def structural_extraction(text: str) -> list[dict]:
         items = []
 
         # Dash-separated lists: "A – B – C – D" (≥3 items = clear enumeration)
-        if ' – ' in stripped:
-            parts = [p.strip().strip('()') for p in stripped.split(' – ')]
+        if " – " in stripped:
+            parts = [p.strip().strip("()") for p in stripped.split(" – ")]
             if len(parts) >= 3:
                 for part in parts:
                     if 1 <= len(part) <= 35 and part and part[0].isupper():
                         items.append(part)
 
         # Bullet point items: only very short (2-4 words, ≤30 chars)
-        bullet_match = re.match(r'^[•\-\*]\s+(.+)$', stripped)
-        if bullet_match and ' – ' not in stripped:
+        bullet_match = re.match(r"^[•\-\*]\s+(.+)$", stripped)
+        if bullet_match and " – " not in stripped:
             item = bullet_match.group(1).strip()
             words = item.split()
-            if (2 <= len(words) <= 4 and len(item) <= 30
-                    and item[0].isupper()
-                    and not item.endswith(('.', ':', ',', '!', '?'))):
+            if (
+                2 <= len(words) <= 4
+                and len(item) <= 30
+                and item[0].isupper()
+                and not item.endswith((".", ":", ",", "!", "?"))
+            ):
                 items.append(item)
 
         search_from = 0
@@ -4538,27 +4800,31 @@ def structural_extraction(text: str) -> list[dict]:
                     start = char_pos + leading_ws + rel_idx
                     end = start + len(item)
                     search_from = rel_idx + len(item)
-                entities.append({
-                    "name": item,
-                    "type": "concept",
-                    "legacy_type": "term",
-                    "definition": "Elemento strutturale del documento.",
-                    "aliases": [],
-                    "confidence": 0.4,
-                    "vote_count": 1,
-                    "structural_signal": 0.35,
-                    "_provenances": [{
-                        "chunk_start": start,
-                        "chunk_end": end,
-                        "strategy": "structural",
-                        "model": "structural",
-                        "chapter_id": 0,
-                        "section_id": None,
-                        "section_level": 2,
-                        "section_structural_signal": 0.35,
-                        "page": None,
-                    }],
-                })
+                entities.append(
+                    {
+                        "name": item,
+                        "type": "concept",
+                        "legacy_type": "term",
+                        "definition": "Elemento strutturale del documento.",
+                        "aliases": [],
+                        "confidence": 0.4,
+                        "vote_count": 1,
+                        "structural_signal": 0.35,
+                        "_provenances": [
+                            {
+                                "chunk_start": start,
+                                "chunk_end": end,
+                                "strategy": "structural",
+                                "model": "structural",
+                                "chapter_id": 0,
+                                "section_id": None,
+                                "section_level": 2,
+                                "section_structural_signal": 0.35,
+                                "page": None,
+                            }
+                        ],
+                    }
+                )
         char_pos += len(line)
 
     logger.info("Structural extraction: %d entities from document structure", len(entities))
@@ -4570,9 +4836,8 @@ def compute_dynamic_alpha_doc(parser_meta: dict, sections: list[dict]) -> float:
     if not sections:
         return 0.10
 
-    heading_cov_ratio = (
-        sum(1 for s in sections if str(s.get("heading", "")).strip())
-        / max(1, len(sections))
+    heading_cov_ratio = sum(1 for s in sections if str(s.get("heading", "")).strip()) / max(
+        1, len(sections)
     )
     heading_cov = max(0.0, min(1.0, heading_cov_ratio))
 
@@ -4581,7 +4846,9 @@ def compute_dynamic_alpha_doc(parser_meta: dict, sections: list[dict]) -> float:
 
     page_typing = parser_meta.get("page_typing", [])
     if isinstance(page_typing, list) and page_typing:
-        page_conf = sum(float(p.get("confidence", 0.0) or 0.0) for p in page_typing) / len(page_typing)
+        page_conf = sum(float(p.get("confidence", 0.0) or 0.0) for p in page_typing) / len(
+            page_typing
+        )
     else:
         page_conf = 0.55
     page_conf = max(0.0, min(1.0, page_conf))
@@ -4596,8 +4863,12 @@ def _entity_priority_signals(entity: dict, profile_config: dict | None) -> tuple
     profile = profile_config or {}
     priorities = _profile_list(profile, "learning_intent", "priorities")
     must_have = _profile_list(profile, "constraints", "must_have_topics")
-    include_types = {normalize_entity_type(t) for t in _profile_list(profile, "constraints", "include_types")}
-    exclude_types = {normalize_entity_type(t) for t in _profile_list(profile, "constraints", "exclude_types")}
+    include_types = {
+        normalize_entity_type(t) for t in _profile_list(profile, "constraints", "include_types")
+    }
+    exclude_types = {
+        normalize_entity_type(t) for t in _profile_list(profile, "constraints", "exclude_types")
+    }
 
     ent_type = normalize_entity_type(str(entity.get("type", "concept")))
     type_pref = 0
@@ -4656,7 +4927,12 @@ def cap_entities(
         priority_score, type_pref = _entity_priority_signals(e, profile_config)
         # v15.2.2: explicit intent/domain-aware ranking (still bounded and conservative).
         # Boost priorities/include-types; penalize excluded types.
-        score = base + (0.22 * priority_score) + (0.08 * max(0, type_pref)) - (0.25 * max(0, -type_pref))
+        score = (
+            base
+            + (0.22 * priority_score)
+            + (0.08 * max(0, type_pref))
+            - (0.25 * max(0, -type_pref))
+        )
         e["priority_score"] = round(priority_score, 3)
         e["priority_match"] = bool(priority_score > 0.0)
         return score
@@ -4743,7 +5019,9 @@ def definition_abbreviation_consolidation(entities: list[dict]) -> list[dict]:
             merged_provs = parent.get("_provenances", []) + e.get("_provenances", [])
             parent["_provenances"] = _dedup_provenances(merged_provs)
             absorbed[i] = True
-            logger.info("  Def-abbrev merge: '%s' -> '%s' (via '%s')", e["name"], parent["name"], abbrev)
+            logger.info(
+                "  Def-abbrev merge: '%s' -> '%s' (via '%s')", e["name"], parent["name"], abbrev
+            )
             break
 
     result = [e for i, e in enumerate(entities) if not absorbed[i]]
@@ -4787,7 +5065,9 @@ Schema output:
 """
 
 
-def _entity_evidence_spans(entity: dict, text: str, max_spans: int = 2, max_chars: int = 240) -> list[dict]:
+def _entity_evidence_spans(
+    entity: dict, text: str, max_spans: int = 2, max_chars: int = 240
+) -> list[dict]:
     out: list[dict] = []
     if not text:
         return out
@@ -4805,17 +5085,19 @@ def _entity_evidence_spans(entity: dict, text: str, max_spans: int = 2, max_char
         if key in seen:
             continue
         seen.add(key)
-        excerpt = re.sub(r"\s+", " ", text[s:min(len(text), s + max_chars)]).strip()
+        excerpt = re.sub(r"\s+", " ", text[s : min(len(text), s + max_chars)]).strip()
         if not excerpt:
             continue
-        out.append({
-            "page": p.get("page"),
-            "chapter_id": p.get("chapter_id"),
-            "section_id": p.get("section_id"),
-            "chunk_start": s,
-            "chunk_end": e,
-            "text": excerpt,
-        })
+        out.append(
+            {
+                "page": p.get("page"),
+                "chapter_id": p.get("chapter_id"),
+                "section_id": p.get("section_id"),
+                "chunk_start": s,
+                "chunk_end": e,
+                "text": excerpt,
+            }
+        )
         if len(out) >= max_spans:
             break
     return out
@@ -4834,11 +5116,10 @@ def llm_judge(
         return entities
 
     from vopa.v14.llm.openrouter_provider import OpenRouterLLMProvider
+
     # G2.8: Adaptive timeout — estimate ~100 chars per entity in prompt
     judge_timeout = adaptive_call_timeout(batch_size * 100)
-    judge = OpenRouterLLMProvider(
-        api_key=api_key, model=MODELS["deepseek"], timeout=judge_timeout
-    )
+    judge = OpenRouterLLMProvider(api_key=api_key, model=MODELS["deepseek"], timeout=judge_timeout)
 
     profile = profile_config or {}
     doc_profile = {
@@ -4851,7 +5132,9 @@ def llm_judge(
     course_profile = {
         "course_owner_type": _profile_value(profile, "learning_intent", "course_owner", default=""),
         "target_audience": _profile_value(profile, "learning_intent", "audience_role", default=""),
-        "learning_objective": _profile_value(profile, "learning_intent", "course_objective", default=""),
+        "learning_objective": _profile_value(
+            profile, "learning_intent", "course_objective", default=""
+        ),
         "priorities": _profile_list(profile, "learning_intent", "priorities"),
         "must_have_topics": _profile_list(profile, "constraints", "must_have_topics"),
         "out_of_scope_topics": _profile_list(profile, "constraints", "out_of_scope_topics"),
@@ -4859,7 +5142,7 @@ def llm_judge(
     }
 
     # Split into batches
-    batches = [entities[i:i + batch_size] for i in range(0, len(entities), batch_size)]
+    batches = [entities[i : i + batch_size] for i in range(0, len(entities), batch_size)]
     drop_keys: set[str] = set()
 
     def _runtime_entity_key(e: dict) -> str:
@@ -4871,18 +5154,20 @@ def llm_judge(
     def judge_batch(batch: list[dict]) -> set[str]:
         items = []
         for idx, e in enumerate(batch):
-            items.append({
-                "idx": idx,
-                "name": e.get("name", ""),
-                "type": e.get("type", "?"),
-                "definition": (e.get("definition") or "")[:320],
-                "aliases": [str(a) for a in e.get("aliases", [])[:6]],
-                "vote_count": int(e.get("vote_count", 0) or 0),
-                "confidence": float(e.get("confidence", 0.0) or 0.0),
-                "structural_signal": float(e.get("structural_signal", 0.0) or 0.0),
-                "chapter_ids": sorted(list(_entity_chapter_ids(e)))[:8],
-                "evidence_spans": _entity_evidence_spans(e, text, max_spans=2, max_chars=220),
-            })
+            items.append(
+                {
+                    "idx": idx,
+                    "name": e.get("name", ""),
+                    "type": e.get("type", "?"),
+                    "definition": (e.get("definition") or "")[:320],
+                    "aliases": [str(a) for a in e.get("aliases", [])[:6]],
+                    "vote_count": int(e.get("vote_count", 0) or 0),
+                    "confidence": float(e.get("confidence", 0.0) or 0.0),
+                    "structural_signal": float(e.get("structural_signal", 0.0) or 0.0),
+                    "chapter_ids": sorted(list(_entity_chapter_ids(e)))[:8],
+                    "evidence_spans": _entity_evidence_spans(e, text, max_spans=2, max_chars=220),
+                }
+            )
         payload = {
             "course_profile": course_profile,
             "document_profile": doc_profile,
@@ -4926,9 +5211,11 @@ def filter_example_entities(entities: list[dict]) -> list[dict]:
     result = []
     for e in entities:
         defn = e.get("definition", "").lower().strip()
-        if (defn.startswith("esempio")
-                or "esempio tipico" in defn[:40]
-                or "esempio di " in defn[:30]):
+        if (
+            defn.startswith("esempio")
+            or "esempio tipico" in defn[:40]
+            or "esempio di " in defn[:30]
+        ):
             logger.info("  Filtered example entity: '%s'", e["name"])
             continue
         result.append(e)
@@ -4956,15 +5243,54 @@ _VERBOSE_CHAR_LIMITS_BY_TYPE = {
 }
 
 _SENTENCE_LIKE_VERBS = {
-    "era", "erano", "sono", "furono",
-    "diventa", "diventano", "divenne", "rappresenta", "rappresentano",
-    "indica", "indicano", "consente", "consentono", "permette", "permettono",
-    "costituisce", "costituiscono", "basato", "basata", "basate", "basati",
+    "era",
+    "erano",
+    "sono",
+    "furono",
+    "diventa",
+    "diventano",
+    "divenne",
+    "rappresenta",
+    "rappresentano",
+    "indica",
+    "indicano",
+    "consente",
+    "consentono",
+    "permette",
+    "permettono",
+    "costituisce",
+    "costituiscono",
+    "basato",
+    "basata",
+    "basate",
+    "basati",
 }
 
 _SENTENCE_LIKE_STOPWORDS = {
-    "il", "lo", "la", "i", "gli", "le", "un", "una", "di", "del", "della", "dello",
-    "dei", "degli", "delle", "a", "da", "in", "con", "su", "tra", "fra", "per", "che",
+    "il",
+    "lo",
+    "la",
+    "i",
+    "gli",
+    "le",
+    "un",
+    "una",
+    "di",
+    "del",
+    "della",
+    "dello",
+    "dei",
+    "degli",
+    "delle",
+    "a",
+    "da",
+    "in",
+    "con",
+    "su",
+    "tra",
+    "fra",
+    "per",
+    "che",
 }
 
 
@@ -5007,7 +5333,11 @@ def filter_verbose_names(entities: list[dict], max_words: int = 10) -> list[dict
         )
 
         # Keep only strongly-supported labels for legal/procedural/reference types.
-        if (too_long or sentence_like) and etype in {"source", "process", "norm"} and strong_support:
+        if (
+            (too_long or sentence_like)
+            and etype in {"source", "process", "norm"}
+            and strong_support
+        ):
             result.append(e)
             continue
 
@@ -5111,18 +5441,21 @@ def _load_document_text_and_sections(
         return text, sections, parser_meta
     text = path.read_text(encoding="utf-8")
     sections = split_sections(text)
-    heading_cov = (
-        sum(1 for s in sections if str(s.get("heading", "")).strip())
-        / max(1, len(sections))
+    heading_cov = sum(1 for s in sections if str(s.get("heading", "")).strip()) / max(
+        1, len(sections)
     )
-    return text, sections, {
-        "parser_mode": "plain_text_split",
-        "sections": len(sections),
-        "heading_coverage": round(heading_cov * 100.0, 2),
-        "outline_confidence": round(0.35 + (0.45 * heading_cov), 3),
-        "page_typing": [],
-        "page_typing_summary": {},
-    }
+    return (
+        text,
+        sections,
+        {
+            "parser_mode": "plain_text_split",
+            "sections": len(sections),
+            "heading_coverage": round(heading_cov * 100.0, 2),
+            "outline_confidence": round(0.35 + (0.45 * heading_cov), 3),
+            "page_typing": [],
+            "page_typing_summary": {},
+        },
+    )
 
 
 def _build_page_context_for_images(sections: list[dict]) -> dict[int, dict]:
@@ -5152,7 +5485,9 @@ def _build_page_context_for_images(sections: list[dict]) -> dict[int, dict]:
             entry["chapter_id"] = str(s.get("chapter_id"))
         if not entry["section_id"] and s.get("section_id") is not None:
             entry["section_id"] = str(s.get("section_id"))
-        entry["section_level"] = int(s.get("level", entry["section_level"]) or entry["section_level"])
+        entry["section_level"] = int(
+            s.get("level", entry["section_level"]) or entry["section_level"]
+        )
         entry["structural_signal"] = max(
             float(entry["structural_signal"] or 0.45),
             float(s.get("structural_signal", 0.45) or 0.45),
@@ -5219,7 +5554,9 @@ def _extract_image_entities_pdf(
     stats["total_pages"] = int(total_pages)
     stats["canonical_images"] = len(canonical_images)
     stats["total_occurrences"] = sum(len(a.occurrences) for a in canonical_images)
-    stats["decorative_candidates"] = sum(1 for a in canonical_images if bool(a.decorative_candidate))
+    stats["decorative_candidates"] = sum(
+        1 for a in canonical_images if bool(a.decorative_candidate)
+    )
     if not canonical_images:
         return [], stats, report_rows
 
@@ -5248,9 +5585,7 @@ def _extract_image_entities_pdf(
             local_window = str(ctx.get("nearby_text_window", "") or "").strip()
             page_window = str(page_text_ctx.get(page, "") or "").strip()
             nearby_window = (
-                local_window
-                + ("\n\n" if local_window and page_window else "")
-                + page_window
+                local_window + ("\n\n" if local_window and page_window else "") + page_window
             )[:2400]
 
             analysis = None
@@ -5289,7 +5624,9 @@ def _extract_image_entities_pdf(
                 }
 
             conf = float(analysis.get("confidence", 0.0) or 0.0)
-            warnings = [str(w).strip() for w in (analysis.get("warnings", []) or []) if str(w).strip()]
+            warnings = [
+                str(w).strip() for w in (analysis.get("warnings", []) or []) if str(w).strip()
+            ]
             if conf > 0.0:
                 stats["analysis_success_count"] += 1
             stats["analysis_warning_count"] += len(warnings)
@@ -5299,21 +5636,25 @@ def _extract_image_entities_pdf(
             ocr_text = str(analysis.get("ocr_text", "") or "").strip()
             candidates = analysis.get("candidate_entities", []) or []
 
-            report_rows.append({
-                "image_id": asset.image_id,
-                "page": page,
-                "occurrence_count": len(asset.occurrences),
-                "decorative_candidate": bool(asset.decorative_candidate),
-                "visual_type": str(analysis.get("visual_type", "other") or "other"),
-                "confidence": conf,
-                "description_short": description_short,
-                "description_detailed": description_detailed,
-                "ocr_text": ocr_text,
-                "ocr_text_preview": ocr_text[:320],
-                "candidate_entities": [str(x).strip() for x in candidates if str(x).strip()][:20],
-                "nearby_text_window": nearby_window,
-                "warnings": warnings,
-            })
+            report_rows.append(
+                {
+                    "image_id": asset.image_id,
+                    "page": page,
+                    "occurrence_count": len(asset.occurrences),
+                    "decorative_candidate": bool(asset.decorative_candidate),
+                    "visual_type": str(analysis.get("visual_type", "other") or "other"),
+                    "confidence": conf,
+                    "description_short": description_short,
+                    "description_detailed": description_detailed,
+                    "ocr_text": ocr_text,
+                    "ocr_text_preview": ocr_text[:320],
+                    "candidate_entities": [str(x).strip() for x in candidates if str(x).strip()][
+                        :20
+                    ],
+                    "nearby_text_window": nearby_window,
+                    "warnings": warnings,
+                }
+            )
 
             for raw_name in candidates:
                 name = re.sub(r"\s+", " ", str(raw_name or "")).strip()
@@ -5326,28 +5667,30 @@ def _extract_image_entities_pdf(
                     definition_parts.append(f"OCR: {ocr_text[:180]}")
                 definition = " ".join(definition_parts).strip()[:420]
                 structural_signal = max(0.35, float(ctx.get("structural_signal", 0.45) or 0.45))
-                image_entities_raw.append({
-                    "name": name[:120],
-                    "type": "concept",
-                    "legacy_type": legacy_entity_type("concept"),
-                    "definition": definition,
-                    "aliases": [],
-                    "confidence": max(0.0, min(1.0, conf)),
-                    "_structural_signal": structural_signal,
-                    "_provenance": {
-                        "chunk_start": int(ctx.get("chunk_start", 0) or 0),
-                        "chunk_end": int(ctx.get("chunk_end", 0) or 0),
-                        "strategy": "image-vision",
-                        "model": image_model,
-                        "chapter_id": str(ctx.get("chapter_id", "") or ""),
-                        "section_id": str(ctx.get("section_id", "") or ""),
-                        "section_level": int(ctx.get("section_level", 2) or 2),
-                        "section_structural_signal": structural_signal,
-                        "page": page,
-                        "image_id": asset.image_id,
-                        "visual_type": str(analysis.get("visual_type", "other") or "other"),
-                    },
-                })
+                image_entities_raw.append(
+                    {
+                        "name": name[:120],
+                        "type": "concept",
+                        "legacy_type": legacy_entity_type("concept"),
+                        "definition": definition,
+                        "aliases": [],
+                        "confidence": max(0.0, min(1.0, conf)),
+                        "_structural_signal": structural_signal,
+                        "_provenance": {
+                            "chunk_start": int(ctx.get("chunk_start", 0) or 0),
+                            "chunk_end": int(ctx.get("chunk_end", 0) or 0),
+                            "strategy": "image-vision",
+                            "model": image_model,
+                            "chapter_id": str(ctx.get("chapter_id", "") or ""),
+                            "section_id": str(ctx.get("section_id", "") or ""),
+                            "section_level": int(ctx.get("section_level", 2) or 2),
+                            "section_structural_signal": structural_signal,
+                            "page": page,
+                            "image_id": asset.image_id,
+                            "visual_type": str(analysis.get("visual_type", "other") or "other"),
+                        },
+                    }
+                )
 
             if idx % 5 == 0:
                 logger.info("Image branch progress: %d/%d", idx, len(canonical_images))
@@ -5366,6 +5709,7 @@ def _extract_image_entities_pdf(
 
 # ── Single Run ──────────────────────────────────────────────────────
 
+
 def run_extraction(
     text: str,
     model_key: str,
@@ -5382,10 +5726,18 @@ def run_extraction(
 
     if chunk_strategy == "whole-text":
         # Send entire text as single chunk (for shorter texts)
-        sections = [{"content": text, "heading": "Testo completo",
-                     "chunk_start": 0, "chunk_end": len(text),
-                     "level": 1, "structural_signal": 0.60,
-                     "chapter_id": 0, "section_id": 1}]
+        sections = [
+            {
+                "content": text,
+                "heading": "Testo completo",
+                "chunk_start": 0,
+                "chunk_end": len(text),
+                "level": 1,
+                "structural_signal": 0.60,
+                "chapter_id": 0,
+                "section_id": 1,
+            }
+        ]
     else:
         sections = [dict(s) for s in (base_sections or split_sections(text))]
         if chunk_strategy.startswith("group-"):
@@ -5476,7 +5828,9 @@ def _auto_heading_topics(sections: list[dict], max_items: int = 8) -> list[str]:
     return topics
 
 
-def _build_auto_kb_profile(doc_classification: dict, sections: list[dict], parser_meta: dict) -> dict:
+def _build_auto_kb_profile(
+    doc_classification: dict, sections: list[dict], parser_meta: dict
+) -> dict:
     """KB-first profile derived from step0 classification + structure signals."""
     key_topics = doc_classification.get("key_topics", [])
     if not isinstance(key_topics, list):
@@ -5557,8 +5911,13 @@ def _save_graph_html_views(result: dict, run_dir: Path, source_json_name: str) -
         classic_path = run_dir / "knowledge_graph_view.html"
         classic_path.write_text(classic_html, encoding="utf-8")
 
-        logger.info("Graph viewers written: offline=%s classic=%s (nodes=%d edges=%d)",
-                    offline_path, classic_path, len(nodes), len(edges))
+        logger.info(
+            "Graph viewers written: offline=%s classic=%s (nodes=%d edges=%d)",
+            offline_path,
+            classic_path,
+            len(nodes),
+            len(edges),
+        )
         return offline_path
     except Exception as exc:
         logger.warning("Graph viewer generation failed: %s", exc)
@@ -5567,34 +5926,64 @@ def _save_graph_html_views(result: dict, run_dir: Path, source_json_name: str) -
 
 # ── Main ────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="VOPA 15: Generalized entity extraction")
     parser.add_argument("--text", required=True, help="Path to text file (markdown)")
     parser.add_argument("--tag", default="test", help="Tag for output filename")
     parser.add_argument("--min-votes", type=int, default=3, help="Minimum votes for inclusion")
-    parser.add_argument("--models", default="qwen,gemini-flash,deepseek",
-                        help="Comma-separated model list")
-    parser.add_argument("--strategies", default="auto",
-                        help="Comma-separated chunk strategies (or 'auto')")
-    parser.add_argument("--relations", action="store_true",
-                        help="Also extract relations between entities")
-    parser.add_argument("--skip-extract", action="store_true",
-                        help="Skip entity extraction, load from existing results")
-    parser.add_argument("--morph-stem", action="store_true",
-                        help="Enable naive morphological stemmer in consolidation (default: OFF)")
-    parser.add_argument("--resume-from", choices=CHECKPOINT_STEPS, default=None,
-                        help="Resume pipeline from a checkpoint step (G2.6)")
-    parser.add_argument("--no-vision-page-typing", action="store_true",
-                        help="Disable visual fallback for PDF page typing (Molmo)")
-    parser.add_argument("--no-image-branch", action="store_true",
-                        help="Disable V15.3 image-aware branch for PDF inputs")
-    parser.add_argument("--image-model", default=VISION_IMAGE_MODEL_DEFAULT,
-                        help="OpenRouter multimodal model for V15.3 image analysis")
-    parser.add_argument("--relation-quality-mode", choices=["baseline", "b", "c"],
-                        default=RELATION_QUALITY_MODE_DEFAULT,
-                        help="Relation quality profile: baseline, b (coverage-first), c (coverage+trust)")
-    parser.add_argument("--entity-prompt-variant", choices=["a", "b", "c"], default="c",
-                        help="Entity extraction prompt variant (runtime auto mode forces 'c')")
+    parser.add_argument(
+        "--models", default="qwen,gemini-flash,deepseek", help="Comma-separated model list"
+    )
+    parser.add_argument(
+        "--strategies", default="auto", help="Comma-separated chunk strategies (or 'auto')"
+    )
+    parser.add_argument(
+        "--relations", action="store_true", help="Also extract relations between entities"
+    )
+    parser.add_argument(
+        "--skip-extract",
+        action="store_true",
+        help="Skip entity extraction, load from existing results",
+    )
+    parser.add_argument(
+        "--morph-stem",
+        action="store_true",
+        help="Enable naive morphological stemmer in consolidation (default: OFF)",
+    )
+    parser.add_argument(
+        "--resume-from",
+        choices=CHECKPOINT_STEPS,
+        default=None,
+        help="Resume pipeline from a checkpoint step (G2.6)",
+    )
+    parser.add_argument(
+        "--no-vision-page-typing",
+        action="store_true",
+        help="Disable visual fallback for PDF page typing (Molmo)",
+    )
+    parser.add_argument(
+        "--no-image-branch",
+        action="store_true",
+        help="Disable V15.3 image-aware branch for PDF inputs",
+    )
+    parser.add_argument(
+        "--image-model",
+        default=VISION_IMAGE_MODEL_DEFAULT,
+        help="OpenRouter multimodal model for V15.3 image analysis",
+    )
+    parser.add_argument(
+        "--relation-quality-mode",
+        choices=["baseline", "b", "c"],
+        default=RELATION_QUALITY_MODE_DEFAULT,
+        help="Relation quality profile: baseline, b (coverage-first), c (coverage+trust)",
+    )
+    parser.add_argument(
+        "--entity-prompt-variant",
+        choices=["a", "b", "c"],
+        default="c",
+        help="Entity extraction prompt variant (runtime auto mode forces 'c')",
+    )
     args = parser.parse_args()
 
     # G1.1: Apply morph-stem flag
@@ -5627,12 +6016,15 @@ def main():
     effective_prompt_variant = "c"
     input_mode = _guess_input_mode(text_path)
     logger.info("Text: %s (%d chars)", text_path.name, len(text))
-    logger.info("Parser mode: %s (%d sections)", parser_meta.get("parser_mode", "?"), len(base_sections))
+    logger.info(
+        "Parser mode: %s (%d sections)", parser_meta.get("parser_mode", "?"), len(base_sections)
+    )
     alpha_doc = compute_dynamic_alpha_doc(parser_meta, base_sections)
     logger.info("v15.2.1 alpha_doc=%.3f (dynamic structural weighting)", alpha_doc)
 
     # O1.1: Create run directory with naming convention run_<YYYYMMDD>_<shortid>
     import uuid
+
     run_date = datetime.now().strftime("%Y%m%d")
     run_short_id = uuid.uuid4().hex[:4]
     run_id = f"run_{run_date}_{run_short_id}"
@@ -5689,14 +6081,18 @@ def main():
             "confidence": round(float(doc_classification.get("confidence", 0.0) or 0.0), 3),
             "rounds": int(doc_classification.get("step0_rounds", 0) or 0),
         }
-        logger.info("METRIC step0_classify duration=%.2fs", step_metrics["step0_classify"]["duration_s"])
+        logger.info(
+            "METRIC step0_classify duration=%.2fs", step_metrics["step0_classify"]["duration_s"]
+        )
         logger.info("Classification: %s", json.dumps(doc_classification, ensure_ascii=False))
         save_checkpoint(args.tag, "step0", {"doc_classification": doc_classification})
 
     # KB-first profile resolution:
     # profile is always derived from Step0 + structure signals.
     if args.entity_prompt_variant != "c":
-        logger.info("KB-first auto mode: overriding prompt variant '%s' -> 'c'", args.entity_prompt_variant)
+        logger.info(
+            "KB-first auto mode: overriding prompt variant '%s' -> 'c'", args.entity_prompt_variant
+        )
     profile_config = _build_auto_kb_profile(doc_classification, base_sections, parser_meta)
     logger.info(
         "Profile source: %s | priorities=%d | strictness=%s | prompt_variant=%s",
@@ -5783,7 +6179,9 @@ def main():
             step_metrics["step1_image_branch"] = {
                 "duration_s": round(time.time() - t_img, 2),
                 "canonical_images": int(image_branch_stats.get("canonical_images", 0) or 0),
-                "analysis_success_rate": float(image_branch_stats.get("analysis_success_rate", 0.0) or 0.0),
+                "analysis_success_rate": float(
+                    image_branch_stats.get("analysis_success_rate", 0.0) or 0.0
+                ),
                 "entities_deduped": len(image_entities),
             }
             if image_report_rows:
@@ -5816,8 +6214,12 @@ def main():
             "runs": len(all_runs),
             "entities_raw_total": total_raw,
         }
-        logger.info("METRIC step1_extract duration=%.2fs runs=%d entities_raw=%d",
-                    step_metrics["step1_extract"]["duration_s"], len(all_runs), total_raw)
+        logger.info(
+            "METRIC step1_extract duration=%.2fs runs=%d entities_raw=%d",
+            step_metrics["step1_extract"]["duration_s"],
+            len(all_runs),
+            total_raw,
+        )
         logger.info("All %d runs completed in %.1fs", len(all_runs), elapsed)
         save_checkpoint(args.tag, "step1", {"all_runs": all_runs, "run_labels": run_labels})
 
@@ -5827,10 +6229,17 @@ def main():
     if effective_min_votes < max(1, args.min_votes):
         logger.warning(
             "Requested min_votes=%d exceeds successful runs=%d; clamped to %d",
-            args.min_votes, successful_runs, effective_min_votes,
+            args.min_votes,
+            successful_runs,
+            effective_min_votes,
         )
-    logger.info("Effective min_votes: %d (requested=%d, total_runs=%d, successful=%d)",
-                effective_min_votes, args.min_votes, len(all_runs), successful_runs)
+    logger.info(
+        "Effective min_votes: %d (requested=%d, total_runs=%d, successful=%d)",
+        effective_min_votes,
+        args.min_votes,
+        len(all_runs),
+        successful_runs,
+    )
 
     # Vote merge
     if _should_skip("step2_merge"):
@@ -5850,9 +6259,15 @@ def main():
             "entities_in": pre_merge,
             "entities_out": len(merged),
         }
-        logger.info("METRIC step2_vote_merge duration=%.2fs in=%d out=%d",
-                    step_metrics["step2_vote_merge"]["duration_s"], pre_merge, len(merged))
-        logger.info("Vote merge (%d/%d): %d entities", effective_min_votes, len(all_runs), len(merged))
+        logger.info(
+            "METRIC step2_vote_merge duration=%.2fs in=%d out=%d",
+            step_metrics["step2_vote_merge"]["duration_s"],
+            pre_merge,
+            len(merged),
+        )
+        logger.info(
+            "Vote merge (%d/%d): %d entities", effective_min_votes, len(all_runs), len(merged)
+        )
         save_checkpoint(args.tag, "step2_merge", {"merged": merged})
 
     # Consolidation: merge name-substring duplicates
@@ -5876,16 +6291,22 @@ def main():
             "entities_in": pre_consol,
             "entities_out": len(merged),
         }
-        logger.info("METRIC step2_consolidate duration=%.2fs in=%d out=%d",
-                    step_metrics["step2_consolidate"]["duration_s"], pre_consol, len(merged))
+        logger.info(
+            "METRIC step2_consolidate duration=%.2fs in=%d out=%d",
+            step_metrics["step2_consolidate"]["duration_s"],
+            pre_consol,
+            len(merged),
+        )
 
         # Step 2.3 v15.2.1: similarity resolver with merge/review/no_merge states.
         t_sim = time.time()
         pre_sim = len(merged)
-        merged, similarity_merge_events, similarity_review_queue, similarity_counts = similarity_resolver_v2(
-            merged,
-            input_mode=input_mode,
-            parser_meta=parser_meta,
+        merged, similarity_merge_events, similarity_review_queue, similarity_counts = (
+            similarity_resolver_v2(
+                merged,
+                input_mode=input_mode,
+                parser_meta=parser_meta,
+            )
         )
         step_metrics["step2_similarity_v2"] = {
             "duration_s": round(time.time() - t_sim, 2),
@@ -5914,9 +6335,13 @@ def main():
             "entities_out": len(merged),
             "merge_events": len(synonym_merge_log),
         }
-        logger.info("METRIC step2_synonyms duration=%.2fs in=%d out=%d merges=%d",
-                    step_metrics["step2_synonyms"]["duration_s"],
-                    pre_syn, len(merged), len(synonym_merge_log))
+        logger.info(
+            "METRIC step2_synonyms duration=%.2fs in=%d out=%d merges=%d",
+            step_metrics["step2_synonyms"]["duration_s"],
+            pre_syn,
+            len(merged),
+            len(synonym_merge_log),
+        )
 
         # Step 2.7: Definition enrichment (only weak definitions)
         t_enr = time.time()
@@ -5925,14 +6350,21 @@ def main():
             "duration_s": round(time.time() - t_enr, 2),
             "updated": updated_defs,
         }
-        logger.info("METRIC step2_definition_enrichment duration=%.2fs updated=%d",
-                    step_metrics["step2_definition_enrichment"]["duration_s"], updated_defs)
-        save_checkpoint(args.tag, "step2_consolidate", {
-            "merged": merged,
-            "similarity_merge_events": similarity_merge_events,
-            "similarity_review_queue": similarity_review_queue,
-            "synonym_merge_log": synonym_merge_log,
-        })
+        logger.info(
+            "METRIC step2_definition_enrichment duration=%.2fs updated=%d",
+            step_metrics["step2_definition_enrichment"]["duration_s"],
+            updated_defs,
+        )
+        save_checkpoint(
+            args.tag,
+            "step2_consolidate",
+            {
+                "merged": merged,
+                "similarity_merge_events": similarity_merge_events,
+                "similarity_review_queue": similarity_review_queue,
+                "synonym_merge_log": synonym_merge_log,
+            },
+        )
 
     # Definition-based consolidation: DISABLED — too aggressive, absorbs distinct
     # domain entities (e.g., "James Watson" → "DNA" because definition mentions DNA)
@@ -5961,8 +6393,12 @@ def main():
             "entities_in": pre_filter,
             "entities_out": len(merged),
         }
-        logger.info("METRIC step2_filters duration=%.2fs in=%d out=%d",
-                    step_metrics["step2_filters"]["duration_s"], pre_filter, len(merged))
+        logger.info(
+            "METRIC step2_filters duration=%.2fs in=%d out=%d",
+            step_metrics["step2_filters"]["duration_s"],
+            pre_filter,
+            len(merged),
+        )
         save_checkpoint(args.tag, "step2_filter", {"merged": merged})
 
     # LLM Judge: semantic noise filtering
@@ -5977,8 +6413,10 @@ def main():
     else:
         # G2.8: Check timeout before expensive LLM Judge step
         if time.time() > pipeline_deadline:
-            logger.error("TIMEOUT: pipeline timeout (%.0f min) reached before LLM Judge. Skipping.",
-                         global_timeout_min)
+            logger.error(
+                "TIMEOUT: pipeline timeout (%.0f min) reached before LLM Judge. Skipping.",
+                global_timeout_min,
+            )
             step_metrics["step2_judge"] = {"skipped": True, "reason": "timeout"}
         else:
             t_step = time.time()
@@ -5995,10 +6433,18 @@ def main():
                 "entities_in": pre_judge,
                 "entities_out": len(merged),
             }
-            logger.info("METRIC step2_judge duration=%.2fs in=%d out=%d",
-                        step_metrics["step2_judge"]["duration_s"], pre_judge, len(merged))
-            logger.info("After LLM Judge: %d -> %d entities (removed %d)",
-                        pre_judge, len(merged), pre_judge - len(merged))
+            logger.info(
+                "METRIC step2_judge duration=%.2fs in=%d out=%d",
+                step_metrics["step2_judge"]["duration_s"],
+                pre_judge,
+                len(merged),
+            )
+            logger.info(
+                "After LLM Judge: %d -> %d entities (removed %d)",
+                pre_judge,
+                len(merged),
+                pre_judge - len(merged),
+            )
         save_checkpoint(args.tag, "step2_judge", {"merged": merged})
 
     # Cap entities based on text length
@@ -6048,10 +6494,20 @@ def main():
     # Save individual runs
     for i, (run, label) in enumerate(zip(all_runs, run_labels)):
         run_path = RESULTS_DIR / f"run_{args.tag}_{label}.json"
-        run_path.write_text(json.dumps({
-            "entities": run,
-            "config": {"model": label.split("_")[0], "strategy": "_".join(label.split("_")[1:])},
-        }, indent=2, ensure_ascii=False), encoding="utf-8")
+        run_path.write_text(
+            json.dumps(
+                {
+                    "entities": run,
+                    "config": {
+                        "model": label.split("_")[0],
+                        "strategy": "_".join(label.split("_")[1:]),
+                    },
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
 
     # Type distribution
     by_type: dict[str, int] = {}
@@ -6090,7 +6546,8 @@ def main():
                 "mode": args.relation_quality_mode,
                 "coverage_rounds": 0,
                 "target_connected_ratio": RELATION_QUALITY_TARGETS.get(
-                    args.relation_quality_mode, RELATION_QUALITY_TARGETS[RELATION_QUALITY_MODE_DEFAULT]
+                    args.relation_quality_mode,
+                    RELATION_QUALITY_TARGETS[RELATION_QUALITY_MODE_DEFAULT],
                 ),
                 **_relation_quality_metrics(merged, relations),
             }
@@ -6101,10 +6558,16 @@ def main():
             "connected_nodes_ratio": relation_quality.get("connected_nodes_ratio", 0.0),
             "isolated_nodes_ratio": relation_quality.get("isolated_nodes_ratio", 1.0),
         }
-        logger.info("METRIC step_relations duration=%.2fs out=%d",
-                    step_metrics["step_relations"]["duration_s"], len(relations))
-        logger.info("Relation extraction: %d relations in %.1fs",
-                    len(relations), step_metrics["step_relations"]["duration_s"])
+        logger.info(
+            "METRIC step_relations duration=%.2fs out=%d",
+            step_metrics["step_relations"]["duration_s"],
+            len(relations),
+        )
+        logger.info(
+            "Relation extraction: %d relations in %.1fs",
+            len(relations),
+            step_metrics["step_relations"]["duration_s"],
+        )
 
         # Relation type distribution
         for r in relations:
@@ -6133,8 +6596,11 @@ def main():
             "duration_s": round(time.time() - t_ext, 2),
             "count": len(external_prerequisites),
         }
-        logger.info("METRIC step4c_external_prereq duration=%.2fs count=%d",
-                    step_metrics["step4c_external_prereq"]["duration_s"], len(external_prerequisites))
+        logger.info(
+            "METRIC step4c_external_prereq duration=%.2fs count=%d",
+            step_metrics["step4c_external_prereq"]["duration_s"],
+            len(external_prerequisites),
+        )
 
     # G2.5: Rename _provenances → provenance for output contract
     for e in merged:
@@ -6148,7 +6614,8 @@ def main():
 
     structural_non_null = sum(1 for e in merged if e.get("structural_signal") is not None)
     provenance_with_section_ctx = sum(
-        1 for e in merged
+        1
+        for e in merged
         if any(
             isinstance(p, dict) and p.get("section_level") is not None
             for p in _entity_provenances(e)
@@ -6159,15 +6626,23 @@ def main():
             logger.error(
                 "Profile integrity fail (%s): structural propagation missing "
                 "(structural_non_null=%d, provenance_with_section_ctx=%d, entities=%d)",
-                ACTIVE_PROFILE, structural_non_null, provenance_with_section_ctx, len(merged),
+                ACTIVE_PROFILE,
+                structural_non_null,
+                provenance_with_section_ctx,
+                len(merged),
             )
             sys.exit(3)
 
     # G2.7: Coverage gap policy (D01)
     coverage = compute_coverage_gap(text, merged)
-    logger.info("Coverage: %.2f%% covered, %.2f%% gap (%d/%d chars uncovered) — status: %s",
-                coverage["coverage_pct"], coverage["gap_pct"],
-                coverage["uncovered_chars"], coverage["total_chars"], coverage["status"])
+    logger.info(
+        "Coverage: %.2f%% covered, %.2f%% gap (%d/%d chars uncovered) — status: %s",
+        coverage["coverage_pct"],
+        coverage["gap_pct"],
+        coverage["uncovered_chars"],
+        coverage["total_chars"],
+        coverage["status"],
+    )
     if coverage["status"] == "hard_fail":
         logger.error("HARD FAIL: coverage gap %.1f%% exceeds 15%% threshold", coverage["gap_pct"])
         sys.exit(2)
@@ -6214,8 +6689,12 @@ def main():
             "parser": parser_meta,
             "outline_file": outline_path.name,
             "image_analysis_file": image_branch_report_file,
-            "similarity_review_file": similarity_review_file.name if similarity_review_file else None,
-            "merge_events_file": similarity_merge_events_file.name if similarity_merge_events_file else None,
+            "similarity_review_file": similarity_review_file.name
+            if similarity_review_file
+            else None,
+            "merge_events_file": similarity_merge_events_file.name
+            if similarity_merge_events_file
+            else None,
             "models": models,
             "strategies": strategies,
             "relation_quality_mode": args.relation_quality_mode,
@@ -6232,7 +6711,9 @@ def main():
             "total_entities": len(merged),
             "total_relations": len(relations),
             "by_type": dict(sorted(by_type.items(), key=lambda x: -x[1])),
-            "relations_by_type": dict(sorted(rel_by_type.items(), key=lambda x: -x[1])) if args.relations else {},
+            "relations_by_type": dict(sorted(rel_by_type.items(), key=lambda x: -x[1]))
+            if args.relations
+            else {},
             "per_run": {label: len(run) for label, run in zip(run_labels, all_runs)},
             "coverage": coverage,
             "alpha_doc": alpha_doc,
@@ -6260,9 +6741,11 @@ def main():
     print(f"\n{'=' * 60}")
     print(f"VOPA 15 EXTRACTION: {args.tag}")
     print(f"{'=' * 60}")
-    print(f"  Document:    {doc_classification.get('document_type', '?')} — "
-          f"{doc_classification.get('domain', '?')}/{doc_classification.get('sub_domain', '?')} "
-          f"({doc_classification.get('level', '?')})")
+    print(
+        f"  Document:    {doc_classification.get('document_type', '?')} — "
+        f"{doc_classification.get('domain', '?')}/{doc_classification.get('sub_domain', '?')} "
+        f"({doc_classification.get('level', '?')})"
+    )
     print(f"  Text:        {text_path.name} ({len(text)} chars)")
     print(f"  Runs:        {len(all_runs)} ({', '.join(run_labels)})")
     print(f"  Prompt var:  {effective_prompt_variant} (auto KB-first)")
@@ -6283,9 +6766,11 @@ def main():
         print(f"    {t:<20} {c}")
     if args.relations:
         print(f"\n  Relations:   {len(relations)}")
-        print(f"  Rel quality: mode={relation_quality.get('mode', '?')} "
-              f"connected={relation_quality.get('connected_nodes_ratio', 0.0):.3f} "
-              f"isolated={relation_quality.get('isolated_nodes_ratio', 0.0):.3f}")
+        print(
+            f"  Rel quality: mode={relation_quality.get('mode', '?')} "
+            f"connected={relation_quality.get('connected_nodes_ratio', 0.0):.3f} "
+            f"isolated={relation_quality.get('isolated_nodes_ratio', 0.0):.3f}"
+        )
         print("  Relation types:")
         for t, c in sorted(rel_by_type.items(), key=lambda x: -x[1]):
             print(f"    {t:<20} {c}")

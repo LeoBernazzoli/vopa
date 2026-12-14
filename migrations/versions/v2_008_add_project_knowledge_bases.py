@@ -21,9 +21,16 @@ def upgrade() -> None:
         sa.Column("id", UUID(as_uuid=True), primary_key=True, nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("project_id", UUID(as_uuid=True), sa.ForeignKey("projects.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "project_id",
+            UUID(as_uuid=True),
+            sa.ForeignKey("projects.id", ondelete="CASCADE"),
+            nullable=False,
+        ),
         sa.Column("ckb_id", sa.String(length=256), nullable=False),
-        sa.Column("status", sa.String(length=30), nullable=False, server_default=sa.text("'ready'")),
+        sa.Column(
+            "status", sa.String(length=30), nullable=False, server_default=sa.text("'ready'")
+        ),
         sa.Column("version", sa.Integer(), nullable=False, server_default=sa.text("1")),
         sa.Column("storage_path", sa.String(length=1000), nullable=False),
         sa.Column("metadata_json", JSONB, nullable=False),

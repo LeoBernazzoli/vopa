@@ -57,8 +57,10 @@ class ClaudeRelationExtractor:
 
         system_prompt = prompt_manager.get("relation_extraction", "system")
         user_prompt = prompt_manager.render(
-            "relation_extraction", "user",
-            entity_list=entity_list, text=text[:4000],
+            "relation_extraction",
+            "user",
+            entity_list=entity_list,
+            text=text[:4000],
         )
 
         try:
@@ -87,9 +89,7 @@ class ClaudeRelationExtractor:
             return []
 
     @staticmethod
-    def _parse_response(
-        text: str, valid_entity_names: set[str]
-    ) -> list[dict[str, Any]]:
+    def _parse_response(text: str, valid_entity_names: set[str]) -> list[dict[str, Any]]:
         """Parse JSON response from Claude."""
         # Try to find JSON array in code blocks
         json_match = re.search(r"```(?:json)?\s*\n?(.*?)\n?\s*```", text, re.DOTALL)
@@ -107,7 +107,15 @@ class ClaudeRelationExtractor:
         if not isinstance(result, list):
             return []
 
-        valid_types = {"prerequisite", "part_of", "related_to", "uses", "example_of", "causes", "contrasts_with"}
+        valid_types = {
+            "prerequisite",
+            "part_of",
+            "related_to",
+            "uses",
+            "example_of",
+            "causes",
+            "contrasts_with",
+        }
         relations = []
         for item in result:
             if not isinstance(item, dict):

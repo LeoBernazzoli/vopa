@@ -4,7 +4,6 @@ V3 makes demotion conditional: only demote at confidence >= 0.90.
 Below that, keep the triple for PredicateQualityFilter to decide.
 """
 
-
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.mapping_client import (
     OntologyMappingClient,
@@ -40,11 +39,14 @@ def _make_related_triple(
 # High confidence (>= 0.90) → still demoted
 # -------------------------------------------------------------------
 
+
 def test_demotion_procedure_skill_high_confidence():
     """Procedure→Skill at confidence 0.90 → demoted to requiresSkill."""
     triple = _make_related_triple(
-        "Analisi HACCP", OntologyClass.PROCEDURE,
-        "Problem Solving", OntologyClass.SKILL,
+        "Analisi HACCP",
+        OntologyClass.PROCEDURE,
+        "Problem Solving",
+        OntologyClass.SKILL,
         confidence=0.90,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -56,8 +58,10 @@ def test_demotion_procedure_skill_high_confidence():
 def test_demotion_procedure_tool_high_confidence():
     """Procedure→Tool at confidence 0.92 → demoted to usesTool."""
     triple = _make_related_triple(
-        "Audit Processo", OntologyClass.PROCEDURE,
-        "Checklist Audit", OntologyClass.TOOL,
+        "Audit Processo",
+        OntologyClass.PROCEDURE,
+        "Checklist Audit",
+        OntologyClass.TOOL,
         confidence=0.92,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -68,8 +72,10 @@ def test_demotion_procedure_tool_high_confidence():
 def test_demotion_procedure_role_high_confidence():
     """Procedure→Role at confidence 0.95 → demoted to performedBy."""
     triple = _make_related_triple(
-        "Controllo Qualita", OntologyClass.PROCEDURE,
-        "Responsabile QA", OntologyClass.ROLE,
+        "Controllo Qualita",
+        OntologyClass.PROCEDURE,
+        "Responsabile QA",
+        OntologyClass.ROLE,
         confidence=0.95,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -81,11 +87,14 @@ def test_demotion_procedure_role_high_confidence():
 # Low confidence (< 0.90) → kept for filter
 # -------------------------------------------------------------------
 
+
 def test_kept_procedure_skill_low_confidence():
     """Procedure→Skill at confidence 0.85 → kept (not demoted)."""
     triple = _make_related_triple(
-        "Analisi HACCP", OntologyClass.PROCEDURE,
-        "Problem Solving", OntologyClass.SKILL,
+        "Analisi HACCP",
+        OntologyClass.PROCEDURE,
+        "Problem Solving",
+        OntologyClass.SKILL,
         confidence=0.85,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -96,8 +105,10 @@ def test_kept_procedure_skill_low_confidence():
 def test_kept_procedure_tool_low_confidence():
     """Procedure→Tool at confidence 0.87 → kept."""
     triple = _make_related_triple(
-        "Audit Processo", OntologyClass.PROCEDURE,
-        "Checklist Audit", OntologyClass.TOOL,
+        "Audit Processo",
+        OntologyClass.PROCEDURE,
+        "Checklist Audit",
+        OntologyClass.TOOL,
         confidence=0.87,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -108,8 +119,10 @@ def test_kept_procedure_tool_low_confidence():
 def test_kept_procedure_role_low_confidence():
     """Procedure→Role at confidence 0.89 → kept."""
     triple = _make_related_triple(
-        "Controllo Qualita", OntologyClass.PROCEDURE,
-        "Responsabile QA", OntologyClass.ROLE,
+        "Controllo Qualita",
+        OntologyClass.PROCEDURE,
+        "Responsabile QA",
+        OntologyClass.ROLE,
         confidence=0.89,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -121,11 +134,14 @@ def test_kept_procedure_role_low_confidence():
 # No class-pair match → always kept
 # -------------------------------------------------------------------
 
+
 def test_kept_concept_concept_any_confidence():
     """Concept→Concept not in SPECIFIC_PREDICATE_MAP → always kept."""
     triple = _make_related_triple(
-        "Sicurezza Dati", OntologyClass.CONCEPT,
-        "Privacy GDPR", OntologyClass.CONCEPT,
+        "Sicurezza Dati",
+        OntologyClass.CONCEPT,
+        "Privacy GDPR",
+        OntologyClass.CONCEPT,
         confidence=0.95,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")
@@ -136,8 +152,10 @@ def test_kept_concept_concept_any_confidence():
 def test_kept_skill_skill_any_confidence():
     """Skill→Skill not in SPECIFIC_PREDICATE_MAP → always kept."""
     triple = _make_related_triple(
-        "Leadership", OntologyClass.SKILL,
-        "Comunicazione", OntologyClass.SKILL,
+        "Leadership",
+        OntologyClass.SKILL,
+        "Comunicazione",
+        OntologyClass.SKILL,
         confidence=0.92,
     )
     kept, demoted = OntologyMappingClient._demote_relatedto_triples([triple], "chunk_1")

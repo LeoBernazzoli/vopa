@@ -97,9 +97,7 @@ class SCORMValidator:
             for item in items:
                 identifierref = (item.attrib.get("identifierref") or "").strip()
                 if identifierref and identifierref not in resources_by_id:
-                    errors.append(
-                        f"Item identifierref '{identifierref}' has no matching resource"
-                    )
+                    errors.append(f"Item identifierref '{identifierref}' has no matching resource")
 
             for resource in resources:
                 rid = (resource.attrib.get("identifier") or "").strip() or "<unknown>"
@@ -149,14 +147,11 @@ class SCORMValidator:
                 errors.append(f"Missing resource href in ZIP: {href} (resource '{rid}')")
 
             file_hrefs = [
-                (elem.attrib.get("href") or "").strip()
-                for elem in resource.findall("{*}file")
+                (elem.attrib.get("href") or "").strip() for elem in resource.findall("{*}file")
             ]
             for file_href in file_hrefs:
                 if file_href and file_href not in names:
-                    errors.append(
-                        f"Missing referenced file in ZIP: {file_href} (resource '{rid}')"
-                    )
+                    errors.append(f"Missing referenced file in ZIP: {file_href} (resource '{rid}')")
 
             html_candidates = [href] + file_hrefs
             for candidate in html_candidates:

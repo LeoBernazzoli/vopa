@@ -155,6 +155,7 @@ GOOGLE_FONTS_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/c
 # Markdown → HTML conversion
 # ---------------------------------------------------------------------------
 
+
 def _md_to_html(content_md: str) -> str:
     """Convert Markdown to HTML with common extensions."""
     return markdown.markdown(
@@ -191,18 +192,18 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
     return f"""
     @page {{
         size: A4;
-        margin: {spacing['page_margin']};
+        margin: {spacing["page_margin"]};
     }}
 
     * {{ box-sizing: border-box; }}
 
     body {{
-        font-family: {fonts['body']};
-        color: {colors['ink_900']};
-        background: {colors['canvas_panel']};
+        font-family: {fonts["body"]};
+        color: {colors["ink_900"]};
+        background: {colors["canvas_panel"]};
         line-height: 1.6;
         font-size: 15px;
-        max-width: {spacing['content_max_width']};
+        max-width: {spacing["content_max_width"]};
         margin: 0 auto;
         padding: 2rem;
         -webkit-font-smoothing: antialiased;
@@ -211,8 +212,8 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
 
     /* -- Headings: compact, semibold, matching MarkdownContent -- */
     h1, h2, h3, h4, h5 {{
-        font-family: {fonts['body']};
-        color: {colors['ink_900']};
+        font-family: {fonts["body"]};
+        color: {colors["ink_900"]};
         font-weight: 600;
         line-height: 1.3;
     }}
@@ -225,14 +226,14 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
     p {{ margin: 6px 0; }}
 
     /* -- Bold: semibold ink-900 -- */
-    strong {{ font-weight: 600; color: {colors['ink_900']}; }}
+    strong {{ font-weight: 600; color: {colors["ink_900"]}; }}
 
     /* -- Blockquotes: thin 2px left border, accent -- */
     blockquote {{
-        border-left: 2px solid {colors['accent']};
+        border-left: 2px solid {colors["accent"]};
         padding-left: 16px;
         margin: 12px 0;
-        color: {colors['ink_600']};
+        color: {colors["ink_600"]};
         font-style: italic;
     }}
     blockquote p {{ margin: 4px 0; }}
@@ -245,16 +246,16 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
 
     /* -- Inline code: subtle bg + border -- */
     code {{
-        font-family: {fonts['monospace']};
+        font-family: {fonts["monospace"]};
         font-size: 13px;
-        background: {colors['canvas_base']};
-        border: 1px solid {colors['canvas_border']};
+        background: {colors["canvas_base"]};
+        border: 1px solid {colors["canvas_border"]};
         border-radius: 4px;
         padding: 2px 6px;
     }}
     pre {{
-        background: {colors['canvas_base']};
-        border: 1px solid {colors['canvas_border']};
+        background: {colors["canvas_base"]};
+        border: 1px solid {colors["canvas_border"]};
         border-radius: 6px;
         padding: 12px 16px;
         overflow-x: auto;
@@ -270,16 +271,16 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
         font-size: 14px;
     }}
     th, td {{
-        border: 1px solid {colors['canvas_border']};
+        border: 1px solid {colors["canvas_border"]};
         padding: 8px 12px;
         text-align: left;
     }}
-    th {{ background: {colors['canvas_base']}; font-weight: 600; }}
+    th {{ background: {colors["canvas_base"]}; font-weight: 600; }}
 
     /* -- Horizontal rules -- */
     hr {{
         border: none;
-        border-top: 1px solid {colors['canvas_border']};
+        border-top: 1px solid {colors["canvas_border"]};
         margin: 20px 0;
     }}
 
@@ -290,23 +291,23 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
     }}
     .module-section:first-child {{ page-break-before: avoid; }}
     .module-title {{
-        font-family: {fonts['editorial']};
+        font-family: {fonts["editorial"]};
         font-size: 24px;
         font-weight: 400;
-        color: {colors['ink_900']};
+        color: {colors["ink_900"]};
         margin: 0 0 4px;
         line-height: 1.3;
     }}
     .module-subtitle {{
         font-size: 13px;
-        color: {colors['ink_400']};
+        color: {colors["ink_400"]};
         margin: 0 0 20px;
         letter-spacing: 0.02em;
         text-transform: uppercase;
     }}
     .module-divider {{
         border: none;
-        border-top: 2px solid {colors['accent']};
+        border-top: 2px solid {colors["accent"]};
         margin: 0 0 24px;
         max-width: 60px;
     }}
@@ -318,23 +319,23 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
         page-break-after: always;
     }}
     .cover-page .cover-title {{
-        font-family: {fonts['editorial']};
+        font-family: {fonts["editorial"]};
         font-size: 32px;
         font-weight: 400;
-        color: {colors['ink_900']};
+        color: {colors["ink_900"]};
         margin: 0 0 12px;
         line-height: 1.2;
     }}
     .cover-page .cover-subtitle {{
-        font-family: {fonts['body']};
-        color: {colors['ink_600']};
+        font-family: {fonts["body"]};
+        color: {colors["ink_600"]};
         font-size: 16px;
         margin: 0 0 40px;
         line-height: 1.5;
     }}
     .cover-page .cover-meta {{
         font-size: 12px;
-        color: {colors['ink_400']};
+        color: {colors["ink_400"]};
         letter-spacing: 0.05em;
         text-transform: uppercase;
     }}
@@ -342,7 +343,7 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
         display: inline-block;
         width: 40px;
         height: 3px;
-        background: {colors['accent']};
+        background: {colors["accent"]};
         margin: 0 auto 24px;
     }}
 
@@ -350,10 +351,10 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
     .page-footer {{
         text-align: center;
         font-size: 11px;
-        color: {colors['ink_400']};
+        color: {colors["ink_400"]};
         padding-top: 24px;
         margin-top: 40px;
-        border-top: 1px solid {colors['canvas_border']};
+        border-top: 1px solid {colors["canvas_border"]};
     }}
     """
 
@@ -361,6 +362,7 @@ def _build_css(preset: dict, brand: dict | None = None) -> str:
 # ---------------------------------------------------------------------------
 # Full HTML document builder
 # ---------------------------------------------------------------------------
+
 
 def _build_full_html(
     material: Material,
@@ -386,10 +388,10 @@ def _build_full_html(
             {logo_html}
             {org_html}
             <div class="cover-accent-bar"></div>
-            <div class="cover-title">{_escape(material.title or 'Untitled Material')}</div>
-            <div class="cover-subtitle">{_escape(material.description or '')}</div>
+            <div class="cover-title">{_escape(material.title or "Untitled Material")}</div>
+            <div class="cover-subtitle">{_escape(material.description or "")}</div>
             <div class="cover-meta">
-                {_escape(material.material_type or 'course').upper()} &bull; {len(modules)} moduli
+                {_escape(material.material_type or "course").upper()} &bull; {len(modules)} moduli
             </div>
         </div>
         """)
@@ -397,6 +399,7 @@ def _build_full_html(
     for module in modules:
         if module.content_json:
             from backend.services.document_converter import document_json_to_html
+
             content_html = document_json_to_html(module.content_json)
         elif module.content_html:
             content_html = module.content_html
@@ -430,7 +433,7 @@ def _build_full_html(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{_escape(material.title or 'VOPA Export')}</title>
+    <title>{_escape(material.title or "VOPA Export")}</title>
     {GOOGLE_FONTS_LINK}
     <style>{css}</style>
 </head>
@@ -444,16 +447,14 @@ def _build_full_html(
 def _escape(text: str) -> str:
     """Basic HTML escaping."""
     return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
+        text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     )
 
 
 # ---------------------------------------------------------------------------
 # Format-specific renderers
 # ---------------------------------------------------------------------------
+
 
 def _render_pdf(html: str) -> bytes:
     """Render HTML to PDF using weasyprint."""
@@ -462,9 +463,7 @@ def _render_pdf(html: str) -> bytes:
     return HTML(string=html).write_pdf()
 
 
-def _render_pptx(
-    material: Material, modules: list[MaterialModule], preset: dict
-) -> bytes:
+def _render_pptx(material: Material, modules: list[MaterialModule], preset: dict) -> bytes:
     """Render modules to PowerPoint."""
     from pptx import Presentation
     from pptx.util import Inches, Pt
@@ -549,9 +548,7 @@ def _render_pptx(
     return buf.getvalue()
 
 
-def _render_docx(
-    material: Material, modules: list[MaterialModule], preset: dict
-) -> bytes:
+def _render_docx(material: Material, modules: list[MaterialModule], preset: dict) -> bytes:
     """Render modules to Word document."""
     from docx import Document
     from docx.shared import Pt
@@ -622,6 +619,7 @@ def _render_docx(
 # SCORM package builders
 # ---------------------------------------------------------------------------
 
+
 def _build_scorm_manifest(
     material: Material,
     modules: list[MaterialModule],
@@ -641,12 +639,15 @@ def _build_scorm_manifest(
         namespace = "http://www.imsproject.org/xsd/imscp_rootv1p1p2"
         adlcp_ns = "http://www.adlnet.org/xsd/adlcp_rootv1p2"
 
-    manifest = Element("manifest", {
-        "identifier": f"vopa-{material_id}",
-        "version": "1.0",
-        "xmlns": namespace,
-        "xmlns:adlcp": adlcp_ns,
-    })
+    manifest = Element(
+        "manifest",
+        {
+            "identifier": f"vopa-{material_id}",
+            "version": "1.0",
+            "xmlns": namespace,
+            "xmlns:adlcp": adlcp_ns,
+        },
+    )
 
     # Metadata
     metadata = SubElement(manifest, "metadata")
@@ -660,10 +661,14 @@ def _build_scorm_manifest(
 
     for module in modules:
         item_id = f"module_{module.order_index}"
-        item = SubElement(org, "item", {
-            "identifier": item_id,
-            "identifierref": f"res_{item_id}",
-        })
+        item = SubElement(
+            org,
+            "item",
+            {
+                "identifier": item_id,
+                "identifierref": f"res_{item_id}",
+            },
+        )
         SubElement(item, "title").text = module.title
 
     # Resources
@@ -671,12 +676,16 @@ def _build_scorm_manifest(
     for module in modules:
         item_id = f"module_{module.order_index}"
         filename = f"module_{module.order_index}.html"
-        resource = SubElement(resources, "resource", {
-            "identifier": f"res_{item_id}",
-            "type": "webcontent",
-            "adlcp:scormtype": "sco" if scorm_version == "1.2" else "sco",
-            "href": filename,
-        })
+        resource = SubElement(
+            resources,
+            "resource",
+            {
+                "identifier": f"res_{item_id}",
+                "type": "webcontent",
+                "adlcp:scormtype": "sco" if scorm_version == "1.2" else "sco",
+                "href": filename,
+            },
+        )
         SubElement(resource, "file", {"href": filename})
 
     xml_declaration = '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -693,8 +702,8 @@ def _build_quiz_html(assessment: dict | None, preset: dict) -> str:
     parts: list[str] = []
 
     parts.append(f"""
-    <div class="quiz-section" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid {colors['canvas_border']};">
-        <h2 style="font-size: 18px; font-weight: 600; color: {colors['ink_900']}; margin: 0 0 16px;">
+    <div class="quiz-section" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid {colors["canvas_border"]};">
+        <h2 style="font-size: 18px; font-weight: 600; color: {colors["ink_900"]}; margin: 0 0 16px;">
             Verifica delle competenze
         </h2>
     """)
@@ -706,9 +715,9 @@ def _build_quiz_html(assessment: dict | None, preset: dict) -> str:
 
         parts.append(f"""
         <div class="quiz-question" data-index="{i}" data-type="{q_type}"
-             style="background: {colors['canvas_base']}; border: 1px solid {colors['canvas_border']};
+             style="background: {colors["canvas_base"]}; border: 1px solid {colors["canvas_border"]};
                     border-radius: 8px; padding: 16px; margin-bottom: 12px;">
-            <p style="font-weight: 600; color: {colors['ink_900']}; margin: 0 0 12px; font-size: 14px;">
+            <p style="font-weight: 600; color: {colors["ink_900"]}; margin: 0 0 12px; font-size: 14px;">
                 {i + 1}. {q_text}
             </p>
         """)
@@ -722,8 +731,8 @@ def _build_quiz_html(assessment: dict | None, preset: dict) -> str:
                               border-radius: 6px; cursor: pointer; margin-bottom: 4px;"
                        class="quiz-option" data-value="{j}">
                     <input type="radio" name="{q_id}" value="{j}"
-                           style="margin-top: 2px; accent-color: {colors['ink_900']};">
-                    <span style="font-size: 14px; color: {colors['ink_600']};">{_escape(option)}</span>
+                           style="margin-top: 2px; accent-color: {colors["ink_900"]};">
+                    <span style="font-size: 14px; color: {colors["ink_600"]};">{_escape(option)}</span>
                 </label>
                 """)
 
@@ -736,17 +745,17 @@ def _build_quiz_html(assessment: dict | None, preset: dict) -> str:
                               border-radius: 6px; cursor: pointer; margin-bottom: 4px;"
                        class="quiz-option" data-value="{val}">
                     <input type="radio" name="{q_id}" value="{val}"
-                           style="accent-color: {colors['ink_900']};">
-                    <span style="font-size: 14px; color: {colors['ink_600']};">{label}</span>
+                           style="accent-color: {colors["ink_900"]};">
+                    <span style="font-size: 14px; color: {colors["ink_600"]};">{label}</span>
                 </label>
                 """)
 
         elif q_type == "open_ended":
             parts.append(f"""
             <textarea name="{q_id}" rows="3"
-                      style="width: 100%; font-size: 14px; padding: 8px 12px; border: 1px solid {colors['canvas_border']};
-                             border-radius: 6px; resize: vertical; font-family: inherit; color: {colors['ink_900']};
-                             background: {colors['canvas_panel']};"
+                      style="width: 100%; font-size: 14px; padding: 8px 12px; border: 1px solid {colors["canvas_border"]};
+                             border-radius: 6px; resize: vertical; font-family: inherit; color: {colors["ink_900"]};
+                             background: {colors["canvas_panel"]};"
                       placeholder="Scrivi la tua risposta..."></textarea>
             """)
 
@@ -755,7 +764,7 @@ def _build_quiz_html(assessment: dict | None, preset: dict) -> str:
         parts.append(f"""
             <div class="q-feedback" style="display: none; margin-top: 8px; padding: 8px 12px;
                         border-radius: 6px; font-size: 13px;">
-                {('<p style="margin: 4px 0;">' + explanation + '</p>') if explanation else ''}
+                {('<p style="margin: 4px 0;">' + explanation + "</p>") if explanation else ""}
             </div>
         </div>
         """)
@@ -763,8 +772,8 @@ def _build_quiz_html(assessment: dict | None, preset: dict) -> str:
     parts.append(f"""
         <button onclick="submitQuiz()" id="quiz-submit"
                 style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px;
-                       border-radius: 8px; border: none; background: {colors['ink_900']};
-                       color: {colors['canvas_panel']}; font-size: 14px; font-weight: 600;
+                       border-radius: 8px; border: none; background: {colors["ink_900"]};
+                       color: {colors["canvas_panel"]}; font-size: 14px; font-weight: 600;
                        cursor: pointer; font-family: inherit;">
             Verifica risposte
         </button>
@@ -786,8 +795,8 @@ def _build_quiz_static_html(assessment: dict | None, preset: dict) -> str:
     parts: list[str] = []
 
     parts.append(f"""
-    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid {colors['canvas_border']};">
-        <h2 style="font-size: 18px; font-weight: 600; color: {colors['ink_900']}; margin: 0 0 16px;">
+    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid {colors["canvas_border"]};">
+        <h2 style="font-size: 18px; font-weight: 600; color: {colors["ink_900"]}; margin: 0 0 16px;">
             Verifica delle competenze
         </h2>
     """)
@@ -797,9 +806,9 @@ def _build_quiz_static_html(assessment: dict | None, preset: dict) -> str:
         q_text = _escape(q.get("text", ""))
 
         parts.append(f"""
-        <div style="background: {colors['canvas_base']}; border: 1px solid {colors['canvas_border']};
+        <div style="background: {colors["canvas_base"]}; border: 1px solid {colors["canvas_border"]};
                     border-radius: 8px; padding: 16px; margin-bottom: 12px;">
-            <p style="font-weight: 600; color: {colors['ink_900']}; margin: 0 0 10px; font-size: 14px;">
+            <p style="font-weight: 600; color: {colors["ink_900"]}; margin: 0 0 10px; font-size: 14px;">
                 {i + 1}. {q_text}
             </p>
         """)
@@ -808,24 +817,24 @@ def _build_quiz_static_html(assessment: dict | None, preset: dict) -> str:
             for j, option in enumerate(q.get("options", [])):
                 parts.append(f"""
                 <div style="display: flex; align-items: flex-start; gap: 8px; padding: 4px 8px;">
-                    <span style="font-size: 14px; color: {colors['ink_400']}; min-width: 16px;">
+                    <span style="font-size: 14px; color: {colors["ink_400"]}; min-width: 16px;">
                         {chr(65 + j)}.
                     </span>
-                    <span style="font-size: 14px; color: {colors['ink_600']};">{_escape(option)}</span>
+                    <span style="font-size: 14px; color: {colors["ink_600"]};">{_escape(option)}</span>
                 </div>
                 """)
         elif q_type == "true_false":
             parts.append(f"""
             <div style="display: flex; gap: 24px; padding: 4px 8px;">
-                <span style="font-size: 14px; color: {colors['ink_600']};">&#9744; Vero</span>
-                <span style="font-size: 14px; color: {colors['ink_600']};">&#9744; Falso</span>
+                <span style="font-size: 14px; color: {colors["ink_600"]};">&#9744; Vero</span>
+                <span style="font-size: 14px; color: {colors["ink_600"]};">&#9744; Falso</span>
             </div>
             """)
         elif q_type == "open_ended":
             parts.append(f"""
-            <div style="border: 1px solid {colors['canvas_border']}; border-radius: 6px;
+            <div style="border: 1px solid {colors["canvas_border"]}; border-radius: 6px;
                         min-height: 60px; padding: 8px; margin-top: 4px;">
-                <p style="font-size: 12px; color: {colors['ink_400']}; margin: 0; font-style: italic;">
+                <p style="font-size: 12px; color: {colors["ink_400"]}; margin: 0; font-style: italic;">
                     Spazio per la risposta
                 </p>
             </div>
@@ -969,6 +978,7 @@ def _build_scorm_html_page(
     css = _build_css(preset)
     if module.content_json:
         from backend.services.document_converter import document_json_to_html
+
         content_html = document_json_to_html(module.content_json)
     elif module.content_html:
         content_html = module.content_html
@@ -1238,9 +1248,7 @@ def _build_module_render_overrides(
         return {}
 
     by_canonical = {
-        module.canonical_module_id: module
-        for module in modules
-        if module.canonical_module_id
+        module.canonical_module_id: module for module in modules if module.canonical_module_id
     }
     by_order = {module.order_index: module for module in modules}
 
@@ -1289,7 +1297,9 @@ def _build_render_only_module_overrides(
 ) -> dict[str, dict]:
     overrides: dict[str, dict] = {}
     for module_id, fallback in (render_only_fallbacks or {}).items():
-        reasons = [str(reason).strip() for reason in (fallback.reasons or []) if str(reason).strip()]
+        reasons = [
+            str(reason).strip() for reason in (fallback.reasons or []) if str(reason).strip()
+        ]
         if not reasons:
             continue
         override: dict[str, object] = {}
@@ -1443,9 +1453,7 @@ def _apply_module_speaker_notes_to_pptx_bytes(
     from pptx import Presentation
 
     by_canonical = {
-        module.canonical_module_id: module
-        for module in modules
-        if module.canonical_module_id
+        module.canonical_module_id: module for module in modules if module.canonical_module_id
     }
     by_order = {module.order_index: module for module in modules}
     presentation = Presentation(io.BytesIO(pptx_bytes))
@@ -1482,6 +1490,7 @@ def _apply_module_speaker_notes_to_pptx_bytes(
 # Public API
 # ---------------------------------------------------------------------------
 
+
 async def assemble_export(
     db: AsyncSession,
     minio_client: Minio,
@@ -1499,9 +1508,7 @@ async def assemble_export(
         raise ValueError(f"Material {material_id} not found")
 
     if material.status != "ready":
-        raise ValueError(
-            f"Material is in '{material.status}' state — must be 'ready' for export"
-        )
+        raise ValueError(f"Material is in '{material.status}' state — must be 'ready' for export")
 
     # Load modules
     stmt = (
@@ -1541,9 +1548,7 @@ async def assemble_export(
         elif not modules:
             raise ValueError("Material has no modules to export")
         elif export_format == "pdf":
-            file_data = _render_pdf(
-                _build_full_html(material, modules, preset)
-            )
+            file_data = _render_pdf(_build_full_html(material, modules, preset))
         elif export_format == "pptx":
             file_data = _render_pptx(material, modules, preset)
         elif export_format == "docx":
@@ -1570,7 +1575,9 @@ async def assemble_export(
 
         logger.info(
             "Export complete: material=%s format=%s size=%d",
-            material_id, export_format, len(file_data),
+            material_id,
+            export_format,
+            len(file_data),
         )
 
         return {

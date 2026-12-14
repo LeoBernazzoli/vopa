@@ -3,6 +3,7 @@
 WS5 P0 remediation: validates that prerequisiteOf triples carry evidence
 of directional dependency (A must come BEFORE B).
 """
+
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.dependency_direction import check_prerequisite_direction
 from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
@@ -49,9 +50,7 @@ class TestForwardKeywordsItalian:
 
     def test_forward_keyword_prerequisito_di(self):
         """Italian 'prerequisito di' → valid forward direction."""
-        triple = _make_prereq_triple(
-            "La Valutazione Rischi è prerequisito di Piano Emergenza."
-        )
+        triple = _make_prereq_triple("La Valutazione Rischi è prerequisito di Piano Emergenza.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
@@ -67,27 +66,21 @@ class TestForwardKeywordsItalian:
 
     def test_forward_keyword_propedeutico_a(self):
         """Italian 'propedeutico a' → valid forward direction."""
-        triple = _make_prereq_triple(
-            "Il Concetto Autenticazione è propedeutico a Tecnica MFA."
-        )
+        triple = _make_prereq_triple("Il Concetto Autenticazione è propedeutico a Tecnica MFA.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
 
     def test_forward_keyword_necessario_per(self):
         """Italian 'necessario per' → valid forward direction."""
-        triple = _make_prereq_triple(
-            "Il modulo base è necessario per il modulo avanzato."
-        )
+        triple = _make_prereq_triple("Il modulo base è necessario per il modulo avanzato.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
 
     def test_forward_keyword_fondamentale_per(self):
         """Italian 'fondamentale per' → valid forward direction."""
-        triple = _make_prereq_triple(
-            "La comprensione della rete è fondamentale per il firewall."
-        )
+        triple = _make_prereq_triple("La comprensione della rete è fondamentale per il firewall.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
@@ -107,18 +100,14 @@ class TestForwardKeywordsEnglish:
 
     def test_forward_keyword_required_before(self):
         """English 'required before' → valid forward direction."""
-        triple = _make_prereq_triple(
-            "Module A is required before Module B can be attempted."
-        )
+        triple = _make_prereq_triple("Module A is required before Module B can be attempted.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
 
     def test_forward_keyword_prior_to(self):
         """English 'prior to' → valid forward direction."""
-        triple = _make_prereq_triple(
-            "Prior to executing the deployment, the build must pass CI."
-        )
+        triple = _make_prereq_triple("Prior to executing the deployment, the build must pass CI.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
@@ -129,9 +118,7 @@ class TestReverseKeywords:
 
     def test_reverse_keyword_dopo(self):
         """Italian 'dopo' alone → invalid (PF_PREREQ_REVERSED)."""
-        triple = _make_prereq_triple(
-            "Il modulo B si affronta dopo il modulo A."
-        )
+        triple = _make_prereq_triple("Il modulo B si affronta dopo il modulo A.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is False
         assert reason == "PF_PREREQ_REVERSED"
@@ -147,9 +134,7 @@ class TestReverseKeywords:
 
     def test_reverse_keyword_si_basa_su(self):
         """Italian 'si basa su' alone → invalid (PF_PREREQ_REVERSED)."""
-        triple = _make_prereq_triple(
-            "Il modulo MFA si basa su concetti di autenticazione."
-        )
+        triple = _make_prereq_triple("Il modulo MFA si basa su concetti di autenticazione.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is False
         assert reason == "PF_PREREQ_REVERSED"
@@ -160,9 +145,7 @@ class TestNoDirectionalKeywords:
 
     def test_no_directional_keywords(self):
         """Co-mention without direction keyword → PF_PREREQ_NO_DIRECTION."""
-        triple = _make_prereq_triple(
-            "Il modulo copre sicurezza e igiene."
-        )
+        triple = _make_prereq_triple("Il modulo copre sicurezza e igiene.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is False
         assert reason == "PF_PREREQ_NO_DIRECTION"
@@ -180,9 +163,7 @@ class TestBothDirections:
 
     def test_both_forward_and_reverse_forward_wins(self):
         """Both forward and reverse → forward takes precedence → valid."""
-        triple = _make_prereq_triple(
-            "Prima di usare MFA, si basa su autenticazione di base."
-        )
+        triple = _make_prereq_triple("Prima di usare MFA, si basa su autenticazione di base.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
@@ -193,18 +174,14 @@ class TestNonPrerequisitePredicate:
 
     def test_non_prerequisite_predicate_always_valid(self):
         """relatedTo triple → always valid (check is only for prerequisiteOf)."""
-        triple = _make_non_prereq_triple(
-            "Sicurezza e igiene sono concetti correlati."
-        )
+        triple = _make_non_prereq_triple("Sicurezza e igiene sono concetti correlati.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""
 
     def test_related_to_with_reverse_language_still_valid(self):
         """Non-prerequisiteOf predicate with reverse language → still valid (not checked)."""
-        triple = _make_non_prereq_triple(
-            "Il modulo B viene dopo il modulo A."
-        )
+        triple = _make_non_prereq_triple("Il modulo B viene dopo il modulo A.")
         is_valid, reason = check_prerequisite_direction(triple)
         assert is_valid is True
         assert reason == ""

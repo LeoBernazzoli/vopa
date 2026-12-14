@@ -97,7 +97,9 @@ class _ProjectGraphDocument:
 class GraphBackedCKBStore:
     """Transitional store that reconstructs a project-level CKB from serving graphs."""
 
-    def __init__(self, *, ckb_id: str, project_id: uuid.UUID, documents: list[_ProjectGraphDocument]) -> None:
+    def __init__(
+        self, *, ckb_id: str, project_id: uuid.UUID, documents: list[_ProjectGraphDocument]
+    ) -> None:
         self.ckb_id = ckb_id
         self.project_id = project_id
         self.documents = documents
@@ -452,7 +454,9 @@ async def generate_material(
             message=f"Canonical generation failed: {exc}",
             done=True,
         )
-        logger.exception("material_generation_runtime_failed", extra={"material_id": str(material.id)})
+        logger.exception(
+            "material_generation_runtime_failed", extra={"material_id": str(material.id)}
+        )
         raise
 
 
@@ -1021,11 +1025,7 @@ async def get_material_beat_image_candidates(
     module_idx, module, beat = _resolve_canonical_beat_location(package, beat_id)
     candidates = await _load_visual_asset_candidates(db, material)
     ranked = rank_candidates_for_beat(module, beat.id, candidates)
-    current_asset_id = (
-        beat.visual_assets[0].document_image_asset_id
-        if beat.visual_assets
-        else None
-    )
+    current_asset_id = beat.visual_assets[0].document_image_asset_id if beat.visual_assets else None
 
     return {
         "module_idx": module_idx,
@@ -1122,9 +1122,7 @@ async def _material_visual_asset_document_ids(
         return list(material.source_document_ids)
 
     result = await db.execute(
-        select(ProjectDocument.document_id).where(
-            ProjectDocument.project_id == material.project_id
-        )
+        select(ProjectDocument.document_id).where(ProjectDocument.project_id == material.project_id)
     )
     return [row[0] for row in result.all()]
 
@@ -1166,8 +1164,7 @@ async def _normalize_edit_params(
             for module_id in (params.pop("module_ids") or [])
         ]
         params["module_indices"] = [
-            _resolve_canonical_module_index(package, module)
-            for module in module_rows
+            _resolve_canonical_module_index(package, module) for module in module_rows
         ]
         params.setdefault(
             "canonical_module_ids",
@@ -1277,17 +1274,15 @@ async def _normalize_regenerate_module_params(
             if idx not in target_beat_indices:
                 target_beat_indices.append(idx)
 
-    module_beats = package.modules[module_idx].skeleton.beats if package.modules[module_idx].skeleton else []
+    module_beats = (
+        package.modules[module_idx].skeleton.beats if package.modules[module_idx].skeleton else []
+    )
     if scope == "beats_subset":
         if not target_beat_indices:
             raise ValueError("beats_subset regeneration requires target_beat_indices")
-        invalid = [
-            idx for idx in target_beat_indices if idx < 0 or idx >= len(module_beats)
-        ]
+        invalid = [idx for idx in target_beat_indices if idx < 0 or idx >= len(module_beats)]
         if invalid:
-            raise ValueError(
-                f"target_beat_indices out of range for module {module_idx}: {invalid}"
-            )
+            raise ValueError(f"target_beat_indices out of range for module {module_idx}: {invalid}")
     elif target_beat_indices is not None:
         raise ValueError("target_beat_indices are only allowed for beats_subset regeneration")
 
@@ -1384,17 +1379,15 @@ def _normalize_regenerate_module_contract(
             if idx not in target_beat_indices:
                 target_beat_indices.append(idx)
 
-    module_beats = package.modules[module_idx].skeleton.beats if package.modules[module_idx].skeleton else []
+    module_beats = (
+        package.modules[module_idx].skeleton.beats if package.modules[module_idx].skeleton else []
+    )
     if scope == "beats_subset":
         if not target_beat_indices:
             raise ValueError("beats_subset regeneration requires target_beat_indices")
-        invalid = [
-            idx for idx in target_beat_indices if idx < 0 or idx >= len(module_beats)
-        ]
+        invalid = [idx for idx in target_beat_indices if idx < 0 or idx >= len(module_beats)]
         if invalid:
-            raise ValueError(
-                f"target_beat_indices out of range for module {module_idx}: {invalid}"
-            )
+            raise ValueError(f"target_beat_indices out of range for module {module_idx}: {invalid}")
     elif target_beat_indices is not None:
         raise ValueError("target_beat_indices are only allowed for beats_subset regeneration")
 

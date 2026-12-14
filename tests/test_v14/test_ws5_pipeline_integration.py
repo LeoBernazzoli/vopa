@@ -116,7 +116,6 @@ def test_ontology_processing_stage_integration_mock():
     """Test ontology processing stage with mock components."""
     from unittest.mock import Mock
 
-
     ckb = CompanyKnowledgeBase()
 
     # Create mock components

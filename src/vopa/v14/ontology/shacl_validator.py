@@ -14,6 +14,7 @@ from rdflib import RDF, Graph
 
 try:
     import pyshacl
+
     _PYSHACL_AVAILABLE = True
 except ImportError:  # pragma: no cover
     pyshacl = None  # type: ignore[assignment]
@@ -24,6 +25,7 @@ try:
 except ImportError:
     # Fallback for older rdflib versions
     from rdflib import Namespace
+
     SH = Namespace("http://www.w3.org/ns/shacl#")
 
 logger = logging.getLogger(__name__)
@@ -85,9 +87,7 @@ class SHACLValidator:
         """
         # Run pyshacl validation
         if not _PYSHACL_AVAILABLE:
-            raise RuntimeError(
-                "pyshacl is not installed. Install it with: pip install pyshacl"
-            )
+            raise RuntimeError("pyshacl is not installed. Install it with: pip install pyshacl")
         conforms, results_graph, results_text = pyshacl.validate(
             data_graph=data_graph,
             shacl_graph=self.shapes_graph,

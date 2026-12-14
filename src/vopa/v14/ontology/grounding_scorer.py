@@ -54,7 +54,7 @@ class GroundingScorer:
     def score_relation(
         self,
         evidence_span: EvidenceSpan | None,
-        other_evidence_spans: list[EvidenceSpan] | None = None
+        other_evidence_spans: list[EvidenceSpan] | None = None,
     ) -> GroundingScore:
         """
         Score grounding quality for a single relation.
@@ -73,7 +73,7 @@ class GroundingScorer:
                 evidence_present=False,
                 evidence_length=0,
                 span_overlap_penalty=0.0,
-                explanation="No evidence provided"
+                explanation="No evidence provided",
             )
 
         evidence_length = len(evidence_span.text)
@@ -96,17 +96,14 @@ class GroundingScorer:
         # Calculate overlap penalty
         overlap_penalty = 0.0
         if other_evidence_spans:
-            overlap_penalty = self._calculate_overlap_penalty(
-                evidence_span,
-                other_evidence_spans
-            )
+            overlap_penalty = self._calculate_overlap_penalty(evidence_span, other_evidence_spans)
 
         # Final score: length_score reduced by overlap penalty
         final_score = length_score * (1.0 - overlap_penalty)
 
         explanation_parts = [
             f"Evidence length: {evidence_length} chars",
-            f"Length score: {length_score:.2f}"
+            f"Length score: {length_score:.2f}",
         ]
         if overlap_penalty > 0:
             explanation_parts.append(f"Overlap penalty: {overlap_penalty:.2f}")
@@ -116,13 +113,11 @@ class GroundingScorer:
             evidence_present=True,
             evidence_length=evidence_length,
             span_overlap_penalty=overlap_penalty,
-            explanation="; ".join(explanation_parts)
+            explanation="; ".join(explanation_parts),
         )
 
     def _calculate_overlap_penalty(
-        self,
-        target_span: EvidenceSpan,
-        other_spans: list[EvidenceSpan]
+        self, target_span: EvidenceSpan, other_spans: list[EvidenceSpan]
     ) -> float:
         """
         Calculate penalty for overlapping evidence spans.
@@ -143,8 +138,11 @@ class GroundingScorer:
 
         for other_span in other_spans:
             # Only compare spans from the same chunk
-            if (target_span.chunk_id and other_span.chunk_id and
-                    target_span.chunk_id != other_span.chunk_id):
+            if (
+                target_span.chunk_id
+                and other_span.chunk_id
+                and target_span.chunk_id != other_span.chunk_id
+            ):
                 continue
 
             # Calculate character overlap

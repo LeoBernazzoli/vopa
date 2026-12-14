@@ -28,7 +28,9 @@ def _config_for_docs(
     output_format: str = "full_course",
     admin_instructions: AdminInstructions | str = "",
 ) -> CourseConfig:
-    priorities = [DocumentPriority.PRIMARY] + [DocumentPriority.SUPPORTING] * max(len(doc_ids) - 1, 0)
+    priorities = [DocumentPriority.PRIMARY] + [DocumentPriority.SUPPORTING] * max(
+        len(doc_ids) - 1, 0
+    )
     return CourseConfig(
         title="V17 E2E",
         audience=Audience(role="studente", seniority=Seniority.ENTRY),
@@ -66,9 +68,7 @@ def test_e2e_multidoc_ingestion_with_priority_and_crossdoc_validation() -> None:
 
 
 def test_e2e_admin_control_exclude_and_bloom_override() -> None:
-    ckb, _ = _ingest_batch(
-        [{"path": str(FIXTURES_DIR / "doc_haccp.md"), "priority": "primary"}]
-    )
+    ckb, _ = _ingest_batch([{"path": str(FIXTURES_DIR / "doc_haccp.md"), "priority": "primary"}])
     doc_ids = list(ckb.documents.keys())
 
     instructions = AdminInstructions(
@@ -91,9 +91,7 @@ def test_e2e_admin_control_exclude_and_bloom_override() -> None:
 
 
 def test_e2e_multi_profile_generation_from_same_ckb() -> None:
-    ckb, _ = _ingest_batch(
-        [{"path": str(FIXTURES_DIR / "doc_haccp.md"), "priority": "primary"}]
-    )
+    ckb, _ = _ingest_batch([{"path": str(FIXTURES_DIR / "doc_haccp.md"), "priority": "primary"}])
 
     store = SQLiteCKBStore(":memory:")
     metadata = CKBMetadata.from_ckb(ckb, name="v17-multi", source_filename="doc_haccp.md")

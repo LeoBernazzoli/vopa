@@ -19,7 +19,16 @@ from vopa.v14.prompts import prompt_manager
 logger = logging.getLogger(__name__)
 
 # Default valid types (matching original EntityType enum)
-DEFAULT_VALID_TYPES = {"concept", "procedure", "term", "role", "tool", "policy", "metric", "reference"}
+DEFAULT_VALID_TYPES = {
+    "concept",
+    "procedure",
+    "term",
+    "role",
+    "tool",
+    "policy",
+    "metric",
+    "reference",
+}
 
 
 class ClaudeEntityExtractor:
@@ -82,9 +91,7 @@ class ClaudeEntityExtractor:
             lines.append(f"- {d.name}: {d.description} (es. {examples})")
         return "\n".join(lines)
 
-    def extract_entities(
-        self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
+    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, Any]]:
         """Extract entities from text using Claude.
 
         Returns list of dicts with keys:
@@ -116,11 +123,13 @@ class ClaudeEntityExtractor:
                 if hasattr(block, "text"):
                     raw_text += block.text
 
-            entities = self._parse_response(raw_text, self._get_valid_types(), self._get_default_type())
+            entities = self._parse_response(
+                raw_text, self._get_valid_types(), self._get_default_type()
+            )
             # Truncate to max_entities_per_chunk, keeping highest confidence first
             if len(entities) > self.max_entities_per_chunk:
                 entities.sort(key=lambda e: e.get("confidence", 0), reverse=True)
-                entities = entities[:self.max_entities_per_chunk]
+                entities = entities[: self.max_entities_per_chunk]
             return entities
 
         except Exception as e:

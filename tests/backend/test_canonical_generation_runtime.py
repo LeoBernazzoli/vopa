@@ -78,7 +78,11 @@ def _make_package() -> CoursePackage:
                 "next_steps": "Confrontati col tuo responsabile",
             },
             "glossary": [
-                {"term": "DPI", "definition": "Dispositivi di protezione individuale", "entity_id": "ent_dpi"},
+                {
+                    "term": "DPI",
+                    "definition": "Dispositivi di protezione individuale",
+                    "entity_id": "ent_dpi",
+                },
             ],
             "modules": [
                 {
@@ -115,7 +119,11 @@ def _make_package() -> CoursePackage:
                                 "entity_ids": ["ent_dpi"],
                                 "chunk_ids": ["chk_1"],
                                 "content_points": [
-                                    {"point": "Casco, guanti e occhiali", "source_chunk_id": "chk_1", "entity_ids": ["ent_dpi"]},
+                                    {
+                                        "point": "Casco, guanti e occhiali",
+                                        "source_chunk_id": "chk_1",
+                                        "entity_ids": ["ent_dpi"],
+                                    },
                                 ],
                             },
                             {
@@ -259,13 +267,13 @@ def test_course_config_adapter_maps_material_scope():
         material_type="course",
         title="Corso sicurezza",
         config={
-        "target_audience": "operatori di linea",
-        "level": "intermedio",
-        "total_duration_hours": 2,
-        "module_count": 5,
-        "tone": "academic",
-        "assessment_style": "quiz",
-        "admin_instructions": {"force_include_entities": ["DPI"]},
+            "target_audience": "operatori di linea",
+            "level": "intermedio",
+            "total_duration_hours": 2,
+            "module_count": 5,
+            "tone": "academic",
+            "assessment_style": "quiz",
+            "admin_instructions": {"force_include_entities": ["DPI"]},
         },
         source_document_ids=[selected_doc_id],
     )
@@ -442,9 +450,7 @@ async def test_material_generation_runtime_persists_v15_state(
 
     test_document.status = "ready"
     test_document.falkordb_graph_id = f"kg_{test_document.id}"
-    db.add(
-        ProjectDocument(project_id=test_project.id, document_id=test_document.id)
-    )
+    db.add(ProjectDocument(project_id=test_project.id, document_id=test_document.id))
     test_material.source_document_ids = [test_document.id]
     test_material.status = "awaiting_approval"
     await db.commit()
@@ -478,8 +484,12 @@ async def test_material_generation_runtime_persists_v15_state(
             return package
 
     monkeypatch.setattr(runtime, "GraphBackedCKBStore", FakeStore)
-    monkeypatch.setattr(runtime, "create_generation_service", lambda **kwargs: FakeGenerationService())
-    monkeypatch.setattr(runtime, "create_generation_pipeline", lambda *args, **kwargs: FakePipeline())
+    monkeypatch.setattr(
+        runtime, "create_generation_service", lambda **kwargs: FakeGenerationService()
+    )
+    monkeypatch.setattr(
+        runtime, "create_generation_pipeline", lambda *args, **kwargs: FakePipeline()
+    )
 
     result = await generate_material(db, mock_redis, test_material.id)
 
@@ -510,7 +520,10 @@ async def test_canonical_module_regeneration_updates_package_and_projection(
     db.add(ProjectDocument(project_id=test_project.id, document_id=test_document.id))
     test_material.status = "ready"
     test_material.source_document_ids = [test_document.id]
-    test_material.generation_stats = {"canonical_projection_dirty": False, "config_warnings": ["bridge warning"]}
+    test_material.generation_stats = {
+        "canonical_projection_dirty": False,
+        "config_warnings": ["bridge warning"],
+    }
     await db.commit()
 
     adapted = adapt_material_to_course_config(
@@ -564,7 +577,9 @@ async def test_canonical_module_regeneration_updates_package_and_projection(
             return {"state": "draft", "edit_count": 1, "audit_count": 1}
 
     monkeypatch.setattr(runtime, "GraphBackedCKBStore", FakeStore)
-    monkeypatch.setattr(runtime, "create_generation_service", lambda **kwargs: FakeGenerationService())
+    monkeypatch.setattr(
+        runtime, "create_generation_service", lambda **kwargs: FakeGenerationService()
+    )
 
     result = await regenerate_material_module(
         db=db,
@@ -613,8 +628,14 @@ async def test_canonical_module_regeneration_updates_package_and_projection(
     assert test_material.generation_stats["canonical_state_version"] == 2
     assert state is not None
     assert state.package_version == 2
-    assert state.package_json["generation_metadata"]["last_semantic_edit"]["instruction_handling"] == "typed_regeneration_contract"
-    assert state.package_json["generation_metadata"]["last_semantic_edit"]["params"]["retrieval_scope"] == "project_context"
+    assert (
+        state.package_json["generation_metadata"]["last_semantic_edit"]["instruction_handling"]
+        == "typed_regeneration_contract"
+    )
+    assert (
+        state.package_json["generation_metadata"]["last_semantic_edit"]["params"]["retrieval_scope"]
+        == "project_context"
+    )
 
 
 @pytest.mark.asyncio
@@ -682,7 +703,9 @@ async def test_regenerate_material_module_passes_beats_subset_contract(
             return {"state": "draft", "edit_count": 1, "audit_count": 1}
 
     monkeypatch.setattr(runtime, "GraphBackedCKBStore", FakeStore)
-    monkeypatch.setattr(runtime, "create_generation_service", lambda **kwargs: FakeGenerationService())
+    monkeypatch.setattr(
+        runtime, "create_generation_service", lambda **kwargs: FakeGenerationService()
+    )
 
     result = await regenerate_material_module(
         db=db,
@@ -776,7 +799,9 @@ async def test_apply_material_course_edit_renames_module_canonically(
             return {"state": "draft", "edit_count": 1, "audit_count": 1}
 
     monkeypatch.setattr(runtime, "GraphBackedCKBStore", FakeStore)
-    monkeypatch.setattr(runtime, "create_generation_service", lambda **kwargs: FakeGenerationService())
+    monkeypatch.setattr(
+        runtime, "create_generation_service", lambda **kwargs: FakeGenerationService()
+    )
 
     result = await apply_material_course_edit(
         db=db,
@@ -797,7 +822,10 @@ async def test_apply_material_course_edit_renames_module_canonically(
     assert test_material.generation_stats["canonical_projection_dirty"] is False
     assert state is not None
     assert state.package_version == 2
-    assert state.package_json["generation_metadata"]["last_semantic_edit"]["operation"] == "rename_module"
+    assert (
+        state.package_json["generation_metadata"]["last_semantic_edit"]["operation"]
+        == "rename_module"
+    )
 
 
 @pytest.mark.asyncio
@@ -876,7 +904,9 @@ async def test_apply_material_course_edit_merges_modules_canonically(
             return {"state": "draft", "edit_count": 1, "audit_count": 1}
 
     monkeypatch.setattr(runtime, "GraphBackedCKBStore", FakeStore)
-    monkeypatch.setattr(runtime, "create_generation_service", lambda **kwargs: FakeGenerationService())
+    monkeypatch.setattr(
+        runtime, "create_generation_service", lambda **kwargs: FakeGenerationService()
+    )
 
     result = await apply_material_course_edit(
         db=db,
@@ -908,7 +938,10 @@ async def test_apply_material_course_edit_merges_modules_canonically(
     assert test_material.generation_stats["canonical_projection_dirty"] is False
     assert state is not None
     assert state.package_version == 2
-    assert state.package_json["generation_metadata"]["last_semantic_edit"]["operation"] == "merge_modules"
+    assert (
+        state.package_json["generation_metadata"]["last_semantic_edit"]["operation"]
+        == "merge_modules"
+    )
 
 
 @pytest.mark.asyncio
@@ -1036,7 +1069,9 @@ async def test_replace_module_projection_speaker_notes_persists_overlay_and_reso
     await db.refresh(test_material)
 
     assert module.speaker_notes_md == "Speaker cues"
-    assert module.overlay_ops_json == [{"op": "replace_speaker_notes", "speaker_notes_md": "Speaker cues"}]
+    assert module.overlay_ops_json == [
+        {"op": "replace_speaker_notes", "speaker_notes_md": "Speaker cues"}
+    ]
     assert result["resolved_speaker_notes_md"] == "Speaker cues"
     assert test_material.generation_stats["has_presentation_overlays"] is True
 
@@ -1053,18 +1088,34 @@ async def test_reset_module_overlays_preserves_material_overlay_flag_when_other_
         order_index=0,
         title="Module A",
         canonical_module_id="mod_a",
-        base_content_json={"version": 1, "blocks": [{"id": "a1", "type": "paragraph", "html": "Base A"}]},
-        content_json={"version": 1, "blocks": [{"id": "a1", "type": "paragraph", "html": "Base A"}]},
-        overlay_ops_json=[{"op": "append_block", "block": {"id": "a2", "type": "paragraph", "html": "Overlay A"}}],
+        base_content_json={
+            "version": 1,
+            "blocks": [{"id": "a1", "type": "paragraph", "html": "Base A"}],
+        },
+        content_json={
+            "version": 1,
+            "blocks": [{"id": "a1", "type": "paragraph", "html": "Base A"}],
+        },
+        overlay_ops_json=[
+            {"op": "append_block", "block": {"id": "a2", "type": "paragraph", "html": "Overlay A"}}
+        ],
     )
     module_b = MaterialModule(
         material_id=test_material.id,
         order_index=1,
         title="Module B",
         canonical_module_id="mod_b",
-        base_content_json={"version": 1, "blocks": [{"id": "b1", "type": "paragraph", "html": "Base B"}]},
-        content_json={"version": 1, "blocks": [{"id": "b1", "type": "paragraph", "html": "Base B"}]},
-        overlay_ops_json=[{"op": "append_block", "block": {"id": "b2", "type": "paragraph", "html": "Overlay B"}}],
+        base_content_json={
+            "version": 1,
+            "blocks": [{"id": "b1", "type": "paragraph", "html": "Base B"}],
+        },
+        content_json={
+            "version": 1,
+            "blocks": [{"id": "b1", "type": "paragraph", "html": "Base B"}],
+        },
+        overlay_ops_json=[
+            {"op": "append_block", "block": {"id": "b2", "type": "paragraph", "html": "Overlay B"}}
+        ],
     )
     db.add_all([module_a, module_b])
     await db.commit()
@@ -1252,14 +1303,18 @@ async def test_generate_material_prefers_persisted_project_ckb(
             assert config.output_format == "full_course"
             return package
 
-    monkeypatch.setattr(runtime, "load_project_knowledge_bundle", fake_load_project_knowledge_bundle)
+    monkeypatch.setattr(
+        runtime, "load_project_knowledge_bundle", fake_load_project_knowledge_bundle
+    )
     monkeypatch.setattr(runtime, "GraphBackedCKBStore", ForbiddenGraphStore)
     monkeypatch.setattr(
         runtime,
         "create_generation_service",
         lambda **kwargs: FakeGenerationService(kwargs["store"]),
     )
-    monkeypatch.setattr(runtime, "create_generation_pipeline", lambda *args, **kwargs: FakePipeline())
+    monkeypatch.setattr(
+        runtime, "create_generation_pipeline", lambda *args, **kwargs: FakePipeline()
+    )
 
     result = await generate_material(db, mock_redis, test_material.id)
 

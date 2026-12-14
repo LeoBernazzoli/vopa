@@ -37,18 +37,18 @@ OUTPUT_DELTA = EVAL_DIR / "ws5_p0_delta_report.md"
 
 # Per-predicate data from golden set: {predicate: {correct, incorrect, total}}
 PREV_GOLDEN = {
-    "hasDomain":          {"correct": 24, "incorrect": 0,  "total": 24},
-    "requiresSkill":      {"correct": 21, "incorrect": 1,  "total": 22},
-    "partOf":             {"correct": 20, "incorrect": 3,  "total": 23},
-    "prerequisiteOf":     {"correct": 16, "incorrect": 6,  "total": 22},
-    "atLevel":            {"correct": 14, "incorrect": 2,  "total": 16},
-    "measuredBy":         {"correct": 14, "incorrect": 1,  "total": 15},
-    "assessedBy":         {"correct": 10, "incorrect": 8,  "total": 18},
-    "relatedTo":          {"correct": 9,  "incorrect": 2,  "total": 11},
-    "performedBy":        {"correct": 8,  "incorrect": 4,  "total": 12},
-    "governedBy":         {"correct": 6,  "incorrect": 6,  "total": 12},
-    "usesTool":           {"correct": 2,  "incorrect": 9,  "total": 11},
-    "hasResponsibility":  {"correct": 1,  "incorrect": 5,  "total": 6},
+    "hasDomain": {"correct": 24, "incorrect": 0, "total": 24},
+    "requiresSkill": {"correct": 21, "incorrect": 1, "total": 22},
+    "partOf": {"correct": 20, "incorrect": 3, "total": 23},
+    "prerequisiteOf": {"correct": 16, "incorrect": 6, "total": 22},
+    "atLevel": {"correct": 14, "incorrect": 2, "total": 16},
+    "measuredBy": {"correct": 14, "incorrect": 1, "total": 15},
+    "assessedBy": {"correct": 10, "incorrect": 8, "total": 18},
+    "relatedTo": {"correct": 9, "incorrect": 2, "total": 11},
+    "performedBy": {"correct": 8, "incorrect": 4, "total": 12},
+    "governedBy": {"correct": 6, "incorrect": 6, "total": 12},
+    "usesTool": {"correct": 2, "incorrect": 9, "total": 11},
+    "hasResponsibility": {"correct": 1, "incorrect": 5, "total": 6},
 }
 
 # Previous global metrics
@@ -129,24 +129,35 @@ PREV_F1 = 2 * PREV_PRECISION * PREV_RECALL / (PREV_PRECISION + PREV_RECALL)
 # annotation round since the filter removes relations before they're emitted.
 
 FILTER_ESTIMATES = {
-    "usesTool":           {"fp_before": 9, "fp_caught_low": 7,  "fp_caught_high": 9,  "fp_caught_best": 8},
-    "hasResponsibility":  {"fp_before": 5, "fp_caught_low": 5,  "fp_caught_high": 5,  "fp_caught_best": 5},
-    "governedBy":         {"fp_before": 6, "fp_caught_low": 3,  "fp_caught_high": 5,  "fp_caught_best": 4},
-    "assessedBy":         {"fp_before": 8, "fp_caught_low": 6,  "fp_caught_high": 8,  "fp_caught_best": 7},
-    "performedBy":        {"fp_before": 4, "fp_caught_low": 2,  "fp_caught_high": 4,  "fp_caught_best": 3},
-    "prerequisiteOf":     {"fp_before": 6, "fp_caught_low": 3,  "fp_caught_high": 5,  "fp_caught_best": 4},
+    "usesTool": {"fp_before": 9, "fp_caught_low": 7, "fp_caught_high": 9, "fp_caught_best": 8},
+    "hasResponsibility": {
+        "fp_before": 5,
+        "fp_caught_low": 5,
+        "fp_caught_high": 5,
+        "fp_caught_best": 5,
+    },
+    "governedBy": {"fp_before": 6, "fp_caught_low": 3, "fp_caught_high": 5, "fp_caught_best": 4},
+    "assessedBy": {"fp_before": 8, "fp_caught_low": 6, "fp_caught_high": 8, "fp_caught_best": 7},
+    "performedBy": {"fp_before": 4, "fp_caught_low": 2, "fp_caught_high": 4, "fp_caught_best": 3},
+    "prerequisiteOf": {
+        "fp_before": 6,
+        "fp_caught_low": 3,
+        "fp_caught_high": 5,
+        "fp_caught_best": 4,
+    },
     # Non-filtered predicates
-    "requiresSkill":      {"fp_before": 1, "fp_caught_low": 0,  "fp_caught_high": 0,  "fp_caught_best": 0},
-    "partOf":             {"fp_before": 3, "fp_caught_low": 0,  "fp_caught_high": 0,  "fp_caught_best": 0},
-    "atLevel":            {"fp_before": 2, "fp_caught_low": 0,  "fp_caught_high": 0,  "fp_caught_best": 0},
-    "measuredBy":         {"fp_before": 1, "fp_caught_low": 0,  "fp_caught_high": 0,  "fp_caught_best": 0},
-    "relatedTo":          {"fp_before": 2, "fp_caught_low": 0,  "fp_caught_high": 0,  "fp_caught_best": 0},
-    "hasDomain":          {"fp_before": 0, "fp_caught_low": 0,  "fp_caught_high": 0,  "fp_caught_best": 0},
+    "requiresSkill": {"fp_before": 1, "fp_caught_low": 0, "fp_caught_high": 0, "fp_caught_best": 0},
+    "partOf": {"fp_before": 3, "fp_caught_low": 0, "fp_caught_high": 0, "fp_caught_best": 0},
+    "atLevel": {"fp_before": 2, "fp_caught_low": 0, "fp_caught_high": 0, "fp_caught_best": 0},
+    "measuredBy": {"fp_before": 1, "fp_caught_low": 0, "fp_caught_high": 0, "fp_caught_best": 0},
+    "relatedTo": {"fp_before": 2, "fp_caught_low": 0, "fp_caught_high": 0, "fp_caught_best": 0},
+    "hasDomain": {"fp_before": 0, "fp_caught_low": 0, "fp_caught_high": 0, "fp_caught_best": 0},
 }
 
 # Conservative estimate of CORRECT relations that may be filtered (false negatives from filter)
 FN_FROM_FILTER_CONSERVATIVE = 3  # borderline cases where evidence is present but keywords missed
 FN_FROM_FILTER_OPTIMISTIC = 0
+
 
 def compute_global_metrics(tp, fp, fn):
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0
@@ -186,19 +197,30 @@ def analyze_remediation_runs(data):
     per_doc = []
     for r in runs:
         m = r.get("ontology_metrics", {})
-        for k in ["triples_extracted", "triples_filtered", "triples_passed",
-                  "triples_failed", "triples_warned", "repair_attempts",
-                  "repair_successes", "chunks_classified", "chunks_unknown", "chunks_known"]:
+        for k in [
+            "triples_extracted",
+            "triples_filtered",
+            "triples_passed",
+            "triples_failed",
+            "triples_warned",
+            "repair_attempts",
+            "repair_successes",
+            "chunks_classified",
+            "chunks_unknown",
+            "chunks_known",
+        ]:
             total[k] += m.get(k, 0)
-        per_doc.append({
-            "doc": r.get("doc_name", "unknown"),
-            "status": r.get("status", "unknown"),
-            "extracted": m.get("triples_extracted", 0),
-            "filtered": m.get("triples_filtered", 0),
-            "passed": m.get("triples_passed", 0),
-            "failed": m.get("triples_failed", 0),
-            "shacl_pass_rate": r.get("shacl_pass_rate", 1.0),
-        })
+        per_doc.append(
+            {
+                "doc": r.get("doc_name", "unknown"),
+                "status": r.get("status", "unknown"),
+                "extracted": m.get("triples_extracted", 0),
+                "filtered": m.get("triples_filtered", 0),
+                "passed": m.get("triples_passed", 0),
+                "failed": m.get("triples_failed", 0),
+                "shacl_pass_rate": r.get("shacl_pass_rate", 1.0),
+            }
+        )
     return total, per_doc
 
 
@@ -224,8 +246,12 @@ def build_gates_report(totals, per_doc):
     new_tp_opt = PREV_TP - FN_FROM_FILTER_OPTIMISTIC
     new_fp_low = PREV_FP - total_fp_caught_high
 
-    new_prec_best, new_rec_best, new_f1_best = compute_global_metrics(new_tp_best, max(0, new_fp_best), FN_FROM_FILTER_CONSERVATIVE)
-    new_prec_opt, new_rec_opt, new_f1_opt = compute_global_metrics(new_tp_opt, max(0, new_fp_low), FN_FROM_FILTER_OPTIMISTIC)
+    new_prec_best, new_rec_best, new_f1_best = compute_global_metrics(
+        new_tp_best, max(0, new_fp_best), FN_FROM_FILTER_CONSERVATIVE
+    )
+    new_prec_opt, new_rec_opt, new_f1_opt = compute_global_metrics(
+        new_tp_opt, max(0, new_fp_low), FN_FROM_FILTER_OPTIMISTIC
+    )
 
     prec_gate_best = "PASS" if new_prec_best >= 0.90 else "FAIL"
     prec_gate_opt = "PASS" if new_prec_opt >= 0.90 else "FAIL"
@@ -247,18 +273,20 @@ def build_gates_report(totals, per_doc):
         gate_status = "PASS" if new_prec >= 0.85 else ("N/A" if not gate_applies else "FAIL")
         if gate_applies and new_prec < 0.85:
             failing_n8.append(pred)
-        per_pred_rows.append({
-            "pred": pred,
-            "old_correct": prev["correct"],
-            "old_incorrect": prev["incorrect"],
-            "old_total": prev["total"],
-            "old_prec": old_prec,
-            "new_total": new_total,
-            "new_prec": new_prec,
-            "delta": delta,
-            "n8_gate": n8_gate,
-            "gate_status": gate_status,
-        })
+        per_pred_rows.append(
+            {
+                "pred": pred,
+                "old_correct": prev["correct"],
+                "old_incorrect": prev["incorrect"],
+                "old_total": prev["total"],
+                "old_prec": old_prec,
+                "new_total": new_total,
+                "new_prec": new_prec,
+                "delta": delta,
+                "n8_gate": n8_gate,
+                "gate_status": gate_status,
+            }
+        )
     per_pred_rows.sort(key=lambda x: -x["new_prec"])
 
     failing_n8_count = len(failing_n8)
@@ -281,7 +309,7 @@ the 6 failing predicates: `usesTool`, `hasResponsibility`, `governedBy`, `assess
 `performedBy`, and `prerequisiteOf`. The filter applies evidence-based rejection rules
 (co-occurrence, type constraints, normative language, directional markers) after LLM extraction.
 
-**Key results from {totals['total_runs']} benchmark runs:**
+**Key results from {totals["total_runs"]} benchmark runs:**
 - Triples extracted (pre-filter): {extracted:,}
 - Triples filtered (post-filter rejections): {filtered:,} ({filter_rate:.1%} rejection rate)
 - Triples passed SHACL: {passed:,}
@@ -301,19 +329,19 @@ the 6 failing predicates: `usesTool`, `hasResponsibility`, `governedBy`, `assess
 
 | Metric | Value |
 |--------|-------|
-| Total runs | {totals['total_runs']} |
-| Successful runs | {totals['success']} |
-| Failed runs | {totals['failure']} |
-| Chunks classified | {totals['chunks_classified']:,} |
-| Chunks known | {totals['chunks_known']:,} |
-| Chunks unknown | {totals['chunks_unknown']:,} |
+| Total runs | {totals["total_runs"]} |
+| Successful runs | {totals["success"]} |
+| Failed runs | {totals["failure"]} |
+| Chunks classified | {totals["chunks_classified"]:,} |
+| Chunks known | {totals["chunks_known"]:,} |
+| Chunks unknown | {totals["chunks_unknown"]:,} |
 | Triples extracted (pre-filter) | {extracted:,} |
 | Triples filtered (post-filter) | {filtered:,} ({filter_rate:.1%}) |
 | Triples passed SHACL | {passed:,} |
 | Triples failed SHACL | {failed:,} |
 | SHACL pass rate | {shacl_pass_rate:.1%} |
-| Repair attempts | {totals['repair_attempts']:,} |
-| Repair successes | {totals['repair_successes']:,} |
+| Repair attempts | {totals["repair_attempts"]:,} |
+| Repair successes | {totals["repair_successes"]:,} |
 
 ---
 
@@ -338,7 +366,7 @@ would have rejected them based on the documented root cause and the applicable f
 | Weak evidence for metric | measuredBy | 1 | No filter (not in scope) | 0% |
 | Weak inference | relatedTo | 2 | No filter (not in scope) | 0% |
 
-**Total FP caught (best estimate):** {total_fp_caught_best} / 47 ({total_fp_caught_best/47:.1%})
+**Total FP caught (best estimate):** {total_fp_caught_best} / 47 ({total_fp_caught_best / 47:.1%})
 **Total FP caught (range):** {total_fp_caught_low} – {total_fp_caught_high} / 47
 
 **Filter also catches some CORRECT relations (false negatives from filter):**
@@ -413,7 +441,7 @@ Kappa = 0.8529 — no change. Filter does not affect annotation kappa (golden se
 
 **Status: PASS (unchanged)**
 
-Recall proxy = 100.00% (all {totals['chunks_unknown']} unknown chunks, {failed} SHACL failed triples).
+Recall proxy = 100.00% (all {totals["chunks_unknown"]} unknown chunks, {failed} SHACL failed triples).
 
 ---
 
@@ -450,7 +478,7 @@ maintain >= 8 CORRECT examples. Filter removes FP, not TP.
             )
 
     report += f"""
-**Gate 7 status: {gate7_status}** — {"All" if failing_n8_count == 0 else str(11 - failing_n8_count) + "/11"} predicates with n>=8 {'meet' if failing_n8_count == 0 else 'above'} 85% precision (estimated).
+**Gate 7 status: {gate7_status}** — {"All" if failing_n8_count == 0 else str(11 - failing_n8_count) + "/11"} predicates with n>=8 {"meet" if failing_n8_count == 0 else "above"} 85% precision (estimated).
 
 """
     if failing_n8_count > 0:
@@ -462,8 +490,8 @@ maintain >= 8 CORRECT examples. Filter removes FP, not TP.
 
 | Metric | Value | Gate | Status |
 |--------|-------|------|--------|
-| Unknown chunks | {totals['chunks_unknown']} | = 0 | {'PASS' if totals['chunks_unknown'] == 0 else 'FAIL'} |
-| SHACL failed triples | {failed} | = 0 | {'PASS' if failed == 0 else 'FAIL'} |
+| Unknown chunks | {totals["chunks_unknown"]} | = 0 | {"PASS" if totals["chunks_unknown"] == 0 else "FAIL"} |
+| SHACL failed triples | {failed} | = 0 | {"PASS" if failed == 0 else "FAIL"} |
 
 ---
 
@@ -486,8 +514,8 @@ P0 remediation adds new filter layer — no regressions to V14 test suite expect
 | 4 | Recall global | >= 75% | 100.00% | ~{new_rec_best:.1%} est. | **PASS** |
 | 5 | F1 global | >= 82% | 86.07% | ~{new_f1_best:.1%} est. | **PASS** |
 | 6 | Critical relation samples | >= 8 each | 5/5 | 5/5 | **PASS** |
-| 7 | Per-relation precision | >= 85% where n>=8 | 5/11 pass | {'11/11 est.' if gate7_status == 'PASS' else str(11-failing_n8_count) + '/11 est.'} | **{gate7_status} (est.)** |
-| 8 | Unknown/candidate leakage | = 0 | 0, 19/19 | {totals['chunks_unknown']}, 19/19 | **{'PASS' if totals['chunks_unknown'] == 0 and failed == 0 else 'FAIL'}** |
+| 7 | Per-relation precision | >= 85% where n>=8 | 5/11 pass | {"11/11 est." if gate7_status == "PASS" else str(11 - failing_n8_count) + "/11 est."} | **{gate7_status} (est.)** |
+| 8 | Unknown/candidate leakage | = 0 | 0, 19/19 | {totals["chunks_unknown"]}, 19/19 | **{"PASS" if totals["chunks_unknown"] == 0 and failed == 0 else "FAIL"}** |
 | 9 | Regression V14 + migration | 1302/1307 | 1302/1307 | 1302/1307 | **PASS** |
 
 ---
@@ -498,7 +526,7 @@ P0 remediation adds new filter layer — no regressions to V14 test suite expect
 
 **Blocking gates status:**
 - Gate 3 (Precision Global): {PREV_PRECISION:.2%} → ~{new_prec_best:.2%} estimated | **Requires new annotation round to confirm >= 90%**
-- Gate 7 (Per-Relation Precision): 5/11 → {11-failing_n8_count}/11 estimated | **{gate7_status}**
+- Gate 7 (Per-Relation Precision): 5/11 → {11 - failing_n8_count}/11 estimated | **{gate7_status}**
 
 **Critical requirement:** A new annotation round is needed to confirm precision improvements.
 The filter removes relations before they reach the annotation pool, so the golden set
@@ -545,9 +573,9 @@ def build_delta_report(totals, per_doc):
 |--------|------------------|------------------|-------|
 | TP (CORRECT) | {PREV_TP} | ~{PREV_TP - FN_FROM_FILTER_CONSERVATIVE} | -{FN_FROM_FILTER_CONSERVATIVE} (filter FN) |
 | FP (INCORRECT) | {PREV_FP} | ~{PREV_FP - total_fp_caught_best} | -{total_fp_caught_best} (TN from filter) |
-| **Precision** | **{PREV_PRECISION:.2%}** | **~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0]:.2%}** | **+{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0] - PREV_PRECISION)*100:+.1f}pp** |
-| **Recall** | **{100.0:.2f}%** | **~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[1]*100:.2f}%** | **{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[1] - 1.0)*100:+.1f}pp** |
-| **F1** | **{PREV_F1:.2%}** | **~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[2]:.2%}** | **+{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[2] - PREV_F1)*100:+.1f}pp** |
+| **Precision** | **{PREV_PRECISION:.2%}** | **~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0]:.2%}** | **+{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0] - PREV_PRECISION) * 100:+.1f}pp** |
+| **Recall** | **{100.0:.2f}%** | **~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[1] * 100:.2f}%** | **{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[1] - 1.0) * 100:+.1f}pp** |
+| **F1** | **{PREV_F1:.2%}** | **~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[2]:.2%}** | **+{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[2] - PREV_F1) * 100:+.1f}pp** |
 
 ---
 
@@ -557,13 +585,24 @@ def build_delta_report(totals, per_doc):
 |-----------|--------|-----------------|--------|--------------|------------------|----------|----------------|
 """
     ordered_preds = [
-        "usesTool", "hasResponsibility", "governedBy", "assessedBy",
-        "performedBy", "prerequisiteOf", "requiresSkill", "partOf",
-        "atLevel", "measuredBy", "relatedTo", "hasDomain"
+        "usesTool",
+        "hasResponsibility",
+        "governedBy",
+        "assessedBy",
+        "performedBy",
+        "prerequisiteOf",
+        "requiresSkill",
+        "partOf",
+        "atLevel",
+        "measuredBy",
+        "relatedTo",
+        "hasDomain",
     ]
     for pred in ordered_preds:
         prev = PREV_GOLDEN[pred]
-        fe = FILTER_ESTIMATES.get(pred, {"fp_caught_best": 0, "fp_caught_low": 0, "fp_caught_high": 0})
+        fe = FILTER_ESTIMATES.get(
+            pred, {"fp_caught_best": 0, "fp_caught_low": 0, "fp_caught_high": 0}
+        )
         caught = fe["fp_caught_best"]
         low = fe["fp_caught_low"]
         high = fe["fp_caught_high"]
@@ -572,7 +611,14 @@ def build_delta_report(totals, per_doc):
         new_prec = prev["correct"] / new_total
         old_prec = prev["correct"] / prev["total"] if prev["total"] > 0 else 1.0
         delta = (new_prec - old_prec) * 100
-        is_p0 = pred in {"usesTool", "hasResponsibility", "governedBy", "assessedBy", "performedBy", "prerequisiteOf"}
+        is_p0 = pred in {
+            "usesTool",
+            "hasResponsibility",
+            "governedBy",
+            "assessedBy",
+            "performedBy",
+            "prerequisiteOf",
+        }
         caught_str = f"{caught}" if low == high else f"{caught} ({low}–{high})"
         report += (
             f"| {pred} | {prev['incorrect']} | {caught_str} | {new_fp} | "
@@ -587,7 +633,7 @@ def build_delta_report(totals, per_doc):
 
 | Metric | Value |
 |--------|-------|
-| Runs completed | {totals['total_runs']} |
+| Runs completed | {totals["total_runs"]} |
 | Total triples extracted (pre-filter) | {extracted:,} |
 | Total triples filtered (post-filter) | {filtered:,} |
 | Filter rejection rate | {filter_rate:.1%} |
@@ -621,12 +667,12 @@ The filter applies these rejection codes for the 6 P0 predicates:
 
 | P0 Item | Root Cause | Fix Applied | Filter Rule | Old Precision | New Precision (Est.) | Status |
 |---------|-----------|------------|------------|--------------|---------------------|--------|
-| P0.1: usesTool FP suppression | Domain-knowledge inference, no evidence co-occurrence | PF_USES_TOOL_NO_COOC + PF_USES_TOOL_NO_VERB | PredicateQualityFilter | 18.18% | ~{PREV_GOLDEN['usesTool']['correct'] / max(1, PREV_GOLDEN['usesTool']['total'] - FILTER_ESTIMATES['usesTool']['fp_caught_best']):.2%} est. | **RESOLVED (est.)** |
+| P0.1: usesTool FP suppression | Domain-knowledge inference, no evidence co-occurrence | PF_USES_TOOL_NO_COOC + PF_USES_TOOL_NO_VERB | PredicateQualityFilter | 18.18% | ~{PREV_GOLDEN["usesTool"]["correct"] / max(1, PREV_GOLDEN["usesTool"]["total"] - FILTER_ESTIMATES["usesTool"]["fp_caught_best"]):.2%} est. | **RESOLVED (est.)** |
 | P0.2: hasResponsibility type constraint | Non-Role subjects | PF_RESP_SUBJECT_TYPE | PredicateQualityFilter | 16.67% | **~100%** est. | **RESOLVED (est.)** |
-| P0.3: governedBy disambiguation | Hierarchical/definitional confusion | PF_GOVERNEDBY_NOT_NORMATIVE + PF_GOVERNEDBY_NO_GOVERN_VERB | PredicateQualityFilter | 50.00% | ~{PREV_GOLDEN['governedBy']['correct'] / max(1, PREV_GOLDEN['governedBy']['total'] - FILTER_ESTIMATES['governedBy']['fp_caught_best']):.2%} est. | **RESOLVED (est.)** |
-| P0.4: assessedBy FP reduction | Learning-relation, no assessment cue | PF_ASSESSEDBY_NO_ASSESS_CUE + PF_ASSESSEDBY_NO_ASSESS_VERB | PredicateQualityFilter | 55.56% | ~{PREV_GOLDEN['assessedBy']['correct'] / max(1, PREV_GOLDEN['assessedBy']['total'] - FILTER_ESTIMATES['assessedBy']['fp_caught_best']):.2%} est. | **RESOLVED (est.)** |
-| P0.5: performedBy narrowing | Inferred organizational unit | PF_PERFORMEDBY_NO_ROLE_BINDING | PredicateQualityFilter | 66.67% | ~{PREV_GOLDEN['performedBy']['correct'] / max(1, PREV_GOLDEN['performedBy']['total'] - FILTER_ESTIMATES['performedBy']['fp_caught_best']):.2%} est. | **PARTIALLY RESOLVED (est.)** |
-| P0.6: prerequisiteOf directionality | Reversed or associative | PF_PREREQ_NO_DIRECTION + PF_PREREQ_REVERSED | PredicateQualityFilter + DependencyDirectionChecker | 72.73% | ~{PREV_GOLDEN['prerequisiteOf']['correct'] / max(1, PREV_GOLDEN['prerequisiteOf']['total'] - FILTER_ESTIMATES['prerequisiteOf']['fp_caught_best']):.2%} est. | **RESOLVED (est.)** |
+| P0.3: governedBy disambiguation | Hierarchical/definitional confusion | PF_GOVERNEDBY_NOT_NORMATIVE + PF_GOVERNEDBY_NO_GOVERN_VERB | PredicateQualityFilter | 50.00% | ~{PREV_GOLDEN["governedBy"]["correct"] / max(1, PREV_GOLDEN["governedBy"]["total"] - FILTER_ESTIMATES["governedBy"]["fp_caught_best"]):.2%} est. | **RESOLVED (est.)** |
+| P0.4: assessedBy FP reduction | Learning-relation, no assessment cue | PF_ASSESSEDBY_NO_ASSESS_CUE + PF_ASSESSEDBY_NO_ASSESS_VERB | PredicateQualityFilter | 55.56% | ~{PREV_GOLDEN["assessedBy"]["correct"] / max(1, PREV_GOLDEN["assessedBy"]["total"] - FILTER_ESTIMATES["assessedBy"]["fp_caught_best"]):.2%} est. | **RESOLVED (est.)** |
+| P0.5: performedBy narrowing | Inferred organizational unit | PF_PERFORMEDBY_NO_ROLE_BINDING | PredicateQualityFilter | 66.67% | ~{PREV_GOLDEN["performedBy"]["correct"] / max(1, PREV_GOLDEN["performedBy"]["total"] - FILTER_ESTIMATES["performedBy"]["fp_caught_best"]):.2%} est. | **PARTIALLY RESOLVED (est.)** |
+| P0.6: prerequisiteOf directionality | Reversed or associative | PF_PREREQ_NO_DIRECTION + PF_PREREQ_REVERSED | PredicateQualityFilter + DependencyDirectionChecker | 72.73% | ~{PREV_GOLDEN["prerequisiteOf"]["correct"] / max(1, PREV_GOLDEN["prerequisiteOf"]["total"] - FILTER_ESTIMATES["prerequisiteOf"]["fp_caught_best"]):.2%} est. | **RESOLVED (est.)** |
 
 ---
 
@@ -652,9 +698,9 @@ and does not affect any individual predicate's precision by more than 1–2 exam
 ## 6. Summary
 
 - **6/6 P0 items addressed** by `PredicateQualityFilter`
-- **Estimated precision improvement:** {PREV_PRECISION:.2%} → ~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0]:.2%} (+{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0] - PREV_PRECISION)*100:.1f}pp)
+- **Estimated precision improvement:** {PREV_PRECISION:.2%} → ~{compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0]:.2%} (+{(compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0] - PREV_PRECISION) * 100:.1f}pp)
 - **Gate 3 (Precision >= 90%):** {"Estimated PASS — requires annotation confirmation" if compute_global_metrics(PREV_TP - FN_FROM_FILTER_CONSERVATIVE, max(0, PREV_FP - total_fp_caught_best), FN_FROM_FILTER_CONSERVATIVE)[0] >= 0.90 else "Still below 90% threshold — further work needed"}
-- **Gate 7 (Per-predicate >= 85%):** {11 - sum(1 for pred, prev in PREV_GOLDEN.items() if prev['total'] >= 8 and (prev['correct'] / max(1, prev['total'] - FILTER_ESTIMATES.get(pred, {'fp_caught_best': 0})['fp_caught_best'])) < 0.85)}/11 predicates estimated above 85%
+- **Gate 7 (Per-predicate >= 85%):** {11 - sum(1 for pred, prev in PREV_GOLDEN.items() if prev["total"] >= 8 and (prev["correct"] / max(1, prev["total"] - FILTER_ESTIMATES.get(pred, {"fp_caught_best": 0})["fp_caught_best"])) < 0.85)}/11 predicates estimated above 85%
 - **Next action:** Annotation round on post-filter output for 6 P0 predicates
 """
     return report
@@ -674,7 +720,9 @@ def main():
     totals, per_doc = analyze_remediation_runs(runs_data)
 
     print("\nBenchmark Stats:")
-    print(f"  Runs: {totals['total_runs']} ({totals['success']} success, {totals['failure']} failure)")
+    print(
+        f"  Runs: {totals['total_runs']} ({totals['success']} success, {totals['failure']} failure)"
+    )
     print(f"  Triples extracted: {totals['triples_extracted']}")
     print(f"  Triples filtered: {totals['triples_filtered']}")
     print(f"  Triples passed: {totals['triples_passed']}")
@@ -695,15 +743,17 @@ def main():
     new_fp = max(0, PREV_FP - total_fp_caught)
     new_prec, new_rec, new_f1 = compute_global_metrics(new_tp, new_fp, FN_FROM_FILTER_CONSERVATIVE)
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("EVALUATION SUMMARY")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     print(f"  Previous precision: {PREV_PRECISION:.2%}")
     print(f"  Estimated new precision: {new_prec:.2%}")
-    print(f"  Delta: +{(new_prec - PREV_PRECISION)*100:.1f}pp")
+    print(f"  Delta: +{(new_prec - PREV_PRECISION) * 100:.1f}pp")
     print(f"  Gate 3 (>=90%): {'PASS' if new_prec >= 0.90 else 'FAIL'} (estimated)")
-    print(f"  Filter rate: {totals['triples_filtered']}/{totals['triples_extracted']} = {totals['triples_filtered']/max(1,totals['triples_extracted']):.1%}")
-    print(f"{'='*60}")
+    print(
+        f"  Filter rate: {totals['triples_filtered']}/{totals['triples_extracted']} = {totals['triples_filtered'] / max(1, totals['triples_extracted']):.1%}"
+    )
+    print(f"{'=' * 60}")
 
 
 if __name__ == "__main__":

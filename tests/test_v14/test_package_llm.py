@@ -109,10 +109,14 @@ def modules_and_blueprint(populated_ckb, config):
 class MockPackageLLM:
     """Mock LLM for package assembler tests (V15 knowledge-first architecture)."""
 
-    def generate(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3) -> str:
+    def generate(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3
+    ) -> str:
         return "Generated response"
 
-    def generate_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1) -> dict:
+    def generate_json(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1
+    ) -> dict:
         if "apertura" in system_prompt.lower() or "opening" in system_prompt.lower():
             return {
                 "hook": "Immagina: sei al tuo primo audit interno.",

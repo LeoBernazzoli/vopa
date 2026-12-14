@@ -89,9 +89,7 @@ class TestProjectDocuments:
         )
         assert resp.status_code == 204
 
-    async def test_add_documents_is_idempotent(
-        self, client, db, test_project, test_document
-    ):
+    async def test_add_documents_is_idempotent(self, client, db, test_project, test_document):
         from backend.models.project import ProjectDocument
 
         resp = await client.post(
@@ -118,6 +116,7 @@ class TestProjectDocuments:
 
     async def test_list_project_documents(self, client, db, test_project, test_document):
         from backend.models.project import ProjectDocument
+
         pd = ProjectDocument(project_id=test_project.id, document_id=test_document.id)
         db.add(pd)
         await db.commit()
@@ -128,6 +127,7 @@ class TestProjectDocuments:
 
     async def test_remove_document(self, client, db, test_project, test_document):
         from backend.models.project import ProjectDocument
+
         pd = ProjectDocument(project_id=test_project.id, document_id=test_document.id)
         db.add(pd)
         test_project.document_count = 1
@@ -148,9 +148,7 @@ class TestProjectChatSessions:
         assert resp.status_code == 201
 
     async def test_list_chat_sessions(self, client, test_project):
-        resp = await client.get(
-            f"/api/v1/projects/{test_project.id}/chat/sessions"
-        )
+        resp = await client.get(f"/api/v1/projects/{test_project.id}/chat/sessions")
         assert resp.status_code == 200
         assert isinstance(resp.json(), list)
 

@@ -51,10 +51,7 @@ class ConfidenceCalculator:
         assert abs(total - 1.0) < 1e-6, f"Weights must sum to 1.0, got {total}"
 
     def calculate(
-        self,
-        grounding_score: float,
-        coherence_score: float,
-        consensus_score: float
+        self, grounding_score: float, coherence_score: float, consensus_score: float
     ) -> ConfidenceScore:
         """
         Calculate final confidence score.
@@ -74,18 +71,16 @@ class ConfidenceCalculator:
         for score, name in [
             (grounding_score, "grounding"),
             (coherence_score, "coherence"),
-            (consensus_score, "consensus")
+            (consensus_score, "consensus"),
         ]:
             if not (0.0 <= score <= 1.0):
-                raise ValueError(
-                    f"{name}_score must be in [0.0, 1.0], got {score}"
-                )
+                raise ValueError(f"{name}_score must be in [0.0, 1.0], got {score}")
 
         # Calculate weighted sum
         confidence = (
-            grounding_score * self.GROUNDING_WEIGHT +
-            coherence_score * self.COHERENCE_WEIGHT +
-            consensus_score * self.CONSENSUS_WEIGHT
+            grounding_score * self.GROUNDING_WEIGHT
+            + coherence_score * self.COHERENCE_WEIGHT
+            + consensus_score * self.CONSENSUS_WEIGHT
         )
 
         # Generate breakdown string
@@ -100,13 +95,10 @@ class ConfidenceCalculator:
             grounding_score=grounding_score,
             coherence_score=coherence_score,
             consensus_score=consensus_score,
-            breakdown=breakdown
+            breakdown=breakdown,
         )
 
-    def calculate_batch(
-        self,
-        scores: list[tuple[float, float, float]]
-    ) -> list[ConfidenceScore]:
+    def calculate_batch(self, scores: list[tuple[float, float, float]]) -> list[ConfidenceScore]:
         """
         Calculate confidence for multiple relations.
 

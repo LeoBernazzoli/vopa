@@ -181,7 +181,9 @@ class EntityTypeDiscoverer:
             definitions = self._parse_response(raw_text)
             definitions = self._enforce_bloom_diversity(definitions)
             if definitions:
-                logger.info(f"Discovered {len(definitions)} entity types: {[d.name for d in definitions]}")
+                logger.info(
+                    f"Discovered {len(definitions)} entity types: {[d.name for d in definitions]}"
+                )
                 return definitions
 
             logger.warning("Empty discovery result, using default entity types")
@@ -266,10 +268,26 @@ class EntityTypeDiscoverer:
 
         # Insufficient diversity — redistribute based on keywords
         keyword_rules: list[tuple[str, str, str]] = [
-            (r"procedur|processo|metodo|pratic|tecnic|workflow|modal|fruiz|uso|applicaz", "apply", "procedure"),
-            (r"norm|standard|regola|politic|legge|decreto|valut|accord|tratt|patto", "evaluate", "policy"),
-            (r"misur|indicat|metric|kpi|dato|monitor|analis|stile|lessic|innov|confront|differ", "analyze", "metric"),
-            (r"termin|definiz|vocabol|glossar|sigla|acronim|contesto|stor|autor|biograf|event|cronolog|dat[aie]", "remember", "term"),
+            (
+                r"procedur|processo|metodo|pratic|tecnic|workflow|modal|fruiz|uso|applicaz",
+                "apply",
+                "procedure",
+            ),
+            (
+                r"norm|standard|regola|politic|legge|decreto|valut|accord|tratt|patto",
+                "evaluate",
+                "policy",
+            ),
+            (
+                r"misur|indicat|metric|kpi|dato|monitor|analis|stile|lessic|innov|confront|differ",
+                "analyze",
+                "metric",
+            ),
+            (
+                r"termin|definiz|vocabol|glossar|sigla|acronim|contesto|stor|autor|biograf|event|cronolog|dat[aie]",
+                "remember",
+                "term",
+            ),
         ]
 
         for defn in definitions:
@@ -299,7 +317,9 @@ class EntityTypeDiscoverer:
         missing = [(b, bt) for b, bt in target_blooms if b not in present]
 
         # Assign missing blooms to definitions that still have the majority bloom
-        majority_bloom = max(present, key=lambda b: sum(1 for d in definitions if d.bloom_default == b))
+        majority_bloom = max(
+            present, key=lambda b: sum(1 for d in definitions if d.bloom_default == b)
+        )
         majority_defs = [d for d in definitions if d.bloom_default == majority_bloom]
 
         for i, (bloom, base) in enumerate(missing):

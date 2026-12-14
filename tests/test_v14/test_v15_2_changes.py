@@ -142,10 +142,12 @@ class TestCoverageGap:
         """Overlapping spans should not double-count."""
         text = "A" * 100
         entities = [
-            {"provenance": [
-                {"chunk_start": 0, "chunk_end": 60},
-                {"chunk_start": 40, "chunk_end": 100},
-            ]}
+            {
+                "provenance": [
+                    {"chunk_start": 0, "chunk_end": 60},
+                    {"chunk_start": 40, "chunk_end": 100},
+                ]
+            }
         ]
         result = compute_coverage_gap(text, entities)
         assert result["status"] == "ok"
@@ -286,12 +288,24 @@ class TestVoteCountSum:
         # Use names with ratio >= 0.70 so consolidation actually merges them
         # "Analisi HACCP" (14) / "Analisi HACCP base" (18) = 0.78
         entities = [
-            {"name": "Analisi HACCP base", "type": "concept",
-             "definition": "Full analysis", "aliases": [], "confidence": 0.9,
-             "vote_count": 5, "_provenances": []},
-            {"name": "Analisi HACCP", "type": "concept",
-             "definition": "Analysis", "aliases": [], "confidence": 0.8,
-             "vote_count": 3, "_provenances": []},
+            {
+                "name": "Analisi HACCP base",
+                "type": "concept",
+                "definition": "Full analysis",
+                "aliases": [],
+                "confidence": 0.9,
+                "vote_count": 5,
+                "_provenances": [],
+            },
+            {
+                "name": "Analisi HACCP",
+                "type": "concept",
+                "definition": "Analysis",
+                "aliases": [],
+                "confidence": 0.8,
+                "vote_count": 3,
+                "_provenances": [],
+            },
         ]
         result = consolidate_entities(entities)
         # Should merge into one entity with vote_count = 5 + 3 = 8
@@ -304,6 +318,7 @@ class TestMorphStemDisabled:
 
     def test_use_morph_stem_default(self):
         from extract import USE_MORPH_STEM
+
         assert USE_MORPH_STEM is False
 
 
@@ -312,11 +327,13 @@ class TestIsARelationType:
 
     def test_is_a_in_enum(self):
         from vopa.v14.models.enums import RelationType
+
         assert hasattr(RelationType, "IS_A")
         assert RelationType.IS_A.value == "is_a"
 
     def test_serialization_roundtrip(self):
         from vopa.v14.models.enums import RelationType
+
         rt = RelationType.IS_A
         assert RelationType(rt.value) == rt
 
@@ -503,12 +520,14 @@ class TestRelationContractFields:
             {"name": "Fotosintesi", "entity_id": "aaaaaaaaaaaaaaaa"},
             {"name": "ATP", "entity_id": "bbbbbbbbbbbbbbbb"},
         ]
-        rels = [{
-            "source_name": "Fotosintesi",
-            "target_name": "ATP",
-            "relation_type": "uses",
-            "source_step": "step_3_local",
-        }]
+        rels = [
+            {
+                "source_name": "Fotosintesi",
+                "target_name": "ATP",
+                "relation_type": "uses",
+                "source_step": "step_3_local",
+            }
+        ]
         out = _attach_relation_contract_fields(rels, entities, doc_id="doc.md")
         assert len(out) == 1
         r = out[0]

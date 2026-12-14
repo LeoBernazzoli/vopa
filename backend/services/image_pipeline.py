@@ -250,8 +250,7 @@ async def analyze_image_with_openrouter(
             {
                 "role": "system",
                 "content": (
-                    "You are an image analyst for knowledge extraction. "
-                    "Output valid JSON only."
+                    "You are an image analyst for knowledge extraction. Output valid JSON only."
                 ),
             },
             {
@@ -372,9 +371,22 @@ def _normalize_visual_type(raw: str) -> str:
         return value
 
     # Direct heuristics first.
-    if any(k in value for k in ("screenshot", "interfaccia", "ui_", "software_interface", "menu", "dashboard", "widget")):
+    if any(
+        k in value
+        for k in (
+            "screenshot",
+            "interfaccia",
+            "ui_",
+            "software_interface",
+            "menu",
+            "dashboard",
+            "widget",
+        )
+    ):
         return "ui_screenshot"
-    if any(k in value for k in ("diagram", "diagramma", "workflow", "flowchart", "schema", "process")):
+    if any(
+        k in value for k in ("diagram", "diagramma", "workflow", "flowchart", "schema", "process")
+    ):
         return "diagram"
     if any(k in value for k in ("chart", "grafico", "plot", "bar", "line", "pie", "istogram")):
         return "chart"

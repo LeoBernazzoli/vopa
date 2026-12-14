@@ -35,9 +35,7 @@ def _make_pipeline_and_config() -> tuple[CourseGenerationPipeline, CourseConfig]
         title="Blueprint Approval Test",
         audience=Audience(role="learner", seniority=Seniority.ENTRY),
         scope=Scope(
-            source_documents=[
-                ScopeDocument(document_id=doc.id, priority=DocumentPriority.PRIMARY)
-            ]
+            source_documents=[ScopeDocument(document_id=doc.id, priority=DocumentPriority.PRIMARY)]
         ),
         structure=Structure(max_modules=2, target_duration_minutes=20),
     )
@@ -141,7 +139,10 @@ def test_cli_blueprint_only_and_blueprint_input(tmp_path: Path) -> None:
         profiles="",
     )
 
-    with patch("vopa.v14.cli.commands._get_store", return_value=store), patch.object(store, "close"):
+    with (
+        patch("vopa.v14.cli.commands._get_store", return_value=store),
+        patch.object(store, "close"),
+    ):
         cmd_generate(args_bp)
 
     assert blueprint_output.exists()
@@ -159,7 +160,10 @@ def test_cli_blueprint_only_and_blueprint_input(tmp_path: Path) -> None:
         profiles="",
     )
 
-    with patch("vopa.v14.cli.commands._get_store", return_value=store), patch.object(store, "close"):
+    with (
+        patch("vopa.v14.cli.commands._get_store", return_value=store),
+        patch.object(store, "close"),
+    ):
         # Template fallback (no LLM) generates placeholder content which
         # the quality gate now correctly flags as requiring human review.
         with pytest.raises(QualityGateError, match="placeholder content"):

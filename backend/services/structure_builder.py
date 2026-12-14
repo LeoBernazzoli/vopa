@@ -71,6 +71,7 @@ GAGNE_SECTIONS = [
 # Data structures
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class EntityNode:
     name: str
@@ -88,6 +89,7 @@ class EntityNode:
 @dataclass
 class ModuleSpec:
     """Output structure for a single module."""
+
     order_index: int
     title: str
     entities: list[str]  # entity names assigned to this module
@@ -107,6 +109,7 @@ class ModuleSpec:
 # ---------------------------------------------------------------------------
 # KG data loading
 # ---------------------------------------------------------------------------
+
 
 async def _load_kg_data(
     document_ids: list[uuid.UUID],
@@ -160,6 +163,7 @@ async def _load_kg_data(
 # Topological sort with prerequisite respect
 # ---------------------------------------------------------------------------
 
+
 def _topological_sort(entities: list[EntityNode]) -> list[EntityNode]:
     """Sort entities respecting prerequisite relations.
 
@@ -209,9 +213,8 @@ def _topological_sort(entities: list[EntityNode]) -> list[EntityNode]:
 # Filter entities by config topics
 # ---------------------------------------------------------------------------
 
-def _filter_by_topics(
-    entities: list[EntityNode], config: dict
-) -> list[EntityNode]:
+
+def _filter_by_topics(entities: list[EntityNode], config: dict) -> list[EntityNode]:
     """Filter entities based on config topic_focus / include/exclude."""
     topic_focus = config.get("topic_focus") or config.get("modules")
     exclude_topics = config.get("exclude_topics", [])
@@ -243,10 +246,7 @@ def _filter_by_topics(
     # Remove excluded
     if exclude_topics:
         exclude_lower = {t.lower() for t in exclude_topics}
-        entities = [
-            e for e in entities
-            if e.name.lower() not in exclude_lower
-        ]
+        entities = [e for e in entities if e.name.lower() not in exclude_lower]
 
     return entities
 
@@ -254,6 +254,7 @@ def _filter_by_topics(
 # ---------------------------------------------------------------------------
 # Group entities into modules
 # ---------------------------------------------------------------------------
+
 
 def _estimate_duration(entity_count: int) -> int:
     """Estimate module duration in minutes based on entity count.
@@ -317,9 +318,7 @@ def _group_into_modules(
             estimated_duration_min=_estimate_duration(len(entities_for_module)),
             gagne_sections=list(GAGNE_SECTIONS),
             transition_hints=[],
-            focus_entity_ids=[
-                cid for e in entities_for_module for cid in e.chunk_ids
-            ],
+            focus_entity_ids=[cid for e in entities_for_module for cid in e.chunk_ids],
         )
         modules.append(module)
 
@@ -342,9 +341,7 @@ def _group_into_modules(
             # Add review entity from previous module
             if modules and modules[-1].entities:
                 review_name = modules[-1].entities[-1]
-                review_entity = next(
-                    (e for e in sorted_entities if e.name == review_name), None
-                )
+                review_entity = next((e for e in sorted_entities if e.name == review_name), None)
                 if review_entity:
                     current_entities.append(review_entity)
                     current_review.append(review_name)
@@ -369,6 +366,7 @@ def _group_into_modules(
 # ---------------------------------------------------------------------------
 # Generate module titles and transition hints
 # ---------------------------------------------------------------------------
+
 
 def _build_modules_from_chapters(
     chapters: list[dict],
@@ -426,9 +424,7 @@ def _build_modules_from_chapters(
 
     # Sort entities per chapter by score desc, then importance (relation_count)
     for ch_idx in entity_assignments:
-        entity_assignments[ch_idx].sort(
-            key=lambda x: (-x[1], -x[0].relation_count)
-        )
+        entity_assignments[ch_idx].sort(key=lambda x: (-x[1], -x[0].relation_count))
 
     # Build modules, capped at MAX_ENTITIES_PER_MODULE
     modules: list[ModuleSpec] = []
@@ -524,6 +520,7 @@ def _generate_transition_hints(modules: list[ModuleSpec]) -> None:
 # Cross-module validation
 # ---------------------------------------------------------------------------
 
+
 def _validate_structure(
     modules: list[ModuleSpec],
     all_entities: list[EntityNode],
@@ -536,18 +533,22 @@ def _validate_structure(
     covered = {name for m in modules for name in m.entities}
     uncovered = [e.name for e in all_entities if e.name not in covered]
     if uncovered and len(uncovered) <= 10:
-        warnings.append(
-            f"{len(uncovered)} entities not covered: {', '.join(uncovered[:5])}"
-        )
+        warnings.append(f"{len(uncovered)} entities not covered: {', '.join(uncovered[:5])}")
     elif uncovered:
         warnings.append(f"{len(uncovered)} entities not covered in any module")
 
     # Check Bloom progression
     for i in range(1, len(modules)):
-        prev_bloom = BLOOM_ORDER.index(modules[i - 1].bloom_target) \
-            if modules[i - 1].bloom_target in BLOOM_ORDER else 1
-        curr_bloom = BLOOM_ORDER.index(modules[i].bloom_target) \
-            if modules[i].bloom_target in BLOOM_ORDER else 1
+        prev_bloom = (
+            BLOOM_ORDER.index(modules[i - 1].bloom_target)
+            if modules[i - 1].bloom_target in BLOOM_ORDER
+            else 1
+        )
+        curr_bloom = (
+            BLOOM_ORDER.index(modules[i].bloom_target)
+            if modules[i].bloom_target in BLOOM_ORDER
+            else 1
+        )
         if curr_bloom < prev_bloom - 1:
             warnings.append(
                 f"Module {i + 1} ({modules[i].bloom_target}) is significantly below "
@@ -572,6 +573,7 @@ def _validate_structure(
 # Fallback: build modules from config when no KG data
 # ---------------------------------------------------------------------------
 
+
 def _build_modules_from_config(config: dict, material_type: str) -> list[dict]:
     """Build a simple module structure from config fields when no documents/KG exist.
 
@@ -583,17 +585,19 @@ def _build_modules_from_config(config: dict, material_type: str) -> list[dict]:
     if config_modules:
         modules_out = []
         for i, cm in enumerate(config_modules):
-            modules_out.append({
-                "order_index": i,
-                "title": cm.get("title", f"Module {i+1}"),
-                "description": ", ".join(cm.get("key_content_points", [])),
-                "learning_objectives": cm.get("learning_objectives", []),
-                "key_content_points": cm.get("key_content_points", []),
-                "estimated_duration_min": cm.get("duration_minutes", 8),
-                "entities": [],
-                "focus_entity_ids": [],
-                "transition_hint": "",
-            })
+            modules_out.append(
+                {
+                    "order_index": i,
+                    "title": cm.get("title", f"Module {i + 1}"),
+                    "description": ", ".join(cm.get("key_content_points", [])),
+                    "learning_objectives": cm.get("learning_objectives", []),
+                    "key_content_points": cm.get("key_content_points", []),
+                    "estimated_duration_min": cm.get("duration_minutes", 8),
+                    "entities": [],
+                    "focus_entity_ids": [],
+                    "transition_hint": "",
+                }
+            )
         return modules_out
 
     # 2. Topics/modules list from config (common in flashcards, slides, quiz)
@@ -613,23 +617,25 @@ def _build_modules_from_config(config: dict, material_type: str) -> list[dict]:
                     topic.get("title")
                     or topic.get("module_name")
                     or topic.get("name")
-                    or topic.get("topic", f"Section {i+1}")
+                    or topic.get("topic", f"Section {i + 1}")
                 )
                 desc = topic.get("description", "")
             else:
                 title = str(topic)
                 desc = ""
-            modules_out.append({
-                "order_index": i,
-                "title": title,
-                "description": desc,
-                "learning_objectives": [],
-                "key_content_points": [],
-                "estimated_duration_min": 5,
-                "entities": [],
-                "focus_entity_ids": [],
-                "transition_hint": "",
-            })
+            modules_out.append(
+                {
+                    "order_index": i,
+                    "title": title,
+                    "description": desc,
+                    "learning_objectives": [],
+                    "key_content_points": [],
+                    "estimated_duration_min": 5,
+                    "entities": [],
+                    "focus_entity_ids": [],
+                    "transition_hint": "",
+                }
+            )
         return modules_out
 
     # 3. Single-module fallback — use the material type and config summary
@@ -646,22 +652,25 @@ def _build_modules_from_config(config: dict, material_type: str) -> list[dict]:
     if isinstance(objectives, list):
         objectives = "; ".join(objectives)
 
-    return [{
-        "order_index": 0,
-        "title": title,
-        "description": objectives,
-        "learning_objectives": [objectives] if objectives else [],
-        "key_content_points": [],
-        "estimated_duration_min": 5,
-        "entities": [],
-        "focus_entity_ids": [],
-        "transition_hint": "",
-    }]
+    return [
+        {
+            "order_index": 0,
+            "title": title,
+            "description": objectives,
+            "learning_objectives": [objectives] if objectives else [],
+            "key_content_points": [],
+            "estimated_duration_min": 5,
+            "entities": [],
+            "focus_entity_ids": [],
+            "transition_hint": "",
+        }
+    ]
 
 
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
+
 
 async def build_structure(
     db: AsyncSession,
@@ -682,9 +691,8 @@ async def build_structure(
     if material.source_document_ids:
         document_ids = list(material.source_document_ids)
     else:
-        stmt = (
-            select(ProjectDocument.document_id)
-            .where(ProjectDocument.project_id == material.project_id)
+        stmt = select(ProjectDocument.document_id).where(
+            ProjectDocument.project_id == material.project_id
         )
         result = await db.execute(stmt)
         document_ids = [row[0] for row in result.all()]
@@ -760,7 +768,9 @@ async def build_structure(
 
     logger.info(
         "Structure built for material %s: %d modules, %d entities, %d min",
-        material_id, len(modules), len(filtered),
+        material_id,
+        len(modules),
+        len(filtered),
         proposed_structure["total_estimated_duration_min"],
     )
 

@@ -16,9 +16,7 @@ async def ensure_local_public_runtime_user(
     db: AsyncSession,
     settings: Settings,
 ) -> User:
-    stmt = select(User).where(
-        User.zitadel_user_id == settings.local_public_dev_user_external_id
-    )
+    stmt = select(User).where(User.zitadel_user_id == settings.local_public_dev_user_external_id)
     result = await db.execute(stmt)
     user = result.scalar_one_or_none()
     if user is not None:

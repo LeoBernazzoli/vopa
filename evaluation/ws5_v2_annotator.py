@@ -40,6 +40,7 @@ MAX_WORKERS = 1  # sequential to avoid OpenRouter response caching contamination
 # OpenRouter client
 # ---------------------------------------------------------------------------
 
+
 class OpenRouterClient:
     """Thin OpenAI wrapper for OpenRouter with Anthropic-like interface."""
 
@@ -86,8 +87,11 @@ Mark INCORRECT only when:
 
 When in doubt, lean CORRECT — false negatives are more costly than false positives for this evaluation."""
 
+
 def build_annotation_prompt(triple: dict) -> str:
-    evidence = triple.get("evidence_text", triple.get("evidence_span", {}).get("text_snippet", "N/A"))
+    evidence = triple.get(
+        "evidence_text", triple.get("evidence_span", {}).get("text_snippet", "N/A")
+    )
     return f"""Evaluate the following ontology triple extracted from a training document:
 - Subject: {triple["subject"]} (class: {triple.get("subject_class", "unknown")})
 - Predicate: {triple["predicate"]}
@@ -114,6 +118,7 @@ Is this triple CORRECT? Answer ONLY "CORRECT" or "INCORRECT" followed by a one-s
 # Normalisation for dedup matching
 # ---------------------------------------------------------------------------
 
+
 def _normalize_str(s: str) -> str:
     """Lowercase, strip, collapse whitespace, remove accents."""
     s = unicodedata.normalize("NFKD", s)
@@ -128,6 +133,7 @@ def triple_key(subject: str, predicate: str, obj: str) -> tuple:
 # ---------------------------------------------------------------------------
 # Annotation helpers
 # ---------------------------------------------------------------------------
+
 
 def parse_verdict(text: str) -> str:
     """Extract CORRECT or INCORRECT from LLM response."""
@@ -151,6 +157,7 @@ def parse_verdict(text: str) -> str:
 def annotate_triple(client: OpenRouterClient, triple: dict, temperature: float) -> dict:
     """Run a single annotation call and return verdict + justification."""
     import uuid
+
     prompt = build_annotation_prompt(triple)
     # Add unique nonce to prevent response caching
     nonce = uuid.uuid4().hex[:12]
@@ -160,16 +167,22 @@ def annotate_triple(client: OpenRouterClient, triple: dict, temperature: float) 
         verdict = parse_verdict(raw)
         justification = raw.strip()
     except Exception as exc:
-        logger.warning("Annotation call failed for triple %s: %s", triple.get("triple_id", "?"), exc)
+        logger.warning(
+            "Annotation call failed for triple %s: %s", triple.get("triple_id", "?"), exc
+        )
         verdict = "INCORRECT"
         justification = f"annotation_error: {exc}"
     return {"verdict": verdict, "justification": justification, "raw": raw}
 
 
-def annotate_all(client: OpenRouterClient, triples: list[dict], temperature: float, label: str) -> dict[str, dict]:
+def annotate_all(
+    client: OpenRouterClient, triples: list[dict], temperature: float, label: str
+) -> dict[str, dict]:
     """Annotate all triples in parallel. Returns {triple_id: annotation_result}."""
     results: dict[str, dict] = {}
-    logger.info("Running Annotator %s (temp=%.1f) on %d triples …", label, temperature, len(triples))
+    logger.info(
+        "Running Annotator %s (temp=%.1f) on %d triples …", label, temperature, len(triples)
+    )
 
     def _work(t: dict) -> tuple[str, dict]:
         tid = t["triple_id"]
@@ -191,6 +204,7 @@ def annotate_all(client: OpenRouterClient, triples: list[dict], temperature: flo
 # Cohen's kappa
 # ---------------------------------------------------------------------------
 
+
 def cohens_kappa(labels_a: list[str], labels_b: list[str]) -> float:
     """Compute Cohen's kappa for binary CORRECT/INCORRECT labels."""
     n = len(labels_a)
@@ -210,6 +224,7 @@ def cohens_kappa(labels_a: list[str], labels_b: list[str]) -> float:
 def per_predicate_kappa(triples: list[dict], ann_a: dict, ann_b: dict) -> dict[str, float]:
     """Compute kappa per predicate for the new triples."""
     from collections import defaultdict
+
     groups: dict[str, list] = defaultdict(list)
     for t in triples:
         tid = t["triple_id"]
@@ -226,6 +241,7 @@ def per_predicate_kappa(triples: list[dict], ann_a: dict, ann_b: dict) -> dict[s
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+
 
 def main():
     api_key = os.getenv("OPENROUTER_API_KEY")
@@ -250,7 +266,9 @@ def main():
         collected_raw = json.load(f)
     all_collected: list[dict] = collected_raw["triples"]
     post_filter = [t for t in all_collected if t["filter_status"] == "post_filter"]
-    logger.info("Loaded collected triples: %d total, %d post-filter", len(all_collected), len(post_filter))
+    logger.info(
+        "Loaded collected triples: %d total, %d post-filter", len(all_collected), len(post_filter)
+    )
 
     # 3. Identify NEW triples not already in V1
     new_triples = []
@@ -262,7 +280,9 @@ def main():
         else:
             new_triples.append(t)
 
-    logger.info("New triples to annotate: %d (already in V1: %d)", len(new_triples), len(already_in_v1))
+    logger.info(
+        "New triples to annotate: %d (already in V1: %d)", len(new_triples), len(already_in_v1)
+    )
 
     # 4. Double-blind annotation (parallel)
     # Use temp=0.1 to avoid OpenRouter response caching that causes cross-contamination
@@ -388,6 +408,7 @@ def main():
 
     # 8. Compute aggregate stats
     from collections import Counter, defaultdict
+
     label_counts = Counter(e["label"] for e in v2_golden)
     pred_counts: dict[str, int] = defaultdict(int)
     for e in v2_golden:
@@ -395,12 +416,16 @@ def main():
 
     # V1 agreement stats (keep original)
     v1_agree = golden_v1_raw.get("metadata", {}).get("agreement_stats", {}).get("agree_count", 182)
-    v1_disagree = golden_v1_raw.get("metadata", {}).get("agreement_stats", {}).get("disagree_count", 10)
+    v1_disagree = (
+        golden_v1_raw.get("metadata", {}).get("agreement_stats", {}).get("disagree_count", 10)
+    )
     total_agree = v1_agree + agree_count
     total_disagree = v1_disagree + disagree_count
 
     # Per-predicate kappa: merge V1 and V2
-    v1_kappas = golden_v1_raw.get("metadata", {}).get("adjudication", {}).get("per_predicate_kappa", {})
+    v1_kappas = (
+        golden_v1_raw.get("metadata", {}).get("adjudication", {}).get("per_predicate_kappa", {})
+    )
     merged_kappas = {**v1_kappas}
     for pred, k in pred_kappas.items():
         if pred in merged_kappas:
@@ -437,44 +462,58 @@ def main():
     ann_a_doc: list[dict] = []
     for t in new_triples:
         tid = t["triple_id"]
-        ann_a_doc.append({
-            "triple_id": tid,
-            "subject": t["subject"],
-            "predicate": t["predicate"],
-            "object": t["object"],
-            "verdict": ann_a[tid]["verdict"],
-            "justification": ann_a[tid]["justification"],
-        })
+        ann_a_doc.append(
+            {
+                "triple_id": tid,
+                "subject": t["subject"],
+                "predicate": t["predicate"],
+                "object": t["object"],
+                "verdict": ann_a[tid]["verdict"],
+                "justification": ann_a[tid]["justification"],
+            }
+        )
     with open(ANNOTATIONS_A_PATH, "w") as f:
-        json.dump({
-            "annotator": "A",
-            "temperature": 0.0,
-            "model": MODEL,
-            "count": len(ann_a_doc),
-            "annotations": ann_a_doc,
-        }, f, indent=2, ensure_ascii=False)
+        json.dump(
+            {
+                "annotator": "A",
+                "temperature": 0.0,
+                "model": MODEL,
+                "count": len(ann_a_doc),
+                "annotations": ann_a_doc,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
     logger.info("Saved Annotator A → %s", ANNOTATIONS_A_PATH)
 
     # 10. Save Annotator B results
     ann_b_doc: list[dict] = []
     for t in new_triples:
         tid = t["triple_id"]
-        ann_b_doc.append({
-            "triple_id": tid,
-            "subject": t["subject"],
-            "predicate": t["predicate"],
-            "object": t["object"],
-            "verdict": ann_b[tid]["verdict"],
-            "justification": ann_b[tid]["justification"],
-        })
+        ann_b_doc.append(
+            {
+                "triple_id": tid,
+                "subject": t["subject"],
+                "predicate": t["predicate"],
+                "object": t["object"],
+                "verdict": ann_b[tid]["verdict"],
+                "justification": ann_b[tid]["justification"],
+            }
+        )
     with open(ANNOTATIONS_B_PATH, "w") as f:
-        json.dump({
-            "annotator": "B",
-            "temperature": 0.3,
-            "model": MODEL,
-            "count": len(ann_b_doc),
-            "annotations": ann_b_doc,
-        }, f, indent=2, ensure_ascii=False)
+        json.dump(
+            {
+                "annotator": "B",
+                "temperature": 0.3,
+                "model": MODEL,
+                "count": len(ann_b_doc),
+                "annotations": ann_b_doc,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
     logger.info("Saved Annotator B → %s", ANNOTATIONS_B_PATH)
 
     # 11. Save V2 golden set
@@ -515,7 +554,6 @@ def _write_report(
     combined_kappa: float,
     v1_count: int,
 ) -> None:
-
     total = golden_v2_doc["total_examples"]
     correct = golden_v2_doc["correct_count"]
     incorrect = golden_v2_doc["incorrect_count"]
@@ -529,14 +567,16 @@ def _write_report(
         va = ann_a[tid]["verdict"]
         vb = ann_b[tid]["verdict"]
         if va != vb:
-            disagree_examples.append({
-                "subject": t["subject"],
-                "predicate": t["predicate"],
-                "object": t["object"],
-                "verdict_a": va,
-                "verdict_b": vb,
-                "justification_a": ann_a[tid]["justification"][:120],
-            })
+            disagree_examples.append(
+                {
+                    "subject": t["subject"],
+                    "predicate": t["predicate"],
+                    "object": t["object"],
+                    "verdict_a": va,
+                    "verdict_b": vb,
+                    "justification_a": ann_a[tid]["justification"][:120],
+                }
+            )
 
     lines = [
         "# WS5 V2 Annotation Report",
@@ -550,9 +590,9 @@ def _write_report(
         f"| V1 entries inherited | {v1_count} |",
         f"| New triples annotated | {n_new} |",
         f"| **Total V2 golden set** | **{total}** |",
-        f"| Correct | {correct} ({100*correct//total}%) |",
-        f"| Incorrect | {incorrect} ({100*incorrect//total}%) |",
-        f"| V2 agreement rate | {agree_count}/{n_new} ({100*agree_count//max(n_new,1)}%) |",
+        f"| Correct | {correct} ({100 * correct // total}%) |",
+        f"| Incorrect | {incorrect} ({100 * incorrect // total}%) |",
+        f"| V2 agreement rate | {agree_count}/{n_new} ({100 * agree_count // max(n_new, 1)}%) |",
         f"| V2 Cohen's kappa | {kappa_global} |",
         f"| Combined kappa | {combined_kappa} |",
         "",
@@ -572,8 +612,12 @@ def _write_report(
     ]
     gov_count = per_pred.get("governedBy", 0)
     rt_count = per_pred.get("relatedTo", 0)
-    lines.append(f"- governedBy: {gov_count} examples {'(WARNING: < 40)' if gov_count < 40 else '(OK)'}")
-    lines.append(f"- relatedTo: {rt_count} examples {'(WARNING: < 40)' if rt_count < 40 else '(OK)'}")
+    lines.append(
+        f"- governedBy: {gov_count} examples {'(WARNING: < 40)' if gov_count < 40 else '(OK)'}"
+    )
+    lines.append(
+        f"- relatedTo: {rt_count} examples {'(WARNING: < 40)' if rt_count < 40 else '(OK)'}"
+    )
     lines += [
         "",
         "> NOTE: governedBy and assessedBy have 0 new triples from V2 collection (all were filtered).",
@@ -582,7 +626,7 @@ def _write_report(
         "",
         "## Disagreement Analysis",
         "",
-        f"Total disagreements: {disagree_count}/{n_new} ({100*disagree_count//max(n_new,1)}%)",
+        f"Total disagreements: {disagree_count}/{n_new} ({100 * disagree_count // max(n_new, 1)}%)",
         "",
     ]
     if disagree_examples:

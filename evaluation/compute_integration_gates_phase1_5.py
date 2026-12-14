@@ -21,6 +21,7 @@ from pathlib import Path
 @dataclass
 class IntegrationMetrics:
     """Integration stability metrics."""
+
     total_runs: int
     successful_runs: int
     failed_runs: int
@@ -191,25 +192,29 @@ def generate_integration_report(
     ]
 
     if metrics.critical_failures:
-        lines.extend([
-            "",
-            "**Failures:**",
-            "",
-        ])
+        lines.extend(
+            [
+                "",
+                "**Failures:**",
+                "",
+            ]
+        )
         for failure in metrics.critical_failures:
             lines.append(f"- {failure}")
     else:
         lines.append("- ✅ No critical failures detected")
 
-    lines.extend([
-        "",
-        "---",
-        "",
-        "## Integration Quality Gates",
-        "",
-        "| Gate | Threshold | Actual | Status |",
-        "|------|-----------|--------|--------|",
-    ])
+    lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## Integration Quality Gates",
+            "",
+            "| Gate | Threshold | Actual | Status |",
+            "|------|-----------|--------|--------|",
+        ]
+    )
 
     gates = gate_results["gates"]
 
@@ -243,15 +248,17 @@ def generate_integration_report(
         f"{gates['critical_failures']['actual']} | **{gates['critical_failures']['status']}** |"
     )
 
-    lines.extend([
-        "",
-        "---",
-        "",
-        "## Configuration Coverage",
-        "",
-        "| Configuration | Parser | Normalize | Min Entities | Runs | Success Rate |",
-        "|---------------|--------|-----------|--------------|------|--------------|",
-    ])
+    lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## Configuration Coverage",
+            "",
+            "| Configuration | Parser | Normalize | Min Entities | Runs | Success Rate |",
+            "|---------------|--------|-----------|--------------|------|--------------|",
+        ]
+    )
 
     # Aggregate by configuration
     config_stats = {}
@@ -276,63 +283,73 @@ def generate_integration_report(
             f"{stats['success']}/{stats['total']} | {success_rate:.0%} |"
         )
 
-    lines.extend([
-        "",
-        "---",
-        "",
-        "## Production Decision",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## Production Decision",
+            "",
+        ]
+    )
 
     if gate_results["overall_status"] == "PASS":
-        lines.extend([
-            "### ✅ INTEGRATION READY: **YES**",
-            "",
-            "All integration stability gates passed. Pipeline executes reliably across configurations.",
-            "",
-            "**Next Steps:**",
-            "1. ✅ Integration stability validated",
-            "2. ⏭️ Ontology triple quality validation (requires annotation workflow)",
-            "3. ⏭️ Phase 2: Kill-switch calibration, dual-mode serving",
-            "",
-            "**Note:** This validates integration only. Ontology triple quality (P/R/F1) requires:",
-            "- Ontology processing enabled (`enable_ontology_processing=True`)",
-            "- Triple extraction from documents",
-            "- Manual annotation by domain experts (2-3 days)",
-            "- Adjudication and metric computation",
-            "",
-        ])
+        lines.extend(
+            [
+                "### ✅ INTEGRATION READY: **YES**",
+                "",
+                "All integration stability gates passed. Pipeline executes reliably across configurations.",
+                "",
+                "**Next Steps:**",
+                "1. ✅ Integration stability validated",
+                "2. ⏭️ Ontology triple quality validation (requires annotation workflow)",
+                "3. ⏭️ Phase 2: Kill-switch calibration, dual-mode serving",
+                "",
+                "**Note:** This validates integration only. Ontology triple quality (P/R/F1) requires:",
+                "- Ontology processing enabled (`enable_ontology_processing=True`)",
+                "- Triple extraction from documents",
+                "- Manual annotation by domain experts (2-3 days)",
+                "- Adjudication and metric computation",
+                "",
+            ]
+        )
     else:
-        lines.extend([
-            "### 🔴 INTEGRATION READY: **NO**",
-            "",
-            "One or more integration gates failed. Blockers must be resolved.",
-            "",
-            "**Failures:**",
-        ])
+        lines.extend(
+            [
+                "### 🔴 INTEGRATION READY: **NO**",
+                "",
+                "One or more integration gates failed. Blockers must be resolved.",
+                "",
+                "**Failures:**",
+            ]
+        )
         for gate_name in ["pipeline_success", "latency", "critical_failures"]:
             if gates[gate_name]["status"] == "FAIL":
                 lines.append(f"- {gate_name}: {gates[gate_name]['actual']}")
-        lines.extend([
-            "",
-            "**Next Steps:**",
-            "1. Diagnose and fix failing gates",
-            "2. Re-run validation",
-            "3. Proceed to ontology quality validation",
-            "",
-        ])
+        lines.extend(
+            [
+                "",
+                "**Next Steps:**",
+                "1. Diagnose and fix failing gates",
+                "2. Re-run validation",
+                "3. Proceed to ontology quality validation",
+                "",
+            ]
+        )
 
-    lines.extend([
-        "---",
-        "",
-        "## Metadata",
-        "",
-        "- **Generated**: 2026-02-16",
-        "- **Data Source**: evaluation/ws5_phase1_5_real_runs.json",
-        "- **Computed By**: S7_QAGates (Wave B)",
-        "- **Scope**: Integration stability (not triple quality)",
-        "",
-    ])
+    lines.extend(
+        [
+            "---",
+            "",
+            "## Metadata",
+            "",
+            "- **Generated**: 2026-02-16",
+            "- **Data Source**: evaluation/ws5_phase1_5_real_runs.json",
+            "- **Computed By**: S7_QAGates (Wave B)",
+            "- **Scope**: Integration stability (not triple quality)",
+            "",
+        ]
+    )
 
     return "\n".join(lines)
 

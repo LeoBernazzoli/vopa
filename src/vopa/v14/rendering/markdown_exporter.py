@@ -30,8 +30,7 @@ class MarkdownExporter(ExporterProtocol):
 
         lines.append(f"# {package.metadata.title or 'Corso'}")
         lines.append("")
-        lines.append(
-            f"Durata stimata: **{package.metadata.estimated_duration_minutes} min**  ")
+        lines.append(f"Durata stimata: **{package.metadata.estimated_duration_minutes} min**  ")
         lines.append(f"Moduli: **{package.metadata.total_modules}**  ")
         lines.append(f"Difficolta: **{self._enum_value(package.metadata.difficulty)}**")
         lines.append("")
@@ -88,8 +87,7 @@ class MarkdownExporter(ExporterProtocol):
             "n_beats": beat_count,
             "has_glossary": bool(package.glossary),
             "has_assessment": any(
-                module.assessment and module.assessment.questions
-                for module in package.modules
+                module.assessment and module.assessment.questions for module in package.modules
             ),
         }
 

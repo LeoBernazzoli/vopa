@@ -64,8 +64,8 @@ class TestConsensusScorer:
         scorer = ConsensusScorer(expected_passes=3)
         relations_by_pass = [
             {"rel1", "rel2", "rel3"},  # Pass 0
-            {"rel1", "rel2"},          # Pass 1
-            {"rel1", "rel3"},          # Pass 2
+            {"rel1", "rel2"},  # Pass 1
+            {"rel1", "rel3"},  # Pass 2
         ]
         results = scorer.score_batch(relations_by_pass)
 
@@ -92,8 +92,8 @@ class TestConsensusScorer:
         scorer = ConsensusScorer(expected_passes=3)
         relations_by_pass = [
             {"rel1", "rel2", "rel3"},  # Pass 0
-            {"rel1", "rel2"},          # Pass 1
-            {"rel1"},                  # Pass 2
+            {"rel1", "rel2"},  # Pass 1
+            {"rel1"},  # Pass 2
         ]
         results = scorer.score_batch(relations_by_pass)
 
@@ -120,7 +120,7 @@ class TestConsensusScorer:
         scorer = ConsensusScorer(expected_passes=3)
         relations_by_pass = [
             {"rel1"},
-            set(),     # Empty pass
+            set(),  # Empty pass
             {"rel1"},
         ]
         results = scorer.score_batch(relations_by_pass)

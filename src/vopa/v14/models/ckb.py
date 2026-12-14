@@ -87,7 +87,9 @@ class Document:
             "parsed_sections_count": self.parsed_sections_count,
             "extracted_entities_count": self.extracted_entities_count,
             "processing_duration_ms": self.processing_duration_ms,
-            "last_reprocessed": self.last_reprocessed.isoformat() if self.last_reprocessed else None,
+            "last_reprocessed": self.last_reprocessed.isoformat()
+            if self.last_reprocessed
+            else None,
             "content_hash": self.content_hash,
             "version_of": self.version_of,
         }
@@ -106,7 +108,9 @@ class Document:
             parsed_sections_count=data.get("parsed_sections_count", 0),
             extracted_entities_count=data.get("extracted_entities_count", 0),
             processing_duration_ms=data.get("processing_duration_ms", 0),
-            last_reprocessed=datetime.fromisoformat(data["last_reprocessed"]) if data.get("last_reprocessed") else None,
+            last_reprocessed=datetime.fromisoformat(data["last_reprocessed"])
+            if data.get("last_reprocessed")
+            else None,
             content_hash=data.get("content_hash", ""),
             version_of=data.get("version_of"),
         )
@@ -137,7 +141,9 @@ class EntitySource:
             document_id=data.get("document_id", ""),
             section=data.get("section"),
             page=data.get("page"),
-            extraction_date=datetime.fromisoformat(data["extraction_date"]) if data.get("extraction_date") else datetime.utcnow(),
+            extraction_date=datetime.fromisoformat(data["extraction_date"])
+            if data.get("extraction_date")
+            else datetime.utcnow(),
             raw_text=data.get("raw_text", ""),
         )
 
@@ -148,7 +154,9 @@ class Entity:
 
     id: str = field(default_factory=lambda: str(uuid4()))
     canonical_name: str = ""
-    entity_type: str = "concept"  # Dynamic: any string from EntityTypeDiscoverer or EntityType.value
+    entity_type: str = (
+        "concept"  # Dynamic: any string from EntityTypeDiscoverer or EntityType.value
+    )
 
     # Definition and context
     definition: str = ""
@@ -209,8 +217,12 @@ class Entity:
             aliases=data.get("aliases", []),
             sources=[EntitySource.from_dict(s) for s in data.get("sources", [])],
             embedding=None,  # excluded from serialization
-            created_at=datetime.fromisoformat(data["created_at"]) if data.get("created_at") else datetime.utcnow(),
-            last_updated=datetime.fromisoformat(data["last_updated"]) if data.get("last_updated") else datetime.utcnow(),
+            created_at=datetime.fromisoformat(data["created_at"])
+            if data.get("created_at")
+            else datetime.utcnow(),
+            last_updated=datetime.fromisoformat(data["last_updated"])
+            if data.get("last_updated")
+            else datetime.utcnow(),
             confidence=data.get("confidence", 0.0),
             importance_score=data.get("importance_score", 0.0),
             territory=data.get("territory", "known"),
@@ -252,7 +264,9 @@ class Relation:
             "confidence": self.confidence,
             "evidence_text": self.evidence_text,
             "evidence_document_id": self.evidence_document_id,
-            "prerequisite_strength": self.prerequisite_strength.value if self.prerequisite_strength else None,
+            "prerequisite_strength": self.prerequisite_strength.value
+            if self.prerequisite_strength
+            else None,
             "territory": self.territory,
             "shacl_validated": self.shacl_validated,
             "blocking_violations": list(self.blocking_violations),
@@ -269,7 +283,9 @@ class Relation:
             confidence=data.get("confidence", 0.0),
             evidence_text=data.get("evidence_text", ""),
             evidence_document_id=data.get("evidence_document_id", ""),
-            prerequisite_strength=PrerequisiteStrength(data["prerequisite_strength"]) if data.get("prerequisite_strength") else None,
+            prerequisite_strength=PrerequisiteStrength(data["prerequisite_strength"])
+            if data.get("prerequisite_strength")
+            else None,
             territory=data.get("territory", "known"),
             shacl_validated=data.get("shacl_validated", True),
             blocking_violations=data.get("blocking_violations", []),
@@ -321,7 +337,9 @@ class Chunk:
             entity_ids=data.get("entity_ids", []),
             embedding=None,  # excluded from serialization
             concept_density=data.get("concept_density", 0.0),
-            bloom_level_hint=BloomLevel(data["bloom_level_hint"]) if data.get("bloom_level_hint") else None,
+            bloom_level_hint=BloomLevel(data["bloom_level_hint"])
+            if data.get("bloom_level_hint")
+            else None,
         )
 
 

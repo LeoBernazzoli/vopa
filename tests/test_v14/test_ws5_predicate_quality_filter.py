@@ -10,6 +10,7 @@ API:
     rejection_timestamp.
     pf.filter_stats() → dict with total_accepted, total_rejected, by_code
 """
+
 import pytest
 
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
@@ -83,6 +84,7 @@ def pf():
 # usesTool
 # ---------------------------------------------------------------------------
 
+
 class TestUsesTool:
     """Tests for usesTool predicate filtering."""
 
@@ -133,9 +135,7 @@ class TestUsesTool:
             evidence_text="",
         )
         accepted, rejected = pf.filter([triple])
-        assert _is_rejected(triple, rejected), (
-            "usesTool with empty evidence should be rejected"
-        )
+        assert _is_rejected(triple, rejected), "usesTool with empty evidence should be rejected"
 
     def test_uses_tool_rejection_reason_is_no_cooc(self, pf):
         """usesTool rejection records PF_USES_TOOL_NO_COOC reason."""
@@ -145,9 +145,7 @@ class TestUsesTool:
             predicate=OntologyPredicate.USES_TOOL,
             obj="Dashboard Configurazione",
             object_class=OntologyClass.TOOL,
-            evidence_text=(
-                "La Skill Monitoring consente di rilevare anomalie nei sistemi."
-            ),
+            evidence_text=("La Skill Monitoring consente di rilevare anomalie nei sistemi."),
         )
         accepted, rejected = pf.filter([triple])
         code = _rejection_code(triple, rejected)
@@ -159,6 +157,7 @@ class TestUsesTool:
 # ---------------------------------------------------------------------------
 # hasResponsibility
 # ---------------------------------------------------------------------------
+
 
 class TestHasResponsibility:
     """Tests for hasResponsibility predicate filtering."""
@@ -189,9 +188,7 @@ class TestHasResponsibility:
             predicate=OntologyPredicate.HAS_RESPONSIBILITY,
             obj="Non Conformità",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "Il Processo Audit verifica le Non Conformità nel sistema."
-            ),
+            evidence_text=("Il Processo Audit verifica le Non Conformità nel sistema."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -209,9 +206,7 @@ class TestHasResponsibility:
             predicate=OntologyPredicate.HAS_RESPONSIBILITY,
             obj="Compito Compliance Audit",
             object_class=OntologyClass.PROCEDURE,
-            evidence_text=(
-                "Il Regolamento SOX impone audit di conformità annuali."
-            ),
+            evidence_text=("Il Regolamento SOX impone audit di conformità annuali."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -224,6 +219,7 @@ class TestHasResponsibility:
 # ---------------------------------------------------------------------------
 # governedBy
 # ---------------------------------------------------------------------------
+
 
 class TestGovernedBy:
     """Tests for governedBy predicate filtering."""
@@ -260,9 +256,7 @@ class TestGovernedBy:
             predicate=OntologyPredicate.GOVERNED_BY,
             obj="Concetto Authentication",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "La Password Policy si basa su principi di autenticazione sicura."
-            ),
+            evidence_text=("La Password Policy si basa su principi di autenticazione sicura."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -281,14 +275,13 @@ class TestGovernedBy:
             evidence_text="",
         )
         accepted, rejected = pf.filter([triple])
-        assert _is_rejected(triple, rejected), (
-            "governedBy with empty evidence should be rejected"
-        )
+        assert _is_rejected(triple, rejected), "governedBy with empty evidence should be rejected"
 
 
 # ---------------------------------------------------------------------------
 # assessedBy
 # ---------------------------------------------------------------------------
+
 
 class TestAssessedBy:
     """Tests for assessedBy predicate filtering."""
@@ -342,14 +335,13 @@ class TestAssessedBy:
             evidence_text="",
         )
         accepted, rejected = pf.filter([triple])
-        assert _is_rejected(triple, rejected), (
-            "assessedBy with empty evidence should be rejected"
-        )
+        assert _is_rejected(triple, rejected), "assessedBy with empty evidence should be rejected"
 
 
 # ---------------------------------------------------------------------------
 # performedBy
 # ---------------------------------------------------------------------------
+
 
 class TestPerformedBy:
     """Tests for performedBy predicate filtering."""
@@ -362,9 +354,7 @@ class TestPerformedBy:
             predicate=OntologyPredicate.PERFORMED_BY,
             obj="Auditor Interno",
             object_class=OntologyClass.ROLE,
-            evidence_text=(
-                "Il Processo Audit viene condotto dall'Auditor Interno ogni trimestre."
-            ),
+            evidence_text=("Il Processo Audit viene condotto dall'Auditor Interno ogni trimestre."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_accepted(triple, accepted), (
@@ -397,6 +387,7 @@ class TestPerformedBy:
 # prerequisiteOf
 # ---------------------------------------------------------------------------
 
+
 class TestPrerequisiteOf:
     """Tests for prerequisiteOf predicate filtering."""
 
@@ -427,9 +418,7 @@ class TestPrerequisiteOf:
             predicate=OntologyPredicate.PREREQUISITE_OF,
             obj="Compito Demand Forecasting",
             object_class=OntologyClass.PROCEDURE,
-            evidence_text=(
-                "Il testo associa ABC analysis all'ottimizzazione dell'inventario."
-            ),
+            evidence_text=("Il testo associa ABC analysis all'ottimizzazione dell'inventario."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -447,9 +436,7 @@ class TestPrerequisiteOf:
             predicate=OntologyPredicate.PREREQUISITE_OF,
             obj="Concetto Authentication",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "La Tecnica MFA si basa su concetti di autenticazione di base."
-            ),
+            evidence_text=("La Tecnica MFA si basa su concetti di autenticazione di base."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_rejected(triple, rejected), (
@@ -464,6 +451,7 @@ class TestPrerequisiteOf:
 # Strong predicates pass through unfiltered
 # ---------------------------------------------------------------------------
 
+
 class TestStrongPredicatesPassThrough:
     """High-precision predicates must not be regressed by the filter."""
 
@@ -475,9 +463,7 @@ class TestStrongPredicatesPassThrough:
             predicate=OntologyPredicate.HAS_DOMAIN,
             obj="Concetto Sicurezza Alimentare",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "Il sistema HACCP appartiene al dominio della sicurezza alimentare."
-            ),
+            evidence_text=("Il sistema HACCP appartiene al dominio della sicurezza alimentare."),
         )
         accepted, rejected = pf.filter([triple])
         assert _is_accepted(triple, accepted), (
@@ -508,6 +494,7 @@ class TestStrongPredicatesPassThrough:
 # filter_stats tracking
 # ---------------------------------------------------------------------------
 
+
 class TestFilterStats:
     """Filter stats tracking."""
 
@@ -521,9 +508,7 @@ class TestFilterStats:
                 predicate=OntologyPredicate.USES_TOOL,
                 obj="Token Hardware",
                 object_class=OntologyClass.TOOL,
-                evidence_text=(
-                    "La Procedura Autenticazione utilizza Token Hardware."
-                ),
+                evidence_text=("La Procedura Autenticazione utilizza Token Hardware."),
             ),
             # Should fail: usesTool without co-occurrence
             _make_triple(
@@ -532,9 +517,7 @@ class TestFilterStats:
                 predicate=OntologyPredicate.USES_TOOL,
                 obj="Dashboard XYZ",
                 object_class=OntologyClass.TOOL,
-                evidence_text=(
-                    "La Skill Monitoring consente di rilevare anomalie nei sistemi."
-                ),
+                evidence_text=("La Skill Monitoring consente di rilevare anomalie nei sistemi."),
             ),
         ]
         pf.filter(triples)
@@ -551,9 +534,7 @@ class TestFilterStats:
             predicate=OntologyPredicate.PERFORMED_BY,
             obj="Auditor Interno",
             object_class=OntologyClass.ROLE,
-            evidence_text=(
-                "Il Processo Audit è condotto dall'Auditor Interno."
-            ),
+            evidence_text=("Il Processo Audit è condotto dall'Auditor Interno."),
         )
         invalid = _make_triple(
             subject="Processo Audit",
@@ -561,19 +542,23 @@ class TestFilterStats:
             predicate=OntologyPredicate.HAS_RESPONSIBILITY,
             obj="Non Conformità",
             object_class=OntologyClass.CONCEPT,
-            evidence_text=(
-                "Il Processo Audit verifica le Non Conformità nel sistema."
-            ),
+            evidence_text=("Il Processo Audit verifica le Non Conformità nel sistema."),
         )
         accepted, rejected = pf.filter([valid, invalid])
         assert _is_accepted(valid, accepted), "Valid performedBy triple should be accepted"
-        assert _is_rejected(invalid, rejected), "Invalid hasResponsibility triple should be rejected"
+        assert _is_rejected(invalid, rejected), (
+            "Invalid hasResponsibility triple should be rejected"
+        )
 
     def test_empty_evidence_span_rejected_for_p0_predicates(self, pf):
         """Empty evidence → all 6 P0 predicates rejected."""
         p0_predicates_with_classes = [
             (OntologyPredicate.USES_TOOL, OntologyClass.PROCEDURE, OntologyClass.TOOL),
-            (OntologyPredicate.HAS_RESPONSIBILITY, OntologyClass.PROCEDURE, OntologyClass.PROCEDURE),
+            (
+                OntologyPredicate.HAS_RESPONSIBILITY,
+                OntologyClass.PROCEDURE,
+                OntologyClass.PROCEDURE,
+            ),
             (OntologyPredicate.GOVERNED_BY, OntologyClass.PROCEDURE, OntologyClass.POLICY),
             (OntologyPredicate.ASSESSED_BY, OntologyClass.SKILL, OntologyClass.PROCEDURE),
             (OntologyPredicate.PERFORMED_BY, OntologyClass.PROCEDURE, OntologyClass.ROLE),

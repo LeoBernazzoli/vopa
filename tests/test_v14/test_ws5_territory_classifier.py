@@ -9,7 +9,6 @@ Tests:
 6. Custom thresholds
 """
 
-
 from vopa.v14.ontology.territory_classifier import (
     TerritoryClassifier,
     TerritoryType,

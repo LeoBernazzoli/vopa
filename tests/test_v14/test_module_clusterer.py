@@ -41,9 +41,11 @@ def _make_config(max_bloom=BloomLevel.CREATE, max_modules=5):
         title="Test",
         language="it",
         audience=Audience(role="tester", seniority=Seniority.MID),
-        scope=Scope(source_documents=[
-            ScopeDocument(document_id="doc1", priority=DocumentPriority.PRIMARY),
-        ]),
+        scope=Scope(
+            source_documents=[
+                ScopeDocument(document_id="doc1", priority=DocumentPriority.PRIMARY),
+            ]
+        ),
         structure=Structure(
             target_duration_minutes=30,
             max_modules=max_modules,

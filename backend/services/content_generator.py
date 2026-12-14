@@ -88,7 +88,7 @@ def _build_director_user_prompt(
         objectives = spec.get("learning_objectives", [])
         obj_str = "; ".join(objectives) if objectives else "N/A"
         chapters_text += (
-            f"\n{i+1}. \"{spec.get('title', f'Module {i+1}')}\""
+            f'\n{i + 1}. "{spec.get("title", f"Module {i + 1}")}"'
             f"\n   Entities: {', '.join(spec.get('entities', [])[:10])}"
             f"\n   Learning objectives: {obj_str}"
         )
@@ -102,8 +102,7 @@ def _build_director_user_prompt(
 
     # Top relations (max 40)
     relations_text = "\n".join(
-        f"- {r['source']} —[{r.get('type', 'related')}]→ {r['target']}"
-        for r in relations_raw[:40]
+        f"- {r['source']} —[{r.get('type', 'related')}]→ {r['target']}" for r in relations_raw[:40]
     )
 
     return f"""## Course Configuration
@@ -160,7 +159,10 @@ async def _run_director(
     Returns list of brief dicts, one per module (ordered by order_index).
     """
     user_prompt = _build_director_user_prompt(
-        module_specs, entities_raw, relations_raw, config,
+        module_specs,
+        entities_raw,
+        relations_raw,
+        config,
     )
 
     response = await _call_llm(
@@ -198,9 +200,7 @@ async def _run_director(
     return sorted(briefs, key=lambda b: b.get("order_index", 0))
 
 
-def _build_recall_section(
-    review_entities: list[str], previous_summaries: list[dict]
-) -> str:
+def _build_recall_section(review_entities: list[str], previous_summaries: list[dict]) -> str:
     """Build the 'Recall Prior Knowledge' section for Gagné Event 3."""
     if not review_entities and not previous_summaries:
         return "This is the first module — briefly introduce the foundational concepts."
@@ -283,17 +283,21 @@ async def _research_module_data(
     if image_evidence:
         image_evidence = sorted(
             image_evidence,
-            key=lambda x: (bool(x.get("decorative_candidate", False)), -(x.get("confidence") or 0.0)),
+            key=lambda x: (
+                bool(x.get("decorative_candidate", False)),
+                -(x.get("confidence") or 0.0),
+            ),
         )
     graphrag_insight = (
-        results[3] if len(results) > 3 and not isinstance(results[3], Exception)
-        else ""
+        results[3] if len(results) > 3 and not isinstance(results[3], Exception) else ""
     )
 
     # Phase 2: LLM organizer — structure raw data based on brief
     if not director_brief:
         # No Director brief (legacy path) — return raw data as-is
-        return _format_raw_data_package(entity_names, chunks, evidence, image_evidence, graphrag_insight)
+        return _format_raw_data_package(
+            entity_names, chunks, evidence, image_evidence, graphrag_insight
+        )
 
     # Build raw data dump for the LLM organizer
     raw_chunks_text = ""
@@ -308,7 +312,7 @@ async def _research_module_data(
     for ev in evidence[:25]:
         raw_evidence_text += (
             f"\n- {ev['entity']} —[{ev['relation_type']}]→ {ev['related_entity']}"
-            + (f": \"{ev['evidence_text'][:200]}\"" if ev.get("evidence_text") else "")
+            + (f': "{ev["evidence_text"][:200]}"' if ev.get("evidence_text") else "")
         )
 
     raw_image_evidence_text = ""
@@ -317,7 +321,7 @@ async def _research_module_data(
         raw_image_evidence_text += (
             f"\n- {img_ev['entity']} <-[{img_ev.get('relation_type', 'ILLUSTRATES')}] "
             f"Image(page={img_ev.get('page', '?')}, type={img_ev.get('visual_type', 'other')})"
-            + (f": \"{snippet[:200]}\"" if snippet else "")
+            + (f': "{snippet[:200]}"' if snippet else "")
         )
 
     organizer_prompt = f"""## Director's Brief
@@ -382,13 +386,17 @@ Rules:
                 data_package = json.loads(text[start:end])
             else:
                 logger.warning("Researcher returned invalid JSON, falling back to raw data")
-                return _format_raw_data_package(entity_names, chunks, evidence, image_evidence, graphrag_insight)
+                return _format_raw_data_package(
+                    entity_names, chunks, evidence, image_evidence, graphrag_insight
+                )
 
         return data_package
 
     except Exception as exc:
         logger.warning("Researcher LLM failed (%s), falling back to raw data", exc)
-        return _format_raw_data_package(entity_names, chunks, evidence, image_evidence, graphrag_insight)
+        return _format_raw_data_package(
+            entity_names, chunks, evidence, image_evidence, graphrag_insight
+        )
 
 
 def _format_raw_data_package(
@@ -402,17 +410,23 @@ def _format_raw_data_package(
     concepts = []
     for name in entity_names:
         related = [
-            {"name": ev["related_entity"], "relation": ev["relation_type"],
-             "evidence": ev.get("evidence_text", "")[:200]}
-            for ev in evidence if ev["entity"] == name
+            {
+                "name": ev["related_entity"],
+                "relation": ev["relation_type"],
+                "evidence": ev.get("evidence_text", "")[:200],
+            }
+            for ev in evidence
+            if ev["entity"] == name
         ]
-        concepts.append({
-            "name": name,
-            "type": "concept",
-            "definition": "",
-            "related_to": related,
-            "source_text": "",
-        })
+        concepts.append(
+            {
+                "name": name,
+                "type": "concept",
+                "definition": "",
+                "related_to": related,
+                "source_text": "",
+            }
+        )
 
     # Add source texts to concepts from chunks
     for chunk in chunks[:15]:
@@ -452,6 +466,7 @@ def _format_raw_data_package(
 # ---------------------------------------------------------------------------
 # System prompt builders
 # ---------------------------------------------------------------------------
+
 
 def _build_writer_system_prompt(
     material: Material,
@@ -495,7 +510,7 @@ def _build_writer_system_prompt(
         prev_lines = []
         for ps in previous_summaries:
             prev_lines.append(
-                f"  - Module {ps['order_index'] + 1} \"{ps['title']}\": {ps['summary']}"
+                f'  - Module {ps["order_index"] + 1} "{ps["title"]}": {ps["summary"]}'
             )
         prev_context = (
             "## Previous Modules\n"
@@ -509,10 +524,7 @@ def _build_writer_system_prompt(
     # Transition hints from structure builder
     hints_section = ""
     if transition_hints:
-        hints_section = (
-            "## Transition Hints\n"
-            + "\n".join(f"- {h}" for h in transition_hints)
-        )
+        hints_section = "## Transition Hints\n" + "\n".join(f"- {h}" for h in transition_hints)
 
     # Last module wrap-up
     wrapup_section = ""
@@ -532,37 +544,41 @@ def _build_writer_system_prompt(
     if director_brief and data_package:
         # Director's pedagogical instructions
         director_section = f"""## Director's Brief
-{director_brief.get('teaching_brief', '')}
+{director_brief.get("teaching_brief", "")}
 
 ### Concept Presentation Order
-{', '.join(director_brief.get('key_concepts_order', entities))}
+{", ".join(director_brief.get("key_concepts_order", entities))}
 
 ### Examples to Use
-{chr(10).join('- ' + ex for ex in director_brief.get('examples_to_use', []))}
+{chr(10).join("- " + ex for ex in director_brief.get("examples_to_use", []))}
 
 ### Exercises
-{chr(10).join('- ' + ex for ex in director_brief.get('exercises', []))}
+{chr(10).join("- " + ex for ex in director_brief.get("exercises", []))}
 
 ### Common Mistakes
-{chr(10).join('- ' + m for m in director_brief.get('common_mistakes', []))}
+{chr(10).join("- " + m for m in director_brief.get("common_mistakes", []))}
 
 ### Cross-Module Connections
-{director_brief.get('cross_module_links', 'N/A')}"""
+{director_brief.get("cross_module_links", "N/A")}"""
 
         # Researcher's organized data
         concepts = data_package.get("concepts", [])
         concepts_text = ""
         for i, concept in enumerate(concepts, 1):
             relations = concept.get("related_to", [])
-            rel_lines = "\n".join(
-                f"  → {r['name']} ({r.get('relation', 'related')}): "
-                f"\"{r.get('evidence', '')[:200]}\""
-                for r in relations
-            ) if relations else "  (none)"
+            rel_lines = (
+                "\n".join(
+                    f"  → {r['name']} ({r.get('relation', 'related')}): "
+                    f'"{r.get("evidence", "")[:200]}"'
+                    for r in relations
+                )
+                if relations
+                else "  (none)"
+            )
             source = concept.get("source_text", "")[:500]
             concepts_text += f"""
-### {i}. {concept['name']} ({concept.get('type', 'concept')})
-Definition: {concept.get('definition', 'N/A')}
+### {i}. {concept["name"]} ({concept.get("type", "concept")})
+Definition: {concept.get("definition", "N/A")}
 Relations:
 {rel_lines}
 Source text: "{source}"
@@ -573,7 +589,7 @@ Source text: "{source}"
 {concepts_text}
 
 ## Additional Context
-{additional[:2000] if additional else 'N/A'}"""
+{additional[:2000] if additional else "N/A"}"""
 
     else:
         # Legacy path: raw KG context
@@ -594,11 +610,11 @@ You do NOT search for information — you only write from what you're given.
 - Material type: {material_type}
 
 ## Module Information
-- Module {module_index + 1} of {total_modules}: "{module_spec.get('title', 'Untitled')}"
+- Module {module_index + 1} of {total_modules}: "{module_spec.get("title", "Untitled")}"
 - Target duration: ~{duration} minutes of study
-- Key concepts to cover: {', '.join(entities)}
-- New concepts introduced: {', '.join(new_entities) if new_entities else 'None (review module)'}
-- Review concepts: {', '.join(review_entities) if review_entities else 'None'}
+- Key concepts to cover: {", ".join(entities)}
+- New concepts introduced: {", ".join(new_entities) if new_entities else "None (review module)"}
+- Review concepts: {", ".join(review_entities) if review_entities else "None"}
 
 {director_section}
 
@@ -651,6 +667,7 @@ Write the summary in the SAME language as the content. Be concise and factual.""
 # KG context assembly
 # ---------------------------------------------------------------------------
 
+
 async def _assemble_kg_context(
     document_ids: list[uuid.UUID],
     module_spec: dict,
@@ -676,9 +693,13 @@ async def _assemble_kg_context(
 
     # Build a natural-language question for GraphRAG from the module's entities
     graphrag_question = (
-        f"Fornisci informazioni dettagliate su: {', '.join(entity_names[:10])}. "
-        "Includi definizioni, relazioni con altri concetti, e contesto rilevante."
-    ) if entity_names else ""
+        (
+            f"Fornisci informazioni dettagliate su: {', '.join(entity_names[:10])}. "
+            "Includi definizioni, relazioni con altri concetti, e contesto rilevante."
+        )
+        if entity_names
+        else ""
+    )
 
     # Run all three lookups in parallel
     tasks = [
@@ -693,8 +714,7 @@ async def _assemble_kg_context(
     chunks = results[0] if not isinstance(results[0], Exception) else []
     evidence = results[1] if not isinstance(results[1], Exception) else []
     graphrag_insight = (
-        results[2] if len(results) > 2 and not isinstance(results[2], Exception)
-        else ""
+        results[2] if len(results) > 2 and not isinstance(results[2], Exception) else ""
     )
 
     parts: list[str] = []
@@ -715,7 +735,7 @@ async def _assemble_kg_context(
         for ev in evidence[:20]:
             parts.append(
                 f"- {ev['entity']} —[{ev['relation_type']}]→ {ev['related_entity']}"
-                + (f": \"{ev['evidence_text'][:200]}\"" if ev.get("evidence_text") else "")
+                + (f': "{ev["evidence_text"][:200]}"' if ev.get("evidence_text") else "")
             )
 
     # 3. GraphRAG deep exploration
@@ -732,6 +752,7 @@ async def _assemble_kg_context(
 # ---------------------------------------------------------------------------
 # LLM call with retry
 # ---------------------------------------------------------------------------
+
 
 async def _call_llm(
     system_prompt: str,
@@ -760,9 +781,7 @@ async def _call_llm(
     last_error: Exception | None = None
     for attempt in range(MAX_RETRIES):
         try:
-            async with httpx.AsyncClient(
-                timeout=httpx.Timeout(180.0, connect=10.0)
-            ) as client:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(180.0, connect=10.0)) as client:
                 resp = await client.post(
                     OPENROUTER_CHAT_URL,
                     headers={
@@ -781,28 +800,22 @@ async def _call_llm(
 
                 if resp.status_code == 200:
                     data = resp.json()
-                    content = (
-                        data.get("choices", [{}])[0]
-                        .get("message", {})
-                        .get("content", "")
-                    )
+                    content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
                     if content:
                         return content
                     raise RuntimeError("Empty response from LLM")
 
                 # Rate limit or server error — retry
                 if resp.status_code in (429, 500, 502, 503):
-                    last_error = RuntimeError(
-                        f"LLM returned {resp.status_code}: {resp.text[:300]}"
-                    )
+                    last_error = RuntimeError(f"LLM returned {resp.status_code}: {resp.text[:300]}")
                     logger.warning(
                         "LLM error (attempt %d/%d): %d",
-                        attempt + 1, MAX_RETRIES, resp.status_code,
+                        attempt + 1,
+                        MAX_RETRIES,
+                        resp.status_code,
                     )
                 else:
-                    raise RuntimeError(
-                        f"LLM error {resp.status_code}: {resp.text[:500]}"
-                    )
+                    raise RuntimeError(f"LLM error {resp.status_code}: {resp.text[:500]}")
 
         except httpx.TimeoutException as exc:
             last_error = exc
@@ -817,14 +830,13 @@ async def _call_llm(
             logger.info("Retrying in %d seconds...", delay)
             await asyncio.sleep(delay)
 
-    raise RuntimeError(
-        f"LLM call failed after {MAX_RETRIES} attempts: {last_error}"
-    )
+    raise RuntimeError(f"LLM call failed after {MAX_RETRIES} attempts: {last_error}")
 
 
 # ---------------------------------------------------------------------------
 # Single module generation
 # ---------------------------------------------------------------------------
+
 
 async def _generate_module_content(
     db: AsyncSession,
@@ -891,7 +903,9 @@ async def _generate_module_content(
     gen_time = time.monotonic() - start_time
     logger.info(
         "Module %d content generated in %.1fs (%d chars)",
-        module.order_index + 1, gen_time, len(content_md),
+        module.order_index + 1,
+        gen_time,
+        len(content_md),
     )
 
     # Generate module summary for narrative continuity
@@ -905,10 +919,12 @@ async def _generate_module_content(
 
     # Convert MD → HTML for primary storage
     from backend.services.assembler import _md_to_html
+
     content_html = _md_to_html(content_md)
 
     # Convert HTML → structured JSON for editor
     from backend.services.document_converter import html_to_document_json
+
     content_json = html_to_document_json(content_html)
 
     # Save to DB immediately (progressive save)
@@ -916,8 +932,7 @@ async def _generate_module_content(
     module.content_html = content_html
     module.content_json = content_json
     module.bloom_level = (
-        director_brief.get("bloom_level") if director_brief
-        else module_spec.get("bloom_target")
+        director_brief.get("bloom_level") if director_brief else module_spec.get("bloom_target")
     )
     module.duration_minutes = module_spec.get("estimated_duration_min")
     module.source_entity_ids = module_spec.get("entities")
@@ -957,6 +972,7 @@ async def _generate_module_content(
 # ---------------------------------------------------------------------------
 # Module creation from structure
 # ---------------------------------------------------------------------------
+
 
 async def _ensure_modules_exist(
     db: AsyncSession,
@@ -1016,6 +1032,7 @@ async def _ensure_modules_exist(
 # Public API — main entry point
 # ---------------------------------------------------------------------------
 
+
 async def generate_material(
     db: AsyncSession,
     redis_conn: aioredis.Redis,
@@ -1042,9 +1059,8 @@ async def generate_material(
     if material.source_document_ids:
         document_ids = list(material.source_document_ids)
     else:
-        stmt = (
-            select(ProjectDocument.document_id)
-            .where(ProjectDocument.project_id == material.project_id)
+        stmt = select(ProjectDocument.document_id).where(
+            ProjectDocument.project_id == material.project_id
         )
         result = await db.execute(stmt)
         document_ids = [row[0] for row in result.all()]
@@ -1076,6 +1092,7 @@ async def generate_material(
     try:
         # Load KG data for Director overview
         from backend.services.falkordb import get_entities, get_relations
+
         graph_names = [f"kg_{doc_id}" for doc_id in document_ids]
         entities_raw = await asyncio.to_thread(get_entities, graph_names)
         relations_raw = await asyncio.to_thread(get_relations, graph_names)
@@ -1090,7 +1107,10 @@ async def generate_material(
         )
 
         director_briefs = await _run_director(
-            module_specs, entities_raw, relations_raw, material.config or {},
+            module_specs,
+            entities_raw,
+            relations_raw,
+            material.config or {},
         )
         director_brief_by_index = {
             b.get("order_index", i): b for i, b in enumerate(director_briefs)
@@ -1111,7 +1131,8 @@ async def generate_material(
 
     except Exception as exc:
         logger.warning(
-            "Director failed (%s), falling back to legacy pipeline", exc,
+            "Director failed (%s), falling back to legacy pipeline",
+            exc,
         )
         # Continue without Director — legacy behavior
 
@@ -1128,15 +1149,15 @@ async def generate_material(
     for module in modules:
         # Resume support: skip already completed modules
         if module.content_md and not module.content_md.strip() == "":
-            logger.info(
-                "Skipping module %d (already has content)", module.order_index + 1
-            )
+            logger.info("Skipping module %d (already has content)", module.order_index + 1)
             # Still need summary for narrative continuity
-            previous_summaries.append({
-                "order_index": module.order_index,
-                "title": module.title,
-                "summary": (module.content_md or "")[:500],
-            })
+            previous_summaries.append(
+                {
+                    "order_index": module.order_index,
+                    "title": module.title,
+                    "summary": (module.content_md or "")[:500],
+                }
+            )
             stats["modules_skipped"] += 1
 
             await publish_material_progress(
@@ -1211,7 +1232,9 @@ async def generate_material(
 
     logger.info(
         "Material %s generation complete: %d modules in %.1fs",
-        material_id, stats["modules_generated"], total_time,
+        material_id,
+        stats["modules_generated"],
+        total_time,
     )
 
     return stats
@@ -1220,6 +1243,7 @@ async def generate_material(
 # ---------------------------------------------------------------------------
 # Single module regeneration (user-triggered)
 # ---------------------------------------------------------------------------
+
 
 async def regenerate_module(
     db: AsyncSession,
@@ -1259,9 +1283,8 @@ async def regenerate_module(
     if material.source_document_ids:
         document_ids = list(material.source_document_ids)
     else:
-        doc_stmt = (
-            select(ProjectDocument.document_id)
-            .where(ProjectDocument.project_id == material.project_id)
+        doc_stmt = select(ProjectDocument.document_id).where(
+            ProjectDocument.project_id == material.project_id
         )
         doc_result = await db.execute(doc_stmt)
         document_ids = [row[0] for row in doc_result.all()]
@@ -1282,11 +1305,13 @@ async def regenerate_module(
         if m.order_index >= module.order_index:
             break
         if m.content_md:
-            previous_summaries.append({
-                "order_index": m.order_index,
-                "title": m.title,
-                "summary": m.content_md[:500],
-            })
+            previous_summaries.append(
+                {
+                    "order_index": m.order_index,
+                    "title": m.title,
+                    "summary": m.content_md[:500],
+                }
+            )
 
     # --- Director for targeted editing ---
     director_brief = None
@@ -1443,7 +1468,7 @@ REGOLE:
 Formato JSON richiesto (esempio):
 {example}
 
-Campi obbligatori: {', '.join(fields)}"""
+Campi obbligatori: {", ".join(fields)}"""
 
     context_parts = []
     if section_context:
@@ -1473,7 +1498,7 @@ Rispondi SOLO con il JSON del blocco."""
         # Strip markdown code fences
         cleaned = result.strip()
         if cleaned.startswith("```json"):
-            cleaned = cleaned[len("```json"):].strip()
+            cleaned = cleaned[len("```json") :].strip()
         elif cleaned.startswith("```"):
             cleaned = cleaned[3:].strip()
         if cleaned.endswith("```"):
@@ -1545,9 +1570,13 @@ async def regenerate_section(
 
     context_parts = []
     if context_before:
-        context_parts.append(f"### Sezione precedente (per contesto, non modificarla):\n{context_before}")
+        context_parts.append(
+            f"### Sezione precedente (per contesto, non modificarla):\n{context_before}"
+        )
     if context_after:
-        context_parts.append(f"### Sezione successiva (per contesto, non modificarla):\n{context_after}")
+        context_parts.append(
+            f"### Sezione successiva (per contesto, non modificarla):\n{context_after}"
+        )
     context_block = "\n\n".join(context_parts) if context_parts else "Nessun contesto aggiuntivo."
 
     system_prompt = f"""Sei un instructional designer esperto. Ti viene data una sezione di un modulo formativo e delle istruzioni per modificarla.
@@ -1582,7 +1611,7 @@ Riscrivi la sezione seguendo le istruzioni. Rispondi SOLO con il nuovo markdown.
     # Strip any markdown code fences the LLM might wrap the response in
     cleaned = result.strip()
     if cleaned.startswith("```markdown"):
-        cleaned = cleaned[len("```markdown"):].strip()
+        cleaned = cleaned[len("```markdown") :].strip()
     elif cleaned.startswith("```"):
         cleaned = cleaned[3:].strip()
     if cleaned.endswith("```"):

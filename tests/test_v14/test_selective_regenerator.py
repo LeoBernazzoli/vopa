@@ -172,7 +172,9 @@ class CaptureRegenerationLLM:
             return []
         if "punti chiave semantici" in system_lower:
             self.prompts["assessment"].append(user_prompt)
-            return {"key_points": ["concetto chiave verificabile", "applicazione nel contesto reale"]}
+            return {
+                "key_points": ["concetto chiave verificabile", "applicazione nel contesto reale"]
+            }
         if "risposte errate" in system_lower:
             self.prompts["assessment"].append(user_prompt)
             return [
@@ -488,8 +490,7 @@ class TestSelectiveRegenerator:
         assert "preserve: ['title', 'objectives']" in joined
         assert "instructions: Rendi l'assessment piu diagnostico" in joined
         assert not any(
-            "prompt_target: skeleton_content_points" in prompt
-            for prompt in llm.prompts["skeleton"]
+            "prompt_target: skeleton_content_points" in prompt for prompt in llm.prompts["skeleton"]
         )
 
     def test_unsafe_scoped_raises_error(self):

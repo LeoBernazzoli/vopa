@@ -41,6 +41,7 @@ def _read_text_file(filepath: str) -> str:
 
     try:
         from charset_normalizer import from_bytes
+
         result = from_bytes(raw).best()
         if result is not None:
             return str(result)
@@ -63,6 +64,7 @@ class DoclingParser:
         self._docling_available = False
         try:
             from docling.document_converter import DocumentConverter
+
             self._converter_class = DocumentConverter
             self._docling_available = True
         except ImportError:
@@ -146,13 +148,15 @@ class DoclingParser:
                 if is_heading:
                     # Save previous section
                     if current_content_parts:
-                        sections.append({
-                            "content": "\n".join(current_content_parts),
-                            "heading": current_heading,
-                            "page": current_page,
-                            "level": current_level,
-                            "tables": [],
-                        })
+                        sections.append(
+                            {
+                                "content": "\n".join(current_content_parts),
+                                "heading": current_heading,
+                                "page": current_page,
+                                "level": current_level,
+                                "tables": [],
+                            }
+                        )
                     current_heading = text
                     current_level = level
                     current_page = page
@@ -162,13 +166,15 @@ class DoclingParser:
 
             # Flush last section
             if current_content_parts:
-                sections.append({
-                    "content": "\n".join(current_content_parts),
-                    "heading": current_heading,
-                    "page": current_page,
-                    "level": current_level,
-                    "tables": [],
-                })
+                sections.append(
+                    {
+                        "content": "\n".join(current_content_parts),
+                        "heading": current_heading,
+                        "page": current_page,
+                        "level": current_level,
+                        "tables": [],
+                    }
+                )
 
         # Extract tables
         if hasattr(doc, "tables") and doc.tables:
@@ -194,13 +200,15 @@ class DoclingParser:
 
         # If no sections found, create one from raw text
         if not sections and raw_text:
-            sections = [{
-                "content": raw_text,
-                "heading": title,
-                "page": 1,
-                "level": 1,
-                "tables": [],
-            }]
+            sections = [
+                {
+                    "content": raw_text,
+                    "heading": title,
+                    "page": 1,
+                    "level": 1,
+                    "tables": [],
+                }
+            ]
 
         return {
             "title": title,
@@ -240,13 +248,15 @@ class DoclingParser:
             if stripped.startswith("#"):
                 # Save previous section
                 if current_parts:
-                    sections.append({
-                        "content": "\n".join(current_parts),
-                        "heading": current_heading,
-                        "page": 1,
-                        "level": current_level,
-                        "tables": [],
-                    })
+                    sections.append(
+                        {
+                            "content": "\n".join(current_parts),
+                            "heading": current_heading,
+                            "page": 1,
+                            "level": current_level,
+                            "tables": [],
+                        }
+                    )
                     current_parts = []
                 # Count heading level
                 level = 0
@@ -263,23 +273,27 @@ class DoclingParser:
 
         # Flush last section
         if current_parts:
-            sections.append({
-                "content": "\n".join(current_parts),
-                "heading": current_heading,
-                "page": 1,
-                "level": current_level,
-                "tables": [],
-            })
+            sections.append(
+                {
+                    "content": "\n".join(current_parts),
+                    "heading": current_heading,
+                    "page": 1,
+                    "level": current_level,
+                    "tables": [],
+                }
+            )
 
         # If no sections found, create one
         if not sections and text.strip():
-            sections.append({
-                "content": text.strip(),
-                "heading": "",
-                "page": 1,
-                "level": 1,
-                "tables": [],
-            })
+            sections.append(
+                {
+                    "content": text.strip(),
+                    "heading": "",
+                    "page": 1,
+                    "level": 1,
+                    "tables": [],
+                }
+            )
 
         return sections
 
@@ -288,8 +302,30 @@ class DoclingParser:
         """Simple language detection based on common words."""
         text_lower = text.lower()
         # Italian markers
-        it_markers = ["è", "della", "delle", "questo", "questa", "sono", "essere", "anche", "perché", "quando"]
-        en_markers = ["the", "and", "this", "that", "with", "from", "have", "been", "which", "their"]
+        it_markers = [
+            "è",
+            "della",
+            "delle",
+            "questo",
+            "questa",
+            "sono",
+            "essere",
+            "anche",
+            "perché",
+            "quando",
+        ]
+        en_markers = [
+            "the",
+            "and",
+            "this",
+            "that",
+            "with",
+            "from",
+            "have",
+            "been",
+            "which",
+            "their",
+        ]
 
         it_count = sum(1 for m in it_markers if f" {m} " in f" {text_lower} ")
         en_count = sum(1 for m in en_markers if f" {m} " in f" {text_lower} ")

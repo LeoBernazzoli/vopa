@@ -45,23 +45,17 @@ class TestEntityValidator:
         result = validator.validate(entities)
         assert len(result) == 0
 
-    def test_all_uppercase_more_than_3_words_rejected(
-        self, validator: EntityValidator
-    ) -> None:
+    def test_all_uppercase_more_than_3_words_rejected(self, validator: EntityValidator) -> None:
         entities = [_make_entity(name="THIS IS ALL CAPS HEADING")]
         result = validator.validate(entities)
         assert len(result) == 0
 
-    def test_all_uppercase_3_words_or_less_passes(
-        self, validator: EntityValidator
-    ) -> None:
+    def test_all_uppercase_3_words_or_less_passes(self, validator: EntityValidator) -> None:
         entities = [_make_entity(name="ISO 9001")]
         result = validator.validate(entities)
         assert len(result) == 1
 
-    def test_definition_too_short_rejected(
-        self, validator: EntityValidator
-    ) -> None:
+    def test_definition_too_short_rejected(self, validator: EntityValidator) -> None:
         entities = [_make_entity(definition="abc")]
         result = validator.validate(entities)
         assert len(result) == 0
@@ -86,16 +80,12 @@ class TestEntityValidator:
         result = validator.validate(entities)
         assert len(result) == 0
 
-    def test_main_content_zone_passes(
-        self, validator: EntityValidator
-    ) -> None:
+    def test_main_content_zone_passes(self, validator: EntityValidator) -> None:
         entities = [_make_entity(zone="main_content")]
         result = validator.validate(entities)
         assert len(result) == 1
 
-    def test_validate_returns_only_valid(
-        self, validator: EntityValidator
-    ) -> None:
+    def test_validate_returns_only_valid(self, validator: EntityValidator) -> None:
         entities = [
             _make_entity(name="Sistema HACCP"),
             _make_entity(name="X"),  # too short

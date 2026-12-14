@@ -33,9 +33,7 @@ class Export(UUIDPrimaryKeyMixin, Base):
     error_message: Mapped[str | None] = mapped_column(Text)
     minio_path: Mapped[str | None] = mapped_column(String(1000))
     file_size_bytes: Mapped[int | None] = mapped_column(BigInteger)
-    download_count: Mapped[int] = mapped_column(
-        Integer, default=0, server_default=text("0")
-    )
+    download_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, server_default=text("now()")
     )
@@ -44,6 +42,4 @@ class Export(UUIDPrimaryKeyMixin, Base):
     # Relationships
     material: Mapped["Material"] = relationship(back_populates="exports")  # noqa: F821
 
-    __table_args__ = (
-        Index("idx_exports_material", "material_id"),
-    )
+    __table_args__ = (Index("idx_exports_material", "material_id"),)

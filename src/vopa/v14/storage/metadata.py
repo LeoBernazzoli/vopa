@@ -66,7 +66,9 @@ class CKBMetadata:
         return cls(
             ckb_id=data["ckb_id"],
             name=data.get("name"),
-            created_at=datetime.fromisoformat(data["created_at"]) if data.get("created_at") else datetime.utcnow(),
+            created_at=datetime.fromisoformat(data["created_at"])
+            if data.get("created_at")
+            else datetime.utcnow(),
             pipeline_version=data.get("pipeline_version", "15.1"),
             parser_used=data.get("parser_used", "pymupdf"),
             extraction_model=data.get("extraction_model", "simple"),
@@ -99,9 +101,7 @@ class CKBMetadata:
         from collections import Counter
 
         stats = ckb.stats()
-        entity_type_counts = Counter(
-            e.entity_type for e in ckb.entities.values()
-        )
+        entity_type_counts = Counter(e.entity_type for e in ckb.entities.values())
         chunk_sizes = [len(c.content) for c in ckb.chunks.values()]
         avg_chunk = sum(chunk_sizes) / len(chunk_sizes) if chunk_sizes else 0.0
 

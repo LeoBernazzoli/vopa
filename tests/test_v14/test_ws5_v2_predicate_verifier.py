@@ -30,7 +30,10 @@ from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _make_evidence(snippet: str = "Il processo HACCP è regolato dalla normativa europea.") -> EvidenceSpan:
+
+def _make_evidence(
+    snippet: str = "Il processo HACCP è regolato dalla normativa europea.",
+) -> EvidenceSpan:
     return EvidenceSpan(
         chunk_id="chunk-001",
         start_offset=0,
@@ -59,7 +62,9 @@ def _make_triple(
     )
 
 
-def _make_llm(response: str = "YES — the evidence directly supports this relationship.") -> MagicMock:
+def _make_llm(
+    response: str = "YES — the evidence directly supports this relationship.",
+) -> MagicMock:
     llm = MagicMock()
     llm.generate.return_value = response
     return llm
@@ -68,6 +73,7 @@ def _make_llm(response: str = "YES — the evidence directly supports this relat
 # ---------------------------------------------------------------------------
 # 1. High confidence skips verification → accepted without LLM call
 # ---------------------------------------------------------------------------
+
 
 def test_high_confidence_skips_verification():
     llm = _make_llm()
@@ -102,6 +108,7 @@ def test_above_max_confidence_skips():
 # 2. Low confidence skips verification → accepted (already in filter range)
 # ---------------------------------------------------------------------------
 
+
 def test_low_confidence_skips_verification():
     llm = _make_llm()
     verifier = PredicateVerifier(llm=llm)
@@ -121,6 +128,7 @@ def test_low_confidence_skips_verification():
 # ---------------------------------------------------------------------------
 # 3. Non-verified predicate skips LLM → accepted unchanged
 # ---------------------------------------------------------------------------
+
 
 def test_non_verified_predicate_skips():
     llm = _make_llm()
@@ -164,6 +172,7 @@ def test_prerequisite_of_not_verified():
 # 4. Borderline triple gets verified — LLM returns YES → accepted
 # ---------------------------------------------------------------------------
 
+
 def test_borderline_triple_verified_accepted():
     llm = _make_llm("YES — the evidence directly supports governedBy.")
     verifier = PredicateVerifier(llm=llm)
@@ -182,6 +191,7 @@ def test_borderline_triple_verified_accepted():
 # ---------------------------------------------------------------------------
 # 5. Borderline triple verified — LLM returns NO → rejected
 # ---------------------------------------------------------------------------
+
 
 def test_borderline_triple_verified_rejected():
     llm = _make_llm("NO — the evidence does not directly support this relationship.")
@@ -202,13 +212,18 @@ def test_borderline_triple_verified_rejected():
 # 6. No LLM → all triples pass through unchanged
 # ---------------------------------------------------------------------------
 
+
 def test_no_llm_pass_through():
     verifier = PredicateVerifier(llm=None)
 
     triples = [
         _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.85),
-        _make_triple(predicate=OntologyPredicate.RELATED_TO, confidence=0.83,
-                     subject_class=OntologyClass.CONCEPT, object_class=OntologyClass.CONCEPT),
+        _make_triple(
+            predicate=OntologyPredicate.RELATED_TO,
+            confidence=0.83,
+            subject_class=OntologyClass.CONCEPT,
+            object_class=OntologyClass.CONCEPT,
+        ),
     ]
 
     accepted, rejected = verifier.verify_triples(triples)
@@ -232,6 +247,7 @@ def test_no_llm_stats_count_as_skipped():
 # 7. LLM error → accept (conservative)
 # ---------------------------------------------------------------------------
 
+
 def test_llm_error_accepts_conservatively():
     llm = MagicMock()
     llm.generate.side_effect = RuntimeError("API timeout")
@@ -250,16 +266,23 @@ def test_llm_error_accepts_conservatively():
 # 8. Stats tracking
 # ---------------------------------------------------------------------------
 
+
 def test_stats_tracking_mixed_triples():
     llm = _make_llm("YES — supported.")
     verifier = PredicateVerifier(llm=llm)
 
     triples = [
-        _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.95),   # high → skip
-        _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.79),   # low → skip
-        _make_triple(predicate=OntologyPredicate.USES_TOOL, confidence=0.85,      # non-verified pred
-                     subject_class=OntologyClass.PROCEDURE, object_class=OntologyClass.TOOL),
-        _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.85),   # borderline → verify
+        _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.95),  # high → skip
+        _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.79),  # low → skip
+        _make_triple(
+            predicate=OntologyPredicate.USES_TOOL,
+            confidence=0.85,  # non-verified pred
+            subject_class=OntologyClass.PROCEDURE,
+            object_class=OntologyClass.TOOL,
+        ),
+        _make_triple(
+            predicate=OntologyPredicate.GOVERNED_BY, confidence=0.85
+        ),  # borderline → verify
     ]
 
     accepted, rejected = verifier.verify_triples(triples)
@@ -293,6 +316,7 @@ def test_stats_accumulate_across_calls():
 # 9. Parallel execution for multiple borderline triples
 # ---------------------------------------------------------------------------
 
+
 def test_parallel_execution():
     """All borderline triples should be verified in parallel."""
     llm = MagicMock()
@@ -301,12 +325,24 @@ def test_parallel_execution():
 
     triples = [
         _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.85),
-        _make_triple(predicate=OntologyPredicate.RELATED_TO, confidence=0.82,
-                     subject_class=OntologyClass.CONCEPT, object_class=OntologyClass.CONCEPT),
-        _make_triple(predicate=OntologyPredicate.ASSESSED_BY, confidence=0.87,
-                     subject_class=OntologyClass.SKILL, object_class=OntologyClass.PROCEDURE),
-        _make_triple(predicate=OntologyPredicate.PERFORMED_BY, confidence=0.84,
-                     subject_class=OntologyClass.PROCEDURE, object_class=OntologyClass.ROLE),
+        _make_triple(
+            predicate=OntologyPredicate.RELATED_TO,
+            confidence=0.82,
+            subject_class=OntologyClass.CONCEPT,
+            object_class=OntologyClass.CONCEPT,
+        ),
+        _make_triple(
+            predicate=OntologyPredicate.ASSESSED_BY,
+            confidence=0.87,
+            subject_class=OntologyClass.SKILL,
+            object_class=OntologyClass.PROCEDURE,
+        ),
+        _make_triple(
+            predicate=OntologyPredicate.PERFORMED_BY,
+            confidence=0.84,
+            subject_class=OntologyClass.PROCEDURE,
+            object_class=OntologyClass.ROLE,
+        ),
     ]
 
     accepted, rejected = verifier.verify_triples(triples)
@@ -320,6 +356,7 @@ def test_parallel_execution():
 # ---------------------------------------------------------------------------
 # 10. reset_stats() clears counters
 # ---------------------------------------------------------------------------
+
 
 def test_reset_stats():
     llm = _make_llm("YES.")
@@ -342,6 +379,7 @@ def test_reset_stats():
 # 11. verify_triples returns correct (accepted, rejected) split
 # ---------------------------------------------------------------------------
 
+
 def test_accepted_rejected_split():
     """Test that the returned tuple correctly separates accepted from rejected."""
     responses = ["YES — ok.", "NO — not supported.", "YES — ok."]
@@ -358,10 +396,18 @@ def test_accepted_rejected_split():
 
     triples = [
         _make_triple(predicate=OntologyPredicate.GOVERNED_BY, confidence=0.85),
-        _make_triple(predicate=OntologyPredicate.RELATED_TO, confidence=0.82,
-                     subject_class=OntologyClass.CONCEPT, object_class=OntologyClass.CONCEPT),
-        _make_triple(predicate=OntologyPredicate.ASSESSED_BY, confidence=0.88,
-                     subject_class=OntologyClass.SKILL, object_class=OntologyClass.PROCEDURE),
+        _make_triple(
+            predicate=OntologyPredicate.RELATED_TO,
+            confidence=0.82,
+            subject_class=OntologyClass.CONCEPT,
+            object_class=OntologyClass.CONCEPT,
+        ),
+        _make_triple(
+            predicate=OntologyPredicate.ASSESSED_BY,
+            confidence=0.88,
+            subject_class=OntologyClass.SKILL,
+            object_class=OntologyClass.PROCEDURE,
+        ),
     ]
 
     accepted, rejected = verifier.verify_triples(triples)
@@ -375,6 +421,7 @@ def test_accepted_rejected_split():
 # ---------------------------------------------------------------------------
 # 12. VERIFIED_PREDICATES coverage
 # ---------------------------------------------------------------------------
+
 
 def test_all_verified_predicates_trigger_llm():
     """Each predicate in VERIFIED_PREDICATES should trigger LLM verification in borderline range."""

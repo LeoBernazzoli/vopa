@@ -108,8 +108,10 @@ def _make_course_module(beats, title="Mod"):
         title=title,
         estimated_duration_minutes=10,
         retrieval_context=RetrievalContext(
-            primary_entity_ids=[], context_entity_ids=[],
-            primary_chunk_ids=[], supporting_chunk_ids=[],
+            primary_entity_ids=[],
+            context_entity_ids=[],
+            primary_chunk_ids=[],
+            supporting_chunk_ids=[],
         ),
         objectives=[],
         skeleton=ConversationSkeleton(beats=beats),
@@ -173,7 +175,10 @@ class TestQ1ContentTypeBeatRouting:
 
         bp = _make_blueprint([t1, t2, c1])
         module = gen.generate_module(
-            bp, config, 0, 1,
+            bp,
+            config,
+            0,
+            1,
             topic_groups=[term_group, concept_group],
         )
 
@@ -225,9 +230,10 @@ class TestQ2SubgroupExampleDistribution:
         entities = []
         for i in range(6):
             eid = _make_entity(
-                ckb, f"Concetto Sub {i}",
+                ckb,
+                f"Concetto Sub {i}",
                 EntityType.CONCEPT,
-                definition=f"A sufficiently long definition for concept {i} that exceeds 20 chars."
+                definition=f"A sufficiently long definition for concept {i} that exceeds 20 chars.",
             )
             entities.append(eid)
 
@@ -253,9 +259,10 @@ class TestQ2SubgroupExampleDistribution:
         entities = []
         for i in range(9):
             eid = _make_entity(
-                ckb, f"Concetto Cap {i}",
+                ckb,
+                f"Concetto Cap {i}",
                 EntityType.CONCEPT,
-                definition=f"A sufficiently long definition for concept {i} that exceeds 20 chars."
+                definition=f"A sufficiently long definition for concept {i} that exceeds 20 chars.",
             )
             entities.append(eid)
 
@@ -343,13 +350,15 @@ class TestQ3ObjectiveCapDedupe:
         gen = BlueprintGenerator(ckb=ckb)
         objectives = [
             ObjectiveBlueprint(
-                statement=f"Obiettivo {i} per A", bloom_level=BloomLevel.UNDERSTAND,
+                statement=f"Obiettivo {i} per A",
+                bloom_level=BloomLevel.UNDERSTAND,
                 source_entity_ids=[e1],
             )
             for i in range(4)
         ] + [
             ObjectiveBlueprint(
-                statement=f"Obiettivo {i} per B", bloom_level=BloomLevel.APPLY,
+                statement=f"Obiettivo {i} per B",
+                bloom_level=BloomLevel.APPLY,
                 source_entity_ids=[e2],
             )
             for i in range(2)
@@ -358,8 +367,11 @@ class TestQ3ObjectiveCapDedupe:
 
         # Count per entity
         from collections import Counter
+
         counts = Counter(o.source_entity_ids[0] for o in result if o.source_entity_ids)
-        assert counts[e1] <= BlueprintGenerator.MAX_OBJECTIVES_PER_ENTITY + 1  # +1 overflow pad allowed
+        assert (
+            counts[e1] <= BlueprintGenerator.MAX_OBJECTIVES_PER_ENTITY + 1
+        )  # +1 overflow pad allowed
         assert len(result) <= BlueprintGenerator.MAX_OBJECTIVES_PER_MODULE
 
     def test_small_module_under_min(self):
@@ -371,11 +383,13 @@ class TestQ3ObjectiveCapDedupe:
         gen = BlueprintGenerator(ckb=ckb)
         objectives = [
             ObjectiveBlueprint(
-                statement="Obiettivo A", bloom_level=BloomLevel.UNDERSTAND,
+                statement="Obiettivo A",
+                bloom_level=BloomLevel.UNDERSTAND,
                 source_entity_ids=[e1],
             ),
             ObjectiveBlueprint(
-                statement="Obiettivo B", bloom_level=BloomLevel.UNDERSTAND,
+                statement="Obiettivo B",
+                bloom_level=BloomLevel.UNDERSTAND,
                 source_entity_ids=[e2],
             ),
         ]
@@ -423,38 +437,48 @@ class TestQ4ModulePatternDiversity:
         modules = [self._identical_module(i) for i in range(3)]
         # Capture original patterns
         original_patterns = [
-            tuple((b.type.value, b.bloom_level.value) for b in m.skeleton.beats)
-            for m in modules
+            tuple((b.type.value, b.bloom_level.value) for b in m.skeleton.beats) for m in modules
         ]
 
         SkeletonGenerator.diversify_module_patterns(modules)
 
         after_patterns = [
-            tuple((b.type.value, b.bloom_level.value) for b in m.skeleton.beats)
-            for m in modules
+            tuple((b.type.value, b.bloom_level.value) for b in m.skeleton.beats) for m in modules
         ]
         assert original_patterns == after_patterns
 
     def test_diversity_noop_already_diverse(self):
         """Already diverse → no mutation."""
-        m1 = _make_course_module([
-            _beat(BeatType.HOOK, BloomLevel.REMEMBER, 0),
-            _beat(BeatType.TEACH, BloomLevel.UNDERSTAND, 1),
-        ], title="M1")
-        m2 = _make_course_module([
-            _beat(BeatType.TEACH, BloomLevel.APPLY, 0),
-            _beat(BeatType.CHECK, BloomLevel.APPLY, 1),
-        ], title="M2")
-        m3 = _make_course_module([
-            _beat(BeatType.TEACH, BloomLevel.UNDERSTAND, 0),
-            _beat(BeatType.EXAMPLE, BloomLevel.UNDERSTAND, 1),
-            _beat(BeatType.CHECK, BloomLevel.UNDERSTAND, 2),
-        ], title="M3")
-        m4 = _make_course_module([
-            _beat(BeatType.HOOK, BloomLevel.UNDERSTAND, 0),
-            _beat(BeatType.TEACH, BloomLevel.APPLY, 1),
-            _beat(BeatType.PRACTICE, BloomLevel.APPLY, 2),
-        ], title="M4")
+        m1 = _make_course_module(
+            [
+                _beat(BeatType.HOOK, BloomLevel.REMEMBER, 0),
+                _beat(BeatType.TEACH, BloomLevel.UNDERSTAND, 1),
+            ],
+            title="M1",
+        )
+        m2 = _make_course_module(
+            [
+                _beat(BeatType.TEACH, BloomLevel.APPLY, 0),
+                _beat(BeatType.CHECK, BloomLevel.APPLY, 1),
+            ],
+            title="M2",
+        )
+        m3 = _make_course_module(
+            [
+                _beat(BeatType.TEACH, BloomLevel.UNDERSTAND, 0),
+                _beat(BeatType.EXAMPLE, BloomLevel.UNDERSTAND, 1),
+                _beat(BeatType.CHECK, BloomLevel.UNDERSTAND, 2),
+            ],
+            title="M3",
+        )
+        m4 = _make_course_module(
+            [
+                _beat(BeatType.HOOK, BloomLevel.UNDERSTAND, 0),
+                _beat(BeatType.TEACH, BloomLevel.APPLY, 1),
+                _beat(BeatType.PRACTICE, BloomLevel.APPLY, 2),
+            ],
+            title="M4",
+        )
 
         modules = [m1, m2, m3, m4]
         original_beat_count = sum(len(m.skeleton.beats) for m in modules)

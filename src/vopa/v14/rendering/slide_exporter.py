@@ -254,7 +254,13 @@ class SlideExporter(ExporterProtocol):
 
     @staticmethod
     def _beat_body(beat_type: BeatType, beat) -> str:
-        if beat_type in {BeatType.TEACH, BeatType.EXAMPLE, BeatType.HOOK, BeatType.RECAP, BeatType.BRIDGE}:
+        if beat_type in {
+            BeatType.TEACH,
+            BeatType.EXAMPLE,
+            BeatType.HOOK,
+            BeatType.RECAP,
+            BeatType.BRIDGE,
+        }:
             points = [cp.point for cp in (beat.content_points or []) if getattr(cp, "point", "")]
             if not points:
                 return beat.topic or "Nessun contenuto disponibile"

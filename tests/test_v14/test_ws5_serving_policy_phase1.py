@@ -1,6 +1,5 @@
 """Tests for WS5 Phase 1 serving policy enforcement."""
 
-
 from vopa.v14.ontology.serving_policy import (
     KillSwitchConfig,
     ServingPolicyEnforcer,
@@ -111,9 +110,25 @@ class TestServingPolicyEnforcer:
 
         triples = [
             {"id": "t1", "territory": "known", "shacl_validated": True, "blocking_violations": []},
-            {"id": "t2", "territory": "unknown", "shacl_validated": True, "blocking_violations": []},
-            {"id": "t3", "territory": "known", "shacl_validated": False, "blocking_violations": ["BC2"]},
-            {"id": "t4", "territory": "known", "shacl_validated": True, "blocking_violations": [], "warning_violations": ["WC1"]},
+            {
+                "id": "t2",
+                "territory": "unknown",
+                "shacl_validated": True,
+                "blocking_violations": [],
+            },
+            {
+                "id": "t3",
+                "territory": "known",
+                "shacl_validated": False,
+                "blocking_violations": ["BC2"],
+            },
+            {
+                "id": "t4",
+                "territory": "known",
+                "shacl_validated": True,
+                "blocking_violations": [],
+                "warning_violations": ["WC1"],
+            },
         ]
 
         servable, excluded = enforcer.filter_servable_triples(triples)
@@ -378,10 +393,21 @@ class TestEndToEndScenarios:
 
         test_cases = [
             ({"territory": "known", "shacl_validated": True, "blocking_violations": []}, True),
-            ({"territory": "known", "shacl_validated": True, "blocking_violations": [], "warning_violations": ["WC1"]}, True),
+            (
+                {
+                    "territory": "known",
+                    "shacl_validated": True,
+                    "blocking_violations": [],
+                    "warning_violations": ["WC1"],
+                },
+                True,
+            ),
             ({"territory": "unknown", "shacl_validated": True, "blocking_violations": []}, False),
             ({"territory": "candidate", "shacl_validated": True, "blocking_violations": []}, False),
-            ({"territory": "known", "shacl_validated": False, "blocking_violations": ["BC2"]}, False),
+            (
+                {"territory": "known", "shacl_validated": False, "blocking_violations": ["BC2"]},
+                False,
+            ),
         ]
 
         for triple_data, expected_servable in test_cases:

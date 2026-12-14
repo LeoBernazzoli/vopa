@@ -114,9 +114,9 @@ def main():
         sizes = [doc.stat().st_size for doc in valid_documents]
         avg_size = sum(sizes) / len(sizes)
         print("\nSize statistics:")
-        print(f"  Average: {avg_size/1024:.1f} KB")
-        print(f"  Min: {min(sizes)/1024:.1f} KB")
-        print(f"  Max: {max(sizes)/1024:.1f} KB")
+        print(f"  Average: {avg_size / 1024:.1f} KB")
+        print(f"  Min: {min(sizes) / 1024:.1f} KB")
+        print(f"  Max: {max(sizes) / 1024:.1f} KB")
 
         # List documents
         print("\nDocument list:")

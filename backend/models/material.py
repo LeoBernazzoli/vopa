@@ -56,9 +56,7 @@ class Material(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     chat_session_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("chat_sessions.id")
     )
-    source_document_ids: Mapped[list[uuid.UUID] | None] = mapped_column(
-        ARRAY(UUID(as_uuid=True))
-    )
+    source_document_ids: Mapped[list[uuid.UUID] | None] = mapped_column(ARRAY(UUID(as_uuid=True)))
     layout_preset: Mapped[str] = mapped_column(
         String(50), default="editorial", server_default=text("'editorial'")
     )

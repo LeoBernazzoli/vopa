@@ -97,9 +97,7 @@ def test_quality_gate_4_recall_global(golden_set_data):
     metadata = golden_set_data.get("metadata", {})
     recall = metadata.get("recall", 0.0)
 
-    assert recall >= RECALL_MIN, (
-        f"FAIL: Global recall {recall:.1%} < {RECALL_MIN:.0%}"
-    )
+    assert recall >= RECALL_MIN, f"FAIL: Global recall {recall:.1%} < {RECALL_MIN:.0%}"
 
 
 def test_quality_gate_5_f1_global(golden_set_data):
@@ -107,9 +105,7 @@ def test_quality_gate_5_f1_global(golden_set_data):
     metadata = golden_set_data.get("metadata", {})
     f1 = metadata.get("f1", 0.0)
 
-    assert f1 >= F1_MIN, (
-        f"FAIL: Global F1 {f1:.1%} < {F1_MIN:.0%}"
-    )
+    assert f1 >= F1_MIN, f"FAIL: Global F1 {f1:.1%} < {F1_MIN:.0%}"
 
 
 def test_critical_relations_sample_size(golden_set_data):
@@ -133,9 +129,18 @@ def test_all_relations_covered(golden_set_data):
     golden_set = golden_set_data.get("golden_set", [])
 
     all_relations = [
-        "hasDomain", "requiresSkill", "assessedBy", "atLevel", "partOf",
-        "prerequisiteOf", "forAudience", "teaches", "measures",
-        "relatedTo", "exemplifies", "appliesIn"
+        "hasDomain",
+        "requiresSkill",
+        "assessedBy",
+        "atLevel",
+        "partOf",
+        "prerequisiteOf",
+        "forAudience",
+        "teaches",
+        "measures",
+        "relatedTo",
+        "exemplifies",
+        "appliesIn",
     ]
 
     relations_present = set(item.get("predicate") for item in golden_set)
@@ -198,7 +203,9 @@ def test_quality_gates_status_recorded(golden_set_data):
 
 
 # Mark this test as expected to fail with simulated data
-@pytest.mark.xfail(reason="Simulated data may not achieve all quality gates - demonstrates enforcement")
+@pytest.mark.xfail(
+    reason="Simulated data may not achieve all quality gates - demonstrates enforcement"
+)
 def test_all_quality_gates_pass(golden_set_data):
     """Meta-test: All quality gates should pass for production golden set."""
     metadata = golden_set_data.get("metadata", {})
@@ -221,8 +228,8 @@ def test_all_quality_gates_pass(golden_set_data):
 
     if failures:
         pytest.fail(
-            "Quality gates FAILED (demonstrating enforcement):\\n" +
-            "\\n".join(f"  - {f}" for f in failures)
+            "Quality gates FAILED (demonstrating enforcement):\\n"
+            + "\\n".join(f"  - {f}" for f in failures)
         )
 
     assert status == "PASS", f"Overall quality gates status is {status}"

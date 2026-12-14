@@ -96,7 +96,9 @@ def _make_test_package() -> CoursePackage:
     module2 = CourseModule(
         title="Procedure operative",
         estimated_duration_minutes=8,
-        objectives=[ModuleObjective(statement="Applicare la verifica", bloom_level=BloomLevel.APPLY)],
+        objectives=[
+            ModuleObjective(statement="Applicare la verifica", bloom_level=BloomLevel.APPLY)
+        ],
         skeleton=ConversationSkeleton(
             beats=[
                 Beat(

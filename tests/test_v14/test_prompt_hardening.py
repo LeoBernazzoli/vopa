@@ -50,8 +50,13 @@ class TestMaxEntitiesPerChunk:
         """When more than max entities returned, keep top by confidence."""
         entities_json = json.dumps(
             [
-                {"canonical_name": f"entity_{i}", "entity_type": "concept",
-                 "definition": "def", "aliases": [], "confidence": round(i * 0.08, 2)}
+                {
+                    "canonical_name": f"entity_{i}",
+                    "entity_type": "concept",
+                    "definition": "def",
+                    "aliases": [],
+                    "confidence": round(i * 0.08, 2),
+                }
                 for i in range(12)
             ]
         )
@@ -76,8 +81,13 @@ class TestMaxEntitiesPerChunk:
         """When fewer entities than limit, all are returned."""
         entities_json = json.dumps(
             [
-                {"canonical_name": f"entity_{i}", "entity_type": "concept",
-                 "definition": "def", "aliases": [], "confidence": 0.9}
+                {
+                    "canonical_name": f"entity_{i}",
+                    "entity_type": "concept",
+                    "definition": "def",
+                    "aliases": [],
+                    "confidence": 0.9,
+                }
                 for i in range(5)
             ]
         )

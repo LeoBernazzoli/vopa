@@ -11,7 +11,6 @@ Also tests:
 - Confidence threshold (0.85 for relatedTo)
 """
 
-
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
 from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
@@ -52,6 +51,7 @@ def _rejected_code(triple: OntologyTriple) -> str | None:
 # ---------------------------------------------------------------------------
 # PF_RELATEDTO_NO_COOCCURRENCE: both entity tokens must appear in evidence
 # ---------------------------------------------------------------------------
+
 
 def test_relatedto_missing_subject_token_rejected():
     """Subject token absent from evidence → PF_RELATEDTO_NO_COOCCURRENCE."""
@@ -104,6 +104,7 @@ def test_relatedto_no_evidence_text_rejected():
 # ---------------------------------------------------------------------------
 # PF_RELATEDTO_NO_DIRECT_LINK: linking keyword OR proximity required
 # ---------------------------------------------------------------------------
+
 
 def test_relatedto_both_present_no_keyword_no_proximity_rejected():
     """Both entities in evidence but far apart and no linking keyword → reject."""
@@ -173,6 +174,7 @@ def test_relatedto_proximity_within_150_chars_passes():
 # PF_RELATEDTO_SPECIFIC_AVAILABLE: more specific predicate applies
 # ---------------------------------------------------------------------------
 
+
 def test_relatedto_specific_predicate_rejects_when_confidence_adjusted_below_threshold():
     """Procedure → Tool class pair should use usesTool; demotes confidence and rejects if low."""
     triple = _make_triple(
@@ -218,6 +220,7 @@ def test_relatedto_specific_predicate_passes_when_confidence_adjusted_above_thre
 # Confidence threshold (0.85 for relatedTo)
 # ---------------------------------------------------------------------------
 
+
 def test_relatedto_confidence_below_082_rejected():
     """relatedTo with confidence < 0.82 must be rejected via PF_LOW_CONFIDENCE."""
     triple = _make_triple(
@@ -260,6 +263,7 @@ def test_relatedto_confidence_exactly_082_proceeds_to_content_checks():
 # ---------------------------------------------------------------------------
 # Valid relatedTo — must pass through
 # ---------------------------------------------------------------------------
+
 
 def test_relatedto_valid_with_linking_keyword_passes():
     """Valid relatedTo with Italian linking keyword and both entities co-occurring passes."""

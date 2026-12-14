@@ -1,8 +1,6 @@
 """Tests for user profile, preferences, and GDPR endpoints."""
 
 
-
-
 class TestGetMe:
     async def test_returns_current_user(self, client, test_user):
         resp = await client.get("/api/v1/users/me")

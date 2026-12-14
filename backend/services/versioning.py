@@ -15,9 +15,8 @@ MAX_VERSIONS = 50
 
 async def _next_version_number(db: AsyncSession, module_id: uuid.UUID) -> int:
     """Return the next version number for a module (max + 1)."""
-    stmt = (
-        select(func.coalesce(func.max(ModuleVersion.version_number), 0))
-        .where(ModuleVersion.module_id == module_id)
+    stmt = select(func.coalesce(func.max(ModuleVersion.version_number), 0)).where(
+        ModuleVersion.module_id == module_id
     )
     result = await db.execute(stmt)
     return result.scalar_one() + 1
@@ -82,9 +81,7 @@ async def create_version(
     return version
 
 
-async def get_versions(
-    db: AsyncSession, module_id: uuid.UUID
-) -> list[ModuleVersion]:
+async def get_versions(db: AsyncSession, module_id: uuid.UUID) -> list[ModuleVersion]:
     """List all versions for a module, newest first."""
     stmt = (
         select(ModuleVersion)
@@ -95,9 +92,7 @@ async def get_versions(
     return list(result.scalars().all())
 
 
-async def get_version(
-    db: AsyncSession, module_id: uuid.UUID, version_number: int
-) -> ModuleVersion:
+async def get_version(db: AsyncSession, module_id: uuid.UUID, version_number: int) -> ModuleVersion:
     """Get a specific version by module_id + version_number."""
     stmt = select(ModuleVersion).where(
         ModuleVersion.module_id == module_id,
@@ -160,9 +155,7 @@ async def prune_versions(db: AsyncSession, module_id: uuid.UUID) -> int:
     """
     # Count total versions
     count_stmt = (
-        select(func.count())
-        .select_from(ModuleVersion)
-        .where(ModuleVersion.module_id == module_id)
+        select(func.count()).select_from(ModuleVersion).where(ModuleVersion.module_id == module_id)
     )
     result = await db.execute(count_stmt)
     total = result.scalar_one()
@@ -186,8 +179,6 @@ async def prune_versions(db: AsyncSession, module_id: uuid.UUID) -> int:
     ids_to_delete = list(result.scalars().all())
 
     if ids_to_delete:
-        await db.execute(
-            delete(ModuleVersion).where(ModuleVersion.id.in_(ids_to_delete))
-        )
+        await db.execute(delete(ModuleVersion).where(ModuleVersion.id.in_(ids_to_delete)))
 
     return len(ids_to_delete)

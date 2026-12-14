@@ -49,6 +49,7 @@ FLAG_THRESHOLD = 0.5  # below this → flag_for_review
 # Prompt builder
 # ---------------------------------------------------------------------------
 
+
 def _build_validation_prompt(
     module: MaterialModule,
     material: Material,
@@ -68,14 +69,14 @@ Evaluate the module content against 7 dimensions. Be critical and precise.
 - Target audience: {audience}
 - Language: {language}
 - Bloom's taxonomy target: {bloom_target}
-- Assigned entities to cover: {', '.join(entities) if entities else 'Not specified'}
+- Assigned entities to cover: {", ".join(entities) if entities else "Not specified"}
 
 ## Scoring
 Rate each dimension from 0.0 to 1.0 (two decimal places).
 
 ## Dimensions
 1. **accuracy** — Factual correctness. Are claims grounded in the assigned entities? Any hallucinations?
-2. **completeness** — Does the module cover ALL assigned entities: {', '.join(entities[:10]) if entities else 'N/A'}?
+2. **completeness** — Does the module cover ALL assigned entities: {", ".join(entities[:10]) if entities else "N/A"}?
 3. **pedagogical_soundness** — Does it follow Gagné's 9 Events structure? Is the Bloom level appropriate ({bloom_target})?
 4. **readability** — Appropriate sentence length and vocabulary for {audience}? Clear explanations?
 5. **coherence** — Logical flow between sections? Good transitions? No abrupt jumps?
@@ -109,10 +110,10 @@ Rules for recommendation:
 
 ## Module: "{module.title}" (Module {module.order_index + 1})
 Bloom level: {module.bloom_level or bloom_target}
-Duration: {module.duration_minutes or 'N/A'} minutes
+Duration: {module.duration_minutes or "N/A"} minutes
 
 ## Content
-{(module.content_md or '')[:12000]}"""
+{(module.content_md or "")[:12000]}"""
 
     return [
         {"role": "system", "content": system_prompt},
@@ -123,6 +124,7 @@ Duration: {module.duration_minutes or 'N/A'} minutes
 # ---------------------------------------------------------------------------
 # Response parser
 # ---------------------------------------------------------------------------
+
 
 def _parse_validation_result(raw: str) -> dict:
     """Parse the LLM JSON response, with fallback for malformed output."""
@@ -161,9 +163,7 @@ def _parse_validation_result(raw: str) -> dict:
     # Clamp scores to [0, 1]
     result["overall_score"] = max(0.0, min(1.0, float(result["overall_score"])))
     for dim in DIMENSIONS:
-        result["dimensions"][dim] = max(
-            0.0, min(1.0, float(result["dimensions"][dim]))
-        )
+        result["dimensions"][dim] = max(0.0, min(1.0, float(result["dimensions"][dim])))
 
     return result
 
@@ -171,6 +171,7 @@ def _parse_validation_result(raw: str) -> dict:
 # ---------------------------------------------------------------------------
 # Single module validation
 # ---------------------------------------------------------------------------
+
 
 async def validate_module(
     db: AsyncSession,
@@ -245,9 +246,8 @@ async def validate_module(
         await db.commit()
 
         # Build regeneration instructions from issues
-        instructions = (
-            "Quality validation failed. Fix these issues:\n"
-            + "\n".join(f"- {issue}" for issue in result["issues"][:5])
+        instructions = "Quality validation failed. Fix these issues:\n" + "\n".join(
+            f"- {issue}" for issue in result["issues"][:5]
         )
 
         # Trigger regeneration
@@ -282,6 +282,7 @@ async def validate_module(
 # ---------------------------------------------------------------------------
 # Full material validation
 # ---------------------------------------------------------------------------
+
 
 async def validate_material(
     db: AsyncSession,
@@ -345,12 +346,8 @@ async def validate_material(
     avg_dimensions = {}
     avg_overall = 0.0
     if scored_count > 0:
-        avg_dimensions = {
-            d: round(dimension_totals[d] / scored_count, 2) for d in DIMENSIONS
-        }
-        avg_overall = round(
-            sum(avg_dimensions.values()) / len(DIMENSIONS), 2
-        )
+        avg_dimensions = {d: round(dimension_totals[d] / scored_count, 2) for d in DIMENSIONS}
+        avg_overall = round(sum(avg_dimensions.values()) / len(DIMENSIONS), 2)
 
     # Count recommendations
     recommendation_counts = {"pass": 0, "regenerate": 0, "flag_for_review": 0}
@@ -376,9 +373,7 @@ async def validate_material(
         "total_modules": total,
         "modules_passed": recommendation_counts.get("pass", 0),
         "modules_flagged": recommendation_counts.get("flag_for_review", 0),
-        "modules_regenerated": sum(
-            1 for mr in module_results if mr.get("regenerated")
-        ),
+        "modules_regenerated": sum(1 for mr in module_results if mr.get("regenerated")),
     }
 
     # Store in material.generation_stats

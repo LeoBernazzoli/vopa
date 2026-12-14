@@ -30,7 +30,9 @@ class AdminInstructions:
             "module_assignments": dict(self.module_assignments),
             "max_modules_override": self.max_modules_override,
             "duration_override": self.duration_override,
-            "custom_profile": dict(self.custom_profile) if isinstance(self.custom_profile, dict) else self.custom_profile,
+            "custom_profile": dict(self.custom_profile)
+            if isinstance(self.custom_profile, dict)
+            else self.custom_profile,
             "regeneration_contract": (
                 dict(self.regeneration_contract)
                 if isinstance(self.regeneration_contract, dict)
@@ -76,15 +78,11 @@ class AdminInstructions:
         valid_bloom = {b.value for b in BloomLevel}
         for entity_name, bloom in self.bloom_overrides.items():
             if bloom not in valid_bloom:
-                warnings.append(
-                    f"Invalid bloom level for '{entity_name}': '{bloom}'"
-                )
+                warnings.append(f"Invalid bloom level for '{entity_name}': '{bloom}'")
 
         for entity_name, module_idx in self.module_assignments.items():
             if not isinstance(module_idx, int) or module_idx < 0:
-                warnings.append(
-                    f"Invalid module index for '{entity_name}': {module_idx}"
-                )
+                warnings.append(f"Invalid module index for '{entity_name}': {module_idx}")
 
         if self.max_modules_override is not None and self.max_modules_override < 1:
             warnings.append("max_modules_override must be >= 1")
@@ -94,7 +92,9 @@ class AdminInstructions:
 
         if self.custom_profile is not None and not isinstance(self.custom_profile, dict):
             warnings.append("custom_profile must be a dictionary")
-        if self.regeneration_contract is not None and not isinstance(self.regeneration_contract, dict):
+        if self.regeneration_contract is not None and not isinstance(
+            self.regeneration_contract, dict
+        ):
             warnings.append("regeneration_contract must be a dictionary")
 
         if ckb is None:
@@ -102,26 +102,18 @@ class AdminInstructions:
 
         for entity_name in self.force_include_entities:
             if ckb.find_entity_by_name(entity_name) is None:
-                warnings.append(
-                    f"force_include entity not found in CKB: '{entity_name}'"
-                )
+                warnings.append(f"force_include entity not found in CKB: '{entity_name}'")
 
         for entity_name in self.force_exclude_entities:
             if ckb.find_entity_by_name(entity_name) is None:
-                warnings.append(
-                    f"force_exclude entity not found in CKB: '{entity_name}'"
-                )
+                warnings.append(f"force_exclude entity not found in CKB: '{entity_name}'")
 
         for entity_name in self.bloom_overrides.keys():
             if ckb.find_entity_by_name(entity_name) is None:
-                warnings.append(
-                    f"bloom_override entity not found in CKB: '{entity_name}'"
-                )
+                warnings.append(f"bloom_override entity not found in CKB: '{entity_name}'")
 
         for entity_name in self.module_assignments.keys():
             if ckb.find_entity_by_name(entity_name) is None:
-                warnings.append(
-                    f"module_assignment entity not found in CKB: '{entity_name}'"
-                )
+                warnings.append(f"module_assignment entity not found in CKB: '{entity_name}'")
 
         return warnings

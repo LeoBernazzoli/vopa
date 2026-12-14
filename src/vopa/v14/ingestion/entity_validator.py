@@ -79,21 +79,48 @@ class EntityValidator:
 
     # Italian articles/pronouns that indicate a sentence fragment, not a concept name
     _SENTENCE_STARTERS_IT = (
-        "i ", "il ", "la ", "le ", "gli ", "lo ", "un ", "una ",
-        "l'", "l\u2019",  # apostrophe variants
+        "i ",
+        "il ",
+        "la ",
+        "le ",
+        "gli ",
+        "lo ",
+        "un ",
+        "una ",
+        "l'",
+        "l\u2019",  # apostrophe variants
     )
     # Verbs/patterns that, if present in a name after an article, signal a sentence fragment
     _SENTENCE_VERBS_IT = (
-        " include", " comprende", " deve ", " devono ", " sono ", " si ",
-        " viene ", " vengono ", " ha ", " hanno ", " richiede",
-        "includono", "comprendono", "riguardano", "prevedono",
-        " tipici ", " tipica ", " tipiche ",  # e.g. "Esempi tipici di..."
+        " include",
+        " comprende",
+        " deve ",
+        " devono ",
+        " sono ",
+        " si ",
+        " viene ",
+        " vengono ",
+        " ha ",
+        " hanno ",
+        " richiede",
+        "includono",
+        "comprendono",
+        "riguardano",
+        "prevedono",
+        " tipici ",
+        " tipica ",
+        " tipiche ",  # e.g. "Esempi tipici di..."
     )
     # Prefixes that always indicate a sentence fragment or list intro
     _LIST_INTRO_PREFIXES = (
-        "esempi ", "esempi di ", "esempi tipici",
-        "tra i ", "tra le ", "tra gli ",
-        "alcune ", "alcuni ",
+        "esempi ",
+        "esempi di ",
+        "esempi tipici",
+        "tra i ",
+        "tra le ",
+        "tra gli ",
+        "alcune ",
+        "alcuni ",
     )
 
     # Rule 9: Generic/tautological definition patterns (Italian)
@@ -109,9 +136,18 @@ class EntityValidator:
 
     # Rule 10: Italian verbs that signal a sentence used as an entity name
     _VERBS_IN_NAMES = (
-        " essere ", " avere ", " fare ", " dovere ", " potere ",
-        " utilizzare ", " applicare ", " garantire ", " assicurare ",
-        " definire ", " rappresentare ", " costituire ",
+        " essere ",
+        " avere ",
+        " fare ",
+        " dovere ",
+        " potere ",
+        " utilizzare ",
+        " applicare ",
+        " garantire ",
+        " assicurare ",
+        " definire ",
+        " rappresentare ",
+        " costituire ",
     )
 
     # Rule 12: Rationale phrases suggesting the entity is incidental/non-teachable
@@ -229,7 +265,9 @@ class EntityValidator:
         if len(words) > 3 and name == name.upper():
             return "all-uppercase name with >3 words"
         if len(definition.strip()) < self.min_definition_length:
-            return f"definition too short ({len(definition.strip())} < {self.min_definition_length})"
+            return (
+                f"definition too short ({len(definition.strip())} < {self.min_definition_length})"
+            )
         if confidence < self.min_confidence:
             return f"confidence too low ({confidence} < {self.min_confidence})"
         if zone and zone.lower() in self.skip_zones:

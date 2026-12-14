@@ -77,9 +77,7 @@ class LLMRelationExtractor:
             return []
 
     @staticmethod
-    def _parse_response(
-        text: str, valid_entity_names: set[str]
-    ) -> list[dict[str, Any]]:
+    def _parse_response(text: str, valid_entity_names: set[str]) -> list[dict[str, Any]]:
         relations, _ = LLMRelationExtractor._parse_response_with_status(
             text,
             valid_entity_names,
@@ -103,7 +101,15 @@ class LLMRelationExtractor:
         if not isinstance(payload, list):
             return [], False
 
-        valid_types = {"prerequisite", "part_of", "related_to", "uses", "example_of", "causes", "contrasts_with"}
+        valid_types = {
+            "prerequisite",
+            "part_of",
+            "related_to",
+            "uses",
+            "example_of",
+            "causes",
+            "contrasts_with",
+        }
         relations: list[dict[str, Any]] = []
         for item in payload:
             if not isinstance(item, dict):
@@ -113,7 +119,10 @@ class LLMRelationExtractor:
 
             source_name = str(item["source_name"])
             target_name = str(item["target_name"])
-            if source_name.lower() not in valid_entity_names or target_name.lower() not in valid_entity_names:
+            if (
+                source_name.lower() not in valid_entity_names
+                or target_name.lower() not in valid_entity_names
+            ):
                 continue
 
             relation_type = str(item.get("relation_type", "related_to"))
@@ -210,5 +219,5 @@ class LLMRelationExtractor:
             elif ch == closer:
                 depth -= 1
                 if depth == 0:
-                    return text[start: idx + 1]
+                    return text[start : idx + 1]
         return None

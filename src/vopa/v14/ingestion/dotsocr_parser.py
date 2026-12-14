@@ -68,8 +68,7 @@ class DotsOCRParser:
             return self._call_http_backend(filepath, page_range)
 
         raise NotImplementedError(
-            f"Unsupported backend '{self.backend}'. "
-            "Use one of: mock, replicate, vllm, http."
+            f"Unsupported backend '{self.backend}'. Use one of: mock, replicate, vllm, http."
         )
 
     def _call_http_backend(self, filepath, page_range):
@@ -88,13 +87,9 @@ class DotsOCRParser:
             or os.getenv("DOTSOCR_API_URL")
             or "http://localhost:18000"
         )
-        timeout = float(
-            self._backend_config.get("timeout")
-            or os.getenv("DOTSOCR_TIMEOUT", "300")
-        )
+        timeout = float(self._backend_config.get("timeout") or os.getenv("DOTSOCR_TIMEOUT", "300"))
         max_retries = int(
-            self._backend_config.get("max_retries")
-            or os.getenv("DOTSOCR_MAX_RETRIES", "2")
+            self._backend_config.get("max_retries") or os.getenv("DOTSOCR_MAX_RETRIES", "2")
         )
         retry_backoff_seconds = float(
             self._backend_config.get("retry_backoff_seconds")
@@ -109,10 +104,7 @@ class DotsOCRParser:
             data["page_start"] = str(page_range[0])
             data["page_end"] = str(page_range[1])
 
-        token = (
-            self._backend_config.get("api_token")
-            or os.getenv("DOTSOCR_API_TOKEN")
-        )
+        token = self._backend_config.get("api_token") or os.getenv("DOTSOCR_API_TOKEN")
         headers = {}
         if token:
             headers["Authorization"] = f"Bearer {token}"
@@ -150,7 +142,7 @@ class DotsOCRParser:
                 status_code = exc.response.status_code if exc.response else None
                 can_retry = status_code in {408, 409, 425, 429, 500, 502, 503, 504}
                 if attempt < max_retries and can_retry:
-                    sleep_seconds = retry_backoff_seconds * (2 ** attempt)
+                    sleep_seconds = retry_backoff_seconds * (2**attempt)
                     logger.warning(
                         "dots.ocr HTTP %s on attempt %d/%d, retrying in %.1fs",
                         status_code,
@@ -167,7 +159,7 @@ class DotsOCRParser:
             except httpx.RequestError as exc:
                 last_error = exc
                 if attempt < max_retries:
-                    sleep_seconds = retry_backoff_seconds * (2 ** attempt)
+                    sleep_seconds = retry_backoff_seconds * (2**attempt)
                     logger.warning(
                         "dots.ocr request error on attempt %d/%d, retrying in %.1fs: %s",
                         attempt + 1,
@@ -177,13 +169,9 @@ class DotsOCRParser:
                     )
                     time.sleep(sleep_seconds)
                     continue
-                raise RuntimeError(
-                    f"dots.ocr request failed at {endpoint}: {exc}"
-                ) from exc
+                raise RuntimeError(f"dots.ocr request failed at {endpoint}: {exc}") from exc
 
-        raise RuntimeError(
-            f"dots.ocr call failed at {endpoint}: {last_error}"
-        )
+        raise RuntimeError(f"dots.ocr call failed at {endpoint}: {last_error}")
 
     @staticmethod
     def _extract_pages_payload(payload):
@@ -227,14 +215,16 @@ class DotsOCRParser:
                     # Flush current content cells as a section
                     if current_content_cells:
                         content = "\n".join(current_content_cells)
-                        sections.append({
-                            "content": content,
-                            "heading": current_heading,
-                            "page": page_no,
-                            "level": 1,
-                            "tables": [],
-                            "_zone": ZoneType.MAIN_CONTENT.value,
-                        })
+                        sections.append(
+                            {
+                                "content": content,
+                                "heading": current_heading,
+                                "page": page_no,
+                                "level": 1,
+                                "tables": [],
+                                "_zone": ZoneType.MAIN_CONTENT.value,
+                            }
+                        )
                         raw_text_parts.append(content)
                         current_content_cells = []
                     current_heading = text
@@ -246,46 +236,54 @@ class DotsOCRParser:
                     # Tables get their own section
                     if current_content_cells:
                         content = "\n".join(current_content_cells)
-                        sections.append({
-                            "content": content,
+                        sections.append(
+                            {
+                                "content": content,
+                                "heading": current_heading,
+                                "page": page_no,
+                                "level": 1,
+                                "tables": [],
+                                "_zone": ZoneType.MAIN_CONTENT.value,
+                            }
+                        )
+                        raw_text_parts.append(content)
+                        current_content_cells = []
+                    sections.append(
+                        {
+                            "content": text,
+                            "heading": current_heading,
+                            "page": page_no,
+                            "level": 1,
+                            "tables": [text],
+                            "_zone": ZoneType.TABLE.value,
+                        }
+                    )
+                elif zone in (ZoneType.FOOTNOTE, ZoneType.CAPTION, ZoneType.FORMULA):
+                    # These get their own small sections with zone metadata
+                    sections.append(
+                        {
+                            "content": text,
                             "heading": current_heading,
                             "page": page_no,
                             "level": 1,
                             "tables": [],
-                            "_zone": ZoneType.MAIN_CONTENT.value,
-                        })
-                        raw_text_parts.append(content)
-                        current_content_cells = []
-                    sections.append({
-                        "content": text,
-                        "heading": current_heading,
-                        "page": page_no,
-                        "level": 1,
-                        "tables": [text],
-                        "_zone": ZoneType.TABLE.value,
-                    })
-                elif zone in (ZoneType.FOOTNOTE, ZoneType.CAPTION, ZoneType.FORMULA):
-                    # These get their own small sections with zone metadata
-                    sections.append({
-                        "content": text,
-                        "heading": current_heading,
-                        "page": page_no,
-                        "level": 1,
-                        "tables": [],
-                        "_zone": zone.value,
-                    })
+                            "_zone": zone.value,
+                        }
+                    )
 
         # Flush remaining content
         if current_content_cells:
             content = "\n".join(current_content_cells)
-            sections.append({
-                "content": content,
-                "heading": current_heading,
-                "page": len(pages_data),
-                "level": 1,
-                "tables": [],
-                "_zone": ZoneType.MAIN_CONTENT.value,
-            })
+            sections.append(
+                {
+                    "content": content,
+                    "heading": current_heading,
+                    "page": len(pages_data),
+                    "level": 1,
+                    "tables": [],
+                    "_zone": ZoneType.MAIN_CONTENT.value,
+                }
+            )
             raw_text_parts.append(content)
 
         raw_text = "\n\n".join(raw_text_parts)

@@ -38,8 +38,7 @@ class CycleValidator:
         pass
 
     def validate_prerequisite_cycles(
-        self,
-        relations: list[tuple[str, str]]
+        self, relations: list[tuple[str, str]]
     ) -> CycleValidationResult:
         """
         Detect cycles in prerequisiteOf relations.
@@ -53,10 +52,7 @@ class CycleValidator:
         """
         return self._detect_cycles(relations, "prerequisiteOf")
 
-    def validate_part_of_cycles(
-        self,
-        relations: list[tuple[str, str]]
-    ) -> CycleValidationResult:
+    def validate_part_of_cycles(self, relations: list[tuple[str, str]]) -> CycleValidationResult:
         """
         Detect cycles in partOf relations.
 
@@ -70,9 +66,7 @@ class CycleValidator:
         return self._detect_cycles(relations, "partOf")
 
     def _detect_cycles(
-        self,
-        relations: list[tuple[str, str]],
-        relation_type: str
+        self, relations: list[tuple[str, str]], relation_type: str
     ) -> CycleValidationResult:
         """
         Detect cycles using DFS with three states: WHITE (unvisited), GRAY (visiting), BLACK (done).
@@ -133,7 +127,5 @@ class CycleValidator:
                 unique_cycles.append(cycle[:-1])  # Store without duplicate
 
         return CycleValidationResult(
-            has_cycles=len(unique_cycles) > 0,
-            cycles=unique_cycles,
-            relation_type=relation_type
+            has_cycles=len(unique_cycles) > 0, cycles=unique_cycles, relation_type=relation_type
         )

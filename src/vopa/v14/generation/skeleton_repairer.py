@@ -255,16 +255,18 @@ class SkeletonRepairer:
                     for eid in eid_chunk
                 ]
 
-            new_beats.append(Beat(
-                id=str(uuid4()),
-                type=original.type,
-                bloom_level=original.bloom_level,
-                topic=original.topic,
-                entity_ids=list(eid_chunk),
-                chunk_ids=list(original.chunk_ids),
-                content_points=chunk_cps,
-                estimated_duration_seconds=max(60, len(eid_chunk) * 40),
-            ))
+            new_beats.append(
+                Beat(
+                    id=str(uuid4()),
+                    type=original.type,
+                    bloom_level=original.bloom_level,
+                    topic=original.topic,
+                    entity_ids=list(eid_chunk),
+                    chunk_ids=list(original.chunk_ids),
+                    content_points=chunk_cps,
+                    estimated_duration_seconds=max(60, len(eid_chunk) * 40),
+                )
+            )
 
         # Replace original beat with new beats
         beats[beat_idx : beat_idx + 1] = new_beats

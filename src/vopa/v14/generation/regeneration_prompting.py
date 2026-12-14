@@ -96,7 +96,9 @@ def build_regeneration_prompt_brief(
         lines.append(f"- target_beat_indices: {target_beats}")
     if preserve:
         lines.append(f"- preserve: {preserve}")
-        lines.append("- preserve_guidance: non dipendere da cambi su campi dichiarati come preservati dal runtime.")
+        lines.append(
+            "- preserve_guidance: non dipendere da cambi su campi dichiarati come preservati dal runtime."
+        )
     if contract.get("target_bloom_level"):
         lines.append(f"- target_bloom_level: {contract['target_bloom_level']}")
     if contract.get("instructions"):

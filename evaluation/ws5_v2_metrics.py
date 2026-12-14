@@ -115,7 +115,9 @@ def match_triples(golden_set: dict, pipeline_triples: list[dict]) -> dict:
             'false_negatives': [...],  # CORRECT golden triples not in pipeline output
         }
     """
-    golden_entries = golden_set.get("golden_set", golden_set if isinstance(golden_set, list) else [])
+    golden_entries = golden_set.get(
+        "golden_set", golden_set if isinstance(golden_set, list) else []
+    )
 
     def _entry_subject(e: dict) -> str:
         s = e.get("subject", "")
@@ -162,7 +164,9 @@ def match_triples(golden_set: dict, pipeline_triples: list[dict]) -> dict:
             for gk, entry in golden_lookup.items():
                 if gk[1] != pred.lower().strip():
                     continue
-                if _names_match(subj, _entry_subject(entry)) and _names_match(obj, _entry_object(entry)):
+                if _names_match(subj, _entry_subject(entry)) and _names_match(
+                    obj, _entry_object(entry)
+                ):
                     if _entry_label(entry) == "CORRECT":
                         true_positives.append(triple)
                         matched_correct_keys.add(gk)
@@ -175,7 +179,9 @@ def match_triples(golden_set: dict, pipeline_triples: list[dict]) -> dict:
                 false_positives.append(triple)
 
     # False negatives: CORRECT golden not matched
-    false_negatives = [golden_lookup[k] for k in correct_golden_keys if k not in matched_correct_keys]
+    false_negatives = [
+        golden_lookup[k] for k in correct_golden_keys if k not in matched_correct_keys
+    ]
 
     return {
         "true_positives": true_positives,
@@ -314,6 +320,7 @@ def compute_per_domain(matches: dict, doc_to_domain: dict) -> dict:
         {domain: {'precision': float, 'tp': int, 'fp': int, 'n': int,
                   'below_threshold': bool}}
     """
+
     def _doc_of(triple: dict) -> str:
         return str(triple.get("doc_id", triple.get("document_id", "")))
 
@@ -371,6 +378,7 @@ def compute_reject_rate(pipeline_metrics: dict) -> float:
     rate = rejected / total_gen
     if rate > QUALITY_GATE_THRESHOLDS["reject_rate_max"]:
         import warnings
+
         warnings.warn(
             f"Reject rate {rate:.1%} exceeds threshold "
             f"{QUALITY_GATE_THRESHOLDS['reject_rate_max']:.0%}",
@@ -477,7 +485,9 @@ def compute_quality_gates(metrics: dict) -> dict:
     precision = metrics.get("precision", 0.0)
     ci_lower = metrics.get("precision_ci_lower", precision)  # fallback to point estimate
     gates["G3_precision_global"] = {
-        "status": "PASS" if (precision >= th["precision_min"] and ci_lower >= th["precision_ci_lower_min"]) else "FAIL",
+        "status": "PASS"
+        if (precision >= th["precision_min"] and ci_lower >= th["precision_ci_lower_min"])
+        else "FAIL",
         "value": precision,
         "ci_lower": ci_lower,
         "threshold": th["precision_min"],
@@ -506,7 +516,8 @@ def compute_quality_gates(metrics: dict) -> dict:
     # Gate 6: Critical relations >= 8 samples
     per_pred = metrics.get("per_predicate", {})
     missing_samples = [
-        rel for rel in CRITICAL_RELATIONS
+        rel
+        for rel in CRITICAL_RELATIONS
         if per_pred.get(rel, {}).get("n", 0) < th["critical_relation_min_samples"]
     ]
     gates["G6_critical_relation_samples"] = {
@@ -577,7 +588,9 @@ def compute_quality_gates(metrics: dict) -> dict:
     # Robustness Gate R2: No domain < 82%
     per_domain = metrics.get("per_domain", None)
     if per_domain is not None:
-        below = {d: v["precision"] for d, v in per_domain.items() if v.get("below_threshold", False)}
+        below = {
+            d: v["precision"] for d, v in per_domain.items() if v.get("below_threshold", False)
+        }
         gates["R2_domain_precision"] = {
             "status": "PASS" if not below else "FAIL",
             "value": {d: v["precision"] for d, v in per_domain.items()},
@@ -638,8 +651,13 @@ def format_gates_report(gates: dict, metrics: dict) -> str:
     if "precision_ci_lower" in metrics:
         lines.append(f"| Precision CI lower | {metrics['precision_ci_lower']:.1%} |")
 
-    lines += ["", "## Quality Gates", "", "| Gate | Description | Value | Threshold | Status |",
-              "|------|-------------|-------|-----------|--------|"]
+    lines += [
+        "",
+        "## Quality Gates",
+        "",
+        "| Gate | Description | Value | Threshold | Status |",
+        "|------|-------------|-------|-----------|--------|",
+    ]
 
     status_icon = {"PASS": "PASS", "FAIL": "**FAIL**", "SKIP": "SKIP"}
 

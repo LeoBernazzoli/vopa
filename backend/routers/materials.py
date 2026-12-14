@@ -79,6 +79,7 @@ _MANUAL_DIRTY_REASON_BY_ACTION = {
 
 # ----- Material CRUD -----
 
+
 @router.get("/{material_id}", response_model=MaterialRead)
 async def get_material(material_id: uuid.UUID, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
@@ -119,9 +120,7 @@ async def apply_course_edit(
 
 
 @router.put("/{material_id}", response_model=MaterialRead)
-async def update_material(
-    material_id: uuid.UUID, body: MaterialUpdate, user: CurrentUser, db: DB
-):
+async def update_material(material_id: uuid.UUID, body: MaterialUpdate, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
     update_data = body.model_dump(exclude_unset=True)
     for key, value in update_data.items():
@@ -140,6 +139,7 @@ async def delete_material(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
 # ----- Structure -----
 
+
 @router.get("/{material_id}/structure", response_model=StructureRead)
 async def get_structure(material_id: uuid.UUID, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
@@ -150,6 +150,7 @@ async def get_structure(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
     # Build structure on demand
     from backend.services.structure_builder import build_structure
+
     result = await build_structure(db, material_id)
     return StructureRead(modules=result.get("modules", []))
 
@@ -173,9 +174,7 @@ async def approve_structure(material_id: uuid.UUID, user: CurrentUser, db: DB):
     from backend.config import get_settings
     from backend.worker import _redis_settings_from_url
 
-    pool: ArqRedis = await create_pool(
-        _redis_settings_from_url(get_settings().arq_redis_url)
-    )
+    pool: ArqRedis = await create_pool(_redis_settings_from_url(get_settings().arq_redis_url))
     job = await pool.enqueue_job("generate_material", str(material.id))
     await pool.aclose()
 
@@ -200,6 +199,7 @@ async def modify_structure(
 
 
 # ----- Progress & Coverage -----
+
 
 @router.get("/{material_id}/progress")
 async def material_progress(material_id: uuid.UUID, user: CurrentUser, db: DB):
@@ -230,6 +230,7 @@ async def check_coverage(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
 # ----- Resume generation -----
 
+
 @router.post("/{material_id}/resume", status_code=status.HTTP_202_ACCEPTED)
 async def resume_generation(material_id: uuid.UUID, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
@@ -248,9 +249,7 @@ async def resume_generation(material_id: uuid.UUID, user: CurrentUser, db: DB):
     from backend.config import get_settings
     from backend.worker import _redis_settings_from_url
 
-    pool: ArqRedis = await create_pool(
-        _redis_settings_from_url(get_settings().arq_redis_url)
-    )
+    pool: ArqRedis = await create_pool(_redis_settings_from_url(get_settings().arq_redis_url))
     job = await pool.enqueue_job("generate_material", str(material.id))
     await pool.aclose()
 
@@ -258,6 +257,7 @@ async def resume_generation(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
 
 # ----- Export -----
+
 
 @router.post("/{material_id}/export", status_code=status.HTTP_202_ACCEPTED)
 async def export_material(
@@ -309,11 +309,10 @@ async def export_material(
 @router.get("/exports/{export_id}")
 async def get_export_status(export_id: uuid.UUID, user: CurrentUser, db: DB):
     from backend.models.export import Export
+
     export = await db.get(Export, export_id)
     if export is None or export.user_id != user.id:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Export not found"
-        )
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Export not found")
     return {
         "export_id": str(export.id),
         "format": export.format,
@@ -326,18 +325,14 @@ async def get_export_status(export_id: uuid.UUID, user: CurrentUser, db: DB):
 
 
 @router.get("/exports/{export_id}/download")
-async def download_export(
-    export_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO
-):
+async def download_export(export_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO):
     from fastapi.responses import RedirectResponse
 
     from backend.models.export import Export
 
     export = await db.get(Export, export_id)
     if export is None or export.user_id != user.id:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Export not found"
-        )
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Export not found")
     if export.status != "ready" or not export.minio_path:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -357,6 +352,7 @@ async def download_export(
 
 # ----- Brand settings -----
 
+
 @router.get("/{material_id}/brand")
 async def get_brand(material_id: uuid.UUID, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
@@ -364,9 +360,7 @@ async def get_brand(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
 
 @router.put("/{material_id}/brand")
-async def update_brand(
-    material_id: uuid.UUID, body: dict, user: CurrentUser, db: DB
-):
+async def update_brand(material_id: uuid.UUID, body: dict, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
     material.brand_settings = body
     await db.commit()
@@ -374,9 +368,7 @@ async def update_brand(
 
 
 @router.post("/{material_id}/logo")
-async def upload_logo(
-    material_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO
-):
+async def upload_logo(material_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO):
     """Upload a logo image for the material's brand settings.
 
     Expects multipart/form-data with a 'file' field.
@@ -392,10 +384,12 @@ async def upload_logo(
 
 # ----- Modules CRUD -----
 
+
 @router.get("/{material_id}/modules", response_model=list[ModuleRead])
 async def list_modules(material_id: uuid.UUID, user: CurrentUser, db: DB):
     _ = await _get_user_material(db, material_id, user.id)
     from backend.models.material import MaterialModule
+
     stmt = (
         select(MaterialModule)
         .where(MaterialModule.material_id == material_id)
@@ -410,11 +404,10 @@ async def list_modules(material_id: uuid.UUID, user: CurrentUser, db: DB):
     response_model=ModuleRead,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_module(
-    material_id: uuid.UUID, body: ModuleCreate, user: CurrentUser, db: DB
-):
+async def create_module(material_id: uuid.UUID, body: ModuleCreate, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
     from backend.models.material import MaterialModule
+
     # Get the next order index
     stmt = (
         select(MaterialModule.order_index)
@@ -469,9 +462,7 @@ async def merge_modules(
 
 
 @router.get("/{material_id}/modules/{module_id}", response_model=ModuleRead)
-async def get_module(
-    material_id: uuid.UUID, module_id: uuid.UUID, user: CurrentUser, db: DB
-):
+async def get_module(material_id: uuid.UUID, module_id: uuid.UUID, user: CurrentUser, db: DB):
     _ = await _get_user_material(db, material_id, user.id)
     module = await _get_module(db, material_id, module_id)
     return module
@@ -936,10 +927,12 @@ async def update_module(
     # If content_md is provided without content_html, auto-generate content_html
     if "content_md" in update_data and "content_html" not in update_data:
         from backend.services.assembler import _md_to_html
+
         update_data["content_html"] = _md_to_html(update_data["content_md"] or "")
 
     if "content_json" in update_data:
         from backend.services.document_converter import document_json_to_html
+
         update_data["content_html"] = document_json_to_html(update_data["content_json"])
 
     for key, value in update_data.items():
@@ -987,12 +980,8 @@ async def apply_presentation_patch(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
 
 
-@router.delete(
-    "/{material_id}/modules/{module_id}", status_code=status.HTTP_204_NO_CONTENT
-)
-async def delete_module(
-    material_id: uuid.UUID, module_id: uuid.UUID, user: CurrentUser, db: DB
-):
+@router.delete("/{material_id}/modules/{module_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_module(material_id: uuid.UUID, module_id: uuid.UUID, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
     module = await _get_module(db, material_id, module_id)
     from backend.models.material import MaterialModule
@@ -1020,11 +1009,10 @@ async def delete_module(
 
 
 @router.patch("/{material_id}/modules/reorder", status_code=status.HTTP_204_NO_CONTENT)
-async def reorder_modules(
-    material_id: uuid.UUID, body: ModuleReorder, user: CurrentUser, db: DB
-):
+async def reorder_modules(material_id: uuid.UUID, body: ModuleReorder, user: CurrentUser, db: DB):
     material = await _get_user_material(db, material_id, user.id)
     from backend.models.material import MaterialModule
+
     result = await db.execute(
         select(MaterialModule)
         .where(MaterialModule.material_id == material_id)
@@ -1055,6 +1043,7 @@ async def reorder_modules(
 
 
 # ----- Module regeneration -----
+
 
 @router.post(
     "/{material_id}/modules/{module_id}/regenerate",
@@ -1095,6 +1084,7 @@ async def regenerate_module(
 
     # Snapshot current content before the async job mutates either canonical or legacy state.
     from backend.services.versioning import create_version as svc_create_version
+
     await svc_create_version(db, module_id, source="user")
 
     if not has_canonical_package:
@@ -1113,9 +1103,7 @@ async def regenerate_module(
     from backend.config import get_settings
     from backend.worker import _redis_settings_from_url
 
-    pool: ArqRedis = await create_pool(
-        _redis_settings_from_url(get_settings().arq_redis_url)
-    )
+    pool: ArqRedis = await create_pool(_redis_settings_from_url(get_settings().arq_redis_url))
     job = await pool.enqueue_job(
         "regenerate_single_module",
         str(material_id),
@@ -1132,6 +1120,7 @@ async def regenerate_module(
 
 
 # ----- Section-level regeneration (synchronous) -----
+
 
 @router.post(
     "/{material_id}/modules/{module_id}/regenerate-section",
@@ -1164,6 +1153,7 @@ async def regenerate_section(
 
     # Also provide HTML version for frontend HTML pipeline
     from backend.services.assembler import _md_to_html
+
     new_section_html = _md_to_html(new_section_md)
 
     return RegenerateSectionResponse(
@@ -1173,6 +1163,7 @@ async def regenerate_section(
 
 
 # ----- Block generation (editor, synchronous) -----
+
 
 @router.post(
     "/{material_id}/modules/{module_id}/generate-block",
@@ -1202,9 +1193,9 @@ async def generate_block_endpoint(
         graph_names = [f"kg_{doc_id}" for doc_id in (material.source_document_ids or [])]
         if not graph_names:
             from backend.models.project import ProjectDocument
-            stmt = (
-                select(ProjectDocument.document_id)
-                .where(ProjectDocument.project_id == material.project_id)
+
+            stmt = select(ProjectDocument.document_id).where(
+                ProjectDocument.project_id == material.project_id
             )
             result = await db.execute(stmt)
             graph_names = [f"kg_{row[0]}" for row in result.all()]
@@ -1240,6 +1231,7 @@ async def generate_block_endpoint(
 
 
 # ----- Module versioning -----
+
 
 @router.get(
     "/{material_id}/modules/{module_id}/versions",
@@ -1287,7 +1279,9 @@ async def restore_module_version(
 
     if material.package_id and module.canonical_module_id:
         if (material.generation_stats or {}).get("canonical_projection_dirty"):
-            reasons = (material.generation_stats or {}).get("canonical_projection_dirty_reasons") or []
+            reasons = (material.generation_stats or {}).get(
+                "canonical_projection_dirty_reasons"
+            ) or []
             reason_text = ", ".join(reasons) if reasons else "manual projection edits"
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
@@ -1297,9 +1291,11 @@ async def restore_module_version(
                 ),
             )
         version = await svc_get_version(db, module_id, body.version_number)
-        restore_requires_manual_dirty, restore_dirty_fields = _restore_version_requires_manual_dirty(
-            module,
-            version,
+        restore_requires_manual_dirty, restore_dirty_fields = (
+            _restore_version_requires_manual_dirty(
+                module,
+                version,
+            )
         )
         if restore_requires_manual_dirty:
             new_version = await svc_restore_version(db, module_id, body.version_number)
@@ -1387,31 +1383,28 @@ async def restore_module_version(
 
 # ----- Helpers -----
 
+
 async def _get_user_material(db, material_id: uuid.UUID, user_id: uuid.UUID):
     from backend.models.material import Material
-    stmt = select(Material).where(
-        Material.id == material_id, Material.user_id == user_id
-    )
+
+    stmt = select(Material).where(Material.id == material_id, Material.user_id == user_id)
     result = await db.execute(stmt)
     material = result.scalar_one_or_none()
     if material is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Material not found"
-        )
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Material not found")
     return material
 
 
 async def _get_module(db, material_id: uuid.UUID, module_id: uuid.UUID):
     from backend.models.material import MaterialModule
+
     stmt = select(MaterialModule).where(
         MaterialModule.id == module_id, MaterialModule.material_id == material_id
     )
     result = await db.execute(stmt)
     module = result.scalar_one_or_none()
     if module is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Module not found"
-        )
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Module not found")
     return module
 
 
@@ -1477,7 +1470,9 @@ def _partition_module_update_fields(update_data: dict) -> tuple[dict, dict]:
         key: value for key, value in update_data.items() if key in _CANONICAL_MODULE_UPDATE_FIELDS
     }
     manual = {
-        key: value for key, value in update_data.items() if key not in _CANONICAL_MODULE_UPDATE_FIELDS
+        key: value
+        for key, value in update_data.items()
+        if key not in _CANONICAL_MODULE_UPDATE_FIELDS
     }
     return supported, manual
 
@@ -1514,7 +1509,4 @@ def _material_image_asset_content_path(
     material_id: uuid.UUID,
     document_image_asset_id: str,
 ) -> str:
-    return (
-        f"/api/v1/materials/{material_id}/image-assets/"
-        f"{document_image_asset_id}/content"
-    )
+    return f"/api/v1/materials/{material_id}/image-assets/{document_image_asset_id}/content"

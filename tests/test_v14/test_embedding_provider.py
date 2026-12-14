@@ -50,10 +50,12 @@ class TestEmbed:
 
 class TestEmbedBatch:
     def test_embed_batch_returns_list(self, mock_client):
-        mock_client.embeddings.create.return_value = MockEmbeddingResponse([
-            [0.1, 0.2],
-            [0.3, 0.4],
-        ])
+        mock_client.embeddings.create.return_value = MockEmbeddingResponse(
+            [
+                [0.1, 0.2],
+                [0.3, 0.4],
+            ]
+        )
         provider = OpenAIEmbeddingProvider(client=mock_client)
         result = provider.embed_batch(["hello", "world"])
         assert len(result) == 2

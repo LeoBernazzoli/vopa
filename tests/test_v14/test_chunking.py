@@ -107,7 +107,10 @@ class TestSplitLongParagraph:
         chunks = pipeline._stage_chunk_and_index(parsed, [], doc)
         assert len(chunks) >= 2, "Long paragraph should produce multiple chunks"
         for chunk in chunks:
-            assert len(chunk.content) <= pipeline.chunk_max_chars + pipeline.chunk_overlap_chars * 2 + 10
+            assert (
+                len(chunk.content)
+                <= pipeline.chunk_max_chars + pipeline.chunk_overlap_chars * 2 + 10
+            )
 
     def test_empty_paragraphs_ignored(self, pipeline):
         """Empty strings in the input are ignored."""
@@ -126,9 +129,24 @@ class TestDotsOCRChunking:
             filename="test.txt", title="Test", content_hash="dotsocr1"
         )
         sections = [
-            {"content": "Prima sezione breve.", "heading": "Intro", "page": 1, "_zone": "main_content"},
-            {"content": "Seconda sezione breve.", "heading": "Intro", "page": 1, "_zone": "main_content"},
-            {"content": "Terza sezione breve.", "heading": "Intro", "page": 1, "_zone": "main_content"},
+            {
+                "content": "Prima sezione breve.",
+                "heading": "Intro",
+                "page": 1,
+                "_zone": "main_content",
+            },
+            {
+                "content": "Seconda sezione breve.",
+                "heading": "Intro",
+                "page": 1,
+                "_zone": "main_content",
+            },
+            {
+                "content": "Terza sezione breve.",
+                "heading": "Intro",
+                "page": 1,
+                "_zone": "main_content",
+            },
         ]
         parsed = {"title": "Test", "sections": sections, "raw_text": "", "page_count": 1}
 
@@ -163,7 +181,12 @@ class TestDotsOCRChunking:
         )
         sections = [
             {"content": "Titolo Sezione", "heading": "", "page": 1, "_zone": "heading"},
-            {"content": "Contenuto dopo il titolo.", "heading": "Titolo Sezione", "page": 1, "_zone": "main_content"},
+            {
+                "content": "Contenuto dopo il titolo.",
+                "heading": "Titolo Sezione",
+                "page": 1,
+                "_zone": "main_content",
+            },
         ]
         parsed = {"title": "Test", "sections": sections, "raw_text": "", "page_count": 1}
 
@@ -177,8 +200,18 @@ class TestDotsOCRChunking:
             filename="test.txt", title="Test", content_hash="dotsocr4"
         )
         sections = [
-            {"content": "Contenuto principale della pagina.", "heading": "Sezione", "page": 1, "_zone": "main_content"},
-            {"content": "Nota: riferimento bibliografico.", "heading": "", "page": 1, "_zone": "footnote"},
+            {
+                "content": "Contenuto principale della pagina.",
+                "heading": "Sezione",
+                "page": 1,
+                "_zone": "main_content",
+            },
+            {
+                "content": "Nota: riferimento bibliografico.",
+                "heading": "",
+                "page": 1,
+                "_zone": "footnote",
+            },
         ]
         parsed = {"title": "Test", "sections": sections, "raw_text": "", "page_count": 1}
 
@@ -210,7 +243,12 @@ class TestDotsOCRChunking:
         # Mix of small and large sections
         sections = [
             {"content": "Breve.", "heading": "S1", "page": 1, "_zone": "main_content"},
-            {"content": ("Lungo contenuto. " * 60).strip(), "heading": "S2", "page": 1, "_zone": "main_content"},
+            {
+                "content": ("Lungo contenuto. " * 60).strip(),
+                "heading": "S2",
+                "page": 1,
+                "_zone": "main_content",
+            },
             {"content": "Ancora breve.", "heading": "S3", "page": 2, "_zone": "main_content"},
         ]
         parsed = {"title": "Test", "sections": sections, "raw_text": "", "page_count": 2}

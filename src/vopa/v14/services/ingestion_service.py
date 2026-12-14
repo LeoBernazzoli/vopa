@@ -71,7 +71,11 @@ class IngestionService:
             source_names = [Path(item["path"]).name for item in filepath if item.get("path")]
             if not source_names:
                 raise ValueError("ingest_and_save received an empty file list")
-            source_filename = source_names[0] if len(source_names) == 1 else f"{source_names[0]} +{len(source_names)-1}"
+            source_filename = (
+                source_names[0]
+                if len(source_names) == 1
+                else f"{source_names[0]} +{len(source_names) - 1}"
+            )
         else:
             self.pipeline.ingest_file(filepath, page_range=page_range, **kwargs)
             source_filename = Path(filepath).name
@@ -138,7 +142,9 @@ class IngestionService:
                 if not source_names:
                     raise ValueError("ingest_and_save received an empty file list")
                 source_filename = (
-                    source_names[0] if len(source_names) == 1 else f"{source_names[0]} +{len(source_names)-1}"
+                    source_names[0]
+                    if len(source_names) == 1
+                    else f"{source_names[0]} +{len(source_names) - 1}"
                 )
             else:
                 self.pipeline.ingest_file(filepath, **kwargs)

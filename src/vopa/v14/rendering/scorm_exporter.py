@@ -110,8 +110,7 @@ class SCORMExporter(ExporterProtocol):
                 "identifier": f"manifest_{self._sanitize_identifier(package.metadata.title or 'course')}",
                 "version": "1.0",
                 f"{{{ns_xsi}}}schemaLocation": (
-                    f"{ns_imscp} imscp_rootv1p1p2.xsd "
-                    f"{ns_adlcp} adlcp_rootv1p2.xsd"
+                    f"{ns_imscp} imscp_rootv1p1p2.xsd {ns_adlcp} adlcp_rootv1p2.xsd"
                 ),
             },
         )
@@ -132,11 +131,13 @@ class SCORMExporter(ExporterProtocol):
                 "identifierref": f"RES_{i}",
             }
             if i > 1:
-                item_attrib[f"{{{ns_adlcp}}}prerequisites"] = f'module_{i-1}="completed"'
+                item_attrib[f"{{{ns_adlcp}}}prerequisites"] = f'module_{i - 1}="completed"'
             item = ET.SubElement(organization, "item", item_attrib)
             ET.SubElement(item, "title").text = module.title or f"Modulo {i}"
 
-            passing = int(round((module.assessment.passing_score if module.assessment else 0.7) * 100))
+            passing = int(
+                round((module.assessment.passing_score if module.assessment else 0.7) * 100)
+            )
             ET.SubElement(item, f"{{{ns_adlcp}}}masteryscore").text = str(passing)
 
             resource = ET.SubElement(
@@ -307,7 +308,11 @@ class SCORMExporter(ExporterProtocol):
         closing_html = ""
         if module_index == total_modules:
             closing_sections: list[str] = []
-            if package.course_closing.summary_points or package.course_closing.next_steps or package.course_closing.closing_message:
+            if (
+                package.course_closing.summary_points
+                or package.course_closing.next_steps
+                or package.course_closing.closing_message
+            ):
                 closing_lines = "".join(
                     f"<li>{self._escape_html(point)}</li>"
                     for point in (package.course_closing.summary_points or [])
@@ -338,12 +343,12 @@ class SCORMExporter(ExporterProtocol):
             closing_html = "".join(closing_sections)
 
         nav_prev = (
-            f"<a class='nav-link' href='module_{module_index-1}.html'>&laquo; Modulo precedente</a>"
+            f"<a class='nav-link' href='module_{module_index - 1}.html'>&laquo; Modulo precedente</a>"
             if module_index > 1
             else ""
         )
         nav_next = (
-            f"<a class='nav-link' href='module_{module_index+1}.html'>Modulo successivo &raquo;</a>"
+            f"<a class='nav-link' href='module_{module_index + 1}.html'>Modulo successivo &raquo;</a>"
             if module_index < total_modules
             else ""
         )

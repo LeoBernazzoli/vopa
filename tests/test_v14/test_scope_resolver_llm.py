@@ -239,9 +239,7 @@ class TestLLMSelection:
 
         # Spy on generate_json
         spy_llm = MagicMock(wraps=mock_llm)
-        spy_llm.generate_json = MagicMock(
-            return_value={"selected_entity_ids": entity_ids[:6]}
-        )
+        spy_llm.generate_json = MagicMock(return_value={"selected_entity_ids": entity_ids[:6]})
         resolver.llm = spy_llm
 
         resolver.resolve(config)
@@ -477,6 +475,7 @@ class TestDeterministicSelect:
 
 
 # === V16.3 Fix B: Audience Detection Tests ===
+
 
 class TestAudienceDetection:
     """Tests for audience detection from document text."""

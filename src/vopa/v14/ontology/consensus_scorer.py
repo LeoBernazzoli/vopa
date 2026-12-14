@@ -42,11 +42,7 @@ class ConsensusScorer:
         """
         self.expected_passes = expected_passes
 
-    def score_relation(
-        self,
-        relation_id: str,
-        passes_with_relation: set[int]
-    ) -> ConsensusScore:
+    def score_relation(self, relation_id: str, passes_with_relation: set[int]) -> ConsensusScore:
         """
         Score consensus for a single relation.
 
@@ -64,23 +60,17 @@ class ConsensusScorer:
 
         # Generate explanation
         pass_list = sorted(passes_with_relation)
-        explanation = (
-            f"{passes_extracted}/{self.expected_passes} passes "
-            f"(passes: {pass_list})"
-        )
+        explanation = f"{passes_extracted}/{self.expected_passes} passes (passes: {pass_list})"
 
         return ConsensusScore(
             score=score,
             total_passes=self.expected_passes,
             passes_extracted=passes_extracted,
             agreement_ratio=agreement_ratio,
-            explanation=explanation
+            explanation=explanation,
         )
 
-    def score_batch(
-        self,
-        relations_by_pass: list[set[str]]
-    ) -> dict[str, ConsensusScore]:
+    def score_batch(self, relations_by_pass: list[set[str]]) -> dict[str, ConsensusScore]:
         """
         Score consensus for all relations across multiple passes.
 
@@ -111,9 +101,6 @@ class ConsensusScorer:
                 if relation_id in pass_relations
             }
 
-            results[relation_id] = self.score_relation(
-                relation_id,
-                passes_with_relation
-            )
+            results[relation_id] = self.score_relation(relation_id, passes_with_relation)
 
         return results

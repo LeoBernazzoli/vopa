@@ -14,9 +14,7 @@ from .enums import UserRole
 class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "users"
 
-    zitadel_user_id: Mapped[str] = mapped_column(
-        String(255), unique=True, nullable=False
-    )
+    zitadel_user_id: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     zitadel_org_id: Mapped[str | None] = mapped_column(String(255), index=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     name: Mapped[str | None] = mapped_column(String(100))
@@ -26,9 +24,7 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     role: Mapped[str] = mapped_column(
         String(20), default=UserRole.USER.value, server_default=text("'user'")
     )
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, default=True, server_default=text("true")
-    )
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -49,9 +45,7 @@ class UserPreferences(Base):
         ForeignKey("users.id", ondelete="CASCADE"),
         primary_key=True,
     )
-    language: Mapped[str] = mapped_column(
-        String(10), default="it", server_default=text("'it'")
-    )
+    language: Mapped[str] = mapped_column(String(10), default="it", server_default=text("'it'"))
     default_audience: Mapped[str | None] = mapped_column(String(50))
     default_tone: Mapped[str | None] = mapped_column(String(50))
     default_level: Mapped[str | None] = mapped_column(String(50))

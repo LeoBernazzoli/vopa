@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 class ScopedRegenerationError(Exception):
     """Raised when scoped regeneration fails and fallback is needed."""
+
     pass
 
 
@@ -64,12 +65,12 @@ class SelectiveRegenerator:
             ScopedRegenerationError: If scoped regen fails.
         """
         if not impact.safe_to_regenerate_scoped:
-            raise ScopedRegenerationError(
-                f"Scoped regeneration not safe: {impact.reason}"
-            )
+            raise ScopedRegenerationError(f"Scoped regeneration not safe: {impact.reason}")
 
         pkg = deepcopy(package)
-        source_pkg = deepcopy(original_package) if original_package is not None else deepcopy(package)
+        source_pkg = (
+            deepcopy(original_package) if original_package is not None else deepcopy(package)
+        )
         self._reset_visual_asset_warnings(pkg)
         impacted_indices = set(impact.impacted_modules)
         effective_config = self._effective_regeneration_config(config)
@@ -134,9 +135,7 @@ class SelectiveRegenerator:
                 regen_log["regenerated_modules"].append(i)
             except Exception as exc:
                 logger.warning(f"Scoped regen failed for module {i}: {exc}")
-                raise ScopedRegenerationError(
-                    f"Failed to regenerate module {i}: {exc}"
-                )
+                raise ScopedRegenerationError(f"Failed to regenerate module {i}: {exc}")
 
         # Store regen log
         if not pkg.generation_metadata:
@@ -158,7 +157,9 @@ class SelectiveRegenerator:
         Used when scoped regeneration is not safe or fails.
         """
         pkg = deepcopy(package)
-        source_pkg = deepcopy(original_package) if original_package is not None else deepcopy(package)
+        source_pkg = (
+            deepcopy(original_package) if original_package is not None else deepcopy(package)
+        )
         self._reset_visual_asset_warnings(pkg)
         total_modules = len(pkg.modules)
         effective_config = self._effective_regeneration_config(config)
@@ -233,7 +234,9 @@ class SelectiveRegenerator:
         if edit and edit.operation == EditOperationType.REGENERATE_MODULE:
             retrieval_scope = str(edit.params.get("retrieval_scope") or "module_only")
             if retrieval_scope != "module_only":
-                entity_ids.update(self._entity_ids_for_retrieval_scope(package, idx, retrieval_scope))
+                entity_ids.update(
+                    self._entity_ids_for_retrieval_scope(package, idx, retrieval_scope)
+                )
 
         objectives = self._objective_blueprints_for_regeneration(
             module,
@@ -425,9 +428,7 @@ class SelectiveRegenerator:
             }
             merged_beats = []
             for beat in original_module.skeleton.beats:
-                merged_beats.append(
-                    replacement_beats.get(beat.sequence, deepcopy(beat))
-                )
+                merged_beats.append(replacement_beats.get(beat.sequence, deepcopy(beat)))
             for new_sequence, beat in enumerate(merged_beats):
                 beat.sequence = new_sequence
             final_module.skeleton.beats = merged_beats
@@ -461,8 +462,12 @@ class SelectiveRegenerator:
         original_module: CourseModule,
         final_module: CourseModule,
     ) -> None:
-        original_questions = list((original_module.assessment.questions or []) if original_module.assessment else [])
-        final_questions = list((final_module.assessment.questions or []) if final_module.assessment else [])
+        original_questions = list(
+            (original_module.assessment.questions or []) if original_module.assessment else []
+        )
+        final_questions = list(
+            (final_module.assessment.questions or []) if final_module.assessment else []
+        )
         if not original_questions or not final_questions:
             return
 
@@ -595,7 +600,9 @@ class SelectiveRegenerator:
     ) -> set[str]:
         indices: list[int] = []
         if retrieval_scope == "module_plus_neighbors":
-            indices = [idx for idx in [module_idx - 1, module_idx + 1] if 0 <= idx < len(package.modules)]
+            indices = [
+                idx for idx in [module_idx - 1, module_idx + 1] if 0 <= idx < len(package.modules)
+            ]
         elif retrieval_scope == "project_context":
             indices = [idx for idx in range(len(package.modules)) if idx != module_idx]
 

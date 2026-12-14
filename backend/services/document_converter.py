@@ -16,10 +16,24 @@ def _new_id() -> str:
 
 _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _PARA_TAGS = frozenset({"p", "ul", "ol", "pre", "table", "div"})
-_VOID_TAGS = frozenset({
-    "area", "base", "br", "col", "embed", "hr", "img",
-    "input", "link", "meta", "param", "source", "track", "wbr",
-})
+_VOID_TAGS = frozenset(
+    {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr",
+    }
+)
 
 
 class _TopLevelParser(HTMLParser):
@@ -41,13 +55,15 @@ class _TopLevelParser(HTMLParser):
             # For img at top level, capture as figure immediately
             if tag == "img":
                 attr_dict = dict(attrs)
-                self.blocks.append({
-                    "id": _new_id(),
-                    "type": "figure",
-                    "src": attr_dict.get("src", ""),
-                    "caption": "",
-                    "alt": attr_dict.get("alt", ""),
-                })
+                self.blocks.append(
+                    {
+                        "id": _new_id(),
+                        "type": "figure",
+                        "src": attr_dict.get("src", ""),
+                        "caption": "",
+                        "alt": attr_dict.get("alt", ""),
+                    }
+                )
                 self._current_tag = None
                 return
             if tag == "figure":
@@ -104,18 +120,22 @@ class _TopLevelParser(HTMLParser):
 
         if tag in _HEADING_TAGS:
             level = int(tag[1])
-            self.blocks.append({
-                "id": _new_id(),
-                "type": "heading",
-                "level": level,
-                "text": inner,
-            })
+            self.blocks.append(
+                {
+                    "id": _new_id(),
+                    "type": "heading",
+                    "level": level,
+                    "text": inner,
+                }
+            )
         elif tag == "blockquote":
-            self.blocks.append({
-                "id": _new_id(),
-                "type": "callout",
-                "html": inner,
-            })
+            self.blocks.append(
+                {
+                    "id": _new_id(),
+                    "type": "callout",
+                    "html": inner,
+                }
+            )
         elif tag == "figure":
             # Parse figure content for img and figcaption
             src, alt, caption = "", "", ""
@@ -124,28 +144,34 @@ class _TopLevelParser(HTMLParser):
             src = fig_parser.src
             alt = fig_parser.alt
             caption = fig_parser.caption
-            self.blocks.append({
-                "id": _new_id(),
-                "type": "figure",
-                "src": src,
-                "caption": caption,
-                "alt": alt,
-            })
+            self.blocks.append(
+                {
+                    "id": _new_id(),
+                    "type": "figure",
+                    "src": src,
+                    "caption": caption,
+                    "alt": alt,
+                }
+            )
         elif tag in _PARA_TAGS:
-            self.blocks.append({
-                "id": _new_id(),
-                "type": "paragraph",
-                "html": inner,
-                "outer_tag": tag,
-            })
+            self.blocks.append(
+                {
+                    "id": _new_id(),
+                    "type": "paragraph",
+                    "html": inner,
+                    "outer_tag": tag,
+                }
+            )
         else:
             # Fallback: wrap unknown tags as paragraph/div
-            self.blocks.append({
-                "id": _new_id(),
-                "type": "paragraph",
-                "html": inner,
-                "outer_tag": "div",
-            })
+            self.blocks.append(
+                {
+                    "id": _new_id(),
+                    "type": "paragraph",
+                    "html": inner,
+                    "outer_tag": "div",
+                }
+            )
 
 
 class _FigureParser(HTMLParser):
@@ -190,6 +216,7 @@ def html_to_document_json(html: str) -> dict:
 # ---------------------------------------------------------------------------
 # Document JSON → HTML
 # ---------------------------------------------------------------------------
+
 
 def document_json_to_html(doc: dict) -> str:
     """Convert a structured document JSON dict back to an HTML string.

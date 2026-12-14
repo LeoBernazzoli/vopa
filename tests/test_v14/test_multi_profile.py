@@ -20,7 +20,9 @@ FIXTURES_DIR = Path(__file__).parent / "fixtures"
 def _ingested_store_with_ckb() -> tuple[SQLiteCKBStore, str, list[str]]:
     store = SQLiteCKBStore(":memory:")
     ingest_service = create_ingestion_service(store=store, normalize_entities=False)
-    ckb_id = ingest_service.ingest_and_save(str(FIXTURES_DIR / "doc_haccp.md"), name="multi-profile")
+    ckb_id = ingest_service.ingest_and_save(
+        str(FIXTURES_DIR / "doc_haccp.md"), name="multi-profile"
+    )
     ckb, _ = store.load(ckb_id)
     doc_ids = list(ckb.documents.keys())
     return store, ckb_id, doc_ids
@@ -46,8 +48,7 @@ def _config_yaml(path: Path, doc_ids: list[str]) -> Path:
         "title": "Multi Profile CLI",
         "scope": {
             "source_documents": [
-                {"document_id": doc_id, "priority": "primary"}
-                for doc_id in doc_ids
+                {"document_id": doc_id, "priority": "primary"} for doc_id in doc_ids
             ]
         },
         "structure": {"max_modules": 3, "target_duration_minutes": 20},
@@ -143,7 +144,10 @@ def test_cli_generate_profiles_saves_multiple_files(tmp_path, monkeypatch) -> No
     )
 
     monkeypatch.chdir(tmp_path)
-    with patch("vopa.v14.cli.commands._get_store", return_value=store), patch.object(store, "close"):
+    with (
+        patch("vopa.v14.cli.commands._get_store", return_value=store),
+        patch.object(store, "close"),
+    ):
         cmd_generate(args)
 
     assert (tmp_path / "multi-profile_full_course.json").exists()

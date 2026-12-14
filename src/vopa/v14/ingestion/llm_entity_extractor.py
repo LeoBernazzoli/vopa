@@ -13,7 +13,14 @@ from vopa.v14.prompts import prompt_manager
 logger = logging.getLogger(__name__)
 
 DEFAULT_VALID_TYPES = {
-    "concept", "procedure", "term", "role", "tool", "policy", "metric", "reference",
+    "concept",
+    "procedure",
+    "term",
+    "role",
+    "tool",
+    "policy",
+    "metric",
+    "reference",
 }
 
 
@@ -62,9 +69,7 @@ class LLMEntityExtractor:
             lines.append(f"- {d.name}: {d.description} (es. {examples})")
         return "\n".join(lines)
 
-    def extract_entities(
-        self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
+    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, Any]]:
         if not text.strip():
             return []
 
@@ -244,5 +249,5 @@ class LLMEntityExtractor:
             elif ch == closer:
                 depth -= 1
                 if depth == 0:
-                    return text[start: idx + 1]
+                    return text[start : idx + 1]
         return None

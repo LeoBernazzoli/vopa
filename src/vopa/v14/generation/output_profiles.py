@@ -89,9 +89,7 @@ def register_profile(name: str, profile: dict) -> None:
 
     missing = sorted(_REQUIRED_PROFILE_KEYS - set(profile.keys()))
     if missing:
-        raise ValueError(
-            f"Profile '{name}' missing required keys: {missing}"
-        )
+        raise ValueError(f"Profile '{name}' missing required keys: {missing}")
 
     if name in OUTPUT_FORMAT_PROFILES:
         logger.warning("Overwriting existing output profile: %s", name)

@@ -150,24 +150,38 @@ def _build_e2e_package():
     ]
     m0_beats = [
         _make_beat(
-            beat_type=BeatType.HOOK, entity_ids=m0_entities, sequence=0,
-            topic="Introduzione al modulo", content_text="Perche' e' importante conoscere queste procedure",
+            beat_type=BeatType.HOOK,
+            entity_ids=m0_entities,
+            sequence=0,
+            topic="Introduzione al modulo",
+            content_text="Perche' e' importante conoscere queste procedure",
         ),
         _make_beat(
-            beat_type=BeatType.TEACH, entity_ids=["m0_e1"], sequence=1,
-            topic="Procedura iniziale", content_text="La procedura iniziale prevede tre fasi principali",
+            beat_type=BeatType.TEACH,
+            entity_ids=["m0_e1"],
+            sequence=1,
+            topic="Procedura iniziale",
+            content_text="La procedura iniziale prevede tre fasi principali",
         ),
         _make_beat(
-            beat_type=BeatType.TEACH, entity_ids=[SHARED_ENTITY], sequence=2,
-            topic="Processo condiviso", content_text="Il processo condiviso tra reparti richiede coordinamento",
+            beat_type=BeatType.TEACH,
+            entity_ids=[SHARED_ENTITY],
+            sequence=2,
+            topic="Processo condiviso",
+            content_text="Il processo condiviso tra reparti richiede coordinamento",
         ),
         _make_beat(
-            beat_type=BeatType.CHECK, entity_ids=["m0_e1"], sequence=3,
+            beat_type=BeatType.CHECK,
+            entity_ids=["m0_e1"],
+            sequence=3,
             topic="Verifica procedura",
         ),
         _make_beat(
-            beat_type=BeatType.RECAP, entity_ids=m0_entities, sequence=4,
-            topic="Riepilogo modulo 1", content_text="Riassumiamo i punti chiave del modulo",
+            beat_type=BeatType.RECAP,
+            entity_ids=m0_entities,
+            sequence=4,
+            topic="Riepilogo modulo 1",
+            content_text="Riassumiamo i punti chiave del modulo",
         ),
     ]
     m0 = CourseModule(
@@ -192,20 +206,31 @@ def _build_e2e_package():
     ]
     m1_beats = [
         _make_beat(
-            beat_type=BeatType.HOOK, entity_ids=m1_entities, sequence=0,
-            topic="Scenario di rischio", content_text="Immagina di trovarti in una situazione critica",
+            beat_type=BeatType.HOOK,
+            entity_ids=m1_entities,
+            sequence=0,
+            topic="Scenario di rischio",
+            content_text="Immagina di trovarti in una situazione critica",
         ),
         _make_beat(
-            beat_type=BeatType.TEACH, entity_ids=["m1_e1"], sequence=1,
-            topic="Rischi principali", content_text="I rischi principali includono esposizione chimica e rumore",
+            beat_type=BeatType.TEACH,
+            entity_ids=["m1_e1"],
+            sequence=1,
+            topic="Rischi principali",
+            content_text="I rischi principali includono esposizione chimica e rumore",
         ),
         _make_beat(
-            beat_type=BeatType.CHECK, entity_ids=["m1_e1"], sequence=2,
+            beat_type=BeatType.CHECK,
+            entity_ids=["m1_e1"],
+            sequence=2,
             topic="Verifica rischi",
         ),
         _make_beat(
-            beat_type=BeatType.RECAP, entity_ids=m1_entities, sequence=3,
-            topic="Riepilogo rischi", content_text="Oggi abbiamo coperto i rischi e il processo condiviso",
+            beat_type=BeatType.RECAP,
+            entity_ids=m1_entities,
+            sequence=3,
+            topic="Riepilogo rischi",
+            content_text="Oggi abbiamo coperto i rischi e il processo condiviso",
         ),
     ]
     m1 = CourseModule(
@@ -233,21 +258,29 @@ def _build_e2e_package():
     ]
     m2_beats = [
         _make_beat(
-            beat_type=BeatType.HOOK, entity_ids=m2_entities, sequence=0,
+            beat_type=BeatType.HOOK,
+            entity_ids=m2_entities,
+            sequence=0,
             topic="Importanza della qualita'",
             content_text="La qualita' e' il pilastro fondamentale della produzione",
         ),
         _make_beat(
-            beat_type=BeatType.TEACH, entity_ids=["m2_e1"], sequence=1,
+            beat_type=BeatType.TEACH,
+            entity_ids=["m2_e1"],
+            sequence=1,
             topic="Sistema di monitoraggio",
             content_text="Il sistema di monitoraggio prevede controlli periodici",
         ),
         _make_beat(
-            beat_type=BeatType.CHECK, entity_ids=["m2_e1"], sequence=2,
+            beat_type=BeatType.CHECK,
+            entity_ids=["m2_e1"],
+            sequence=2,
             topic="Verifica monitoraggio",
         ),
         _make_beat(
-            beat_type=BeatType.RECAP, entity_ids=m2_entities, sequence=3,
+            beat_type=BeatType.RECAP,
+            entity_ids=m2_entities,
+            sequence=3,
             topic="Riepilogo qualita'",
             content_text="Abbiamo visto il sistema di monitoraggio e i protocolli",
         ),
@@ -419,7 +452,9 @@ class TestPhase2E2E:
 
         # Now module 0 should have empty or near-empty beats
         remaining_beats = len(pkg.modules[0].skeleton.beats) if pkg.modules[0].skeleton else 0
-        assert remaining_beats == 0, f"Expected 0 beats after excluding all entities, got {remaining_beats}"
+        assert remaining_beats == 0, (
+            f"Expected 0 beats after excluding all entities, got {remaining_beats}"
+        )
 
         # Validate — should produce violations
         result = SkeletonValidator().validate(pkg)
@@ -489,10 +524,12 @@ class TestPhase2E2E:
 
         # Store impact manually (normally pipeline does this)
         pkg.generation_metadata.setdefault("impact_log", [])
-        pkg.generation_metadata["impact_log"].append({
-            "operation": edit.operation.value,
-            "impacted_modules": impact.impacted_modules,
-        })
+        pkg.generation_metadata["impact_log"].append(
+            {
+                "operation": edit.operation.value,
+                "impacted_modules": impact.impacted_modules,
+            }
+        )
 
         review_meta = pkg.generation_metadata["review"]
         assert len(review_meta["edit_log"]) == 1

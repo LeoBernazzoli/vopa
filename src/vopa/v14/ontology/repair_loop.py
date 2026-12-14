@@ -169,9 +169,7 @@ class SHACLRepairLoop:
                 f"warnings={len(unified_validation.shacl_result.warnings)}"
             )
             return RepairOutput(
-                triples=triples,
-                metrics=metrics,
-                validation_result=unified_validation
+                triples=triples, metrics=metrics, validation_result=unified_validation
             )
 
         # Repair loop (max 3 attempts)
@@ -224,9 +222,7 @@ class SHACLRepairLoop:
                     f"routing={unified_validation.routing_tag.value}"
                 )
                 return RepairOutput(
-                    triples=repaired_triples,
-                    metrics=metrics,
-                    validation_result=unified_validation
+                    triples=repaired_triples, metrics=metrics, validation_result=unified_validation
                 )
 
             # Check for stop condition: no progress made
@@ -251,9 +247,7 @@ class SHACLRepairLoop:
         )
 
         return RepairOutput(
-            triples=best_triples,
-            metrics=metrics,
-            validation_result=best_validation
+            triples=best_triples, metrics=metrics, validation_result=best_validation
         )
 
     def _unified_validate(
@@ -278,20 +272,16 @@ class SHACLRepairLoop:
 
         # Extract prerequisiteOf relations
         prereq_relations = [
-            (t.subject, t.object)
-            for t in triples
-            if t.predicate.value == "prerequisiteOf"
+            (t.subject, t.object) for t in triples if t.predicate.value == "prerequisiteOf"
         ]
         if prereq_relations:
-            prereq_cycle_result = self.cycle_validator.validate_prerequisite_cycles(prereq_relations)
+            prereq_cycle_result = self.cycle_validator.validate_prerequisite_cycles(
+                prereq_relations
+            )
             cycle_results.append(prereq_cycle_result)
 
         # Extract partOf relations
-        part_relations = [
-            (t.subject, t.object)
-            for t in triples
-            if t.predicate.value == "partOf"
-        ]
+        part_relations = [(t.subject, t.object) for t in triples if t.predicate.value == "partOf"]
         if part_relations:
             part_cycle_result = self.cycle_validator.validate_part_of_cycles(part_relations)
             cycle_results.append(part_cycle_result)
@@ -376,7 +366,8 @@ class SHACLRepairLoop:
                     # Find triples involved in this cycle
                     cycle_set = set(cycle)
                     cycle_triples = [
-                        t for t in repaired_triples
+                        t
+                        for t in repaired_triples
                         if t.subject in cycle_set and t.object in cycle_set
                     ]
 

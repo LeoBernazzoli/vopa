@@ -86,9 +86,7 @@ async def check_coverage(db: AsyncSession, material_id: uuid.UUID) -> dict:
         topic_results.append(result)
 
     overall_score = (
-        sum(t["score"] for t in topic_results) / len(topic_results)
-        if topic_results
-        else 0.0
+        sum(t["score"] for t in topic_results) / len(topic_results) if topic_results else 0.0
     )
     overall_score = round(overall_score, 3)
     level = _score_to_level(overall_score)
@@ -127,9 +125,7 @@ async def check_coverage(db: AsyncSession, material_id: uuid.UUID) -> dict:
 # ---------------------------------------------------------------------------
 
 
-async def _resolve_graph_names(
-    db: AsyncSession, material: Material
-) -> list[str]:
+async def _resolve_graph_names(db: AsyncSession, material: Material) -> list[str]:
     """Get FalkorDB graph names for a material's documents."""
     doc_ids = material.source_document_ids
     if not doc_ids:
@@ -147,9 +143,7 @@ async def _resolve_graph_names(
     docs = result.scalars().all()
 
     return [
-        doc.falkordb_graph_id
-        for doc in docs
-        if doc.falkordb_graph_id and doc.status == "ready"
+        doc.falkordb_graph_id for doc in docs if doc.falkordb_graph_id and doc.status == "ready"
     ]
 
 
@@ -170,9 +164,7 @@ async def _aggregate_stats(graph_names: list[str]) -> dict:
     return totals
 
 
-async def _persist_report(
-    db: AsyncSession, material: Material, report: dict
-) -> None:
+async def _persist_report(db: AsyncSession, material: Material, report: dict) -> None:
     """Store coverage results on the material row."""
     material.coverage_score = report["overall_score"]
     material.coverage_report = report
@@ -316,8 +308,7 @@ async def _llm_evaluate_topic(
         for e in entities[:30]
     ]
     relation_summary = [
-        {"source": r["source"], "type": r["type"], "target": r["target"]}
-        for r in relations[:30]
+        {"source": r["source"], "type": r["type"], "target": r["target"]} for r in relations[:30]
     ]
 
     messages = [
@@ -348,9 +339,7 @@ async def _llm_evaluate_topic(
         },
     ]
 
-    raw = await call_llm(
-        messages, model=settings.analysis_model, temperature=0.1, max_tokens=1024
-    )
+    raw = await call_llm(messages, model=settings.analysis_model, temperature=0.1, max_tokens=1024)
 
     # Strip potential markdown fences
     cleaned = raw.strip()

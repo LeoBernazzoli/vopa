@@ -137,13 +137,18 @@ class CourseConfig:
         if self.structure.max_modules < 2 or self.structure.max_modules > 10:
             errors.append("max_modules must be between 2 and 10")
 
-        if self.structure.target_duration_minutes < 10 or self.structure.target_duration_minutes > 120:
+        if (
+            self.structure.target_duration_minutes < 10
+            or self.structure.target_duration_minutes > 120
+        ):
             errors.append("target_duration_minutes must be between 10 and 120")
 
         if not self.scope.source_documents:
             errors.append("At least one source document is required")
 
-        primary_docs = [d for d in self.scope.source_documents if d.priority == DocumentPriority.PRIMARY]
+        primary_docs = [
+            d for d in self.scope.source_documents if d.priority == DocumentPriority.PRIMARY
+        ]
         if not primary_docs:
             errors.append("At least one primary source document is required")
 
@@ -165,12 +170,7 @@ class CourseConfig:
                     "Per entry-level, max_bloom_level > apply potrebbe essere troppo avanzato"
                 )
 
-        if (
-            self.structure.target_duration_minutes < 15
-            and self.structure.max_modules > 5
-        ):
-            warnings.append(
-                "Per duration < 15min con > 5 moduli, i moduli saranno molto corti"
-            )
+        if self.structure.target_duration_minutes < 15 and self.structure.max_modules > 5:
+            warnings.append("Per duration < 15min con > 5 moduli, i moduli saranno molto corti")
 
         return warnings

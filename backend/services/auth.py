@@ -15,9 +15,7 @@ async def get_user_by_id(db: AsyncSession, user_id: uuid.UUID) -> User | None:
 
 
 async def get_user_by_zitadel_id(db: AsyncSession, zitadel_id: str) -> User | None:
-    result = await db.execute(
-        select(User).where(User.zitadel_user_id == zitadel_id)
-    )
+    result = await db.execute(select(User).where(User.zitadel_user_id == zitadel_id))
     return result.scalar_one_or_none()
 
 
@@ -38,9 +36,7 @@ async def deactivate_user(db: AsyncSession, user: User) -> None:
 
 async def ensure_preferences(db: AsyncSession, user: User) -> UserPreferences:
     """Return existing preferences or create default ones."""
-    result = await db.execute(
-        select(UserPreferences).where(UserPreferences.user_id == user.id)
-    )
+    result = await db.execute(select(UserPreferences).where(UserPreferences.user_id == user.id))
     prefs = result.scalar_one_or_none()
     if prefs is None:
         prefs = UserPreferences(user_id=user.id)

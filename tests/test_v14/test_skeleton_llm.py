@@ -111,11 +111,15 @@ class MockSkeletonLLM:
     No module_prompt or directive generation.
     """
 
-    def generate(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3) -> str:
+    def generate(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3
+    ) -> str:
         # V15: No module_prompt generation via LLM anymore
         return "Generated response"
 
-    def generate_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1) -> dict:
+    def generate_json(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1
+    ) -> dict:
         # V15: Return content points structure for skeleton generation
         if "contenuti didattici" in system_prompt.lower() or "content" in system_prompt.lower():
             return {
@@ -151,12 +155,16 @@ class CaptureSkeletonPromptLLM(MockSkeletonLLM):
     def __init__(self):
         self.prompts: dict[str, str] = {}
 
-    def generate_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1) -> dict:
+    def generate_json(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1
+    ) -> dict:
         if "contenuti didattici" in system_prompt.lower():
             self.prompts["content"] = user_prompt
         elif "misconcezioni" in system_prompt.lower():
             self.prompts["misconceptions"] = user_prompt
-        return super().generate_json(system_prompt, user_prompt, max_tokens=max_tokens, temperature=temperature)
+        return super().generate_json(
+            system_prompt, user_prompt, max_tokens=max_tokens, temperature=temperature
+        )
 
 
 class TestSkeletonWithLLM:
@@ -173,7 +181,9 @@ class TestSkeletonWithLLM:
         assert len(teach_beats) > 0, "Module should have TEACH beats"
 
         for beat in teach_beats:
-            assert len(beat.content_points) > 0, f"TEACH beat {beat.topic} should have content_points"
+            assert len(beat.content_points) > 0, (
+                f"TEACH beat {beat.topic} should have content_points"
+            )
             # Content points should have meaningful content
             for cp in beat.content_points:
                 assert len(cp.point) > 0, "Content point should have text"
@@ -189,8 +199,9 @@ class TestSkeletonWithLLM:
         if hook_beats:
             hook = hook_beats[0]
             # Hook should have either content_points with data or a topic
-            assert (len(hook.content_points) > 0 or hook.topic != ""), \
+            assert len(hook.content_points) > 0 or hook.topic != "", (
                 "Hook beat should have content_points or topic"
+            )
 
     def test_llm_generates_misconceptions(self, populated_ckb, config, blueprint):
         """V15: Misconceptions structure unchanged."""
@@ -235,9 +246,13 @@ class TestSkeletonWithLLM:
         for beat in check_beats:
             assert beat.question is not None, f"CHECK beat {beat.topic} should have question"
             assert beat.question != "", "Question should not be empty"
-            assert beat.expected_answer is not None, f"CHECK beat {beat.topic} should have expected_answer"
+            assert beat.expected_answer is not None, (
+                f"CHECK beat {beat.topic} should have expected_answer"
+            )
 
-    def test_llm_prompt_includes_typed_regeneration_guidance(self, populated_ckb, config, blueprint):
+    def test_llm_prompt_includes_typed_regeneration_guidance(
+        self, populated_ckb, config, blueprint
+    ):
         ckb, _ = populated_ckb
         config.admin_instructions = AdminInstructions(
             regeneration_contract={

@@ -55,9 +55,7 @@ def test_repair_loop_already_valid():
     # Mock prompt manager
     mock_pm = Mock()
 
-    repair_loop = SHACLRepairLoop(
-        llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator
-    )
+    repair_loop = SHACLRepairLoop(llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator)
 
     triples = [create_test_triple()]
     data_graph = Graph()
@@ -96,9 +94,7 @@ def test_repair_loop_successful_repair():
 
     mock_pm = Mock()
 
-    repair_loop = SHACLRepairLoop(
-        llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator
-    )
+    repair_loop = SHACLRepairLoop(llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator)
 
     triples = [create_test_triple()]
     data_graph = Graph()
@@ -125,9 +121,7 @@ def test_repair_loop_failure_after_max_attempts():
 
     mock_pm = Mock()
 
-    repair_loop = SHACLRepairLoop(
-        llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator
-    )
+    repair_loop = SHACLRepairLoop(llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator)
 
     triples = [create_test_triple()]
     data_graph = Graph()
@@ -155,9 +149,7 @@ def test_repair_loop_with_warnings():
 
     mock_pm = Mock()
 
-    repair_loop = SHACLRepairLoop(
-        llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator
-    )
+    repair_loop = SHACLRepairLoop(llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator)
 
     triples = [create_test_triple()]
     data_graph = Graph()
@@ -198,9 +190,7 @@ def test_repair_metrics_tracking():
 
     mock_pm = Mock()
 
-    repair_loop = SHACLRepairLoop(
-        llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator
-    )
+    repair_loop = SHACLRepairLoop(llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator)
 
     triples = [create_test_triple()]
     data_graph = Graph()
@@ -266,9 +256,7 @@ def test_repair_loop_multiple_triples():
 
     mock_pm = Mock()
 
-    repair_loop = SHACLRepairLoop(
-        llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator
-    )
+    repair_loop = SHACLRepairLoop(llm=None, prompt_manager=mock_pm, shacl_validator=mock_validator)
 
     triples = [create_test_triple(), create_test_triple(), create_test_triple()]
     data_graph = Graph()

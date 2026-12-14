@@ -259,9 +259,7 @@ class TestLouvainClustering:
         _make_relation(ckb, "basic", "advanced", RelationType.PREREQUISITE)
 
         config = _make_config(max_modules=5)
-        scope = ResolvedScope(
-            included_entity_ids=["basic", "advanced"], excluded_entity_ids=[]
-        )
+        scope = ResolvedScope(included_entity_ids=["basic", "advanced"], excluded_entity_ids=[])
         clusterer = ModuleClusterer(ckb=ckb)
         clusters = clusterer.cluster(scope, config)
 
@@ -279,9 +277,7 @@ class TestLouvainClustering:
         _make_relation(ckb, "b", "c", RelationType.PREREQUISITE)
 
         config = _make_config(max_modules=5)
-        scope = ResolvedScope(
-            included_entity_ids=["a", "b", "c"], excluded_entity_ids=[]
-        )
+        scope = ResolvedScope(included_entity_ids=["a", "b", "c"], excluded_entity_ids=[])
         clusterer = ModuleClusterer(ckb=ckb)
         clusters = clusterer.cluster(scope, config)
 
@@ -332,9 +328,7 @@ class TestFactoryIntegration:
 
         ckb = CompanyKnowledgeBase()
         mock_client = MagicMock()
-        pipeline = create_ingestion_pipeline(
-            ckb=ckb, anthropic_client=mock_client, k_voting=3
-        )
+        pipeline = create_ingestion_pipeline(ckb=ckb, anthropic_client=mock_client, k_voting=3)
 
         assert isinstance(pipeline.entity_extractor, KVotingEntityExtractor)
         # The base extractor inside should be ClaudeEntityExtractor
@@ -418,9 +412,7 @@ class TestEndToEndIntegration:
             ),
             scope=Scope(
                 source_documents=[
-                    ScopeDocument(
-                        document_id=doc.id, priority=DocumentPriority.PRIMARY
-                    ),
+                    ScopeDocument(document_id=doc.id, priority=DocumentPriority.PRIMARY),
                 ],
             ),
             structure=Structure(
@@ -529,9 +521,7 @@ class TestEndToEndIntegration:
             ),
             scope=Scope(
                 source_documents=[
-                    ScopeDocument(
-                        document_id=doc.id, priority=DocumentPriority.PRIMARY
-                    ),
+                    ScopeDocument(document_id=doc.id, priority=DocumentPriority.PRIMARY),
                 ],
             ),
             structure=Structure(
@@ -654,12 +644,8 @@ class TestMultiDocumentIngestion:
             ),
             scope=Scope(
                 source_documents=[
-                    ScopeDocument(
-                        document_id=doc_a.id, priority=DocumentPriority.PRIMARY
-                    ),
-                    ScopeDocument(
-                        document_id=doc_b.id, priority=DocumentPriority.PRIMARY
-                    ),
+                    ScopeDocument(document_id=doc_a.id, priority=DocumentPriority.PRIMARY),
+                    ScopeDocument(document_id=doc_b.id, priority=DocumentPriority.PRIMARY),
                 ],
             ),
             structure=Structure(
@@ -749,9 +735,7 @@ class TestClaudeProviderEdgeCases:
             content=[MagicMock(text='```json\n{"key": "value"}\n```')]
         )
         provider = ClaudeLLMProvider(client=mock_client)
-        result = provider.generate_json(
-            system_prompt="test", user_prompt="test"
-        )
+        result = provider.generate_json(system_prompt="test", user_prompt="test")
         assert result == {"key": "value"}
 
     def test_generate_json_wraps_list(self):
@@ -759,13 +743,9 @@ class TestClaudeProviderEdgeCases:
         from vopa.v14.llm.claude_provider import ClaudeLLMProvider
 
         mock_client = MagicMock()
-        mock_client.messages.create.return_value = MagicMock(
-            content=[MagicMock(text='[1, 2, 3]')]
-        )
+        mock_client.messages.create.return_value = MagicMock(content=[MagicMock(text="[1, 2, 3]")])
         provider = ClaudeLLMProvider(client=mock_client)
-        result = provider.generate_json(
-            system_prompt="test", user_prompt="test"
-        )
+        result = provider.generate_json(system_prompt="test", user_prompt="test")
         assert result == {"items": [1, 2, 3]}
 
 
@@ -785,18 +765,14 @@ class TestReconciliationEdgeCases:
         )
 
         # Both docs have "Audit Interno: ..." pattern -> same canonical_name
-        pipeline.ingest_text(
-            "# Test\n\nAudit Interno: verifica interna del sistema.", title="Doc1"
-        )
+        pipeline.ingest_text("# Test\n\nAudit Interno: verifica interna del sistema.", title="Doc1")
         pipeline.ingest_text(
             "# Test\n\nAudit Interno: processo di controllo interno.", title="Doc2"
         )
 
         # "audit interno" (lowercase) should appear as reconciled entity
         audit_entities = [
-            e
-            for e in ckb.entities.values()
-            if "audit interno" in e.canonical_name.lower()
+            e for e in ckb.entities.values() if "audit interno" in e.canonical_name.lower()
         ]
         # At least one entity named "audit interno" exists
         assert len(audit_entities) >= 1

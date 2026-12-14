@@ -77,8 +77,7 @@ def _ingest_and_generate(mock_embeddings, output_format="full_course", **config_
         ),
         scope=Scope(
             source_documents=[
-                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY)
-                for d in docs
+                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY) for d in docs
             ],
         ),
         structure=Structure(
@@ -144,7 +143,6 @@ def admin_instructions_package(mock_embeddings):
 
 
 class TestFullCourseInvariants:
-
     def test_beats_per_module_reasonable(self, full_course):
         package, ckb = full_course
         assert isinstance(package, CoursePackage)
@@ -164,16 +162,12 @@ class TestFullCourseInvariants:
                 bloom_counts[beat.bloom_level.value] += 1
 
         total = sum(bloom_counts.values())
-        assert len(bloom_counts) >= 2, (
-            f"Expected >=2 Bloom levels, got {list(bloom_counts.keys())}"
-        )
+        assert len(bloom_counts) >= 2, f"Expected >=2 Bloom levels, got {list(bloom_counts.keys())}"
 
         # No single level should be >85%
         for level, count in bloom_counts.items():
             pct = count / total
-            assert pct <= 0.85, (
-                f"Bloom level '{level}' is {pct:.0%} of beats (>85%)"
-            )
+            assert pct <= 0.85, f"Bloom level '{level}' is {pct:.0%} of beats (>85%)"
 
     def test_no_agent_fields_in_course_package(self, full_course):
         package, ckb = full_course
@@ -212,11 +206,11 @@ class TestFullCourseInvariants:
 
 
 class TestOutputFormatVariants:
-
     def test_exercises_only_has_check_practice_beats(self, mock_embeddings):
         """exercises_only format with template fallback now triggers the quality gate
         because it generates placeholder content. Verify the quality gate fires."""
         from vopa.v14.generation.pipeline import QualityGateError
+
         with pytest.raises(QualityGateError):
             _ingest_and_generate(mock_embeddings, "exercises_only")
 
@@ -247,7 +241,6 @@ class TestOutputFormatVariants:
 
 
 class TestVoiceRendererRoundtrip:
-
     def test_voice_renderer_produces_directives(self, full_course):
         package, ckb = full_course
         renderer = VoiceRenderer(ckb=ckb)
@@ -258,12 +251,8 @@ class TestVoiceRendererRoundtrip:
         assert isinstance(voice_pkg, VoiceRuntimePackage)
 
         # Count beats
-        total_course_beats = sum(
-            len(m.skeleton.beats) for m in package.modules
-        )
-        total_voice_beats = sum(
-            len(vm.voice_beats) for vm in voice_pkg.modules
-        )
+        total_course_beats = sum(len(m.skeleton.beats) for m in package.modules)
+        total_voice_beats = sum(len(vm.voice_beats) for vm in voice_pkg.modules)
         assert total_voice_beats == total_course_beats, (
             f"Beat count mismatch: course={total_course_beats}, voice={total_voice_beats}"
         )

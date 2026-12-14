@@ -1711,16 +1711,11 @@ api.interceptors.response.use(
 - Docker Compose (frontend, backend, worker, postgres, falkordb, redis, minio, zitadel, caddy)
 - GitHub Actions → SSH deploy su VPS (push su main → auto-deploy)
 - Caddy per HTTPS automatico (Let's Encrypt)
-- Comando `ssh vopa` per accesso rapido (porta SSH non standard)
 
-**VPS (attiva):**
-- Provider: Contabo
-- OS: Ubuntu 24.04 LTS
-- Risorse: 8 vCPU, 62GB RAM, 450GB SSD
-- Utente: dedicato (non-root, sudo, gruppo docker)
-- Docker: 29.2.1 + Compose v5.1.0
-- Sicurezza: UFW (80/443/SSH), fail2ban, CrowdSec WAF, SSH solo key su porta SSH non standard
-- Repo: `/home/deploy/vopa/` (git clone da `leowom/vopa`)
+**VPS:**
+- OS: Ubuntu 24.04 LTS, Docker + Compose
+- Utente di deploy non-root nel gruppo docker
+- Sicurezza: firewall UFW, fail2ban, CrowdSec WAF, SSH solo con chiave
 - GitHub Actions: `appleboy/ssh-action` → git pull → docker compose up
 
 ---
@@ -3439,7 +3434,7 @@ Privacy            GDPR compliance        Deletion, export, residency EU
 5. **Storage:** PostgreSQL per dati relazionali, FalkorDB per KG + vector search, MinIO per file
 6. **Job queue:** ARQ + Redis
 7. **Progress:** Redis Pub/Sub → SSE
-8. **Deploy:** Docker Compose + GitHub Actions → SSH deploy su VPS (porta SSH non standard) + Caddy
+8. **Deploy:** Docker Compose + GitHub Actions → SSH deploy su VPS + Caddy
 9. **Multi-tenant:** ogni query filtrata per user_id
 10. **LMS-first:** VOPA è un'integrazione per LMS, non un LMS. Output in formati standard.
 11. **Tutto modificabile:** ogni materiale generato è editabile dall'utente prima dell'export
@@ -3479,7 +3474,7 @@ Privacy            GDPR compliance        Deletion, export, residency EU
 6. [x] API Routing completo (60+ endpoint) — §5
 7. [x] DB Schema (PostgreSQL 15 tabelle + FalkorDB + indici search) — §6
 8. [x] Sicurezza enterprise (9 sotto-sezioni) — §9
-9. [x] VPS setup: Ubuntu 24.04, Docker 29.2.1, UFW, fail2ban, CrowdSec, utente dedicato, porta SSH non standard
+9. [x] VPS setup: Ubuntu 24.04, Docker 29.2.1, UFW, fail2ban, CrowdSec, utente dedicato
 10. [x] GitHub repo `leowom/vopa` + Actions auto-deploy workflow
 11. [x] 33 decisioni tecniche congelate — §10
 

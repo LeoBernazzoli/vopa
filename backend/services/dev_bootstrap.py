@@ -57,7 +57,7 @@ async def ensure_local_public_runtime_project(
         user_id=user.id,
         org_id=user.zitadel_org_id,
         title=settings.local_public_dev_project_title,
-        description="Synthetic project for the portfolio local public runtime.",
+        description="Synthetic project for the local public runtime.",
     )
     db.add(project)
     await db.commit()

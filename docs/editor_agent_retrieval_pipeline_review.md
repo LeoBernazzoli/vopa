@@ -113,7 +113,7 @@ The docs describe:
 Sources:
 
 - `docs/ARCHITECTURE_V2.md`
-- `docs/microsoft_technical_dive.md`
+- `docs/v15_2_architecture.md`
 
 The runtime graph used by the backend is simpler:
 

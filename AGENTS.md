@@ -2,9 +2,7 @@
 
 ## Scope
 
-VOPA is being built as a production system.
-
-Friday milestones matter, but they are checkpoints, not the architectural target.
+VOPA is built as a production system.
 Avoid demo-only shortcuts that create a second system or move the codebase away from the production direction.
 
 ## Product Goal
@@ -101,13 +99,22 @@ Treat it as a bundle of capabilities:
 
 When designing agents or APIs, prefer explicit retrieval tools over monolithic chat prompts.
 
-## Current Decision Documents
+## Product Rules
 
-Use these documents as the current operating source of truth for this phase of the project:
+- Course generation is sequential: each module receives a summary of the previous ones. Never generate the modules of a course in parallel.
+- Users configure a course through chat, not forms. The AI acts as the instructional designer.
+- Images are chosen by the user: the AI suggests placeholders, it never picks the final image.
+- Export is deterministic: the assembler never calls an LLM.
+- Every generated module is saved to the database as soon as it exists, so an interrupted run loses nothing.
+- The product is desktop-only.
+- Design system: Newsreader for content, Inter for UI, never mixed. Editorial style, not SaaS.
+
+## Decision Documents
+
+These documents are the source of truth for architecture decisions:
 
 - `docs/production_target_architecture.md`
 - `docs/quality_result_definition.md`
-- `docs/architecture_problems_and_fix_plan_demo_week.md`
 - `docs/editor_agent_retrieval_pipeline_review.md`
 - `docs/v15_langchain_backend_integration_blueprint.md`
 

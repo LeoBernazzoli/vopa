@@ -18,8 +18,6 @@ PATTERNS = [
 ]
 
 IGNORE_PARTS = {
-    "/docs/historical/",
-    "/sales/node_modules/",
     "/frontend/node_modules/",
     "/.venv/",
     "/venv/",

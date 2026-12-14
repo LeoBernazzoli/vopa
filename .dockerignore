@@ -44,9 +44,6 @@ coverage.xml
 node_modules
 frontend/node_modules
 frontend/dist
-sales/node_modules
-sales/.next
-workbench/frontend/node_modules
 
 # Runtime outputs and local data
 artifacts/logs
@@ -62,7 +59,7 @@ knowledge.kg
 data/uploads
 data/processed
 
-# Internal-only directories excluded from the public portfolio repo
+# Local-only directories that are not part of this repository
 claudedocs
 deploy
 k8s
@@ -70,6 +67,5 @@ sales
 workbench
 
 # Docs and misc
-docs/historical
 *.bak
 *.log

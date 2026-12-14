@@ -3,40 +3,31 @@
 Covers: SkeletonValidator, SkeletonCritic, SkeletonRepairer.
 """
 
-import copy
 
-import pytest
 from uuid import uuid4
 
-from vopa.v14.models.runtime import (
-    CoursePackage,
-    CourseModule,
-    ConversationSkeleton,
-    Beat,
-    ContentPoint,
-    ModuleObjective,
-    ModuleAssessment,
-    AssessmentQuestion,
-    RuntimeMetadata,
+from vopa.v14.generation.skeleton_critic import RepairAction, SkeletonCritic
+from vopa.v14.generation.skeleton_repairer import SkeletonRepairer
+from vopa.v14.generation.skeleton_validator import (
+    QualityVerdict,
+    SkeletonValidator,
 )
 from vopa.v14.models.enums import (
+    AssessmentStyle,
     BeatType,
     BloomLevel,
-    AssessmentStyle,
 )
-
-from vopa.v14.generation.skeleton_validator import (
-    SkeletonValidator,
-    ValidationResult,
-    Violation,
-    AlignmentMatrix,
-    AlignmentEntry,
-    QualityScore,
-    QualityVerdict,
+from vopa.v14.models.runtime import (
+    AssessmentQuestion,
+    Beat,
+    ContentPoint,
+    ConversationSkeleton,
+    CourseModule,
+    CoursePackage,
+    ModuleAssessment,
+    ModuleObjective,
+    RuntimeMetadata,
 )
-from vopa.v14.generation.skeleton_critic import SkeletonCritic, RepairAction
-from vopa.v14.generation.skeleton_repairer import SkeletonRepairer, RepairLog
-
 
 # ── Helpers ──
 
@@ -939,7 +930,7 @@ class TestQualityGateHardening:
 
     def test_repair_with_no_applicable_actions_returns_unfixable(self):
         """Critic reports MISSING_OBJECTIVES as unfixable."""
-        from vopa.v14.generation.skeleton_critic import SkeletonCritic, CritiqueResult
+        from vopa.v14.generation.skeleton_critic import SkeletonCritic
 
         mod = _make_module(title="Test", objectives=[], beats=[
             _make_beat(type=BeatType.TEACH, entity_ids=["e1"]),
@@ -970,7 +961,6 @@ class TestQualityGateHardening:
 
     def test_placeholder_content_detected(self):
         """Validator detects placeholder content from auto-repair."""
-        from vopa.v14.generation.skeleton_validator import PLACEHOLDER_PATTERNS
 
         mod = _make_good_module()
         # Add a beat with placeholder content
@@ -991,8 +981,8 @@ class TestQualityGateHardening:
 
     def test_generation_metadata_contains_quality_gate_contract(self):
         """Quality gate metadata has all required fields."""
-        from vopa.v14.generation.pipeline import CourseGenerationPipeline
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+        from vopa.v14.generation.pipeline import CourseGenerationPipeline
 
         # Build a minimal CKB + good package, run quality gate directly
         pkg = _make_good_package()
@@ -1015,8 +1005,8 @@ class TestQualityGateHardening:
 
     def test_backward_compat_metadata_optional(self):
         """Old packages without quality_gate metadata still work."""
-        from vopa.v14.generation.pipeline import CourseGenerationPipeline
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+        from vopa.v14.generation.pipeline import CourseGenerationPipeline
 
         # Simulate old package without quality_gate
         pkg = _make_good_package()

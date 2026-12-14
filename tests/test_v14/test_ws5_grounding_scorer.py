@@ -6,7 +6,6 @@ import pytest
 
 from vopa.v14.ontology.grounding_scorer import (
     EvidenceSpan,
-    GroundingScore,
     GroundingScorer,
 )
 

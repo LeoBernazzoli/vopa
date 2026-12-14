@@ -5,7 +5,7 @@ import json
 import logging
 import uuid
 import zipfile
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 from miniopy_async import Minio
@@ -234,7 +234,7 @@ async def delete_user_account(
         raise ValueError(f"User {user_id} not found")
 
     user.is_active = False
-    user.deleted_at = datetime.now(timezone.utc)
+    user.deleted_at = datetime.now(UTC)
     user.email = f"deleted-{user.id}@deleted.local"
     user.name = None
     user.surname = None
@@ -424,7 +424,7 @@ async def check_pending_deletions(
 
     Returns the number of users deleted.
     """
-    cutoff = datetime.now(timezone.utc) - timedelta(days=GRACE_PERIOD_DAYS)
+    cutoff = datetime.now(UTC) - timedelta(days=GRACE_PERIOD_DAYS)
 
     result = await db.execute(
         select(User).where(

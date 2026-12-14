@@ -22,24 +22,22 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
-from typing import Any, Callable, Optional, Protocol
-from uuid import uuid4
+from typing import Any, Protocol
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.docling_parser import _read_text_file
-from vopa.v14.models.enums import (
-    BloomLevel,
-    DocumentStatus,
-    EntityType,
-    PrerequisiteStrength,
-    RelationType,
-)
 from vopa.v14.models.ckb import (
     Chunk,
     Document,
     Entity,
     EntitySource,
     Relation,
+)
+from vopa.v14.models.enums import (
+    DocumentStatus,
+    EntityType,
+    PrerequisiteStrength,
+    RelationType,
 )
 
 logger = logging.getLogger(__name__)
@@ -303,11 +301,11 @@ class IngestionPipeline:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        parser: Optional[DocumentParserProtocol] = None,
-        entity_extractor: Optional[EntityExtractorProtocol] = None,
-        relation_extractor: Optional[RelationExtractorProtocol] = None,
-        embedding_provider: Optional[EmbeddingProviderProtocol] = None,
-        entity_validator: Optional[Any] = None,
+        parser: DocumentParserProtocol | None = None,
+        entity_extractor: EntityExtractorProtocol | None = None,
+        relation_extractor: RelationExtractorProtocol | None = None,
+        embedding_provider: EmbeddingProviderProtocol | None = None,
+        entity_validator: Any | None = None,
         max_concepts_per_chunk: int = 5,
         min_concepts_per_chunk: int = 3,
         chunk_target_chars: int = 650,
@@ -321,13 +319,13 @@ class IngestionPipeline:
         fuzzy_threshold: float = 0.85,
         valorize_pass: bool = True,
         max_relations_per_entity: int = 7,
-        llm: Optional[Any] = None,
-        predicate_verifier_llm: Optional[Any] = None,
+        llm: Any | None = None,
+        predicate_verifier_llm: Any | None = None,
         enable_ontology_processing: bool = False,
-        ontology_mapping_client: Optional[Any] = None,
-        shacl_validator: Optional[Any] = None,
-        cycle_validator: Optional[Any] = None,
-        repair_loop: Optional[Any] = None,
+        ontology_mapping_client: Any | None = None,
+        shacl_validator: Any | None = None,
+        cycle_validator: Any | None = None,
+        repair_loop: Any | None = None,
         max_parallel_entity_sections: int = 64,
         max_parallel_relation_chunks: int = 64,
         max_parallel_ontology_mapping_chunks: int = 128,
@@ -360,7 +358,7 @@ class IngestionPipeline:
         self.max_relations_per_entity = max_relations_per_entity
         self.llm = llm
         self.predicate_verifier_llm = predicate_verifier_llm or llm
-        self._current_page_range: Optional[tuple[int, int]] = None
+        self._current_page_range: tuple[int, int] | None = None
 
         # WS5 Ontology processing components (optional)
         self.enable_ontology_processing = enable_ontology_processing
@@ -460,8 +458,8 @@ class IngestionPipeline:
         self,
         filepath: str,
         *,
-        page_range: Optional[Any] = None,
-        parser: Optional[Any] = None,
+        page_range: Any | None = None,
+        parser: Any | None = None,
         document_priority: str = "primary",
         **kwargs: Any,
     ) -> Document:
@@ -658,7 +656,7 @@ class IngestionPipeline:
         title: str = "Direct Text Input",
         uploaded_by: str = "",
         language: str = "en",
-        sections: Optional[list[dict]] = None,
+        sections: list[dict] | None = None,
     ) -> Document:
         """Ingest raw text directly (without file parsing).
 
@@ -717,7 +715,7 @@ class IngestionPipeline:
             doc.parsed_sections_count = len(sections)
             self.ckb.update_document_status(doc.id, DocumentStatus.INDEXED)
 
-        except Exception as e:
+        except Exception:
             self.ckb.update_document_status(doc.id, DocumentStatus.ERROR)
             raise
 
@@ -747,7 +745,7 @@ class IngestionPipeline:
         }
 
     @staticmethod
-    def _parse_page_range(page_range: Optional[Any]) -> Optional[tuple[int, int]]:
+    def _parse_page_range(page_range: Any | None) -> tuple[int, int] | None:
         """Normalize page range to a 1-indexed inclusive tuple."""
         if page_range is None:
             return None
@@ -1025,7 +1023,7 @@ class IngestionPipeline:
         entities: list[Entity],
         raw_text: str,
         doc: Document,
-        chunks: Optional[list[Chunk]] = None,
+        chunks: list[Chunk] | None = None,
     ) -> list[Relation]:
         """Stage 5: Extract relations between entities.
 
@@ -1171,7 +1169,7 @@ class IngestionPipeline:
                         target_entity_id=tgt_id,
                         relation_type=RelationType.RELATED_TO,
                         confidence=0.3,
-                        evidence_text=f"Co-occurrence in chunk",
+                        evidence_text="Co-occurrence in chunk",
                         evidence_document_id=doc.id,
                     )
                     self.ckb.add_relation(relation)
@@ -1597,8 +1595,8 @@ class IngestionPipeline:
 
         # Import ontology components
         try:
-            from vopa.v14.ontology.territory_classifier import TerritoryClassifier
             from vopa.v14.ontology.schema import triples_to_graph
+            from vopa.v14.ontology.territory_classifier import TerritoryClassifier
         except ImportError as e:
             logger.warning(f"Ontology components not available: {e}")
             return

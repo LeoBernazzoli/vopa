@@ -2,7 +2,6 @@
 
 from enum import Enum
 
-
 # === CKB Enums ===
 
 class DocumentStatus(str, Enum):

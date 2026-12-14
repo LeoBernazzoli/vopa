@@ -22,7 +22,6 @@ Process:
 from __future__ import annotations
 
 import asyncio
-from html import unescape
 import io
 import logging
 import os
@@ -30,7 +29,8 @@ import re
 import tempfile
 import uuid
 import zipfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from html import unescape
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 import markdown
@@ -41,11 +41,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.config import get_settings
 from backend.models.export import Export
 from backend.models.material import Material, MaterialModule
+from backend.services.editor_projection_merge import overlay_ops_require_projection_render
 from backend.services.editorial_package_adapter import (
     ModuleEditorialFallback,
     build_transient_editorial_package,
 )
-from backend.services.editor_projection_merge import overlay_ops_require_projection_render
 from backend.services.material_canonical_store import get_material_canonical_state
 from backend.services.visual_asset_resolver import (
     InMemoryVisualAssetResolver,
@@ -554,7 +554,7 @@ def _render_docx(
 ) -> bytes:
     """Render modules to Word document."""
     from docx import Document
-    from docx.shared import Inches, Pt
+    from docx.shared import Pt
 
     doc = Document()
 
@@ -1160,8 +1160,8 @@ async def _get_download_url(minio_client: Minio, storage_path: str) -> str:
     Forces Content-Disposition: attachment so the browser downloads the file
     instead of rendering it (important for HTML, PDF).
     """
-    from datetime import timedelta
     import os
+    from datetime import timedelta
 
     settings = get_settings()
     filename = os.path.basename(storage_path)
@@ -1565,7 +1565,7 @@ async def assemble_export(
         export.status = "ready"
         export.minio_path = storage_path
         export.file_size_bytes = len(file_data)
-        export.completed_at = datetime.now(timezone.utc)
+        export.completed_at = datetime.now(UTC)
         await db.commit()
 
         logger.info(
@@ -1585,7 +1585,7 @@ async def assemble_export(
     except Exception as exc:
         export.status = "error"
         export.error_message = str(exc)[:500]
-        export.completed_at = datetime.now(timezone.utc)
+        export.completed_at = datetime.now(UTC)
         await db.commit()
 
         logger.error("Export failed: %s", exc, exc_info=True)

@@ -16,7 +16,6 @@ from __future__ import annotations
 import json
 import random
 from collections import defaultdict
-from typing import Any
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -627,8 +626,8 @@ def format_gates_report(gates: dict, metrics: dict) -> str:
         "",
         "## Global Metrics",
         "",
-        f"| Metric | Value |",
-        f"|--------|-------|",
+        "| Metric | Value |",
+        "|--------|-------|",
         f"| Precision | {metrics.get('precision', 0.0):.1%} |",
         f"| Recall | {metrics.get('recall', 0.0):.1%} |",
         f"| F1 | {metrics.get('f1', 0.0):.1%} |",

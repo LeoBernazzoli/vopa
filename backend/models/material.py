@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin, _utcnow
-from .enums import MaterialStatus, MaterialType, VersionSource
+from .enums import MaterialStatus
 
 
 class Material(UUIDPrimaryKeyMixin, TimestampMixin, Base):

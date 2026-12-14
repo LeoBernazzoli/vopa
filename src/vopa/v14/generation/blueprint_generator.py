@@ -7,12 +7,11 @@ simple templates as fallback (no LLM required for basic operation).
 import logging
 import re
 from collections import Counter
-from typing import Any, Callable, Optional, Protocol
-from uuid import uuid4
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.module_clusterer import ModuleCluster
+from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
 from vopa.v14.llm.protocol import LLMProviderProtocol
-from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.blueprint import (
     CourseArc,
     CourseBlueprint,
@@ -20,9 +19,8 @@ from vopa.v14.models.blueprint import (
     ObjectiveBlueprint,
     ResolvedScope,
 )
+from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.enums import BloomLevel
-from vopa.v14.generation.module_clusterer import ModuleCluster
-from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
 from vopa.v14.prompts import prompt_manager
 
 logger = logging.getLogger(__name__)
@@ -42,7 +40,7 @@ class BlueprintGenerator:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        llm: Optional[LLMProviderProtocol] = None,
+        llm: LLMProviderProtocol | None = None,
     ) -> None:
         self.ckb = ckb
         self.llm = llm
@@ -536,7 +534,7 @@ class BlueprintGenerator:
                 f"{config.title}."
             ),
             closing_message=(
-                f"Complimenti! Ora hai le conoscenze necessarie. "
-                f"Mettile in pratica fin da subito."
+                "Complimenti! Ora hai le conoscenze necessarie. "
+                "Mettile in pratica fin da subito."
             ),
         )

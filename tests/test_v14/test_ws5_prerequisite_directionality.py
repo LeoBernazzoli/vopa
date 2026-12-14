@@ -3,10 +3,9 @@
 WS5 P0 remediation: validates that prerequisiteOf triples carry evidence
 of directional dependency (A must come BEFORE B).
 """
-import pytest
-from vopa.v14.ontology.dependency_direction import check_prerequisite_direction
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.dependency_direction import check_prerequisite_direction
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_prereq_triple(evidence_text: str) -> OntologyTriple:

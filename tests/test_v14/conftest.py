@@ -2,7 +2,6 @@
 
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock
 
 import pytest
 
@@ -22,7 +21,6 @@ from vopa.v14.models.enums import (
     CourseDifficulty,
     DocumentPriority,
     InteractionLevel,
-    MisconceptionCategory,
     Seniority,
     Tone,
     VoiceFlexibility,

@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base, UUIDPrimaryKeyMixin, _utcnow
-from .enums import ExportFormat, ExportStatus
+from .enums import ExportStatus
 
 
 class Export(UUIDPrimaryKeyMixin, Base):

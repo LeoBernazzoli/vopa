@@ -4,9 +4,8 @@ import uuid
 
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import delete, select
-from sqlalchemy.orm import selectinload
 
-from backend.dependencies import CurrentUser, DB
+from backend.dependencies import DB, CurrentUser
 from backend.schemas.material import MaterialRead
 from backend.schemas.project import (
     ProjectCreate,

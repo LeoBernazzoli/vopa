@@ -11,12 +11,10 @@ Usage:
 import json
 import logging
 import os
-import sys
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
 
 import openai
 from dotenv import load_dotenv
@@ -426,7 +424,7 @@ def main():
 
     golden_v2_doc = {
         "version": "v2",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "total_examples": len(v2_golden),
         "correct_count": label_counts["CORRECT"],
         "incorrect_count": label_counts["INCORRECT"],
@@ -521,7 +519,6 @@ def _write_report(
     combined_kappa: float,
     v1_count: int,
 ) -> None:
-    from collections import Counter, defaultdict
 
     total = golden_v2_doc["total_examples"]
     correct = golden_v2_doc["correct_count"]
@@ -548,12 +545,12 @@ def _write_report(
     lines = [
         "# WS5 V2 Annotation Report",
         "",
-        f"Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"Generated: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}",
         "",
         "## Summary",
         "",
-        f"| Metric | Value |",
-        f"|--------|-------|",
+        "| Metric | Value |",
+        "|--------|-------|",
         f"| V1 entries inherited | {v1_count} |",
         f"| New triples annotated | {n_new} |",
         f"| **Total V2 golden set** | **{total}** |",

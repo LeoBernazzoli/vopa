@@ -2,14 +2,12 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
 from vopa.v14.models.enums import (
     BloomLevel,
     DocumentFormat,
     DocumentStatus,
-    EntityType,
     HierarchyType,
     PrerequisiteStrength,
     RelationType,
@@ -70,11 +68,11 @@ class Document:
     parsed_sections_count: int = 0
     extracted_entities_count: int = 0
     processing_duration_ms: int = 0
-    last_reprocessed: Optional[datetime] = None
+    last_reprocessed: datetime | None = None
 
     # Content fingerprint
     content_hash: str = ""
-    version_of: Optional[str] = None
+    version_of: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -119,8 +117,8 @@ class EntitySource:
     """Tracks which document an entity was extracted from."""
 
     document_id: str = ""
-    section: Optional[str] = None
-    page: Optional[int] = None
+    section: str | None = None
+    page: int | None = None
     extraction_date: datetime = field(default_factory=datetime.utcnow)
     raw_text: str = ""
 
@@ -155,7 +153,7 @@ class Entity:
     # Definition and context
     definition: str = ""
     definition_source: str = ""  # document_id
-    winning_source_id: Optional[str] = None  # document that currently wins definition
+    winning_source_id: str | None = None  # document that currently wins definition
 
     # Aliases (cross-language, cross-document)
     aliases: list[str] = field(default_factory=list)
@@ -164,7 +162,7 @@ class Entity:
     sources: list[EntitySource] = field(default_factory=list)
 
     # Embedding for similarity search
-    embedding: Optional[list[float]] = None  # vector[3072]
+    embedding: list[float] | None = None  # vector[3072]
 
     # Metadata
     created_at: datetime = field(default_factory=datetime.utcnow)
@@ -237,7 +235,7 @@ class Relation:
     evidence_document_id: str = ""
 
     # For prerequisite relations
-    prerequisite_strength: Optional[PrerequisiteStrength] = None
+    prerequisite_strength: PrerequisiteStrength | None = None
 
     # WS5 Ontology validation metadata (Phase 1)
     territory: str = "known"  # known, unknown, candidate
@@ -286,18 +284,18 @@ class Chunk:
     id: str = field(default_factory=lambda: str(uuid4()))
     document_id: str = ""
     content: str = ""
-    section_title: Optional[str] = None
-    page: Optional[int] = None
+    section_title: str | None = None
+    page: int | None = None
 
     # Entities present in this chunk
     entity_ids: list[str] = field(default_factory=list)
 
     # Embedding for semantic search
-    embedding: Optional[list[float]] = None  # vector[3072]
+    embedding: list[float] | None = None  # vector[3072]
 
     # Metadata for retrieval ranking
     concept_density: float = 0.0
-    bloom_level_hint: Optional[BloomLevel] = None
+    bloom_level_hint: BloomLevel | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -335,7 +333,7 @@ class GlossaryEntry:
     definition: str = ""
     entity_id: str = ""
     related_terms: list[str] = field(default_factory=list)
-    usage_example: Optional[str] = None
+    usage_example: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -362,7 +360,7 @@ class HierarchyNode:
     """A node in the concept hierarchy tree."""
 
     entity_id: str = ""
-    parent_id: Optional[str] = None
+    parent_id: str | None = None
     children_ids: list[str] = field(default_factory=list)
     depth: int = 0
     hierarchy_type: HierarchyType = HierarchyType.TOPIC

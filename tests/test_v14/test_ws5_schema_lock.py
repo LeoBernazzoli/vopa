@@ -11,25 +11,22 @@ Tests:
 """
 
 import json
-import pytest
 from unittest.mock import Mock
 
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.mapping_client import (
+    MAX_PARSE_RETRIES,
+    MAX_SCHEMA_RETRIES,
+    MappingResult,
+    OntologyMappingClient,
+)
 from vopa.v14.ontology.schema import (
     EvidenceSpan,
     OntologyTriple,
     SchemaValidationResult,
-    SchemaValidator,
-    validate_schema,
     parse_triples,
+    validate_schema,
 )
-from vopa.v14.ontology.mapping_client import (
-    OntologyMappingClient,
-    MappingResult,
-    MAX_PARSE_RETRIES,
-    MAX_SCHEMA_RETRIES,
-)
-
 
 # --- Schema Validation Tests ---
 

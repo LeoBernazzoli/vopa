@@ -4,15 +4,12 @@ V3 makes demotion conditional: only demote at confidence >= 0.90.
 Below that, keep the triple for PredicateQualityFilter to decide.
 """
 
-import pytest
 
+from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.mapping_client import (
     OntologyMappingClient,
-    HIGH_CONFIDENCE_DEMOTION_THRESHOLD,
 )
-from vopa.v14.ontology.predicate_quality_filter import SPECIFIC_PREDICATE_MAP
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
-from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_related_triple(

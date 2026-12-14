@@ -1,7 +1,7 @@
 """Auth service — helpers for OIDC user management."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,7 +27,7 @@ async def deactivate_user(db: AsyncSession, user: User) -> None:
     Sets deleted_at for 30-day grace period tracking and anonymises PII.
     """
     user.is_active = False
-    user.deleted_at = datetime.now(timezone.utc)
+    user.deleted_at = datetime.now(UTC)
     user.email = f"deleted-{user.id}@deleted.local"
     user.name = None
     user.surname = None

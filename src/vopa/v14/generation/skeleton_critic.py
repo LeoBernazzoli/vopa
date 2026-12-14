@@ -10,7 +10,6 @@ from dataclasses import dataclass, field
 from vopa.v14.models.enums import BeatType, BloomLevel
 from vopa.v14.models.runtime import CoursePackage
 
-
 # Ordered bloom levels for comparison
 _BLOOM_ORDER = [
     BloomLevel.REMEMBER,

@@ -5,7 +5,6 @@ Detects cycles in prerequisiteOf and partOf relations to ensure graph integrity.
 """
 
 from dataclasses import dataclass
-from typing import Dict, List, Set, Tuple
 
 
 @dataclass
@@ -13,7 +12,7 @@ class CycleValidationResult:
     """Result of cycle validation."""
 
     has_cycles: bool
-    cycles: List[List[str]]  # Each cycle is a list of entity IDs forming a loop
+    cycles: list[list[str]]  # Each cycle is a list of entity IDs forming a loop
     relation_type: str  # e.g., "prerequisiteOf" or "partOf"
 
     def __str__(self) -> str:
@@ -35,7 +34,7 @@ class CycleValidator:
 
     def validate_prerequisite_cycles(
         self,
-        relations: List[Tuple[str, str]]
+        relations: list[tuple[str, str]]
     ) -> CycleValidationResult:
         """
         Detect cycles in prerequisiteOf relations.
@@ -51,7 +50,7 @@ class CycleValidator:
 
     def validate_part_of_cycles(
         self,
-        relations: List[Tuple[str, str]]
+        relations: list[tuple[str, str]]
     ) -> CycleValidationResult:
         """
         Detect cycles in partOf relations.
@@ -67,7 +66,7 @@ class CycleValidator:
 
     def _detect_cycles(
         self,
-        relations: List[Tuple[str, str]],
+        relations: list[tuple[str, str]],
         relation_type: str
     ) -> CycleValidationResult:
         """
@@ -81,8 +80,8 @@ class CycleValidator:
             CycleValidationResult
         """
         # Build adjacency list
-        graph: Dict[str, List[str]] = {}
-        all_nodes: Set[str] = set()
+        graph: dict[str, list[str]] = {}
+        all_nodes: set[str] = set()
 
         for source, target in relations:
             all_nodes.add(source)
@@ -96,11 +95,11 @@ class CycleValidator:
         GRAY = 1   # Currently visiting (in DFS stack)
         BLACK = 2  # Finished visiting
 
-        state: Dict[str, int] = {node: WHITE for node in all_nodes}
-        parent: Dict[str, str] = {}
-        cycles: List[List[str]] = []
+        state: dict[str, int] = {node: WHITE for node in all_nodes}
+        parent: dict[str, str] = {}
+        cycles: list[list[str]] = []
 
-        def dfs(node: str, path: List[str]) -> None:
+        def dfs(node: str, path: list[str]) -> None:
             """DFS to detect cycles."""
             state[node] = GRAY
             path.append(node)

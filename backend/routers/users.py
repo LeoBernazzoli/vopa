@@ -1,13 +1,13 @@
 """User profile, preferences, and GDPR endpoints."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 
-from backend.dependencies import CurrentUser, DB, MinIO
+from backend.dependencies import DB, CurrentUser, MinIO
 from backend.models.audit import AuditLog
 from backend.models.job import Job
 from backend.schemas.user import (
@@ -127,7 +127,7 @@ async def request_data_export(user: CurrentUser, db: DB, minio: MinIO):
         job_type="gdpr_export",
         status="running",
         current_step="Collecting user data",
-        started_at=datetime.now(timezone.utc),
+        started_at=datetime.now(UTC),
     )
     db.add(job)
     await db.commit()
@@ -141,11 +141,11 @@ async def request_data_export(user: CurrentUser, db: DB, minio: MinIO):
         job.progress = 1.0
         job.current_step = None
         job.message = download_url
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
     except Exception as exc:
         job.status = "failed"
         job.error_message = str(exc)
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         await db.commit()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

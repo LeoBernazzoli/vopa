@@ -2,7 +2,6 @@
 
 import json
 import os
-import pytest
 
 EVAL_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "evaluation")
 

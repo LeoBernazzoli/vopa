@@ -13,15 +13,14 @@ import subprocess
 import sys
 import tempfile
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import redis.asyncio as aioredis
 import structlog
-from sqlalchemy import delete, select, update
-
 from miniopy_async import Minio
+from sqlalchemy import delete, select, update
 
 from backend.config import get_settings
 from backend.database import async_session_factory
@@ -32,8 +31,8 @@ from backend.models.project import Project, ProjectDocument
 from backend.services import falkordb as fdb
 from backend.services import storage as storage_svc
 from backend.services.image_pipeline import (
-    extract_pdf_page_text_context,
     extract_pdf_images_canonical,
+    extract_pdf_page_text_context,
 )
 from backend.services.project_knowledge_store import (
     build_document_ckb_from_v15_result,
@@ -94,7 +93,7 @@ async def _publish_progress(
                 "step": step,
                 "progress": progress,
                 "message": message,
-                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "timestamp": datetime.now(UTC).isoformat(),
             }
         ),
     )
@@ -841,7 +840,7 @@ async def run_ingestion_pipeline(document_id: str, pipeline_version: str = PIPEL
                 raise ValueError(f"Document {doc_id} not found")
 
             doc.status = DocumentStatus.PROCESSING.value
-            doc.processing_started_at = datetime.now(timezone.utc)
+            doc.processing_started_at = datetime.now(UTC)
             doc.pipeline_version = pipeline_version or PIPELINE_VERSION
             await session.commit()
 
@@ -968,7 +967,7 @@ async def run_ingestion_pipeline(document_id: str, pipeline_version: str = PIPEL
                     classification=classification,
                     detected_language=detected_lang,
                     search_language=search_lang,
-                    processed_at=datetime.now(timezone.utc),
+                    processed_at=datetime.now(UTC),
                 )
             )
             await session.commit()

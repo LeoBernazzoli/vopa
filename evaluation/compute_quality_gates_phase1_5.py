@@ -12,10 +12,9 @@ This script:
 """
 
 import json
-from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Dict, List, Literal
+from pathlib import Path
 
 # Hard quality gate thresholds (from execution plan)
 HARD_GATES = {
@@ -73,7 +72,7 @@ class FailureRateResult:
     shacl_rate: float  # % that failed at SHACL
 
 
-def calculate_metrics(runs_data: Dict) -> Dict[str, MetricsResult]:
+def calculate_metrics(runs_data: dict) -> dict[str, MetricsResult]:
     """Calculate precision/recall/F1 globally and per-relation.
 
     Args:
@@ -190,7 +189,7 @@ def calculate_metrics(runs_data: Dict) -> Dict[str, MetricsResult]:
     return {"global": global_result, "per_relation": relation_results}
 
 
-def calculate_failure_rates(runs_data: Dict) -> FailureRateResult:
+def calculate_failure_rates(runs_data: dict) -> FailureRateResult:
     """Calculate parse/schema/SHACL rejection rates.
 
     Args:
@@ -227,7 +226,7 @@ def calculate_failure_rates(runs_data: Dict) -> FailureRateResult:
     )
 
 
-def enforce_hard_gates(metrics: Dict[str, MetricsResult], failure_rates: FailureRateResult) -> Dict:
+def enforce_hard_gates(metrics: dict[str, MetricsResult], failure_rates: FailureRateResult) -> dict:
     """Enforce all 6 hard quality gates.
 
     Args:
@@ -314,7 +313,7 @@ def enforce_hard_gates(metrics: Dict[str, MetricsResult], failure_rates: Failure
 
 
 def generate_quality_gates_report(
-    metrics: Dict[str, MetricsResult], failure_rates: FailureRateResult, gate_results: Dict, runs_data: Dict
+    metrics: dict[str, MetricsResult], failure_rates: FailureRateResult, gate_results: dict, runs_data: dict
 ) -> str:
     """Generate markdown quality gates report.
 

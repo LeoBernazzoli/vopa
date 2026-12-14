@@ -8,7 +8,6 @@ import re
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import Beat, CourseModule
 
-
 _WHITESPACE_RE = re.compile(r"\s+")
 
 

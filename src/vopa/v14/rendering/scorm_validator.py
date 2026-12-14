@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
+from dataclasses import dataclass, field
 
 
 @dataclass

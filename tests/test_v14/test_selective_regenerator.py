@@ -1,19 +1,20 @@
 """Tests for SelectiveRegenerator — scoped and full regeneration."""
 
-import pytest
 from copy import deepcopy
 from uuid import uuid4
 
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.admin import AdminInstructions
-from vopa.v14.generation.beat_identity import assign_stable_beat_ids
 from vopa.v14.generation.assessment_identity import assign_stable_assessment_question_ids
+from vopa.v14.generation.beat_identity import assign_stable_beat_ids
 from vopa.v14.generation.selective_regenerator import (
     ScopedRegenerationError,
     SelectiveRegenerator,
 )
-from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.ckb import Chunk, Entity, EntitySource
+from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.enums import (
     AssessmentStyle,
     BeatType,
@@ -33,7 +34,6 @@ from vopa.v14.models.runtime import (
     RuntimeMetadata,
     VisualAssetRef,
 )
-
 
 # ── Helpers ──
 

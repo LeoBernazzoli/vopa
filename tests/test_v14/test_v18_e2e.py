@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import time
 import zipfile
+from pathlib import Path
 
 import pytest
 from pptx import Presentation
 
+import vopa.v14.rendering.markdown_exporter  # noqa: F401
+import vopa.v14.rendering.scorm_exporter  # noqa: F401
+import vopa.v14.rendering.slide_exporter  # noqa: F401
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import create_generation_pipeline, create_ingestion_pipeline
 from vopa.v14.models.config import Audience, CourseConfig, Scope, ScopeDocument, Structure
@@ -17,10 +20,6 @@ from vopa.v14.models.enums import DocumentPriority, Seniority
 from vopa.v14.models.runtime import CoursePackage
 from vopa.v14.rendering.export_factory import get_exporter
 from vopa.v14.rendering.scorm_validator import SCORMValidator
-
-import vopa.v14.rendering.markdown_exporter  # noqa: F401
-import vopa.v14.rendering.scorm_exporter  # noqa: F401
-import vopa.v14.rendering.slide_exporter  # noqa: F401
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 

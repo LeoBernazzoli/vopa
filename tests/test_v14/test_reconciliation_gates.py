@@ -1,7 +1,9 @@
 """Tests for multi-gate entity reconciliation in CKB."""
 
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.models.ckb import Entity, EntitySource
 from vopa.v14.models.enums import EntityType

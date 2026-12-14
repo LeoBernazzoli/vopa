@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 
 from vopa.v14.models.enums import LearnerProgressStatus, ModuleProgressStatus
 
@@ -14,7 +13,7 @@ class ModuleProgress:
     module_id: str = ""
     status: ModuleProgressStatus = ModuleProgressStatus.NOT_STARTED
 
-    assessment_score: Optional[float] = None
+    assessment_score: float | None = None
     assessment_attempts: int = 0
     beats_completed: int = 0
     beats_total: int = 0
@@ -24,8 +23,8 @@ class ModuleProgress:
     areas_of_difficulty: list[str] = field(default_factory=list)  # entity ids
     areas_of_strength: list[str] = field(default_factory=list)  # entity ids
 
-    started_at: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
     duration_minutes: int = 0
 
 
@@ -75,7 +74,7 @@ class DropoutPoint:
 
     module_id: str = ""
     module_title: str = ""
-    beat_sequence: Optional[int] = None
+    beat_sequence: int | None = None
     dropout_rate: float = 0.0
 
 

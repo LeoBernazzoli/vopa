@@ -31,17 +31,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from ws5_v2_metrics import (
+    QUALITY_GATE_THRESHOLDS,
+    bootstrap_ci,
+    compute_dev_holdout_delta,
+    compute_per_domain,
+    compute_per_predicate,
+    compute_precision_recall_f1,
     load_golden_set,
     match_triples,
-    compute_precision_recall_f1,
-    compute_per_predicate,
-    bootstrap_ci,
-    compute_per_domain,
-    compute_reject_rate,
-    compute_dev_holdout_delta,
-    compute_quality_gates,
-    _overall_gate_status,
-    QUALITY_GATE_THRESHOLDS,
 )
 
 EVAL_DIR = Path(__file__).parent
@@ -645,7 +642,7 @@ def main():
     }
     holdout_gates = compute_v3_quality_gates(holdout_metrics_full)
 
-    print(f"\n--- Global Metrics Summary ---")
+    print("\n--- Global Metrics Summary ---")
     print(f"  Global precision: {global_prf['precision']:.1%}")
     print(f"  Global recall: {global_prf['recall']:.1%}")
     print(f"  Global F1: {global_prf['f1']:.1%}")

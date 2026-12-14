@@ -1,11 +1,9 @@
 """Tests for per-chunk relation extraction and co-occurrence relations."""
 
-import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import IngestionPipeline
 from vopa.v14.models.enums import RelationType
-
 
 # ── Helpers ──
 

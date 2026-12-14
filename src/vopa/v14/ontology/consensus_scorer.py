@@ -5,7 +5,6 @@ Scores consistency across multiple extraction passes (25% weight in final confid
 """
 
 from dataclasses import dataclass
-from typing import List, Set
 
 
 @dataclass
@@ -46,7 +45,7 @@ class ConsensusScorer:
     def score_relation(
         self,
         relation_id: str,
-        passes_with_relation: Set[int]
+        passes_with_relation: set[int]
     ) -> ConsensusScore:
         """
         Score consensus for a single relation.
@@ -80,7 +79,7 @@ class ConsensusScorer:
 
     def score_batch(
         self,
-        relations_by_pass: List[Set[str]]
+        relations_by_pass: list[set[str]]
     ) -> dict[str, ConsensusScore]:
         """
         Score consensus for all relations across multiple passes.
@@ -98,7 +97,7 @@ class ConsensusScorer:
             )
 
         # Collect all unique relations
-        all_relations: Set[str] = set()
+        all_relations: set[str] = set()
         for pass_relations in relations_by_pass:
             all_relations.update(pass_relations)
 

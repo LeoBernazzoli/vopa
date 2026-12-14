@@ -6,7 +6,6 @@ Uses async SQLAlchemy for PostgreSQL persistence.
 """
 
 import logging
-from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -75,7 +74,7 @@ class RunMetadataRepository:
         logger.info(f"Saved pipeline run metadata: {metadata.run_id}")
         return metadata.run_id
 
-    async def get_by_id(self, run_id: str) -> Optional[PipelineRunMetadata]:
+    async def get_by_id(self, run_id: str) -> PipelineRunMetadata | None:
         """Retrieve run metadata by ID.
 
         Args:

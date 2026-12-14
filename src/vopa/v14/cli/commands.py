@@ -1,21 +1,20 @@
 """VOPA CLI commands — ingest, generate, list, inspect, delete, run."""
 
 import argparse
-from copy import deepcopy
 import json
 import logging
 import os
 import sys
 import time
+from copy import deepcopy
 from pathlib import Path
-from typing import Optional
 
 from vopa.v14.storage.config import get_default_db_path
 
 logger = logging.getLogger(__name__)
 
 
-def _get_store(db_path: Optional[str] = None):
+def _get_store(db_path: str | None = None):
     from vopa.v14.storage.sqlite_store import SQLiteCKBStore
     path = db_path or str(get_default_db_path())
     return SQLiteCKBStore(path)
@@ -55,6 +54,7 @@ def _build_course_config(config_data: dict):
     )
     from vopa.v14.models.enums import (
         AssessmentStyle,
+        BloomLevel,
         CheckFrequency,
         CourseDifficulty,
         CourseStatus,
@@ -63,7 +63,6 @@ def _build_course_config(config_data: dict):
         Seniority,
         Tone,
         VoiceFlexibility,
-        BloomLevel,
     )
 
     data = config_data or {}
@@ -346,6 +345,7 @@ def cmd_ingest(args: argparse.Namespace) -> None:
 def cmd_generate(args: argparse.Namespace) -> None:
     """Generate course package from a saved CKB."""
     import yaml
+
     from vopa.v14.factory import create_generation_pipeline
     from vopa.v14.models.blueprint import CourseBlueprint
 
@@ -362,7 +362,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
     anthropic_client = None
 
     pipeline = create_generation_pipeline(
-        ckb=ckb, 
+        ckb=ckb,
         anthropic_client=anthropic_client,
         openrouter_api_key=os.getenv("OPENROUTER_API_KEY")
     )
@@ -567,8 +567,9 @@ def cmd_delete(args: argparse.Namespace) -> None:
 def cmd_run(args: argparse.Namespace) -> None:
     """Backward-compatible: ingest + generate in one shot."""
     import yaml
+
     from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-    from vopa.v14.factory import create_ingestion_pipeline, create_generation_pipeline
+    from vopa.v14.factory import create_generation_pipeline, create_ingestion_pipeline
 
     ckb = CompanyKnowledgeBase()
 

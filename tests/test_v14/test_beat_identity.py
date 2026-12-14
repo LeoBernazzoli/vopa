@@ -8,7 +8,13 @@ from vopa.v14.generation.beat_identity import (
     stable_beat_id,
 )
 from vopa.v14.models.enums import BeatType, BloomLevel
-from vopa.v14.models.runtime import Beat, ContentPoint, ConversationSkeleton, CourseModule, ModuleObjective
+from vopa.v14.models.runtime import (
+    Beat,
+    ContentPoint,
+    ConversationSkeleton,
+    CourseModule,
+    ModuleObjective,
+)
 
 
 def _make_module(module_id: str = "mod_a") -> CourseModule:

@@ -2,39 +2,34 @@
 
 import json
 import sys
-import tempfile
 from pathlib import Path
-
-import pytest
 
 # Add extract.py's directory to path
 EXTRACT_DIR = Path(__file__).resolve().parent.parent.parent / "scripts" / "experiments" / "vopa15"
 sys.path.insert(0, str(EXTRACT_DIR))
 
 from extract import (  # noqa: E402
-    compute_entity_id,
-    assign_entity_ids,
-    compute_coverage_gap,
-    adaptive_pipeline_timeout,
-    adaptive_call_timeout,
-    _mode_conf_threshold,
+    _attach_relation_contract_fields,
+    _dedup_provenances,
+    _dedup_relations_prefer_evidence,
     _guess_input_mode,
+    _heading_score,
     _is_index_like_line,
     _is_probable_toc_page,
-    _heading_score,
-    _dedup_provenances,
+    _mode_conf_threshold,
+    _repair_prerequisite_cycles,
     _split_local_global_entities,
     _type_aware_orphan_entities,
-    _attach_relation_contract_fields,
-    _dedup_relations_prefer_evidence,
-    _repair_prerequisite_cycles,
-    structural_extraction,
-    enrich_role_style_relations,
-    save_checkpoint,
-    load_checkpoint,
-    vote_merge,
+    adaptive_call_timeout,
+    adaptive_pipeline_timeout,
+    assign_entity_ids,
+    compute_coverage_gap,
+    compute_entity_id,
     consolidate_entities,
-    CHECKPOINT_DIR,
+    enrich_role_style_relations,
+    load_checkpoint,
+    save_checkpoint,
+    structural_extraction,
 )
 
 

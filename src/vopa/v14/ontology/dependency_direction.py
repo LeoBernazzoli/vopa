@@ -4,10 +4,9 @@ Validates that prerequisiteOf(A, B) triples have evidence of directional
 dependency: A must be completed/known BEFORE B.
 """
 
-from .schema import OntologyTriple
-from .constants import OntologyPredicate
-import re
 
+from .constants import OntologyPredicate
+from .schema import OntologyTriple
 
 # Directional keywords that indicate A comes before B
 FORWARD_KEYWORDS_IT = [

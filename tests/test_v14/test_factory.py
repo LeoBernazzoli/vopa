@@ -1,11 +1,17 @@
 """Tests for Pipeline Factory."""
 
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.factory import create_ingestion_pipeline, create_generation_pipeline
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
+from vopa.v14.factory import create_generation_pipeline, create_ingestion_pipeline
 from vopa.v14.generation.pipeline import CourseGenerationPipeline
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 
 
 @pytest.fixture

@@ -1,9 +1,10 @@
 """Tests for V18 B1: SCORM exporter core."""
 
-from pathlib import Path
 import xml.etree.ElementTree as ET
 import zipfile
+from pathlib import Path
 
+from backend.services.visual_asset_resolver import InMemoryVisualAssetResolver, ResolvedVisualAsset
 from vopa.v14.models.ckb import GlossaryEntry
 from vopa.v14.models.enums import AssessmentStyle, BeatType, BloomLevel
 from vopa.v14.models.runtime import (
@@ -20,7 +21,6 @@ from vopa.v14.models.runtime import (
     VisualAssetRef,
 )
 from vopa.v14.rendering.scorm_exporter import SCORMExporter
-from backend.services.visual_asset_resolver import InMemoryVisualAssetResolver, ResolvedVisualAsset
 
 
 def _make_test_package() -> CoursePackage:

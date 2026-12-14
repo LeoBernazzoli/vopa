@@ -1298,7 +1298,7 @@ async def regenerate_module(
         try:
             config = material.config or {}
             language = config.get("language", "Italian")
-            edit_director_prompt = f"""You are the Director for a targeted module edit.
+            edit_director_prompt = """You are the Director for a targeted module edit.
 The user wants changes to an existing module. Read the current content and user instructions,
 then produce a brief for the Writer telling it EXACTLY what to change.
 

@@ -5,8 +5,8 @@ Revises: v2_007
 Create Date: 2026-03-09
 """
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 
 revision = "v2_008"

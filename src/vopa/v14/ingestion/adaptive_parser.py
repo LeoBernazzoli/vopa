@@ -13,7 +13,7 @@ import logging
 import os
 import time
 from dataclasses import asdict, dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -60,18 +60,18 @@ class AdaptiveParser:
     ) -> None:
         self.min_text_threshold = min_text_threshold
         self.ocr_backend = ocr_backend
-        self._report: Optional[ParseReport] = None
+        self._report: ParseReport | None = None
         self._last_ocr_usage_info: dict[str, Any] = {}
 
     @property
-    def report(self) -> Optional[ParseReport]:
+    def report(self) -> ParseReport | None:
         """Access the last parsing report."""
         return self._report
 
     def parse(
         self,
         filepath: str,
-        page_range: Optional[tuple[int, int]] = None,
+        page_range: tuple[int, int] | None = None,
     ) -> dict[str, Any]:
         """Parse a PDF document adaptively.
 
@@ -181,7 +181,7 @@ class AdaptiveParser:
         }
 
     def _extract_pymupdf(
-        self, filepath: str, page_range: Optional[tuple[int, int]] = None
+        self, filepath: str, page_range: tuple[int, int] | None = None
     ) -> dict[int, str]:
         """Extract text per page via PyMuPDF (fitz).
 
@@ -426,7 +426,7 @@ class AdaptiveParser:
 
     def _ocr_mlx(
         self, filepath: str, pages: list[int]
-    ) -> Optional[dict[int, str]]:
+    ) -> dict[int, str] | None:
         """OCR via MLX (Apple Silicon) with dots.ocr 4-bit quantized model.
 
         Returns None if MLX is not available.

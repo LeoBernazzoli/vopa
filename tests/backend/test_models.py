@@ -1,19 +1,39 @@
 """Tests for all 15 SQLAlchemy models — instantiation, enums, defaults."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 
 from backend.models import (
-    User, UserPreferences, Document, Project, ProjectDocument,
-    ChatSession, ChatMessage, Material, MaterialModule, ModuleVersion,
-    Job, Export, AIImage, OrgQuota, AuditLog,
+    AIImage,
+    AuditLog,
+    ChatMessage,
+    ChatSession,
+    Document,
+    Export,
+    Job,
+    Material,
+    MaterialModule,
+    ModuleVersion,
+    OrgQuota,
+    Project,
+    ProjectDocument,
+    User,
+    UserPreferences,
 )
 from backend.models.enums import (
-    DocumentStatus, MaterialStatus, MaterialType, SessionType,
-    ConfigStatus, MessageRole, MessageType, VersionSource,
-    UserRole, JobStatus, ExportFormat, ExportStatus, ImageStyle,
+    ConfigStatus,
+    DocumentStatus,
+    ExportFormat,
+    ExportStatus,
+    ImageStyle,
+    MaterialStatus,
+    MaterialType,
+    MessageRole,
+    MessageType,
+    SessionType,
+    UserRole,
+    VersionSource,
 )
-
 
 # ---------------------------------------------------------------------------
 # Enum values

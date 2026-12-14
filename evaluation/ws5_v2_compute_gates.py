@@ -25,18 +25,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from ws5_v2_metrics import (
+    QUALITY_GATE_THRESHOLDS,
+    _overall_gate_status,
+    bootstrap_ci,
+    compute_dev_holdout_delta,
+    compute_per_domain,
+    compute_per_predicate,
+    compute_precision_recall_f1,
+    compute_quality_gates,
     load_golden_set,
     match_triples,
-    compute_precision_recall_f1,
-    compute_per_predicate,
-    bootstrap_ci,
-    compute_per_domain,
-    compute_reject_rate,
-    compute_dev_holdout_delta,
-    compute_quality_gates,
-    format_gates_report,
-    _overall_gate_status,
-    QUALITY_GATE_THRESHOLDS,
 )
 
 EVAL_DIR = Path(__file__).parent
@@ -192,8 +190,8 @@ def format_split_gates_report(
         "",
         "## Dataset",
         "",
-        f"| Item | Count |",
-        f"|------|-------|",
+        "| Item | Count |",
+        "|------|-------|",
         f"| Documents in split | {len(doc_ids)} |",
         f"| Pipeline triples (post-filter) | {n_triples} |",
         f"| Golden set entries | {n_golden} |",
@@ -473,7 +471,7 @@ def main():
     }
     holdout_gates = compute_quality_gates(holdout_metrics_full)
 
-    print(f"\n--- Global Metrics Summary ---")
+    print("\n--- Global Metrics Summary ---")
     print(f"  Global precision: {global_prf['precision']:.1%}")
     print(f"  Global recall: {global_prf['recall']:.1%}")
     print(f"  Global F1: {global_prf['f1']:.1%}")

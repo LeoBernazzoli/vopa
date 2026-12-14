@@ -3,9 +3,9 @@
 import logging
 from copy import deepcopy
 
-from vopa.v14.generation.pipeline import CourseConfig, CourseGenerationPipeline
-from vopa.v14.models.runtime import CoursePackage
+from vopa.v14.generation.pipeline import CourseConfig
 from vopa.v14.models.review import EditOperation
+from vopa.v14.models.runtime import CoursePackage
 from vopa.v14.rendering.export_protocol import ExportResult
 from vopa.v14.storage.protocol import CKBStoreProtocol
 

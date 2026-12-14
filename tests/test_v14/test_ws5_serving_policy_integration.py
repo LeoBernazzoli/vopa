@@ -9,10 +9,9 @@ Tests prove that:
 6. All CKB retrieval methods respect the policy
 """
 
-import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Entity, Relation, EntitySource
+from vopa.v14.models.ckb import Entity, EntitySource, Relation
 from vopa.v14.models.enums import RelationType
 from vopa.v14.ontology.serving_policy import ServingPolicyEnforcer
 

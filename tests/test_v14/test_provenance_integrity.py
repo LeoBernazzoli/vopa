@@ -13,7 +13,7 @@ import pytest
 EXTRACT_DIR = Path(__file__).resolve().parent.parent.parent / "scripts" / "experiments" / "vopa15"
 sys.path.insert(0, str(EXTRACT_DIR))
 
-from extract import split_sections, group_sections, _split_by_paragraphs  # noqa: E402
+from extract import _split_by_paragraphs, group_sections, split_sections  # noqa: E402
 
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 

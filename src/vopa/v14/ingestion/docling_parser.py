@@ -4,7 +4,6 @@ Implements DocumentParserProtocol. Falls back to plain text parsing
 if Docling is not installed or the file format is unsupported.
 """
 
-import hashlib
 import logging
 import os
 from typing import Any
@@ -24,14 +23,14 @@ def _read_text_file(filepath: str) -> str:
     """
     # Try UTF-8 first (most common)
     try:
-        with open(filepath, "r", encoding="utf-8") as f:
+        with open(filepath, encoding="utf-8") as f:
             return f.read()
     except UnicodeDecodeError:
         pass
 
     # Try UTF-8 with BOM
     try:
-        with open(filepath, "r", encoding="utf-8-sig") as f:
+        with open(filepath, encoding="utf-8-sig") as f:
             return f.read()
     except UnicodeDecodeError:
         pass

@@ -14,7 +14,7 @@ import logging
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-from typing import Any, Optional
+from typing import Any
 
 from vopa.v14.models.ckb import EntitySource
 
@@ -219,7 +219,7 @@ class EntityNormalizer:
         name_lower: str,
         existing: list[NormalizedEntity],
         definition: str = "",
-    ) -> Optional[int]:
+    ) -> int | None:
         """Find matching entity by exact, substring, fuzzy, or definition-overlap match.
 
         Match levels (tried in order):
@@ -523,7 +523,7 @@ class EntityNormalizer:
 
     def _match_selection_name(
         self, name: str, entities: list[NormalizedEntity], used: set[int]
-    ) -> Optional[int]:
+    ) -> int | None:
         """Match an LLM-selected name to a NormalizedEntity.
 
         Uses 3-step matching (same as _deduplicate):

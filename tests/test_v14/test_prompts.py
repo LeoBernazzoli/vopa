@@ -1,6 +1,5 @@
 """Tests for the prompt template management system."""
 
-import os
 import tempfile
 from pathlib import Path
 
@@ -8,7 +7,6 @@ import pytest
 import yaml
 
 from vopa.v14.prompts import PromptManager, prompt_manager
-
 
 # ── Singleton tests ──────────────────────────────────────────────
 
@@ -50,7 +48,7 @@ def test_component_yaml_parses(component):
 def test_component_yaml_version(component):
     """Each YAML file should have version metadata."""
     path = Path(prompt_manager._dir) / f"{component}.yaml"
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         data = yaml.safe_load(f)
     assert "version" in data
     assert "prompts" in data

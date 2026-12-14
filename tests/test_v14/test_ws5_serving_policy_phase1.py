@@ -1,14 +1,12 @@
 """Tests for WS5 Phase 1 serving policy enforcement."""
 
-import pytest
 
 from vopa.v14.ontology.serving_policy import (
-    Triple,
-    ServingDecision,
-    ServingPolicyEnforcer,
     KillSwitchConfig,
-    create_serving_policy_enforcer,
+    ServingPolicyEnforcer,
+    Triple,
     create_kill_switch_config,
+    create_serving_policy_enforcer,
 )
 
 

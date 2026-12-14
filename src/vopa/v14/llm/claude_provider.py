@@ -92,7 +92,7 @@ class ClaudeLLMProvider:
                 except TypeError as e:
                     if "timeout" in str(e):
                         # Client doesn't support timeout parameter (e.g., OpenRouter)
-                        logger.debug(f"Client doesn't support timeout parameter, proceeding without it")
+                        logger.debug("Client doesn't support timeout parameter, proceeding without it")
                         response = self.client.messages.create(**create_kwargs)
                     else:
                         raise

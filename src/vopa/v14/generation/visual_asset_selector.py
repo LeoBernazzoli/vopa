@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import re
+from dataclasses import dataclass, field
 
 from vopa.v14.generation.beat_identity import resolve_effective_beat_entity_ids
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CourseModule, VisualAssetRef
-
 
 _ELIGIBLE_BEAT_TYPES = {
     BeatType.HOOK,

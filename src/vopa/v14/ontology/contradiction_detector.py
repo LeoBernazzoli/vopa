@@ -9,7 +9,6 @@ Detects logical contradictions in extracted relations:
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional, Set, Tuple
 
 
 class ContradictionType(Enum):
@@ -26,16 +25,16 @@ class Contradiction:
 
     type: ContradictionType
     severity: str  # "error" or "warning"
-    relation_ids: List[str]  # IDs of contradicting relations
+    relation_ids: list[str]  # IDs of contradicting relations
     description: str
-    suggestion: Optional[str] = None
+    suggestion: str | None = None
 
 
 @dataclass
 class ContradictionReport:
     """Report of all detected contradictions."""
 
-    contradictions: List[Contradiction]
+    contradictions: list[Contradiction]
     error_count: int
     warning_count: int
 
@@ -91,7 +90,7 @@ class ContradictionDetector:
     # TYPE_CONSTRAINTS: Only relations with domain/range restrictions
     # Relations omitted from this dict have no type constraints (Any → Any):
     #   - prerequisiteOf, partOf (flexible, validated only for cycles/asymmetric inverse)
-    TYPE_CONSTRAINTS: Dict[str, Tuple[Set[str], Set[str]]] = {
+    TYPE_CONSTRAINTS: dict[str, tuple[set[str], set[str]]] = {
         # Core relations
         "hasDomain": (
             {"Concept", "Procedure", "Term"},
@@ -150,7 +149,7 @@ class ContradictionDetector:
     def __init__(self):
         pass
 
-    def detect(self, relations: List[Relation]) -> ContradictionReport:
+    def detect(self, relations: list[Relation]) -> ContradictionReport:
         """
         Detect all contradictions in a set of relations.
 
@@ -160,7 +159,7 @@ class ContradictionDetector:
         Returns:
             ContradictionReport with all detected contradictions
         """
-        contradictions: List[Contradiction] = []
+        contradictions: list[Contradiction] = []
 
         # Check asymmetric inverse violations
         contradictions.extend(self._detect_asymmetric_inverse(relations))
@@ -183,13 +182,13 @@ class ContradictionDetector:
 
     def _detect_asymmetric_inverse(
         self,
-        relations: List[Relation]
-    ) -> List[Contradiction]:
+        relations: list[Relation]
+    ) -> list[Contradiction]:
         """Detect asymmetric inverse violations."""
         contradictions = []
 
         # Group relations by predicate
-        by_predicate: Dict[str, List[Relation]] = {}
+        by_predicate: dict[str, list[Relation]] = {}
         for rel in relations:
             if rel.predicate in self.ASYMMETRIC_PREDICATES:
                 if rel.predicate not in by_predicate:
@@ -199,7 +198,7 @@ class ContradictionDetector:
         # Check each asymmetric predicate
         for predicate, rels in by_predicate.items():
             # Build edge set for quick lookup
-            edges: Set[Tuple[str, str]] = {
+            edges: set[tuple[str, str]] = {
                 (r.subject, r.object) for r in rels
             }
 
@@ -231,8 +230,8 @@ class ContradictionDetector:
 
     def _detect_type_mismatches(
         self,
-        relations: List[Relation]
-    ) -> List[Contradiction]:
+        relations: list[Relation]
+    ) -> list[Contradiction]:
         """Detect type constraint violations."""
         contradictions = []
 
@@ -272,13 +271,13 @@ class ContradictionDetector:
 
     def _detect_budget_violations(
         self,
-        relations: List[Relation]
-    ) -> List[Contradiction]:
+        relations: list[Relation]
+    ) -> list[Contradiction]:
         """Detect budget counter violations."""
         contradictions = []
 
         # Count outgoing relations per entity per predicate
-        outgoing_counts: Dict[Tuple[str, str], int] = {}  # (subject, predicate) -> count
+        outgoing_counts: dict[tuple[str, str], int] = {}  # (subject, predicate) -> count
 
         for rel in relations:
             key = (rel.subject, rel.predicate)

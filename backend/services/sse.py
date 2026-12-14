@@ -73,7 +73,7 @@ async def subscribe_progress(
                     pubsub.get_message(ignore_subscribe_messages=True),
                     timeout=heartbeat_interval,
                 )
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 # Send heartbeat comment to keep connection alive
                 yield ": heartbeat\n\n"
                 continue

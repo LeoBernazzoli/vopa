@@ -1,29 +1,11 @@
 """Tests for V14/V15 data models (enums, CKB, config, blueprint, runtime, voice, progress)."""
 
-import pytest
-from vopa.v14.models.enums import (
-    BeatType,
-    BloomLevel,
-    BlueprintStatus,
-    CheckFrequency,
-    CourseDifficulty,
-    DocumentFormat,
-    DocumentPriority,
-    DocumentStatus,
-    EntityType,
-    FallbackApproach,
-    HierarchyType,
-    HookType,
-    InteractionAction,
-    InteractionLevel,
-    MisconceptionCategory,
-    OutputFormat,
-    RelationType,
-    Seniority,
-    Tone,
-    VoiceFlexibility,
-    AssessmentStyle,
-    VerificationMethod,
+from vopa.v14.models.blueprint import (
+    CourseArc,
+    CourseBlueprint,
+    ModuleBlueprint,
+    ObjectiveBlueprint,
+    ResolvedScope,
 )
 from vopa.v14.models.ckb import (
     Chunk,
@@ -44,12 +26,31 @@ from vopa.v14.models.config import (
     Structure,
     VoiceConfig,
 )
-from vopa.v14.models.blueprint import (
-    CourseArc,
-    CourseBlueprint,
-    ModuleBlueprint,
-    ObjectiveBlueprint,
-    ResolvedScope,
+from vopa.v14.models.enums import (
+    AssessmentStyle,
+    BeatType,
+    BloomLevel,
+    BlueprintStatus,
+    CourseDifficulty,
+    DocumentFormat,
+    DocumentPriority,
+    DocumentStatus,
+    EntityType,
+    HierarchyType,
+    HookType,
+    InteractionAction,
+    InteractionLevel,
+    MisconceptionCategory,
+    OutputFormat,
+    RelationType,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
+)
+from vopa.v14.models.progress import (
+    CourseAnalytics,
+    LearnerProgress,
+    ModuleProgress,
 )
 from vopa.v14.models.runtime import (
     Beat,
@@ -65,9 +66,6 @@ from vopa.v14.models.runtime import (
     CoursePackage,
     CourseRuntimePackage,
     LearnerContext,
-    Misconception,
-    ModuleAssessment,
-    ModuleObjective,
     RetrievalContext,
     RuntimeMetadata,
 )
@@ -82,12 +80,6 @@ from vopa.v14.models.voice import (
     VoiceModule,
     VoiceRuntimePackage,
 )
-from vopa.v14.models.progress import (
-    CourseAnalytics,
-    LearnerProgress,
-    ModuleProgress,
-)
-
 
 # -----------------------------------------------------------------------
 # Enum tests

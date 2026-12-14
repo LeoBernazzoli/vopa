@@ -28,11 +28,11 @@ Rejection codes:
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from .schema import OntologyTriple
-from .constants import OntologyPredicate, OntologyClass
+from .constants import OntologyClass, OntologyPredicate
 from .dependency_direction import check_prerequisite_direction
+from .schema import OntologyTriple
 
 logger = logging.getLogger(__name__)
 
@@ -291,7 +291,7 @@ class PredicateQualityFilter:
         rejected_triples: list[OntologyTriple] = []
         rejected_records: list[dict] = []
         stats = FilterStats(total_in=len(triples))
-        timestamp = datetime.now(timezone.utc).isoformat()
+        timestamp = datetime.now(UTC).isoformat()
 
         for triple in triples:
             reason_code, reason_detail = self._check_triple(triple)
@@ -414,7 +414,7 @@ class PredicateQualityFilter:
         if triple.subject_class == OntologyClass.TOOL:
             return (
                 "PF_USES_TOOL_SUBJECT_TYPE",
-                f"Subject class is Tool — tool cannot usesTool another tool",
+                "Subject class is Tool — tool cannot usesTool another tool",
             )
 
         if not evidence:
@@ -437,7 +437,7 @@ class PredicateQualityFilter:
         if not any(v in evidence for v in TOOL_USE_VERBS):
             return (
                 "PF_USES_TOOL_NO_VERB",
-                f"No operative verb (usa/utilizza/tramite/...) found in evidence",
+                "No operative verb (usa/utilizza/tramite/...) found in evidence",
             )
 
         return "", ""

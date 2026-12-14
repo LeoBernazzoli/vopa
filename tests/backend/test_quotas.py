@@ -1,6 +1,6 @@
 """Tests for the quota checking service."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi import HTTPException
@@ -76,7 +76,7 @@ class TestCheckQuota:
 
 class TestMonthlyReset:
     async def test_monthly_counters_reset(self, db):
-        past = datetime.now(timezone.utc) - timedelta(days=1)
+        past = datetime.now(UTC) - timedelta(days=1)
         quota = OrgQuota(
             org_id="org-reset",
             max_generations_per_month=100,
@@ -92,7 +92,7 @@ class TestMonthlyReset:
         assert quota.current_generations_this_month == 0
 
     async def test_no_reset_before_date(self, db):
-        future = datetime.now(timezone.utc) + timedelta(days=30)
+        future = datetime.now(UTC) + timedelta(days=30)
         quota = OrgQuota(
             org_id="org-no-reset",
             max_generations_per_month=10,

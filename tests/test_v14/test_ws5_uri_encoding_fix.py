@@ -6,17 +6,15 @@ are converted to URI-safe identifiers for SHACL compatibility.
 Critical for: A9 smoke test re-run after URI encoding fix.
 """
 
-import pytest
 from rdflib import URIRef
 
+from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.schema import (
+    EvidenceSpan,
+    OntologyTriple,
     _make_uri_safe,
     triples_to_graph,
-    OntologyTriple,
-    EvidenceSpan,
 )
-from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
-
 
 # --- URI Safety Conversion Tests ---
 

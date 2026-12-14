@@ -1,8 +1,9 @@
 """Tests for DotsOCRParser."""
 
+from types import SimpleNamespace
+
 import httpx
 import pytest
-from types import SimpleNamespace
 
 from vopa.v14.ingestion.dotsocr_parser import CATEGORY_ZONE_MAP, DotsOCRParser
 from vopa.v14.models.enums import ZoneType

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
-from typing import Any, Optional
+from typing import Any
 
 from vopa.v14.models.ckb import EntityTypeDefinition
 from vopa.v14.prompts import prompt_manager
@@ -29,7 +29,7 @@ class LLMEntityExtractor:
         self.llm = llm
         self.fallback_extractor = fallback_extractor
         self.max_entities_per_chunk = max_entities_per_chunk
-        self._entity_type_definitions: Optional[list[EntityTypeDefinition]] = None
+        self._entity_type_definitions: list[EntityTypeDefinition] | None = None
 
     def set_entity_types(self, definitions: list[EntityTypeDefinition]) -> None:
         self._entity_type_definitions = definitions

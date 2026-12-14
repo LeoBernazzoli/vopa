@@ -1,6 +1,5 @@
 """Tests for variable skeleton structure per content type."""
 
-import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
@@ -29,7 +28,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 # ── Helpers ──
 
@@ -479,7 +477,6 @@ class TestCheckQuestionVariety:
     """Fix 4: Check questions should vary, not always 'Puoi spiegarmi...'."""
 
     def test_template_check_fallback_produces_valid_question(self):
-        from vopa.v14.models.ckb import Entity
         ckb = CompanyKnowledgeBase()
         e = _make_entity(ckb, "Sistema HACCP", EntityType.CONCEPT)
         gen = SkeletonGenerator(ckb=ckb)

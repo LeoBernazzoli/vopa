@@ -16,8 +16,8 @@ from backend.services.document_converter import (
     html_to_document_json,
 )
 from backend.services.editor_projection_merge import (
-    apply_overlay_ops,
     apply_notes_overlay_ops,
+    apply_overlay_ops,
     apply_speaker_notes_overlay_ops,
     stabilize_document_json_ids,
 )

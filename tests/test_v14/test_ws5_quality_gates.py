@@ -13,9 +13,9 @@ quality gate enforcement mechanism working as intended.
 """
 
 import json
-import pytest
 from pathlib import Path
 
+import pytest
 
 # Quality gate thresholds (from WS5 master plan)
 KAPPA_GLOBAL_MIN = 0.80
@@ -221,7 +221,7 @@ def test_all_quality_gates_pass(golden_set_data):
 
     if failures:
         pytest.fail(
-            f"Quality gates FAILED (demonstrating enforcement):\\n" +
+            "Quality gates FAILED (demonstrating enforcement):\\n" +
             "\\n".join(f"  - {f}" for f in failures)
         )
 

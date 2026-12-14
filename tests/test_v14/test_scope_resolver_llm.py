@@ -1,16 +1,17 @@
 """Tests for LLM-enhanced ScopeResolver (A5 — Scope Resolver LLM-powered)."""
 
-import pytest
 from unittest.mock import MagicMock
 
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.generation.scope_resolver import ScopeResolver
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.scope_resolver import ScopeResolver
-from vopa.v14.generation.output_profiles import get_profile
 from vopa.v14.models.config import (
     Audience,
     CourseAssessment,
@@ -31,7 +32,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 # Content with MANY entities so we can exceed budget easily
 LARGE_CONTENT = """

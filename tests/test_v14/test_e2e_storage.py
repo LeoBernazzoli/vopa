@@ -3,23 +3,19 @@
 import time
 from pathlib import Path
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import (
-    create_ingestion_pipeline,
-    create_generation_pipeline,
-    create_sqlite_store,
-    create_ingestion_service,
     create_generation_service,
+    create_ingestion_service,
+    create_sqlite_store,
 )
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.models.config import CourseConfig, Audience, Scope, ScopeDocument, Structure
+from vopa.v14.models.config import Audience, CourseConfig, Scope, ScopeDocument, Structure
 from vopa.v14.models.enums import DocumentPriority, Seniority
 from vopa.v14.storage.metadata import CKBMetadata
 from vopa.v14.storage.sqlite_store import SQLiteCKBStore

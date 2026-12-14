@@ -1,13 +1,9 @@
 """Tests for Bloom multi-factor changes: base_type, multi-factor assignment, variable beats."""
 
 import json
-from collections import defaultdict
-from unittest.mock import MagicMock
-
-import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer, TopicGroup
+from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.ingestion.entity_type_discoverer import (
     BLOOM_TO_BASE_TYPE,
@@ -39,7 +35,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 # ── Helpers ──
 

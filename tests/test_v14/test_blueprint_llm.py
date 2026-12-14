@@ -1,22 +1,39 @@
 """Tests for LLM-enhanced BlueprintGenerator."""
 
-import json
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
-from vopa.v14.generation.scope_resolver import ScopeResolver
-from vopa.v14.generation.module_clusterer import ModuleClusterer
 from vopa.v14.generation.blueprint_generator import BlueprintGenerator
+from vopa.v14.generation.module_clusterer import ModuleClusterer
+from vopa.v14.generation.scope_resolver import ScopeResolver
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 from vopa.v14.models.config import (
-    Audience, CourseAssessment, CourseConfig, ModuleFormat,
-    Scope, ScopeDocument, Structure, VoiceConfig,
+    Audience,
+    CourseAssessment,
+    CourseConfig,
+    ModuleFormat,
+    Scope,
+    ScopeDocument,
+    Structure,
+    VoiceConfig,
 )
 from vopa.v14.models.enums import (
-    AssessmentStyle, BlueprintStatus, CheckFrequency, CourseDifficulty,
-    DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+    AssessmentStyle,
+    BlueprintStatus,
+    CheckFrequency,
+    CourseDifficulty,
+    DocumentPriority,
+    InteractionLevel,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Gestione Qualita

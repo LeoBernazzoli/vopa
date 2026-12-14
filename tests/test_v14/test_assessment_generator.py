@@ -1,16 +1,17 @@
 """Tests for AssessmentGenerator — template and LLM paths."""
 
-import pytest
 from unittest.mock import MagicMock
 
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.assessment_generator import AssessmentGenerator
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.generation.assessment_generator import AssessmentGenerator
 from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.config import (
     Audience,
@@ -24,7 +25,6 @@ from vopa.v14.models.config import (
 )
 from vopa.v14.models.enums import (
     AssessmentStyle,
-    BloomLevel,
     CheckFrequency,
     CourseDifficulty,
     DocumentPriority,
@@ -34,7 +34,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Gestione Qualita

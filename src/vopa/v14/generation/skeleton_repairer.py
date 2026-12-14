@@ -13,7 +13,6 @@ from vopa.v14.generation.skeleton_critic import RepairAction
 from vopa.v14.models.enums import BeatType, BloomLevel
 from vopa.v14.models.runtime import Beat, ContentPoint, ConversationSkeleton, CoursePackage
 
-
 REPAIR_MARKER = "__repair_generated__"
 
 # Ordered bloom levels for increment operations

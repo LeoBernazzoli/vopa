@@ -25,7 +25,7 @@ import time
 import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -64,7 +64,7 @@ def save_checkpoint(tag: str, step: str, data: dict) -> Path:
         "schema_version": CHECKPOINT_SCHEMA_VERSION,
         "tag": tag,
         "step": step,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "data": data,
     }
     path = CHECKPOINT_DIR / f"cp_{tag}_{step}.json"
@@ -5426,7 +5426,7 @@ def _write_document_outline(run_dir: Path, sections: list[dict], parser_meta: di
     """Write v15.2.1 outline artifact for structure-aware workflows."""
     outline = {
         "profile": ACTIVE_PROFILE,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "parser_mode": parser_meta.get("parser_mode", "unknown"),
         "outline_confidence": parser_meta.get("outline_confidence"),
         "heading_coverage": parser_meta.get("heading_coverage"),
@@ -5788,7 +5788,7 @@ def main():
             if image_report_rows:
                 image_report_path = run_dir / f"image_analysis_{args.tag}.json"
                 image_report = {
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "timestamp": datetime.now(UTC).isoformat(),
                     "document": str(text_path),
                     "image_model": args.image_model,
                     "stats": image_branch_stats,
@@ -6191,7 +6191,7 @@ def main():
     output_path = run_dir / f"extraction_{args.tag}.json"
     legacy_output_path = RESULTS_DIR / f"extraction_{args.tag}.json"
     result = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "config": {
             "text_file": text_path.name,
             "input_mode": input_mode,
@@ -6272,7 +6272,7 @@ def main():
     for label, run in zip(run_labels, all_runs):
         print(f"  {label:30s} {len(run):>4} entities")
     print(f"  After vote:  {len(merged)} entities")
-    print(f"\n  Entity types:")
+    print("\n  Entity types:")
     for t, c in sorted(by_type.items(), key=lambda x: -x[1]):
         print(f"    {t:<20} {c}")
     if args.relations:
@@ -6280,7 +6280,7 @@ def main():
         print(f"  Rel quality: mode={relation_quality.get('mode', '?')} "
               f"connected={relation_quality.get('connected_nodes_ratio', 0.0):.3f} "
               f"isolated={relation_quality.get('isolated_nodes_ratio', 0.0):.3f}")
-        print(f"  Relation types:")
+        print("  Relation types:")
         for t, c in sorted(rel_by_type.items(), key=lambda x: -x[1]):
             print(f"    {t:<20} {c}")
         print(f"  External prerequisites: {len(external_prerequisites)}")

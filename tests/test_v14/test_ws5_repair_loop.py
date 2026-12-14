@@ -8,17 +8,17 @@ Tests:
 5. Integration with SHACL validator
 """
 
-import pytest
-from unittest.mock import Mock, MagicMock
+from unittest.mock import Mock
+
 from rdflib import Graph
 
 from vopa.v14.ontology.repair_loop import (
-    SHACLRepairLoop,
-    RepairResult,
     MAX_REPAIR_ATTEMPTS,
+    RepairResult,
+    SHACLRepairLoop,
 )
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyClass, OntologyPredicate, OntologyTriple
 from vopa.v14.ontology.shacl_validator import ValidationResult
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan, OntologyClass, OntologyPredicate
 
 
 def create_test_triple() -> OntologyTriple:

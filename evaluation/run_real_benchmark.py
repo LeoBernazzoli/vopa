@@ -162,7 +162,7 @@ def main():
     success_count = sum(1 for r in run_results if r["status"] == "success")
     failure_count = len(run_results) - success_count
 
-    print(f"\nOverall:")
+    print("\nOverall:")
     print(f"  Total runs: {len(run_results)}")
     print(f"  Successes: {success_count} ({success_count/len(run_results)*100:.1f}%)")
     print(f"  Failures: {failure_count} ({failure_count/len(run_results)*100:.1f}%)")
@@ -173,7 +173,7 @@ def main():
         avg_entities = sum(r["entity_count"] for r in successful_runs) / len(successful_runs)
         avg_relations = sum(r["relation_count"] for r in successful_runs) / len(successful_runs)
 
-        print(f"\nSuccessful runs averages:")
+        print("\nSuccessful runs averages:")
         print(f"  Time: {avg_time:.2f}s")
         print(f"  Entities: {avg_entities:.1f}")
         print(f"  Relations: {avg_relations:.1f}")

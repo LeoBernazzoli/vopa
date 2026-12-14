@@ -2,7 +2,7 @@
 
 import logging
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 from fastapi import Request, status
@@ -99,14 +99,14 @@ class OIDCAuthMiddleware(BaseHTTPMiddleware):
                     email=email,
                     name=name,
                     surname=surname,
-                    last_login_at=datetime.now(timezone.utc),
+                    last_login_at=datetime.now(UTC),
                 )
                 session.add(user)
                 await session.commit()
                 await session.refresh(user)
                 logger.info("Created new user %s (%s)", user.id, email)
             else:
-                user.last_login_at = datetime.now(timezone.utc)
+                user.last_login_at = datetime.now(UTC)
                 if org_id:
                     user.zitadel_org_id = org_id
                 await session.commit()

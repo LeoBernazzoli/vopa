@@ -3,8 +3,6 @@
 import json
 from datetime import datetime
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.models.ckb import (
     Chunk,
@@ -24,7 +22,6 @@ from vopa.v14.models.enums import (
     PrerequisiteStrength,
     RelationType,
 )
-
 
 # === Model-level round-trip tests ===
 

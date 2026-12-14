@@ -1,5 +1,31 @@
 """V14/V15 Data Models - All schemas for the VOPA system."""
 
+from vopa.v14.models.admin import AdminInstructions
+from vopa.v14.models.blueprint import (
+    CourseArc,
+    CourseBlueprint,
+    ModuleBlueprint,
+    ObjectiveBlueprint,
+)
+from vopa.v14.models.ckb import (
+    Chunk,
+    Document,
+    Entity,
+    EntitySource,
+    GlossaryEntry,
+    HierarchyNode,
+    Relation,
+)
+from vopa.v14.models.config import (
+    Audience,
+    CourseAssessment,
+    CourseConfig,
+    ModuleFormat,
+    Scope,
+    ScopeDocument,
+    Structure,
+    VoiceConfig,
+)
 from vopa.v14.models.enums import (
     AssessmentStyle,
     BeatType,
@@ -27,31 +53,13 @@ from vopa.v14.models.enums import (
     VerificationMethod,
     VoiceFlexibility,
 )
-from vopa.v14.models.ckb import (
-    Chunk,
-    Document,
-    Entity,
-    EntitySource,
-    GlossaryEntry,
-    HierarchyNode,
-    Relation,
-)
-from vopa.v14.models.config import (
-    Audience,
-    CourseAssessment,
-    CourseConfig,
-    ModuleFormat,
-    Scope,
-    ScopeDocument,
-    Structure,
-    VoiceConfig,
-)
-from vopa.v14.models.admin import AdminInstructions
-from vopa.v14.models.blueprint import (
-    CourseArc,
-    CourseBlueprint,
-    ModuleBlueprint,
-    ObjectiveBlueprint,
+from vopa.v14.models.progress import (
+    CourseAnalytics,
+    DropoutPoint,
+    LearnerProgress,
+    MisconceptionFrequency,
+    ModuleDifficulty,
+    ModuleProgress,
 )
 from vopa.v14.models.runtime import (
     AssessmentQuestion,
@@ -87,14 +95,6 @@ from vopa.v14.models.voice import (
     VoiceDeliveryConfig,
     VoiceModule,
     VoiceRuntimePackage,
-)
-from vopa.v14.models.progress import (
-    CourseAnalytics,
-    DropoutPoint,
-    LearnerProgress,
-    MisconceptionFrequency,
-    ModuleDifficulty,
-    ModuleProgress,
 )
 
 __all__ = [

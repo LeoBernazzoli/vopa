@@ -10,15 +10,14 @@ Two layers of demotion:
 2. OntologyMappingClient._demote_relatedto_triples() — post-extraction layer
    Removes relatedTo triples whose class pair matches SPECIFIC_PREDICATE_MAP
 """
-import pytest
 
-from vopa.v14.ontology.predicate_quality_filter import (
-    PredicateQualityFilter,
-    SPECIFIC_PREDICATE_MAP,
-)
-from vopa.v14.ontology.mapping_client import OntologyMappingClient
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.mapping_client import OntologyMappingClient
+from vopa.v14.ontology.predicate_quality_filter import (
+    SPECIFIC_PREDICATE_MAP,
+    PredicateQualityFilter,
+)
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _evidence_for(subject: str, obj: str) -> str:

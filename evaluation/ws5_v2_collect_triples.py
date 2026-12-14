@@ -15,7 +15,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 import openai
 from dotenv import load_dotenv
@@ -29,7 +28,6 @@ from vopa.v14.llm.claude_provider import ClaudeLLMProvider
 from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
 from vopa.v14.prompts import PromptManager
-
 
 # ---- OpenRouter adapter (same pattern as generate_candidates.py) ----
 

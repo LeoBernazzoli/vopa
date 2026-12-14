@@ -6,7 +6,6 @@ from vopa.v14.ingestion.claude_entity_extractor import ClaudeEntityExtractor
 from vopa.v14.ingestion.claude_relation_extractor import ClaudeRelationExtractor
 from vopa.v14.prompts import prompt_manager
 
-
 # ---------------------------------------------------------------------------
 # T4: Prompt hardening — exclusion rules in entity_extraction prompts
 # ---------------------------------------------------------------------------

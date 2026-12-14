@@ -7,7 +7,6 @@ import pytest
 
 from vopa.v14.ingestion.mistral_ocr_parser import MistralOCRParser
 
-
 MOCK_RESPONSE = {
     "pages": [
         {

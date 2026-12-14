@@ -20,12 +20,14 @@ import json
 import os
 import sys
 import tempfile
+
 import pytest
 
 # Make evaluation/ importable
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "evaluation"))
 
 from ws5_v2_metrics import (
+    _overall_gate_status,
     bootstrap_ci,
     compute_dev_holdout_delta,
     compute_per_domain,
@@ -37,9 +39,7 @@ from ws5_v2_metrics import (
     load_golden_set,
     load_pipeline_runs,
     match_triples,
-    _overall_gate_status,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures / helpers

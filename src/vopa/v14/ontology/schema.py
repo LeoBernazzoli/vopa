@@ -21,7 +21,6 @@ URI encoding fix (WS5 Wave 3 urgent):
 - Ensures SHACL validation compatibility
 """
 
-import json
 import logging
 import re
 from dataclasses import dataclass
@@ -29,7 +28,7 @@ from enum import Enum
 from typing import Any
 
 from jsonschema import Draft7Validator, ValidationError
-from rdflib import Graph, Namespace, RDF, URIRef, Literal
+from rdflib import RDF, Graph, Literal, Namespace, URIRef
 
 from .constants import OntologyClass, OntologyPredicate
 

@@ -19,8 +19,8 @@ predicate_quality_filter = pytest.importorskip(
 )
 PredicateQualityFilter = predicate_quality_filter.PredicateQualityFilter
 
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_triple(

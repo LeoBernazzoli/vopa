@@ -17,8 +17,8 @@ we estimate filter effectiveness analytically:
 
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Paths
@@ -204,7 +204,7 @@ def analyze_remediation_runs(data):
 
 def build_gates_report(totals, per_doc):
     """Build the quality gates markdown report."""
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
 
     # Compute filter stats from benchmark
     extracted = totals["triples_extracted"]
@@ -522,7 +522,7 @@ candidates across the 6 remediated predicates.
 
 def build_delta_report(totals, per_doc):
     """Build the delta report showing before/after comparison."""
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
 
     extracted = totals["triples_extracted"]
     filtered = totals["triples_filtered"]
@@ -676,7 +676,7 @@ def main():
     print("Analyzing benchmark runs...")
     totals, per_doc = analyze_remediation_runs(runs_data)
 
-    print(f"\nBenchmark Stats:")
+    print("\nBenchmark Stats:")
     print(f"  Runs: {totals['total_runs']} ({totals['success']} success, {totals['failure']} failure)")
     print(f"  Triples extracted: {totals['triples_extracted']}")
     print(f"  Triples filtered: {totals['triples_filtered']}")

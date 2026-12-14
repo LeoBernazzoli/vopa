@@ -17,12 +17,13 @@ import argparse
 import json
 import os
 import sys
-import time
 import threading
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
+
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -31,20 +32,21 @@ load_dotenv()
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from dataclasses import dataclass
+
+# Import OpenRouter adapter from evaluation utils
+import openai
+
 from vopa.v14.factory import (
     create_ingestion_pipeline,
     create_sqlite_store,
 )
 from vopa.v14.llm.claude_provider import ClaudeLLMProvider
-from vopa.v14.prompts import PromptManager
-from vopa.v14.ontology.mapping_client import OntologyMappingClient
-from vopa.v14.ontology.shacl_validator import SHACLValidator
 from vopa.v14.ontology.cycle_validator import CycleValidator
+from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.ontology.repair_loop import SHACLRepairLoop
-
-# Import OpenRouter adapter from evaluation utils
-import openai
-from dataclasses import dataclass
+from vopa.v14.ontology.shacl_validator import SHACLValidator
+from vopa.v14.prompts import PromptManager
 
 
 @dataclass
@@ -399,13 +401,13 @@ def main():
     success_count = sum(1 for r in run_results if r["status"] == "success")
     failure_count = len(run_results) - success_count
 
-    print(f"\nOverall:")
+    print("\nOverall:")
     print(f"  Total runs: {len(run_results)}")
     print(f"  Successes: {success_count} ({success_count/len(run_results)*100:.1f}%)")
     print(f"  Failures: {failure_count} ({failure_count/len(run_results)*100:.1f}%)")
 
     # Per-configuration breakdown
-    print(f"\nPer-configuration breakdown:")
+    print("\nPer-configuration breakdown:")
     for config in configs_to_run:
         config_runs = [r for r in run_results if r["config_name"] == config["name"]]
         config_success = sum(1 for r in config_runs if r["status"] == "success")
@@ -414,7 +416,7 @@ def main():
         )
 
     # Per-document breakdown
-    print(f"\nPer-document breakdown:")
+    print("\nPer-document breakdown:")
     for doc_path in valid_docs:
         doc_runs = [r for r in run_results if r["doc_name"] == doc_path.name]
         doc_success = sum(1 for r in doc_runs if r["status"] == "success")
@@ -434,7 +436,7 @@ def main():
             successful_runs
         )
 
-        print(f"\nSuccessful runs averages:")
+        print("\nSuccessful runs averages:")
         print(f"  Time: {avg_time:.2f}s")
         print(f"  Entities: {avg_entities:.1f}")
         print(f"  Relations: {avg_relations:.1f}")
@@ -448,7 +450,7 @@ def main():
                 avg_failed = sum(r["triples_failed_shacl"] for r in runs_with_triples) / len(runs_with_triples)
                 avg_pass_rate = sum(r["shacl_pass_rate"] for r in runs_with_triples) / len(runs_with_triples)
 
-                print(f"\n✓ Ontology Processing Metrics:")
+                print("\n✓ Ontology Processing Metrics:")
                 print(f"  Triples Generated: {avg_triples:.1f}")
                 print(f"  Triples Passed SHACL: {avg_passed:.1f}")
                 print(f"  Triples Failed SHACL: {avg_failed:.1f}")
@@ -536,7 +538,7 @@ def generate_latency_report(
         "",
         "## Execution Strategy",
         "",
-        f"**Approach:** Multi-configuration integration validation",
+        "**Approach:** Multi-configuration integration validation",
         f"**Documents:** {len(documents)} unique documents",
         f"**Configurations:** {len(configurations)} parameter variants",
         f"**Total Runs:** {len(run_results)} ({len(documents)} docs × {len(configurations)} configs)",

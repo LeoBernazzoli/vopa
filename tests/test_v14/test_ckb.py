@@ -1,17 +1,15 @@
 """Tests for V14 Company Knowledge Base service layer."""
 
 import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Document, Entity, EntitySource, Relation, Chunk
+from vopa.v14.models.ckb import Chunk, Entity, EntitySource, Relation
 from vopa.v14.models.enums import (
-    DocumentFormat,
     DocumentStatus,
     EntityType,
-    RelationType,
     PrerequisiteStrength,
-    HierarchyType,
+    RelationType,
 )
-from vopa.v14.models.ckb import EntitySource
 
 
 @pytest.fixture

@@ -4,6 +4,7 @@ Verifies that ontology_mapping.yaml contains the required predicate-specific
 constraint rules for all 6 failing predicates (WS5 P0 remediation).
 """
 import pytest
+
 from vopa.v14.prompts import PromptManager
 
 

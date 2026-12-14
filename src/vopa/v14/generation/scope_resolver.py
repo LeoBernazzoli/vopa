@@ -1,14 +1,12 @@
 """Phase 1: Scope Resolution - Graph traversal with optional LLM-powered entity selection."""
 
-import json
 import logging
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.config import CourseConfig, ScopeDocument
-from vopa.v14.models.blueprint import ResolvedScope
-from vopa.v14.models.enums import DocumentPriority
 from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.models.blueprint import ResolvedScope
+from vopa.v14.models.config import CourseConfig, ScopeDocument
+from vopa.v14.models.enums import DocumentPriority
 from vopa.v14.prompts import prompt_manager
 
 logger = logging.getLogger(__name__)

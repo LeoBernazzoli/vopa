@@ -2,7 +2,9 @@
 
 import os
 import tempfile
+
 import pytest
+
 from vopa.v14.ingestion.docling_parser import DoclingParser
 
 

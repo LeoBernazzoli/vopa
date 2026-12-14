@@ -14,8 +14,8 @@ Note: Uses simulated data due to LLM extraction pipeline issues
 
 import json
 import random
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from dataclasses import dataclass, asdict
 from typing import Literal
 
 # Ontology relation types (from seed_ontology.ttl)

@@ -11,7 +11,6 @@ from __future__ import annotations
 import asyncio
 import logging
 
-from falkordb import FalkorDB
 from graphrag_sdk import KnowledgeGraph, KnowledgeGraphModelConfig
 from graphrag_sdk.attribute import Attribute, AttributeType
 from graphrag_sdk.entity import Entity

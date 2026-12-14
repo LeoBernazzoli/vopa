@@ -11,9 +11,9 @@ Delivery-specific models (voice agent directives, interactions) live in
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
+from vopa.v14.models.ckb import GlossaryEntry
 from vopa.v14.models.enums import (
     AssessmentStyle,
     BeatType,
@@ -25,8 +25,6 @@ from vopa.v14.models.enums import (
     Seniority,
     VerificationMethod,
 )
-from vopa.v14.models.ckb import GlossaryEntry
-
 
 # === Course Opening & Closing ===
 
@@ -61,7 +59,7 @@ class CourseClosing:
 
     summary_points: list[str] = field(default_factory=list)
     closing_message: str = ""
-    next_steps: Optional[str] = None
+    next_steps: str | None = None
 
 
 # === Module Objective ===
@@ -180,15 +178,15 @@ class Beat:
     visual_asset_state: str = "auto_eligible"
 
     # CHECK fields
-    question: Optional[str] = None
-    expected_answer: Optional[str] = None
-    wrong_answer_patterns: Optional[list[dict]] = None
-    linked_teach_beat_id: Optional[str] = None
+    question: str | None = None
+    expected_answer: str | None = None
+    wrong_answer_patterns: list[dict] | None = None
+    linked_teach_beat_id: str | None = None
 
     # PRACTICE fields
-    scenario: Optional[str] = None
-    task: Optional[str] = None
-    success_criteria: Optional[str] = None
+    scenario: str | None = None
+    task: str | None = None
+    success_criteria: str | None = None
 
 
 @dataclass
@@ -278,8 +276,8 @@ class ModuleAssessment:
 
     type: AssessmentStyle = AssessmentStyle.MIXED
     passing_score: float = 0.7
-    questions: Optional[list[AssessmentQuestion]] = None
-    conversational_criteria: Optional[ConversationalCriteria] = None
+    questions: list[AssessmentQuestion] | None = None
+    conversational_criteria: ConversationalCriteria | None = None
 
 
 # === Misconception & Fallback ===
@@ -382,8 +380,8 @@ class CourseModule:
     assessment: ModuleAssessment = field(default_factory=ModuleAssessment)
 
     intro_speaker_notes_md: str | None = None
-    transition_in: Optional[str] = None
-    transition_out: Optional[str] = None
+    transition_in: str | None = None
+    transition_out: str | None = None
 
     anticipated_misconceptions: list[Misconception] = field(default_factory=list)
     fallbacks: list[FallbackExplanation] = field(default_factory=list)
@@ -425,7 +423,7 @@ class LearnerContext:
     role: str = ""
     seniority: Seniority = Seniority.ENTRY
     assumed_knowledge: list[str] = field(default_factory=list)
-    learning_context: Optional[str] = None
+    learning_context: str | None = None
 
 
 @dataclass

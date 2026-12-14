@@ -1,9 +1,6 @@
 """V17 end-to-end tests: multi-doc priorities, admin controls, and multi-profile outputs."""
 
-from copy import deepcopy
 from pathlib import Path
-
-import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import create_ingestion_pipeline

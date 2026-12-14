@@ -1,6 +1,7 @@
 """Tests for V14 database models (table definitions and column verification)."""
 
 import pytest
+
 from vopa.v14.db.tables import (
     V14BlueprintModel,
     V14ChunkModel,

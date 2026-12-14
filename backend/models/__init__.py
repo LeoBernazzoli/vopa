@@ -1,18 +1,10 @@
 """VOPA v2 SQLAlchemy models — re-export all models and Base."""
 
+from .audit import AuditLog
 from .base import Base
-from .user import User, UserPreferences
+from .chat import ChatMessage, ChatSession
 from .document import Document
 from .document_image_asset import DocumentImageAsset
-from .project import Project, ProjectDocument
-from .project_knowledge import ProjectKnowledgeBase
-from .chat import ChatSession, ChatMessage
-from .material import Material, MaterialCanonicalState, MaterialModule, ModuleVersion
-from .job import Job
-from .export import Export
-from .image import AIImage
-from .quota import OrgQuota
-from .audit import AuditLog
 from .enums import (
     ConfigStatus,
     DocumentStatus,
@@ -28,6 +20,14 @@ from .enums import (
     UserRole,
     VersionSource,
 )
+from .export import Export
+from .image import AIImage
+from .job import Job
+from .material import Material, MaterialCanonicalState, MaterialModule, ModuleVersion
+from .project import Project, ProjectDocument
+from .project_knowledge import ProjectKnowledgeBase
+from .quota import OrgQuota
+from .user import User, UserPreferences
 
 __all__ = [
     "Base",

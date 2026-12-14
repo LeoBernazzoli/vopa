@@ -11,11 +11,10 @@ Also tests:
 - Confidence threshold (0.85 for relatedTo)
 """
 
-import pytest
 
-from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_triple(

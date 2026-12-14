@@ -6,8 +6,6 @@ import pytest
 
 from vopa.v14.ingestion.adaptive_parser import (
     AdaptiveParser,
-    PageInfo,
-    ParseReport,
 )
 
 try:

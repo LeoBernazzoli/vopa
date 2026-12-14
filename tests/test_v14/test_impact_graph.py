@@ -1,6 +1,5 @@
 """Tests for ImpactAnalyzer — dependency analysis for selective regeneration."""
 
-import pytest
 from uuid import uuid4
 
 from vopa.v14.generation.impact_graph import ImpactAnalyzer
@@ -21,7 +20,6 @@ from vopa.v14.models.runtime import (
     ModuleObjective,
     RuntimeMetadata,
 )
-
 
 # ── Helpers ──
 

@@ -1,8 +1,10 @@
 """Tests for ClaudeEntityExtractor with mock Anthropic client."""
 
 import json
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ingestion.claude_entity_extractor import ClaudeEntityExtractor
 from vopa.v14.models.ckb import EntityTypeDefinition
 

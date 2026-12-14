@@ -1,6 +1,5 @@
 """Tests for the module versioning service."""
 
-import uuid
 
 import pytest
 from sqlalchemy import select

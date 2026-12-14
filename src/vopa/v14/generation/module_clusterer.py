@@ -2,12 +2,11 @@
 
 import logging
 from collections import defaultdict
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.models.blueprint import ResolvedScope
 from vopa.v14.models.config import CourseConfig
-from vopa.v14.models.enums import BloomLevel, EntityType, RelationType
+from vopa.v14.models.enums import BloomLevel, EntityType
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +124,7 @@ class ModuleClusterer:
     def group_into_topics(
         self,
         cluster: ModuleCluster,
-        config: Optional[CourseConfig] = None,
+        config: CourseConfig | None = None,
     ) -> list[TopicGroup]:
         """Group entities within a cluster into topic groups.
 
@@ -259,7 +258,7 @@ class ModuleClusterer:
         entity_ids: list[str],
         group_index: int = 0,
         total_groups: int = 1,
-        config: Optional[CourseConfig] = None,
+        config: CourseConfig | None = None,
     ) -> BloomLevel:
         """Determine Bloom level for a topic group using multi-factor scoring.
 
@@ -595,7 +594,7 @@ class ModuleClusterer:
 
     def _bloom_from_entity_types(
         self, cluster: ModuleCluster
-    ) -> Optional[BloomLevel]:
+    ) -> BloomLevel | None:
         """Derive Bloom level from the dominant entity type in a cluster.
 
         Returns None if no entities have a recognized type.

@@ -1,23 +1,20 @@
 """Comprehensive Phase 2 tests — Louvain clustering, factory integration, E2E."""
 
-import pytest
 from unittest.mock import MagicMock, patch
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Entity, Relation
-from vopa.v14.models.enums import (
-    EntityType,
-    RelationType,
-    BloomLevel,
-    PrerequisiteStrength,
-    Seniority,
-    CourseDifficulty,
-    CheckFrequency,
-    InteractionLevel,
-    Tone,
-    VoiceFlexibility,
-    AssessmentStyle,
-    DocumentPriority,
+from vopa.v14.factory import create_generation_pipeline, create_ingestion_pipeline
+from vopa.v14.generation.module_clusterer import ModuleClusterer
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
 )
+from vopa.v14.models.blueprint import ResolvedScope
+from vopa.v14.models.ckb import Entity, Relation
 from vopa.v14.models.config import (
     Audience,
     CourseAssessment,
@@ -28,16 +25,19 @@ from vopa.v14.models.config import (
     Structure,
     VoiceConfig,
 )
-from vopa.v14.models.blueprint import ResolvedScope
-from vopa.v14.generation.module_clusterer import ModuleClusterer, ModuleCluster
-from vopa.v14.ingestion.pipeline import (
-    IngestionPipeline,
-    SimpleEntityExtractor,
-    SimpleRelationExtractor,
+from vopa.v14.models.enums import (
+    AssessmentStyle,
+    BloomLevel,
+    CheckFrequency,
+    CourseDifficulty,
+    DocumentPriority,
+    EntityType,
+    InteractionLevel,
+    RelationType,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.factory import create_ingestion_pipeline, create_generation_pipeline
-
 
 # ────────────────────── Helpers ──────────────────────
 

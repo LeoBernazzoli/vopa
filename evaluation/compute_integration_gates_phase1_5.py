@@ -14,9 +14,8 @@ Gates:
 """
 
 import json
-from pathlib import Path
 from dataclasses import dataclass
-from typing import Dict, List
+from pathlib import Path
 
 
 @dataclass
@@ -36,10 +35,10 @@ class IntegrationMetrics:
     p95_latency_seconds: float
     p99_latency_seconds: float
 
-    critical_failures: List[str]
+    critical_failures: list[str]
 
 
-def compute_integration_metrics(runs_data: Dict) -> IntegrationMetrics:
+def compute_integration_metrics(runs_data: dict) -> IntegrationMetrics:
     """Compute integration stability metrics from run data."""
 
     runs = runs_data.get("runs", [])
@@ -88,7 +87,7 @@ def compute_integration_metrics(runs_data: Dict) -> IntegrationMetrics:
     )
 
 
-def enforce_integration_gates(metrics: IntegrationMetrics) -> Dict:
+def enforce_integration_gates(metrics: IntegrationMetrics) -> dict:
     """Enforce integration stability gates."""
 
     gates = {}
@@ -144,8 +143,8 @@ def enforce_integration_gates(metrics: IntegrationMetrics) -> Dict:
 
 def generate_integration_report(
     metrics: IntegrationMetrics,
-    gate_results: Dict,
-    runs_data: Dict,
+    gate_results: dict,
+    runs_data: dict,
 ) -> str:
     """Generate markdown integration quality report."""
 

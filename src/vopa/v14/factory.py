@@ -22,20 +22,20 @@ Usage:
 """
 
 import logging
-from typing import Any, Optional
+from typing import Any
 
+from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.config.runtime_profiles import (
     load_concurrency_profile,
     load_model_routing_profile,
 )
-from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
+from vopa.v14.ingestion.entity_validator import EntityValidator
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.ingestion.entity_validator import EntityValidator
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.llm import OpenRouterLLMProvider
 
 logger = logging.getLogger(__name__)
@@ -74,7 +74,7 @@ def create_ingestion_pipeline(
     ckb: CompanyKnowledgeBase,
     anthropic_client: Any = None,
     openai_client: Any = None,
-    openrouter_api_key: Optional[str] = None,
+    openrouter_api_key: str | None = None,
     model_routing_profile: Any = None,
     concurrency_profile: Any = None,
     k_voting: int = 0,
@@ -281,8 +281,8 @@ def create_ingestion_pipeline(
 def create_generation_pipeline(
     ckb: CompanyKnowledgeBase,
     anthropic_client: Any = None,
-    openrouter_api_key: Optional[str] = None,
-    generation_model: Optional[str] = None,
+    openrouter_api_key: str | None = None,
+    generation_model: str | None = None,
     model_routing_profile: Any = None,
 ) -> CourseGenerationPipeline:
     """Create a configured CourseGenerationPipeline.
@@ -345,7 +345,7 @@ def create_voice_renderer(
     return VoiceRenderer(ckb=ckb, llm=llm)
 
 
-def create_sqlite_store(db_path: Optional[str] = None):
+def create_sqlite_store(db_path: str | None = None):
     """Create a SQLiteCKBStore.
 
     Args:
@@ -355,8 +355,8 @@ def create_sqlite_store(db_path: Optional[str] = None):
     Returns:
         Configured SQLiteCKBStore instance.
     """
-    from vopa.v14.storage.sqlite_store import SQLiteCKBStore
     from vopa.v14.storage.config import get_default_db_path
+    from vopa.v14.storage.sqlite_store import SQLiteCKBStore
 
     path = db_path or str(get_default_db_path())
     return SQLiteCKBStore(path)
@@ -364,12 +364,12 @@ def create_sqlite_store(db_path: Optional[str] = None):
 
 def create_ingestion_service(
     store=None,
-    ckb: Optional[CompanyKnowledgeBase] = None,
+    ckb: CompanyKnowledgeBase | None = None,
     anthropic_client: Any = None,
     openai_client: Any = None,
-    openrouter_api_key: Optional[str] = None,
+    openrouter_api_key: str | None = None,
     k_voting: int = 0,
-    db_path: Optional[str] = None,
+    db_path: str | None = None,
     normalize_entities: bool = False,
     parser: Any = "pymupdf",
     ocr_backend: str = "local",
@@ -427,9 +427,9 @@ def create_ingestion_service(
 
 def create_generation_service(
     store=None,
-    db_path: Optional[str] = None,
-    openrouter_api_key: Optional[str] = None,
-    generation_model: Optional[str] = None,
+    db_path: str | None = None,
+    openrouter_api_key: str | None = None,
+    generation_model: str | None = None,
 ):
     """Create a GenerationService with store.
 

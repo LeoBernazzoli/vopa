@@ -6,15 +6,14 @@ generation_metadata for traceability.
 
 import logging
 from datetime import datetime
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.llm.protocol import LLMProviderProtocol
-from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.blueprint import CourseBlueprint
+from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.enums import HookType
 from vopa.v14.models.runtime import (
     BeatType,
-    ContentPoint,
     CourseClosing,
     CourseModule,
     CourseOpening,
@@ -22,8 +21,6 @@ from vopa.v14.models.runtime import (
     LearnerContext,
     RuntimeMetadata,
 )
-from vopa.v14.models.ckb import GlossaryEntry
-from vopa.v14.models.enums import BloomLevel, HookType
 from vopa.v14.prompts import prompt_manager
 
 logger = logging.getLogger(__name__)
@@ -46,7 +43,7 @@ class PackageAssembler:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        llm: Optional[LLMProviderProtocol] = None,
+        llm: LLMProviderProtocol | None = None,
     ) -> None:
         self.ckb = ckb
         self.llm = llm

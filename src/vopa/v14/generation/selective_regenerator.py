@@ -2,22 +2,21 @@
 
 import logging
 from copy import deepcopy
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.generation.beat_identity import assign_stable_beat_ids
+from vopa.v14.generation.assessment_generator import AssessmentGenerator
 from vopa.v14.generation.assessment_identity import assign_stable_assessment_question_ids
+from vopa.v14.generation.beat_identity import assign_stable_beat_ids
 from vopa.v14.generation.blueprint_generator import BlueprintGenerator
 from vopa.v14.generation.module_clusterer import ModuleCluster
-from vopa.v14.generation.skeleton_generator import SkeletonGenerator
-from vopa.v14.generation.assessment_generator import AssessmentGenerator
 from vopa.v14.generation.output_profiles import register_profile
+from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.models.admin import AdminInstructions
-from vopa.v14.models.review import EditOperation, EditOperationType, ImpactReport
-from vopa.v14.models.runtime import CoursePackage, CourseModule
-from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
+from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.enums import BloomLevel
+from vopa.v14.models.review import EditOperation, EditOperationType, ImpactReport
+from vopa.v14.models.runtime import CourseModule, CoursePackage
 
 logger = logging.getLogger(__name__)
 

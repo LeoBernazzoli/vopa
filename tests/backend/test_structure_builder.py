@@ -1,7 +1,6 @@
 """Tests for the Structure Builder algorithm (zero-LLM, pure logic)."""
 
 from backend.services.structure_builder import (
-    BLOOM_ORDER,
     MAX_ENTITIES_PER_MODULE,
     MAX_NEW_CONCEPTS_PER_MODULE,
     EntityNode,
@@ -15,7 +14,6 @@ from backend.services.structure_builder import (
     _topological_sort,
     _validate_structure,
 )
-
 
 # ---------------------------------------------------------------------------
 # Topological sort

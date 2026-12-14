@@ -11,10 +11,9 @@ This script:
 """
 
 import json
-from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Literal
+from pathlib import Path
 
 # Quality gate thresholds
 QUALITY_GATES = {

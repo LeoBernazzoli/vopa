@@ -9,8 +9,7 @@ Only verifies triples where:
 """
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 from .constants import OntologyPredicate
 from .schema import OntologyTriple

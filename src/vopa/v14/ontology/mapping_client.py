@@ -28,9 +28,9 @@ from typing import Any
 
 from ..llm.protocol import LLMProviderProtocol
 from ..prompts import PromptManager
-from .schema import SchemaValidationResult, SchemaValidator, parse_triples, OntologyTriple
 from .constants import OntologyClass, OntologyPredicate
 from .predicate_quality_filter import SPECIFIC_PREDICATE_MAP
+from .schema import OntologyTriple, SchemaValidationResult, SchemaValidator, parse_triples
 
 logger = logging.getLogger(__name__)
 

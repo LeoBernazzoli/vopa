@@ -6,13 +6,17 @@ diversified across the module. Assessment can be skipped via output profile.
 """
 
 import logging
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.llm.protocol import LLMProviderProtocol
 from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
-from vopa.v14.models.config import CourseConfig
+from vopa.v14.llm.protocol import LLMProviderProtocol
 from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
+from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.enums import (
+    AssessmentStyle,
+    BloomLevel,
+    MisconceptionCategory,
+)
 from vopa.v14.models.runtime import (
     AssessmentQuestion,
     ConversationalCriteria,
@@ -20,11 +24,6 @@ from vopa.v14.models.runtime import (
     WrongAnswer,
 )
 from vopa.v14.prompts import prompt_manager
-from vopa.v14.models.enums import (
-    AssessmentStyle,
-    BloomLevel,
-    MisconceptionCategory,
-)
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +38,7 @@ class AssessmentGenerator:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        llm: Optional[LLMProviderProtocol] = None,
+        llm: LLMProviderProtocol | None = None,
     ) -> None:
         self.ckb = ckb
         self.llm = llm
@@ -141,7 +140,7 @@ class AssessmentGenerator:
 
     def _generate_key_points(
         self,
-        entity: Optional[object],
+        entity: object | None,
         question_text: str,
         bloom_level: BloomLevel,
         config: CourseConfig,
@@ -194,7 +193,7 @@ class AssessmentGenerator:
         return key_points[:5]
 
     @staticmethod
-    def _generate_key_points_template(entity: Optional[object]) -> list[str]:
+    def _generate_key_points_template(entity: object | None) -> list[str]:
         """Generate key points using template (fallback)."""
         key_points = []
         if entity and hasattr(entity, 'canonical_name'):
@@ -210,7 +209,7 @@ class AssessmentGenerator:
     def _bloom_question(
         self,
         objective: ObjectiveBlueprint,
-        entity: Optional[object],
+        entity: object | None,
         chunks: list,
         config: CourseConfig,
     ) -> str:
@@ -291,7 +290,7 @@ class AssessmentGenerator:
     def _generate_wrong_answers(
         self,
         objective: ObjectiveBlueprint,
-        entity: Optional[object],
+        entity: object | None,
         question_text: str,
         config: CourseConfig,
     ) -> list[WrongAnswer]:

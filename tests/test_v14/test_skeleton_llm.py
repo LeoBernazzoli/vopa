@@ -1,23 +1,39 @@
 """Tests for LLM-enhanced SkeletonGenerator."""
 
-import json
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
 from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.config import (
-    Audience, CourseAssessment, CourseConfig, ModuleFormat,
-    Scope, ScopeDocument, Structure, VoiceConfig,
+    Audience,
+    CourseAssessment,
+    CourseConfig,
+    ModuleFormat,
+    Scope,
+    ScopeDocument,
+    Structure,
+    VoiceConfig,
 )
 from vopa.v14.models.enums import (
-    AssessmentStyle, BeatType, CheckFrequency, CourseDifficulty,
-    DocumentPriority, InteractionLevel, MisconceptionCategory,
-    Seniority, Tone, VoiceFlexibility,
+    AssessmentStyle,
+    BeatType,
+    CheckFrequency,
+    CourseDifficulty,
+    DocumentPriority,
+    InteractionLevel,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Sicurezza sul Lavoro

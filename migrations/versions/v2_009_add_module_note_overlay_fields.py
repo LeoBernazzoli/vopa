@@ -5,8 +5,8 @@ Revises: v2_008
 Create Date: 2026-03-09
 """
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 
 revision = "v2_009"
 down_revision = "v2_008"

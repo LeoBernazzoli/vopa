@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 import io
-from mimetypes import guess_extension
 import os
 import re
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
+from mimetypes import guess_extension
 from xml.dom import minidom
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class SCORMExporter(ExporterProtocol):
@@ -257,21 +257,16 @@ class SCORMExporter(ExporterProtocol):
                     question = self._escape_html(beat.question or "Domanda di verifica")
                     expected = self._escape_html(beat.expected_answer or "Risposta attesa")
                     beat_sections.append(
-                        """
+                        f"""
                         <section class='beat beat-check'>
                           <h3>Verifica</h3>
                           <div class='question'>{question}</div>
-                          <input type='text' id='check_{idx}' placeholder='Scrivi la tua risposta'>
-                          <button onclick='checkAnswer({idx})'>Verifica</button>
-                          <div class='feedback' id='feedback_{idx}' style='display:none'>{expected}</div>
+                          <input type='text' id='check_{check_counter}' placeholder='Scrivi la tua risposta'>
+                          <button onclick='checkAnswer({check_counter})'>Verifica</button>
+                          <div class='feedback' id='feedback_{check_counter}' style='display:none'>{expected}</div>
                           {figure_html}
                         </section>
-                        """.format(
-                            question=question,
-                            idx=check_counter,
-                            expected=expected,
-                            figure_html=figure_html,
-                        )
+                        """
                     )
                 elif beat_type == BeatType.PRACTICE:
                     scenario = self._escape_html(beat.scenario or "Scenario")

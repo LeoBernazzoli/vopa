@@ -9,13 +9,13 @@ from pathlib import Path
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.models.enums import BeatType, BlueprintStatus
+from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import ConceptMapPackage, CoursePackage
 from vopa.v14.models.voice import VoiceDeliveryConfig, VoiceRuntimePackage
 from vopa.v14.rendering.voice_renderer import VoiceRenderer
@@ -44,12 +44,24 @@ def _ingest_and_generate(mock_embeddings, output_format="full_course", **config_
         docs.append(doc)
 
     from vopa.v14.models.config import (
-        Audience, CourseAssessment, CourseConfig, ModuleFormat,
-        Scope, ScopeDocument, Structure, VoiceConfig,
+        Audience,
+        CourseAssessment,
+        CourseConfig,
+        ModuleFormat,
+        Scope,
+        ScopeDocument,
+        Structure,
+        VoiceConfig,
     )
     from vopa.v14.models.enums import (
-        AssessmentStyle, CheckFrequency, CourseDifficulty,
-        DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+        AssessmentStyle,
+        CheckFrequency,
+        CourseDifficulty,
+        DocumentPriority,
+        InteractionLevel,
+        Seniority,
+        Tone,
+        VoiceFlexibility,
     )
 
     config = CourseConfig(

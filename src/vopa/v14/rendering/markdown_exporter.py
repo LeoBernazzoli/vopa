@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import os
-from typing import Iterable
+from collections.abc import Iterable
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class MarkdownExporter(ExporterProtocol):

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import re
 from copy import deepcopy
 from dataclasses import dataclass, field
 from html import unescape
-import re
 from typing import Any
 
 from backend.models.material import MaterialModule
@@ -15,7 +15,6 @@ from vopa.v14.generation.assessment_identity import stable_assessment_question_i
 from vopa.v14.models.ckb import GlossaryEntry
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import Beat, ContentPoint, CoursePackage
-
 
 _HEADING_NORMALIZER = re.compile(r"\s+")
 _MARKDOWN_HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s*(.+?)\s*$")

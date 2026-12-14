@@ -1,21 +1,39 @@
 """Tests for LLM-enhanced PackageAssembler."""
 
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
+from vopa.v14.generation.package_assembler import PackageAssembler
 from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
-from vopa.v14.generation.package_assembler import PackageAssembler
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 from vopa.v14.models.config import (
-    Audience, CourseAssessment, CourseConfig, ModuleFormat,
-    Scope, ScopeDocument, Structure, VoiceConfig,
+    Audience,
+    CourseAssessment,
+    CourseConfig,
+    ModuleFormat,
+    Scope,
+    ScopeDocument,
+    Structure,
+    VoiceConfig,
 )
 from vopa.v14.models.enums import (
-    AssessmentStyle, BlueprintStatus, CheckFrequency, CourseDifficulty,
-    DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+    AssessmentStyle,
+    BlueprintStatus,
+    CheckFrequency,
+    CourseDifficulty,
+    DocumentPriority,
+    InteractionLevel,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Gestione Qualita

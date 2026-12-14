@@ -6,7 +6,7 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 
@@ -18,7 +18,7 @@ class MistralOCRParser:
 
     def __init__(
         self,
-        api_key: Optional[str] = None,
+        api_key: str | None = None,
         model: str = "mistral-ocr-2512",
         api_url: str = "https://api.mistral.ai/v1/ocr",
         timeout: float = 120.0,
@@ -36,8 +36,8 @@ class MistralOCRParser:
     def parse(
         self,
         filepath: str,
-        page_range: Optional[tuple[int, int]] = None,
-        pages: Optional[list[int]] = None,
+        page_range: tuple[int, int] | None = None,
+        pages: list[int] | None = None,
     ) -> dict[str, Any]:
         """Parse a document via Mistral OCR API.
 
@@ -110,7 +110,7 @@ class MistralOCRParser:
             "Content-Type": "application/json",
         }
         total_attempts = self.max_retries + 1
-        last_error: Optional[Exception] = None
+        last_error: Exception | None = None
 
         for attempt in range(total_attempts):
             try:

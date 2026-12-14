@@ -40,7 +40,7 @@ class AdminInstructions:
         }
 
     @classmethod
-    def from_dict(cls, data: dict | None) -> "AdminInstructions":
+    def from_dict(cls, data: dict | None) -> AdminInstructions:
         data = data or {}
         return cls(
             force_include_entities=list(data.get("force_include_entities") or []),

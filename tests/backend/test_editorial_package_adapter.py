@@ -1,7 +1,7 @@
 """Tests for editorial overrides mapped onto a transient native package."""
 
-from copy import deepcopy
 import uuid
+from copy import deepcopy
 
 import pytest
 

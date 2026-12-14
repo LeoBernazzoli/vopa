@@ -6,7 +6,6 @@ import pytest
 
 from vopa.v14.ontology.confidence_calculator import (
     ConfidenceCalculator,
-    ConfidenceScore,
 )
 
 

@@ -1,7 +1,7 @@
 """Tests for V18 B2: SCORM validator."""
 
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 from vopa.v14.models.enums import AssessmentStyle, BeatType, BloomLevel
 from vopa.v14.models.runtime import (

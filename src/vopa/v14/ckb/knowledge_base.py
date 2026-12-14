@@ -9,22 +9,11 @@ WS5 Phase 1 Integration:
 - Unknown/candidate triples are excluded from retrieval
 """
 
-import hashlib
 import logging
 from datetime import datetime
-from typing import Any, Optional, Protocol
-from uuid import uuid4
+from typing import Any
 
 from vopa.v14.ckb.vector_search import cosine_similarity
-from vopa.v14.models.enums import (
-    BloomLevel,
-    DocumentStatus,
-    EntityType,
-    HierarchyType,
-    PrerequisiteStrength,
-    RelationType,
-)
-from vopa.v14.prompts import prompt_manager
 from vopa.v14.models.ckb import (
     Chunk,
     Document,
@@ -35,6 +24,12 @@ from vopa.v14.models.ckb import (
     HierarchyNode,
     Relation,
 )
+from vopa.v14.models.enums import (
+    DocumentStatus,
+    HierarchyType,
+    RelationType,
+)
+from vopa.v14.prompts import prompt_manager
 
 logger = logging.getLogger(__name__)
 
@@ -134,14 +129,14 @@ class CompanyKnowledgeBase:
         logger.info(f"Registered document: {doc.id} ({filename})")
         return doc
 
-    def get_document(self, doc_id: str) -> Optional[Document]:
+    def get_document(self, doc_id: str) -> Document | None:
         return self.documents.get(doc_id)
 
     def update_document_status(self, doc_id: str, status: DocumentStatus) -> None:
         if doc_id in self.documents:
             self.documents[doc_id].status = status
 
-    def find_document_by_hash(self, content_hash: str) -> Optional[Document]:
+    def find_document_by_hash(self, content_hash: str) -> Document | None:
         """Find a document by its content hash (for deduplication)."""
         for doc in self.documents.values():
             if doc.content_hash == content_hash:
@@ -165,14 +160,14 @@ class CompanyKnowledgeBase:
         logger.debug(f"Added entity: {entity.id} ({entity.canonical_name})")
         return entity
 
-    def get_entity(self, entity_id: str) -> Optional[Entity]:
+    def get_entity(self, entity_id: str) -> Entity | None:
         """Get entity by ID with serving policy enforcement."""
         entity = self.entities.get(entity_id)
         if entity and not self._is_entity_servable(entity):
             return None
         return entity
 
-    def find_entity_by_name(self, name: str) -> Optional[Entity]:
+    def find_entity_by_name(self, name: str) -> Entity | None:
         """Find an entity by canonical name or alias with serving policy enforcement."""
         lower = name.lower()
         eid = self._name_index.get(lower) or self._alias_index.get(lower)
@@ -204,11 +199,11 @@ class CompanyKnowledgeBase:
         canonical_name: str,
         entity_type: Any = "concept",
         definition: str = "",
-        aliases: Optional[list[str]] = None,
-        source: Optional[EntitySource] = None,
+        aliases: list[str] | None = None,
+        source: EntitySource | None = None,
         confidence: float = 0.8,
-        embedding: Optional[list[float]] = None,
-        llm_provider: Optional[Any] = None,
+        embedding: list[float] | None = None,
+        llm_provider: Any | None = None,
         similarity_threshold: float = 0.85,
         source_priority: str = "primary",
     ) -> Entity:
@@ -275,7 +270,7 @@ class CompanyKnowledgeBase:
 
         # Gate 3: Embedding similarity
         if embedding:
-            best_match: Optional[Entity] = None
+            best_match: Entity | None = None
             best_sim = 0.0
             for entity in self.entities.values():
                 if entity.embedding is None:
@@ -337,10 +332,10 @@ class CompanyKnowledgeBase:
         existing: Entity,
         canonical_name: str,
         definition: str,
-        aliases: Optional[list[str]],
-        source: Optional[EntitySource],
+        aliases: list[str] | None,
+        source: EntitySource | None,
         confidence: float,
-        embedding: Optional[list[float]] = None,
+        embedding: list[float] | None = None,
         source_priority: str = "primary",
     ) -> Entity:
         """Merge new entity data into an existing entity."""
@@ -521,7 +516,7 @@ class CompanyKnowledgeBase:
         source_id: str,
         target_id: str,
         relation_type: RelationType,
-    ) -> Optional[Relation]:
+    ) -> Relation | None:
         """Find a specific relation between two entities (O(1) via index)."""
         key = (source_id, target_id, relation_type.value)
         rel_id = self._relation_index.get(key)
@@ -540,7 +535,7 @@ class CompanyKnowledgeBase:
             self._entity_chunk_index[eid].append(chunk.id)
         return chunk
 
-    def get_chunk(self, chunk_id: str) -> Optional[Chunk]:
+    def get_chunk(self, chunk_id: str) -> Chunk | None:
         return self.chunks.get(chunk_id)
 
     def get_chunks_for_entity(self, entity_id: str) -> list[Chunk]:
@@ -611,7 +606,7 @@ class CompanyKnowledgeBase:
         """Set or update a hierarchy node."""
         self.hierarchy[node.entity_id] = node
 
-    def get_hierarchy_node(self, entity_id: str) -> Optional[HierarchyNode]:
+    def get_hierarchy_node(self, entity_id: str) -> HierarchyNode | None:
         return self.hierarchy.get(entity_id)
 
     def get_root_nodes(self) -> list[HierarchyNode]:
@@ -733,7 +728,7 @@ class CompanyKnowledgeBase:
         Returns list of (entity, similarity_score) tuples sorted by score descending.
         Only returns entities with similarity >= threshold.
         """
-        results: list[tuple["Entity", float]] = []
+        results: list[tuple[Entity, float]] = []
         for entity in self.entities.values():
             if entity.embedding is None:
                 continue
@@ -754,7 +749,7 @@ class CompanyKnowledgeBase:
         Returns list of (chunk, similarity_score) tuples sorted by score descending.
         Only returns chunks with similarity >= threshold.
         """
-        results: list[tuple["Chunk", float]] = []
+        results: list[tuple[Chunk, float]] = []
         for chunk in self.chunks.values():
             if chunk.embedding is None:
                 continue

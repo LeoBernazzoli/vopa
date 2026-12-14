@@ -1,9 +1,6 @@
 """Tests for user profile, preferences, and GDPR endpoints."""
 
-import uuid
-from datetime import datetime, timezone
 
-from backend.models.user import User, UserPreferences
 
 
 class TestGetMe:

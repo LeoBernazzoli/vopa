@@ -14,7 +14,7 @@ import json
 import logging
 import uuid
 from collections.abc import AsyncGenerator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 from sqlalchemy import select
@@ -718,7 +718,7 @@ async def _handle_editor_message(
         assistant_msg.metadata_ = metadata
     db.add(assistant_msg)
     session.message_count = (session.message_count or 0) + 1
-    session.last_message_at = datetime.now(timezone.utc)
+    session.last_message_at = datetime.now(UTC)
 
     await _maybe_generate_project_title(db, session, user_message, clean_response)
     await db.commit()
@@ -972,7 +972,7 @@ async def _handle_general_message(
         )
         db.add(assistant_msg)
         session.message_count = (session.message_count or 0) + 1
-        session.last_message_at = datetime.now(timezone.utc)
+        session.last_message_at = datetime.now(UTC)
 
         await _maybe_generate_project_title(db, session, user_message, response)
         await db.commit()
@@ -1057,7 +1057,7 @@ async def _handle_configuration_message(
     )
     db.add(assistant_msg)
     session.message_count = (session.message_count or 0) + 1
-    session.last_message_at = datetime.now(timezone.utc)
+    session.last_message_at = datetime.now(UTC)
 
     # Auto-generate project title from first exchange
     await _maybe_generate_project_title(db, session, user_message, clean_response)

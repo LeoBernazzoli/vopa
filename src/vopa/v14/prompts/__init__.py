@@ -23,7 +23,7 @@ class PromptManager:
         user = pm.render("entity_extraction", "user", section="...", text="...")
     """
 
-    def __init__(self, prompts_dir: Optional[Path] = None) -> None:
+    def __init__(self, prompts_dir: Path | None = None) -> None:
         self._dir = prompts_dir or _PROMPTS_DIR
         self._cache: dict[str, dict[str, str]] = {}
 
@@ -38,7 +38,7 @@ class PromptManager:
                 f"Prompt template not found: {path}"
             )
 
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
 
         prompts = data.get("prompts", {})
@@ -66,7 +66,7 @@ class PromptManager:
                 f"'{component}/{prompt_name}'"
             ) from e
 
-    def reload(self, component: Optional[str] = None) -> None:
+    def reload(self, component: str | None = None) -> None:
         """Reload templates from disk. Pass component name or None for all."""
         if component:
             self._cache.pop(component, None)

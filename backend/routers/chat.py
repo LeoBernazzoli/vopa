@@ -1,14 +1,13 @@
 """Chat session and message endpoints with SSE streaming."""
 
-import json
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 
-from backend.dependencies import CurrentUser, DB
+from backend.dependencies import DB, CurrentUser
 from backend.models.chat import ChatMessage, ChatSession
 from backend.models.material import Material
 from backend.schemas.chat import (
@@ -79,7 +78,7 @@ async def send_message(
     )
     db.add(user_msg)
     session.message_count = (session.message_count or 0) + 1
-    session.last_message_at = datetime.now(timezone.utc)
+    session.last_message_at = datetime.now(UTC)
     await db.commit()
 
     # Stream AI response

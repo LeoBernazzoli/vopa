@@ -2,10 +2,9 @@
 
 import uuid
 
-import pytest
 from sqlalchemy import select
 
-from backend.models.material import Material, MaterialCanonicalState, MaterialModule, ModuleVersion
+from backend.models.material import MaterialCanonicalState, MaterialModule, ModuleVersion
 from backend.services.versioning import create_version as svc_create_version
 
 

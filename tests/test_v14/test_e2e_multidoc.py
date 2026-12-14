@@ -11,13 +11,13 @@ from pathlib import Path
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.models.enums import AssessmentStyle, BeatType, BlueprintStatus
+from vopa.v14.models.enums import AssessmentStyle, BeatType
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 

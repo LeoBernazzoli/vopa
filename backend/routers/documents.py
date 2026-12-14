@@ -3,19 +3,15 @@
 import asyncio
 import uuid
 
+from arq.connections import ArqRedis, create_pool
 from fastapi import APIRouter, HTTPException, Query, UploadFile, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy import select
-from sqlalchemy.orm import selectinload
-
-from arq.connections import ArqRedis, create_pool
 
 from backend.config import get_settings
-from backend.dependencies import CurrentUser, DB, MinIO
+from backend.dependencies import DB, CurrentUser, MinIO
 from backend.models.document import Document
-from backend.worker import _redis_settings_from_url
 from backend.schemas.document import (
-    DocumentProgress,
     DocumentRead,
     DocumentUploadResponse,
     EntityRead,
@@ -26,9 +22,14 @@ from backend.schemas.document import (
 from backend.services import storage as storage_svc
 from backend.services.falkordb import (
     _get_client as fdb_get_client,
+)
+from backend.services.falkordb import (
     get_entities as fdb_get_entities,
+)
+from backend.services.falkordb import (
     get_relations as fdb_get_relations,
 )
+from backend.worker import _redis_settings_from_url
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 

@@ -1,12 +1,11 @@
 """Tests for V16.7 generation quality fixes (Q1-Q5)."""
 
-import pytest
 from unittest.mock import MagicMock
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.generation.blueprint_generator import BlueprintGenerator
 from vopa.v14.generation.module_clusterer import ModuleCluster, TopicGroup
+from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
 from vopa.v14.models.ckb import Entity
 from vopa.v14.models.config import (
@@ -34,13 +33,10 @@ from vopa.v14.models.enums import (
 )
 from vopa.v14.models.runtime import (
     Beat,
-    ContentPoint,
     ConversationSkeleton,
     CourseModule,
-    ModuleObjective,
     RetrievalContext,
 )
-
 
 # ── Helpers ──
 

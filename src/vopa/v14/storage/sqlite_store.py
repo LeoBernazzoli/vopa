@@ -4,8 +4,6 @@ import gzip
 import json
 import logging
 import sqlite3
-from pathlib import Path
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.storage.metadata import CKBMetadata, generate_ckb_id
@@ -177,7 +175,7 @@ class SQLiteCKBStore(CKBStoreProtocol):
     def exists(self, ckb_id: str) -> bool:
         return self._resolve_id(ckb_id) is not None
 
-    def _resolve_id(self, ckb_id: str) -> Optional[str]:
+    def _resolve_id(self, ckb_id: str) -> str | None:
         """Resolve a ckb_id or name to the actual ckb_id."""
         # Direct ID lookup
         row = self._conn.execute(

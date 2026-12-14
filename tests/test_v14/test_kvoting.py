@@ -1,9 +1,10 @@
 """Tests for KVotingEntityExtractor."""
 
-import pytest
-from unittest.mock import MagicMock, call
-from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
+from unittest.mock import MagicMock
 
+import pytest
+
+from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
 
 # Sample entity results for mock extractors
 RUN_1 = [

@@ -1,8 +1,8 @@
 """Tests for V18 C1: slide exporter."""
 
 import base64
-from pathlib import Path
 import uuid
+from pathlib import Path
 
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
@@ -26,7 +26,6 @@ from vopa.v14.models.runtime import (
     VisualAssetRef,
 )
 from vopa.v14.rendering.slide_exporter import SlideExporter
-
 
 _PNG_BYTES = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Zl7kAAAAASUVORK5CYII="

@@ -1,14 +1,15 @@
 """Tests for V14 Ingestion Pipeline."""
 
 import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.models.enums import DocumentStatus, EntityType, RelationType
 from vopa.v14.models.ckb import Entity
+from vopa.v14.models.enums import DocumentStatus
 
 
 @pytest.fixture

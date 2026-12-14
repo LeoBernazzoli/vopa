@@ -16,12 +16,25 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
-from typing import Optional, Union
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.admin_compiler import AdminCompiler
+from vopa.v14.generation.assessment_generator import AssessmentGenerator
+from vopa.v14.generation.assessment_identity import assign_stable_assessment_question_ids
+from vopa.v14.generation.beat_identity import assign_stable_beat_ids
+from vopa.v14.generation.blueprint_generator import BlueprintGenerator
+from vopa.v14.generation.module_clusterer import ModuleClusterer
+from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.generation.package_assembler import PackageAssembler
+from vopa.v14.generation.scope_resolver import ScopeResolver
+from vopa.v14.generation.skeleton_critic import SkeletonCritic
+from vopa.v14.generation.skeleton_generator import SkeletonGenerator
+from vopa.v14.generation.skeleton_repairer import SkeletonRepairer
+from vopa.v14.generation.skeleton_validator import QualityVerdict, SkeletonValidator
 from vopa.v14.models.admin import AdminInstructions
-from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.blueprint import CourseBlueprint
+from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.enums import BlueprintStatus
 from vopa.v14.models.runtime import (
     ConceptMapCluster,
     ConceptMapEdge,
@@ -29,21 +42,6 @@ from vopa.v14.models.runtime import (
     ConceptMapPackage,
     CoursePackage,
 )
-from vopa.v14.models.enums import BlueprintStatus
-from vopa.v14.generation.output_profiles import get_profile
-from vopa.v14.generation.assessment_identity import assign_stable_assessment_question_ids
-
-from vopa.v14.generation.scope_resolver import ScopeResolver
-from vopa.v14.generation.admin_compiler import AdminCompiler
-from vopa.v14.generation.module_clusterer import ModuleClusterer
-from vopa.v14.generation.blueprint_generator import BlueprintGenerator
-from vopa.v14.generation.beat_identity import assign_stable_beat_ids
-from vopa.v14.generation.skeleton_generator import SkeletonGenerator
-from vopa.v14.generation.assessment_generator import AssessmentGenerator
-from vopa.v14.generation.package_assembler import PackageAssembler
-from vopa.v14.generation.skeleton_validator import SkeletonValidator, QualityVerdict
-from vopa.v14.generation.skeleton_critic import SkeletonCritic, CritiqueResult
-from vopa.v14.generation.skeleton_repairer import SkeletonRepairer
 
 logger = logging.getLogger(__name__)
 
@@ -217,7 +215,7 @@ class CourseGenerationPipeline:
         self,
         config: CourseConfig,
         blueprint: CourseBlueprint,
-    ) -> Union[CoursePackage, ConceptMapPackage]:
+    ) -> CoursePackage | ConceptMapPackage:
         """Generate the CoursePackage from an approved blueprint (phases 4-6).
 
         Call this AFTER the admin has approved the blueprint.
@@ -235,7 +233,7 @@ class CourseGenerationPipeline:
 
         instructions = self._resolve_admin_instructions(config)
         effective_config = config
-        custom_profile_name: Optional[str] = None
+        custom_profile_name: str | None = None
         if (
             instructions
             and instructions.custom_profile
@@ -404,7 +402,7 @@ class CourseGenerationPipeline:
 
     def generate_full(
         self, config: CourseConfig
-    ) -> Union[CoursePackage, ConceptMapPackage]:
+    ) -> CoursePackage | ConceptMapPackage:
         """Generate the complete package in one shot (no blueprint checkpoint).
 
         Convenience method for testing and automated workflows.
@@ -419,7 +417,7 @@ class CourseGenerationPipeline:
 
     def generate(
         self, config: CourseConfig
-    ) -> Union[CoursePackage, ConceptMapPackage]:
+    ) -> CoursePackage | ConceptMapPackage:
         """Backward-compatible alias used by CLI/services."""
         return self.generate_full(config)
 
@@ -639,8 +637,8 @@ class CourseGenerationPipeline:
         from vopa.v14.generation.impact_graph import ImpactAnalyzer
         from vopa.v14.generation.review_state_machine import ReviewStateMachine
         from vopa.v14.generation.selective_regenerator import (
-            SelectiveRegenerator,
             ScopedRegenerationError,
+            SelectiveRegenerator,
         )
 
         # 1. Validate
@@ -709,7 +707,7 @@ class CourseGenerationPipeline:
     @staticmethod
     def _resolve_admin_instructions(
         config: CourseConfig,
-    ) -> Optional[AdminInstructions]:
+    ) -> AdminInstructions | None:
         raw = config.admin_instructions
         if isinstance(raw, AdminInstructions):
             return raw

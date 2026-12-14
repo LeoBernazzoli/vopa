@@ -2,12 +2,9 @@
 Tests for contradiction detector (asymmetric inverse, type mismatch, budget violations).
 """
 
-import pytest
 
 from vopa.v14.ontology.contradiction_detector import (
-    Contradiction,
     ContradictionDetector,
-    ContradictionReport,
     ContradictionType,
     Relation,
 )

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from vopa.v14.rendering.export_protocol import ExporterProtocol
 
-
 _EXPORTER_REGISTRY: dict[str, type[ExporterProtocol]] = {}
 
 

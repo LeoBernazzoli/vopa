@@ -6,11 +6,10 @@ V3 changes:
 - Proximity window: 150 → 200 chars
 """
 
-import pytest
 
-from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_relatedto_triple(

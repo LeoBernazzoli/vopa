@@ -12,15 +12,14 @@ Covers:
 - Fix 8:  Beat vuoti verification (CHECK/PRACTICE use question/scenario by design)
 """
 
+from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.models.ckb import EntityTypeDefinition
 from vopa.v14.models.config import CourseConfig, Structure
 from vopa.v14.models.enums import (
     BloomLevel,
     CourseDifficulty,
     EntityType,
 )
-from vopa.v14.models.ckb import EntityTypeDefinition
-from vopa.v14.generation.output_profiles import get_profile
-
 
 # ── Fix 1b: max_bloom_level default ──
 
@@ -201,7 +200,11 @@ class TestFix2bPostValorizationGhost:
 
     def test_ghost_removed_after_valorization(self):
         """Entity with normal definition that becomes ghost after valorization should be removed."""
-        from vopa.v14.ingestion.entity_normalizer import EntityNormalizer, NormalizedEntity, EntitySchema
+        from vopa.v14.ingestion.entity_normalizer import (
+            EntityNormalizer,
+            EntitySchema,
+            NormalizedEntity,
+        )
 
         normalizer = EntityNormalizer()
 
@@ -254,7 +257,11 @@ class TestFix2bPostValorizationGhost:
 
     def test_non_ghost_passes_post_valorization(self):
         """Entity with clean valorized definition should pass."""
-        from vopa.v14.ingestion.entity_normalizer import EntityNormalizer, NormalizedEntity, EntitySchema
+        from vopa.v14.ingestion.entity_normalizer import (
+            EntityNormalizer,
+            EntitySchema,
+            NormalizedEntity,
+        )
 
         normalizer = EntityNormalizer()
 
@@ -289,7 +296,11 @@ class TestFix2bPostValorizationGhost:
 
     def test_ghost_from_consolidation_removed(self):
         """Entity whose longest pipe-separated definition is ghost should be removed."""
-        from vopa.v14.ingestion.entity_normalizer import EntityNormalizer, NormalizedEntity, EntitySchema
+        from vopa.v14.ingestion.entity_normalizer import (
+            EntityNormalizer,
+            EntitySchema,
+            NormalizedEntity,
+        )
 
         normalizer = EntityNormalizer()
 
@@ -372,8 +383,9 @@ class TestFix3RawTextSanitization:
 class TestFix4DiscoveryTemperature:
     def test_discovery_uses_temperature_zero(self):
         """EntityTypeDiscoverer should use temperature=0."""
-        from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
         import inspect
+
+        from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
 
         source = inspect.getsource(EntityTypeDiscoverer.discover)
         assert "temperature=0.0" in source or "temperature=0" in source
@@ -442,8 +454,8 @@ class TestFix8BeatVuoti:
         """CHECK beats should have question/expected_answer, not content_points."""
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
         from vopa.v14.generation.skeleton_generator import SkeletonGenerator
+        from vopa.v14.models.ckb import Chunk, Entity
         from vopa.v14.models.enums import BeatType
-        from vopa.v14.models.ckb import Entity, Chunk
 
         ckb = CompanyKnowledgeBase()
         e1 = Entity(id="e1", canonical_name="Concetto Test", entity_type=EntityType.CONCEPT, definition="Definizione del concetto test per verificare i beat.")
@@ -456,8 +468,8 @@ class TestFix8BeatVuoti:
         gen = SkeletonGenerator(ckb=ckb)
         config = CourseConfig(title="Test")
 
-        from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
         from vopa.v14.generation.module_clusterer import TopicGroup
+        from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
 
         bp = ModuleBlueprint(
             sequence_order=1,
@@ -490,7 +502,7 @@ class TestDifficultyCapRaised:
     def test_base_difficulty_allows_apply(self):
         """Base difficulty should allow up to APPLY (not just UNDERSTAND)."""
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-        from vopa.v14.generation.module_clusterer import ModuleClusterer, ModuleCluster
+        from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer
         from vopa.v14.models.ckb import Entity
 
         ckb = CompanyKnowledgeBase()

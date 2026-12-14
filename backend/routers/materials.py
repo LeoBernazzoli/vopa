@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 
-from backend.dependencies import CurrentUser, DB, MinIO
+from backend.dependencies import DB, CurrentUser, MinIO
 from backend.schemas.material import (
     BeatImageCandidateRead,
     BeatImageCandidatesResponse,
@@ -17,19 +17,18 @@ from backend.schemas.material import (
     GenerateBlockRequest,
     GenerateBlockResponse,
     MaterialCanonicalStateRead,
-    MaterialProgress,
     MaterialRead,
     MaterialUpdate,
+    MergeModulesRequest,
     ModuleCreate,
     ModuleNotesOverlayRequest,
+    ModuleProjectionRead,
     ModuleRead,
     ModuleReorder,
     ModuleSpeakerNotesOverlayRequest,
     ModuleUpdate,
-    ModuleProjectionRead,
     ModuleVersionRead,
     ModuleVersionSummary,
-    MergeModulesRequest,
     PresentationPatchRequest,
     RegenerateModuleAcceptedResponse,
     RegenerateRequest,
@@ -37,16 +36,22 @@ from backend.schemas.material import (
     RegenerateSectionResponse,
     RenameModuleRequest,
     RestoreVersionRequest,
-    SetModuleBloomTargetRequest,
     SectionProjectionRead,
+    SetModuleBloomTargetRequest,
     SplitModuleRequest,
     StructureModify,
     StructureRead,
 )
 from backend.services.versioning import (
     create_version as svc_create_version,
+)
+from backend.services.versioning import (
     get_version as svc_get_version,
+)
+from backend.services.versioning import (
     get_versions as svc_get_versions,
+)
+from backend.services.versioning import (
     restore_version as svc_restore_version,
 )
 
@@ -164,8 +169,9 @@ async def approve_structure(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
     # Enqueue ARQ job for content generation
     from arq.connections import ArqRedis, create_pool
-    from backend.worker import _redis_settings_from_url
+
     from backend.config import get_settings
+    from backend.worker import _redis_settings_from_url
 
     pool: ArqRedis = await create_pool(
         _redis_settings_from_url(get_settings().arq_redis_url)
@@ -238,8 +244,9 @@ async def resume_generation(material_id: uuid.UUID, user: CurrentUser, db: DB):
 
     # Enqueue ARQ job — content generator auto-skips completed modules
     from arq.connections import ArqRedis, create_pool
-    from backend.worker import _redis_settings_from_url
+
     from backend.config import get_settings
+    from backend.worker import _redis_settings_from_url
 
     pool: ArqRedis = await create_pool(
         _redis_settings_from_url(get_settings().arq_redis_url)
@@ -322,8 +329,9 @@ async def get_export_status(export_id: uuid.UUID, user: CurrentUser, db: DB):
 async def download_export(
     export_id: uuid.UUID, user: CurrentUser, db: DB, minio: MinIO
 ):
-    from backend.models.export import Export
     from fastapi.responses import RedirectResponse
+
+    from backend.models.export import Export
 
     export = await db.get(Export, export_id)
     if export is None or export.user_id != user.id:
@@ -373,7 +381,6 @@ async def upload_logo(
 
     Expects multipart/form-data with a 'file' field.
     """
-    from fastapi import UploadFile, File
     # This endpoint is registered but needs the UploadFile parameter
     # to be handled by FastAPI's form parsing. For now, we return
     # instructions — the actual upload will use the generic file upload.
@@ -669,8 +676,11 @@ async def get_material_image_asset_content(
 ):
     material = await _get_user_material(db, material_id, user.id)
     from fastapi.responses import RedirectResponse
+
+    from backend.services.material_generation_runtime import (
+        _load_document_image_asset_for_material_scope,
+    )
     from backend.services.visual_asset_resolver import resolve_visual_asset_ref
-    from backend.services.material_generation_runtime import _load_document_image_asset_for_material_scope
 
     try:
         _ = await _load_document_image_asset_for_material_scope(
@@ -710,7 +720,9 @@ async def replace_module_notes(
 ):
     _ = await _get_user_material(db, material_id, user.id)
     _ = await _get_module(db, material_id, module_id)
-    from backend.services.editor_runtime import replace_module_projection_notes as svc_replace_module_projection_notes
+    from backend.services.editor_runtime import (
+        replace_module_projection_notes as svc_replace_module_projection_notes,
+    )
 
     try:
         return await svc_replace_module_projection_notes(
@@ -740,7 +752,9 @@ async def replace_module_speaker_notes(
 ):
     _ = await _get_user_material(db, material_id, user.id)
     _ = await _get_module(db, material_id, module_id)
-    from backend.services.editor_runtime import replace_module_projection_speaker_notes as svc_replace_module_projection_speaker_notes
+    from backend.services.editor_runtime import (
+        replace_module_projection_speaker_notes as svc_replace_module_projection_speaker_notes,
+    )
 
     try:
         return await svc_replace_module_projection_speaker_notes(
@@ -954,7 +968,9 @@ async def apply_presentation_patch(
     db: DB,
 ):
     _ = await _get_user_material(db, material_id, user.id)
-    from backend.services.editor_runtime import apply_presentation_patch as svc_apply_presentation_patch
+    from backend.services.editor_runtime import (
+        apply_presentation_patch as svc_apply_presentation_patch,
+    )
 
     try:
         return await svc_apply_presentation_patch(
@@ -1093,8 +1109,9 @@ async def regenerate_module(
 
     # Enqueue ARQ job
     from arq.connections import ArqRedis, create_pool
-    from backend.worker import _redis_settings_from_url
+
     from backend.config import get_settings
+    from backend.worker import _redis_settings_from_url
 
     pool: ArqRedis = await create_pool(
         _redis_settings_from_url(get_settings().arq_redis_url)
@@ -1178,8 +1195,9 @@ async def generate_block_endpoint(
     # Load KG entities from the project (top 20 by importance_score)
     kg_summary = None
     try:
-        from backend.services.falkordb import get_entities
         import asyncio
+
+        from backend.services.falkordb import get_entities
 
         graph_names = [f"kg_{doc_id}" for doc_id in (material.source_document_ids or [])]
         if not graph_names:

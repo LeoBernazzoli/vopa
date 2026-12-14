@@ -38,7 +38,6 @@ from backend.services.project_knowledge_store import (
     load_project_knowledge_bundle,
 )
 from backend.services.sse import publish_material_progress
-from vopa.v14.models.blueprint import CourseBlueprint
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import create_generation_pipeline, create_generation_service
 from vopa.v14.generation.visual_asset_selector import (
@@ -47,19 +46,24 @@ from vopa.v14.generation.visual_asset_selector import (
     rank_candidates_for_beat,
 )
 from vopa.v14.models.admin import AdminInstructions
+from vopa.v14.models.blueprint import CourseBlueprint
 from vopa.v14.models.ckb import (
     Chunk,
-    Document as CKBDocument,
     Entity,
     EntitySource,
     Relation,
 )
+from vopa.v14.models.ckb import (
+    Document as CKBDocument,
+)
 from vopa.v14.models.enums import (
-    DocumentFormat,
-    DocumentStatus as CKBStatus,
     BloomLevel,
+    DocumentFormat,
     PrerequisiteStrength,
     RelationType,
+)
+from vopa.v14.models.enums import (
+    DocumentStatus as CKBStatus,
 )
 from vopa.v14.models.review import EditOperation, EditOperationType
 from vopa.v14.models.runtime import CoursePackage
@@ -921,7 +925,7 @@ def _stable_entity_id(name: str) -> str:
 
 
 def _stable_chunk_id(document_id: str, raw_chunk_id: str) -> str:
-    digest = hashlib.sha1(f"{document_id}:{raw_chunk_id}".encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha1(f"{document_id}:{raw_chunk_id}".encode()).hexdigest()[:16]
     return f"chk_{digest}"
 
 
@@ -933,7 +937,7 @@ def _stable_relation_id(
     evidence_text: str,
 ) -> str:
     digest = hashlib.sha1(
-        f"{graph_name}:{source_entity_id}:{target_entity_id}:{relation_type}:{evidence_text}".encode("utf-8")
+        f"{graph_name}:{source_entity_id}:{target_entity_id}:{relation_type}:{evidence_text}".encode()
     ).hexdigest()[:16]
     return f"rel_{digest}"
 

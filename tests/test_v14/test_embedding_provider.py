@@ -1,7 +1,9 @@
 """Tests for OpenAI Embedding Provider."""
 
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ingestion.openai_embedding_provider import OpenAIEmbeddingProvider
 
 

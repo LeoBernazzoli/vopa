@@ -8,8 +8,8 @@ from unittest.mock import patch
 import pytest
 import yaml
 
-from vopa.v14.cli.commands import cmd_generate
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.cli.commands import cmd_generate
 from vopa.v14.generation.pipeline import CourseGenerationPipeline, QualityGateError
 from vopa.v14.models.blueprint import CourseBlueprint
 from vopa.v14.models.ckb import Entity, EntitySource

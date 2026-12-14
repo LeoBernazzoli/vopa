@@ -23,8 +23,8 @@ async def lifespan(app: FastAPI):
     # Startup
     await init_redis(settings)
     init_minio(settings)
-    from backend.services.storage import ensure_buckets
     from backend.dependencies import get_minio
+    from backend.services.storage import ensure_buckets
     await ensure_buckets(get_minio())
     logger.info("VOPA v2 backend started (debug=%s)", settings.debug)
 

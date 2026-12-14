@@ -7,7 +7,6 @@ from typing import Any
 from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.config import CourseConfig
 
-
 _REWRITE_MODE_GUIDANCE = {
     "refine": "Migliora chiarezza, precisione e flusso senza cambiare inutilmente la struttura.",
     "expand": "Aggiungi contesto utile, esempi e passaggi intermedi senza introdurre dettagli non supportati.",

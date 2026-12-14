@@ -17,14 +17,15 @@ import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
 import openai
 
-from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.llm.claude_provider import ClaudeLLMProvider
+from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.prompts import PromptManager
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")

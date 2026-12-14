@@ -7,7 +7,7 @@ from httpx import ASGITransport, AsyncClient
 
 from backend.config import Settings
 from backend.dependencies import get_current_user, get_db
-from backend.models.chat import ChatSession, ChatMessage
+from backend.models.chat import ChatMessage, ChatSession
 
 
 class TestGetSession:

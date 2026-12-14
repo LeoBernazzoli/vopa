@@ -2,22 +2,21 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
+from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.enums import (
     AssessmentStyle,
     BloomLevel,
     CheckFrequency,
     CourseDifficulty,
     CourseStatus,
+    DocumentPriority,
     InteractionLevel,
     Seniority,
     Tone,
     VoiceFlexibility,
-    DocumentPriority,
 )
-from vopa.v14.models.admin import AdminInstructions
 
 
 @dataclass
@@ -26,9 +25,9 @@ class Audience:
 
     role: str = "learner"
     seniority: Seniority = Seniority.ENTRY
-    department: Optional[str] = None
+    department: str | None = None
     assumed_knowledge: list[str] = field(default_factory=list)
-    learning_context: Optional[str] = None
+    learning_context: str | None = None
 
 
 @dataclass
@@ -44,9 +43,9 @@ class Scope:
     """Course scope definition."""
 
     source_documents: list[ScopeDocument] = field(default_factory=list)
-    include_topics: Optional[list[str]] = None
-    exclude_topics: Optional[list[str]] = None
-    context_topics: Optional[list[str]] = None
+    include_topics: list[str] | None = None
+    exclude_topics: list[str] | None = None
+    context_topics: list[str] | None = None
 
 
 @dataclass
@@ -76,7 +75,7 @@ class VoiceConfig:
 
     tone: Tone = Tone.FRIENDLY
     interaction_level: InteractionLevel = InteractionLevel.MEDIUM
-    persona_name: Optional[str] = None
+    persona_name: str | None = None
     flexibility: VoiceFlexibility = VoiceFlexibility.BALANCED
 
 
@@ -97,7 +96,7 @@ class CourseConfig:
     # Identity
     id: str = field(default_factory=lambda: str(uuid4()))
     title: str = ""
-    description: Optional[str] = None
+    description: str | None = None
     language: str = "it"
     created_by: str = ""
     created_at: datetime = field(default_factory=datetime.utcnow)

@@ -20,7 +20,6 @@ import argparse
 import hashlib
 import random
 from pathlib import Path
-from typing import List
 
 
 def main():
@@ -100,8 +99,8 @@ def main():
     print("=" * 60)
     print(f"✓ Generated {len(generated)} synthetic documents")
     print(f"  Output directory: {output_dir}")
-    print(f"\nWARNING: These are synthetic variants. Real documents strongly preferred.")
-    print(f"\nUsage:")
+    print("\nWARNING: These are synthetic variants. Real documents strongly preferred.")
+    print("\nUsage:")
     print(f"  python evaluation/run_real_benchmark.py --documents {output_dir}/*.md")
 
 

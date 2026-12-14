@@ -5,7 +5,6 @@ Scores evidence quality for extracted relations (40% weight in final confidence)
 """
 
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -15,7 +14,7 @@ class EvidenceSpan:
     text: str
     start_char: int
     end_char: int
-    chunk_id: Optional[str] = None
+    chunk_id: str | None = None
 
 
 @dataclass
@@ -54,8 +53,8 @@ class GroundingScorer:
 
     def score_relation(
         self,
-        evidence_span: Optional[EvidenceSpan],
-        other_evidence_spans: Optional[list[EvidenceSpan]] = None
+        evidence_span: EvidenceSpan | None,
+        other_evidence_spans: list[EvidenceSpan] | None = None
     ) -> GroundingScore:
         """
         Score grounding quality for a single relation.

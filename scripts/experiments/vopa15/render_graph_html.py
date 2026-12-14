@@ -12,7 +12,6 @@ from pathlib import Path
 
 import networkx as nx
 
-
 TYPE_COLORS = {
     "concept": "#1f77b4",
     "procedure": "#ff7f0e",

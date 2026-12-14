@@ -1,9 +1,7 @@
 """Impact Graph — dependency analysis for selective regeneration."""
 
 import logging
-from dataclasses import dataclass, field
 
-from vopa.v14.models.enums import BeatType
 from vopa.v14.models.review import EditOperation, EditOperationType, ImpactReport
 from vopa.v14.models.runtime import CoursePackage
 

@@ -11,21 +11,23 @@ from backend.services.assembler import (
     LAYOUT_PRESETS,
     PUBLIC_RUNTIME_DEFAULT_EXPORT_FORMAT,
     _apply_module_speaker_notes_to_pptx_bytes,
-    _build_visual_asset_export_resolver,
-    _build_module_render_overrides,
-    _build_render_only_module_overrides,
     _build_css,
     _build_full_html,
+    _build_module_render_overrides,
+    _build_render_only_module_overrides,
     _build_scorm_manifest,
+    _build_visual_asset_export_resolver,
     _escape,
-    get_public_export_formats,
-    get_public_default_export_format,
     _get_preset,
     _md_to_html,
     _render_scorm,
+    get_public_default_export_format,
+    get_public_export_formats,
 )
-from backend.services.editorial_package_adapter import ModuleEditorialFallback
-from backend.services.editorial_package_adapter import build_transient_editorial_package
+from backend.services.editorial_package_adapter import (
+    ModuleEditorialFallback,
+    build_transient_editorial_package,
+)
 from backend.services.visual_asset_resolver import ResolvedVisualAsset
 
 

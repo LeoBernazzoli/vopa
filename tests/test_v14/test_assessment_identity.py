@@ -11,7 +11,6 @@ from vopa.v14.models.runtime import (
     CoursePackage,
     ModuleAssessment,
     ModuleObjective,
-    RuntimeMetadata,
 )
 
 

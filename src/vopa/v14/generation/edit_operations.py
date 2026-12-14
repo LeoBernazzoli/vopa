@@ -11,7 +11,6 @@ from vopa.v14.models.runtime import (
     ConversationSkeleton,
     CourseModule,
     CoursePackage,
-    ModuleObjective,
     VisualAssetRef,
 )
 

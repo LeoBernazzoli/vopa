@@ -3,15 +3,21 @@
 Covers: EditOperation validation, ReviewStateMachine, EditOperationApplier, AuditTrail.
 """
 
-import pytest
 from uuid import uuid4
 
+import pytest
+
+from vopa.v14.generation.edit_operations import EditOperationApplier
+from vopa.v14.generation.review_state_machine import (
+    ApprovalLockError,
+    IllegalTransitionError,
+    ReviewStateMachine,
+)
+from vopa.v14.models.enums import BeatType, BloomLevel
 from vopa.v14.models.review import (
     AuditEntry,
     EditOperation,
     EditOperationType,
-    ImpactReport,
-    LEGAL_TRANSITIONS,
     ReviewState,
 )
 from vopa.v14.models.runtime import (
@@ -20,18 +26,9 @@ from vopa.v14.models.runtime import (
     ConversationSkeleton,
     CourseModule,
     CoursePackage,
-    ModuleAssessment,
     ModuleObjective,
     RuntimeMetadata,
 )
-from vopa.v14.models.enums import BeatType, BloomLevel, AssessmentStyle
-from vopa.v14.generation.review_state_machine import (
-    ApprovalLockError,
-    IllegalTransitionError,
-    ReviewStateMachine,
-)
-from vopa.v14.generation.edit_operations import EditError, EditOperationApplier
-
 
 # ── Helpers ──
 

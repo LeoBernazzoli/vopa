@@ -4,17 +4,18 @@ import json
 import logging
 from pathlib import Path
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.entity_normalizer import (
     EntityNormalizer,
     EntitySchema,
     NormalizedEntity,
-    TYPE_WEIGHTS,
 )
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
-from vopa.v14.models.config import CourseConfig, Audience, Scope
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
+from vopa.v14.models.config import CourseConfig, Scope
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
@@ -593,7 +594,7 @@ def _make_mock_llm(selected_names, rationale="Test rationale"):
         def generate(self, **kwargs):
             return json.dumps({
                 "selected_entities": [
-                    {"name": n, "reason": f"Fondamentale per il corso"}
+                    {"name": n, "reason": "Fondamentale per il corso"}
                     for n in selected_names
                 ],
                 "rationale": rationale,

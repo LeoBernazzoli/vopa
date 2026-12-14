@@ -20,7 +20,7 @@ Usage:
 import json
 import logging
 import re
-from typing import Any, Optional
+from typing import Any
 
 from vopa.v14.models.ckb import EntityTypeDefinition
 from vopa.v14.prompts import prompt_manager

@@ -19,11 +19,12 @@ from dataclasses import dataclass
 from enum import Enum
 
 from rdflib import Graph
+
 from ..llm.protocol import LLMProviderProtocol
 from ..prompts import PromptManager
-from .shacl_validator import SHACLValidator, ValidationResult
-from .cycle_validator import CycleValidator, CycleValidationResult
+from .cycle_validator import CycleValidationResult, CycleValidator
 from .schema import OntologyTriple
+from .shacl_validator import SHACLValidator, ValidationResult
 
 logger = logging.getLogger(__name__)
 

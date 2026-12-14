@@ -6,13 +6,12 @@ import base64
 import hashlib
 import json
 from dataclasses import dataclass, field
+from io import BytesIO
 from pathlib import Path
 
 import fitz
 import httpx
 from PIL import Image
-from io import BytesIO
-
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 CANONICAL_VISUAL_TYPES = {

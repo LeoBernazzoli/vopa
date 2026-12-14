@@ -8,7 +8,6 @@ LLM usage: 1 system prompt + 1 per module + 1 per beat (or 0 with template fallb
 """
 
 import logging
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.llm.protocol import LLMProviderProtocol
@@ -39,7 +38,7 @@ class VoiceRenderer:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        llm: Optional[LLMProviderProtocol] = None,
+        llm: LLMProviderProtocol | None = None,
     ) -> None:
         self.ckb = ckb
         self.llm = llm

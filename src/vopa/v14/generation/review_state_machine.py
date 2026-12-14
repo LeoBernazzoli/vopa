@@ -1,14 +1,12 @@
 """Review State Machine — manages package review lifecycle."""
 
 import logging
-from datetime import datetime
-from typing import Optional
 
 from vopa.v14.models.review import (
+    LEGAL_TRANSITIONS,
     AuditEntry,
     EditOperation,
     EditOperationType,
-    LEGAL_TRANSITIONS,
     ReviewState,
 )
 from vopa.v14.models.runtime import CoursePackage

@@ -4,14 +4,12 @@ V3 adds PERFORMED_BY_ACTIVE_VERBS_IT with 100-char proximity window to allow
 active-voice constructions like "il responsabile gestisce la procedura".
 """
 
-import pytest
 
+from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.predicate_quality_filter import (
     PredicateQualityFilter,
-    PERFORMED_BY_ACTIVE_VERBS_IT,
 )
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
-from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_performedby_triple(

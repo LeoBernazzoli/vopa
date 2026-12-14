@@ -2,7 +2,6 @@
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer
-from vopa.v14.models.blueprint import ResolvedScope
 from vopa.v14.models.ckb import Entity
 from vopa.v14.models.config import (
     Audience,
@@ -26,7 +25,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 # ── Helpers ──
 

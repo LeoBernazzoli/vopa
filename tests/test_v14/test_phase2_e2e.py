@@ -5,11 +5,27 @@ quality regression detection, full regen fallback, edit/impact logging,
 and sequential edit accumulation.
 """
 
-import pytest
 from uuid import uuid4
 
+import pytest
+
+from vopa.v14.generation.edit_operations import EditOperationApplier
+from vopa.v14.generation.impact_graph import ImpactAnalyzer
+from vopa.v14.generation.review_state_machine import (
+    ApprovalLockError,
+    ReviewStateMachine,
+)
+from vopa.v14.generation.selective_regenerator import (
+    ScopedRegenerationError,
+    SelectiveRegenerator,
+)
+from vopa.v14.generation.skeleton_validator import (
+    QualityVerdict,
+    SkeletonValidator,
+)
+from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.enums import AssessmentStyle, BeatType, BloomLevel
 from vopa.v14.models.review import (
-    AuditEntry,
     EditOperation,
     EditOperationType,
     ImpactReport,
@@ -26,24 +42,6 @@ from vopa.v14.models.runtime import (
     ModuleObjective,
     RuntimeMetadata,
 )
-from vopa.v14.models.config import CourseConfig
-from vopa.v14.models.enums import BeatType, BloomLevel, AssessmentStyle
-from vopa.v14.generation.review_state_machine import (
-    ApprovalLockError,
-    IllegalTransitionError,
-    ReviewStateMachine,
-)
-from vopa.v14.generation.edit_operations import EditError, EditOperationApplier
-from vopa.v14.generation.impact_graph import ImpactAnalyzer
-from vopa.v14.generation.selective_regenerator import (
-    SelectiveRegenerator,
-    ScopedRegenerationError,
-)
-from vopa.v14.generation.skeleton_validator import (
-    QualityVerdict,
-    SkeletonValidator,
-)
-
 
 # ── Helpers ──
 

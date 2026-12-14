@@ -10,7 +10,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any
 
-from rdflib import Graph, RDF
+from rdflib import RDF, Graph
 
 try:
     import pyshacl

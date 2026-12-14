@@ -1,6 +1,6 @@
 """Quota checking and increment service for VOPA v2."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -37,7 +37,7 @@ def _add_one_month(dt: datetime) -> datetime:
 
 async def _maybe_reset_monthly(db: AsyncSession, quota: OrgQuota) -> None:
     """Reset monthly counters if past the reset date."""
-    if quota.month_reset_at and datetime.now(timezone.utc) >= quota.month_reset_at:
+    if quota.month_reset_at and datetime.now(UTC) >= quota.month_reset_at:
         quota.current_generations_this_month = 0
         quota.current_tokens_this_month = 0
         quota.month_reset_at = _add_one_month(quota.month_reset_at)

@@ -1,9 +1,7 @@
 """CKB Metadata - tracks provenance and statistics for a saved CKB."""
 
-import json
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
 
@@ -17,7 +15,7 @@ class CKBMetadata:
     """Metadata for a persisted CKB."""
 
     ckb_id: str = ""
-    name: Optional[str] = None
+    name: str | None = None
     created_at: datetime = field(default_factory=datetime.utcnow)
     pipeline_version: str = "15.1"
     parser_used: str = "pymupdf"
@@ -26,7 +24,7 @@ class CKBMetadata:
     # Source document info
     source_filename: str = ""
     source_file_hash: str = ""
-    page_range: Optional[str] = None
+    page_range: str | None = None
 
     # Statistics
     n_entities: int = 0
@@ -85,10 +83,10 @@ class CKBMetadata:
         cls,
         ckb: "CompanyKnowledgeBase",
         ckb_id: str = "",
-        name: Optional[str] = None,
+        name: str | None = None,
         source_filename: str = "",
         source_file_hash: str = "",
-        page_range: Optional[str] = None,
+        page_range: str | None = None,
         parser_used: str = "pymupdf",
         extraction_model: str = "simple",
         ingestion_time_seconds: float = 0.0,

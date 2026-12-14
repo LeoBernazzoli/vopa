@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any
 from uuid import uuid4
 
 from vopa.v14.models.enums import BloomLevel, BlueprintStatus
@@ -76,7 +76,7 @@ class ModuleBlueprint:
     objectives: list[ObjectiveBlueprint] = field(default_factory=list)
     prerequisite_module_ids: list[str] = field(default_factory=list)
     estimated_duration_minutes: int = 0
-    intro_from_previous: Optional[str] = None
+    intro_from_previous: str | None = None
     # V15: Topic groups from module_clusterer (set by pipeline, not serialized)
     topic_groups: list[Any] = field(default_factory=list)
 

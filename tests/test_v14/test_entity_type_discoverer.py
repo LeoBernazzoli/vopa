@@ -1,15 +1,16 @@
 """Tests for EntityTypeDiscoverer with mock Anthropic client."""
 
 import json
-import pytest
 from unittest.mock import MagicMock
 
+import pytest
+
+from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.entity_type_discoverer import (
-    EntityTypeDiscoverer,
     DEFAULT_ENTITY_TYPES,
+    EntityTypeDiscoverer,
 )
 from vopa.v14.models.ckb import EntityTypeDefinition
-from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 
 
 class MockTextBlock:

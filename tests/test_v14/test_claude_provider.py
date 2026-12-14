@@ -1,8 +1,9 @@
 """Tests for ClaudeLLMProvider."""
 
-import json
+from unittest.mock import MagicMock
+
 import pytest
-from unittest.mock import MagicMock, patch
+
 from vopa.v14.llm.claude_provider import ClaudeLLMProvider
 
 

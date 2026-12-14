@@ -1,6 +1,5 @@
 """Tests for SQLiteCKBStore — CRUD operations on CKB persistence."""
 
-import json
 
 import pytest
 

@@ -15,20 +15,16 @@ Tests:
 - Stats skipped_non_verified_predicate counts correctly when no LLM
 """
 
-import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
-from vopa.v14.ontology.predicate_verifier import (
-    PredicateVerifier,
-    VerificationResult,
-    VerifierStats,
-    VERIFY_MIN_CONFIDENCE,
-    VERIFY_MAX_CONFIDENCE,
-    VERIFIED_PREDICATES,
-)
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
-
+from vopa.v14.ontology.predicate_verifier import (
+    VERIFIED_PREDICATES,
+    VERIFY_MAX_CONFIDENCE,
+    VERIFY_MIN_CONFIDENCE,
+    PredicateVerifier,
+)
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 # ---------------------------------------------------------------------------
 # Helpers

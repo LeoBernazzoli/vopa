@@ -14,10 +14,18 @@ from backend.models.enums import DocumentStatus
 from backend.models.project import ProjectDocument
 from backend.services.editor_runtime import (
     apply_presentation_patch as runtime_apply_presentation_patch,
+)
+from backend.services.editor_runtime import (
     get_module_projection as runtime_get_module_projection,
-    replace_module_projection_notes as runtime_replace_module_projection_notes,
-    replace_module_projection_speaker_notes as runtime_replace_module_projection_speaker_notes,
+)
+from backend.services.editor_runtime import (
     get_section_projection as runtime_get_section_projection,
+)
+from backend.services.editor_runtime import (
+    replace_module_projection_notes as runtime_replace_module_projection_notes,
+)
+from backend.services.editor_runtime import (
+    replace_module_projection_speaker_notes as runtime_replace_module_projection_speaker_notes,
 )
 from backend.services.falkordb import (
     get_chunks,
@@ -26,12 +34,18 @@ from backend.services.falkordb import (
     get_relations,
 )
 from backend.services.graphrag import query_kg
-from backend.services.material_canonical_store import get_material_canonical_state as load_material_canonical_state
+from backend.services.material_canonical_store import (
+    get_material_canonical_state as load_material_canonical_state,
+)
 from backend.services.material_generation_runtime import (
     _stable_chunk_id,
     _stable_entity_id,
-    get_material_beat_image_candidates as runtime_get_material_beat_image_candidates,
+)
+from backend.services.material_generation_runtime import (
     apply_material_course_edit as runtime_apply_material_course_edit,
+)
+from backend.services.material_generation_runtime import (
+    get_material_beat_image_candidates as runtime_get_material_beat_image_candidates,
 )
 
 

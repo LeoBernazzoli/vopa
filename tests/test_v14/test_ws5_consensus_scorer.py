@@ -4,7 +4,7 @@ Tests for consensus scorer (25% weight in confidence).
 
 import pytest
 
-from vopa.v14.ontology.consensus_scorer import ConsensusScore, ConsensusScorer
+from vopa.v14.ontology.consensus_scorer import ConsensusScorer
 
 
 class TestConsensusScorer:

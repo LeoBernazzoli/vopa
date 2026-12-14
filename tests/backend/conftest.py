@@ -5,18 +5,17 @@ Mocks Redis, MinIO, and OIDC auth.
 """
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import JSON, StaticPool
+from sqlalchemy import JSON, BigInteger, StaticPool
+from sqlalchemy.dialects.postgresql import ARRAY, INET, JSONB, TSVECTOR
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.ext.compiler import compiles
-from sqlalchemy import BigInteger
-from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, ARRAY, INET
 from sqlalchemy.types import TypeDecorator
 
 # ---------------------------------------------------------------------------
@@ -75,12 +74,13 @@ def _json_safe(value):
 # Import models (this triggers metadata creation) and strip PG defaults
 # ---------------------------------------------------------------------------
 
-from backend.models.base import Base  # noqa: E402
 from backend.models import (  # noqa: E402
-    User, UserPreferences, Document, Project, ProjectDocument,
-    ChatSession, ChatMessage, Material, MaterialModule, ModuleVersion,
-    Job, Export, AIImage, OrgQuota, AuditLog,
+    Document,
+    Material,
+    Project,
+    User,
 )
+from backend.models.base import Base  # noqa: E402
 
 # Remove server_default expressions that use PG-only functions so that
 # SQLite's CREATE TABLE succeeds.  Python-level defaults still apply.
@@ -200,7 +200,7 @@ async def test_user(db):
         surname="User",
         role="user",
         is_active=True,
-        last_login_at=datetime.now(timezone.utc),
+        last_login_at=datetime.now(UTC),
     )
     db.add(user)
     await db.commit()
@@ -263,10 +263,18 @@ async def test_material(db, test_user, test_project):
 @pytest_asyncio.fixture
 async def client(db, test_user, mock_redis, mock_minio):
     from fastapi import FastAPI
+
+    from backend.dependencies import get_current_user, get_db, get_minio, get_redis
     from backend.routers import (
-        health, auth, users, documents, projects, materials, chat, search,
+        auth,
+        chat,
+        documents,
+        health,
+        materials,
+        projects,
+        search,
+        users,
     )
-    from backend.dependencies import get_db, get_current_user, get_redis, get_minio
 
     app = FastAPI(title="VOPA Test")
     app.include_router(health.router)

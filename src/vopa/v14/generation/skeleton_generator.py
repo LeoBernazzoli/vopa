@@ -7,13 +7,25 @@ No agent_directive, no interaction/voice fields — those belong in VoiceRendere
 import logging
 import re
 from collections import Counter
-from typing import Any, Optional
+from typing import Any
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.generation.beat_identity import assign_stable_beat_ids
+from vopa.v14.generation.module_clusterer import TopicGroup
+from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
 from vopa.v14.llm.protocol import LLMProviderProtocol
-from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
+from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.enums import (
+    BeatType,
+    BloomLevel,
+    CheckFrequency,
+    FallbackApproach,
+    InteractionLevel,
+    MisconceptionCategory,
+    VerificationMethod,
+)
 from vopa.v14.models.runtime import (
     Beat,
     ContentPoint,
@@ -24,20 +36,7 @@ from vopa.v14.models.runtime import (
     ModuleObjective,
     RetrievalContext,
 )
-from vopa.v14.generation.module_clusterer import ModuleClusterer, TopicGroup
-from vopa.v14.generation.output_profiles import get_profile
-from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
 from vopa.v14.prompts import prompt_manager
-from vopa.v14.models.enums import (
-    BeatType,
-    BloomLevel,
-    CheckFrequency,
-    EntityType,
-    FallbackApproach,
-    InteractionLevel,
-    MisconceptionCategory,
-    VerificationMethod,
-)
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +96,7 @@ class SkeletonGenerator:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        llm: Optional[LLMProviderProtocol] = None,
+        llm: LLMProviderProtocol | None = None,
     ) -> None:
         self.ckb = ckb
         self.llm = llm
@@ -106,7 +105,7 @@ class SkeletonGenerator:
         self,
         beat_type: BeatType,
         config: CourseConfig,
-        module_bloom: Optional[BloomLevel] = None,
+        module_bloom: BloomLevel | None = None,
     ) -> BloomLevel:
         """Determine Bloom level for module-level beat types.
 
@@ -190,7 +189,7 @@ class SkeletonGenerator:
         config: CourseConfig,
         module_index: int,
         total_modules: int,
-        topic_groups: Optional[list[TopicGroup]] = None,
+        topic_groups: list[TopicGroup] | None = None,
     ) -> CourseModule:
         """Generate a complete CourseModule from a ModuleBlueprint.
 
@@ -368,7 +367,7 @@ class SkeletonGenerator:
                 logger.warning("LLM content points failed, using template")
 
         # Compute module-level dominant bloom from topic groups
-        module_bloom: Optional[BloomLevel] = None
+        module_bloom: BloomLevel | None = None
         if topic_groups:
             bloom_order = list(BloomLevel)
             module_bloom = max(
@@ -607,7 +606,7 @@ class SkeletonGenerator:
         self,
         entity_names: list[str],
         entity_ids: list[str],
-        llm_content: Optional[dict],
+        llm_content: dict | None,
     ) -> list[ContentPoint]:
         """Build content points for the HOOK beat."""
         # Get primary chunk for grounding
@@ -634,7 +633,7 @@ class SkeletonGenerator:
         self,
         group_entities: list,
         group_chunk_ids: list[str],
-        llm_content: Optional[dict],
+        llm_content: dict | None,
     ) -> list[ContentPoint]:
         """Build content points for a TEACH beat from entity definitions + chunks."""
         content_points: list[ContentPoint] = []
@@ -690,7 +689,7 @@ class SkeletonGenerator:
         self,
         group_entities: list,
         config: CourseConfig,
-        llm_content: Optional[dict],
+        llm_content: dict | None,
     ) -> list[ContentPoint]:
         """Build content points for an EXAMPLE beat."""
         content_points: list[ContentPoint] = []
@@ -730,7 +729,7 @@ class SkeletonGenerator:
     def diversify_module_patterns(
         modules: list,
         min_distinct: int = 3,
-        profile_beats: Optional[set[str]] = None,
+        profile_beats: set[str] | None = None,
     ) -> None:
         """Ensure at least *min_distinct* beat patterns across modules.
 

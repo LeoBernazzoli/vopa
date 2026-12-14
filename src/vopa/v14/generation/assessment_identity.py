@@ -7,7 +7,6 @@ import re
 
 from vopa.v14.models.runtime import AssessmentQuestion, CourseModule
 
-
 _WHITESPACE_RE = re.compile(r"\s+")
 
 

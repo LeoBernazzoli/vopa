@@ -5,12 +5,12 @@ from pathlib import Path
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.models.runtime import ConceptMapPackage
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
@@ -37,12 +37,24 @@ def _build_concept_map(mock_embeddings):
         docs.append(doc)
 
     from vopa.v14.models.config import (
-        Audience, CourseAssessment, CourseConfig, ModuleFormat,
-        Scope, ScopeDocument, Structure, VoiceConfig,
+        Audience,
+        CourseAssessment,
+        CourseConfig,
+        ModuleFormat,
+        Scope,
+        ScopeDocument,
+        Structure,
+        VoiceConfig,
     )
     from vopa.v14.models.enums import (
-        AssessmentStyle, CheckFrequency, CourseDifficulty,
-        DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+        AssessmentStyle,
+        CheckFrequency,
+        CourseDifficulty,
+        DocumentPriority,
+        InteractionLevel,
+        Seniority,
+        Tone,
+        VoiceFlexibility,
     )
 
     config = CourseConfig(

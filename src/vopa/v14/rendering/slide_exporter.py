@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from io import BytesIO
 import os
+from io import BytesIO
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -13,7 +13,7 @@ from pptx.util import Inches, Pt
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class SlideExporter(ExporterProtocol):

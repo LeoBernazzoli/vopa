@@ -9,6 +9,10 @@ VOPA turns a company's own documents into training courses. It builds a knowledg
 
 <sub>The screenshots use made-up data. The interface is in Italian.</sub>
 
+## The problem
+
+Companies have manuals and internal procedures, but turning them into courses takes weeks, and a general-purpose LLM drifts away from the source. VOPA generates the course anchored to those documents, with checks all the way to export.
+
 ## What it does
 
 1. **Builds a knowledge layer.** Each uploaded document (PDF, DOCX, Markdown, HTML or plain text) goes through the V15 extractor, which uses an LLM to pull out entities, relations and image descriptions. They are stored in a FalkorDB graph per document, next to the source chunks they came from, and merged into a knowledge base for the whole project.

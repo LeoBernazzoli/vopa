@@ -69,50 +69,32 @@ services:
       - vopa-network
 
   # ===========================================================================
-  # MinIO — Object Storage (S3-compatible)
+  # Object storage (S3-compatible), reached by the backend as "minio"
   # ===========================================================================
+  # The minio/minio image is no longer published (Docker Hub and Quay return
+  # 404), so this service runs RustFS, an S3-compatible server under Apache 2.0.
+  # The backend keeps talking to it through the MinIO client and the MINIO_*
+  # settings, and creates its buckets at startup.
   minio:
-    image: minio/minio:latest
+    image: rustfs/rustfs:1.0.7
     container_name: vopa-minio
     restart: unless-stopped
-    command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD required}
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD required}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_CONSOLE_ENABLE: "true"
     volumes:
       - minio-data:/data
     ports:
       - "${MINIO_API_PORT:-9000}:9000"
       - "${MINIO_CONSOLE_PORT:-9001}:9001"
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:9000/health"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
-    networks:
-      - vopa-network
-
-  # ===========================================================================
-  # MinIO Init — Create default bucket on startup
-  # ===========================================================================
-  minio-init:
-    image: minio/mc:latest
-    container_name: vopa-minio-init
-    depends_on:
-      minio:
-        condition: service_healthy
-    entrypoint: >
-      /bin/sh -c "
-      mc alias set vopa http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD};
-      mc mb --ignore-existing vopa/$${MINIO_DOCUMENTS_BUCKET:-vopa-documents};
-      mc anonymous set download vopa/$${MINIO_DOCUMENTS_BUCKET:-vopa-documents}/public;
-      exit 0;
-      "
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD required}
-      MINIO_DOCUMENTS_BUCKET: ${MINIO_DOCUMENTS_BUCKET:-vopa-documents}
     networks:
       - vopa-network
 
@@ -267,6 +249,27 @@ services:
       - traefik.http.routers.zitadel-login.priority=250
 
   # ===========================================================================
+  # Migrate — one-shot job that creates or updates the backend's tables
+  # ===========================================================================
+  # v2@head is the backend's migration chain. The other root in migrations/
+  # (c2e845d0072a → v14_002) belongs to the earlier prototype and the v14 core's
+  # own tables; no backend model uses it, and it cannot be applied on top
+  # because its documents table clashes with the backend's.
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vopa-migrate
+    command: ["alembic", "upgrade", "v2@head"]
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-vopa}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-vopa}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - vopa-network
+
+  # ===========================================================================
   # Backend — FastAPI Application
   # ===========================================================================
   backend:
@@ -309,8 +312,10 @@ services:
       # App
       VOPA_ENV: ${VOPA_ENV:-production}
       LOCAL_PUBLIC_RUNTIME: ${LOCAL_PUBLIC_RUNTIME:-true}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:5173","http://localhost:3000"]}'
     depends_on:
+      migrate:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
       redis:
@@ -364,6 +369,8 @@ services:
       ZITADEL_SERVICE_USER_TOKEN: ${ZITADEL_SERVICE_USER_TOKEN:-}
       VOPA_ENV: ${VOPA_ENV:-production}
     depends_on:
+      migrate:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
       redis:
@@ -399,7 +406,9 @@ services:
     ports:
       - "3000:3000"
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      # 127.0.0.1, not localhost: localhost resolves to ::1 first, and nginx
+      # listens on IPv4 only.
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000"]
       interval: 15s
       timeout: 5s
       retries: 3

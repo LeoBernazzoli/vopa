@@ -8,8 +8,8 @@ Safe defaults:
 
 from __future__ import annotations
 
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP_PARTS = {
@@ -18,7 +18,6 @@ SKIP_PARTS = {
     "/.venv_test_iso/",
     "/node_modules/",
     "/.next/",
-    "/scorm_research/venv/",
     "/.git/",
 }
 CACHE_DIR_NAMES = {"__pycache__", ".pytest_cache", ".ruff_cache"}

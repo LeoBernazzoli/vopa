@@ -1,7 +1,7 @@
 """V14 SQLAlchemy ORM models for all CKB, config, blueprint, runtime, and progress tables.
 
-All tables are prefixed with 'v14_' to coexist with existing PCVM tables.
-Uses the same Base from pcvm.db.base for shared metadata.
+All tables are prefixed with 'v14_' so they can share a database with the
+backend's own tables.
 """
 
 from datetime import UTC, datetime
@@ -20,7 +20,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from pcvm.db.base import Base
+from vopa.v14.db.base import Base
 
 
 def _uuid() -> str:
@@ -51,16 +51,22 @@ class V14DocumentModel(Base):
     uploaded_by: Mapped[str] = mapped_column(String(256), default="", nullable=False)
     raw_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now, nullable=False
+    )
 
     # Relationships
     entities: Mapped[list["V14EntityModel"]] = relationship(
-        back_populates="document", cascade="all, delete-orphan",
+        back_populates="document",
+        cascade="all, delete-orphan",
         foreign_keys="V14EntityModel.first_document_id",
     )
     chunks: Mapped[list["V14ChunkModel"]] = relationship(
-        back_populates="document", cascade="all, delete-orphan",
+        back_populates="document",
+        cascade="all, delete-orphan",
     )
 
 
@@ -70,29 +76,42 @@ class V14EntityModel(Base):
     __tablename__ = "v14_entities"
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
-    canonical_name: Mapped[str] = mapped_column(String(512), nullable=False, unique=True, index=True)
+    canonical_name: Mapped[str] = mapped_column(
+        String(512), nullable=False, unique=True, index=True
+    )
     entity_type: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
     definition: Mapped[str | None] = mapped_column(Text, nullable=True)
     aliases: Mapped[list[str]] = mapped_column(JSONB, default=list, nullable=False)
     first_document_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_documents.id", ondelete="SET NULL"), nullable=True, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_documents.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
     )
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now, nullable=False
+    )
 
     # Relationships
     document: Mapped["V14DocumentModel | None"] = relationship(
-        back_populates="entities", foreign_keys=[first_document_id],
+        back_populates="entities",
+        foreign_keys=[first_document_id],
     )
     sources: Mapped[list["V14EntitySourceModel"]] = relationship(
-        back_populates="entity", cascade="all, delete-orphan",
+        back_populates="entity",
+        cascade="all, delete-orphan",
     )
     outgoing_relations: Mapped[list["V14RelationModel"]] = relationship(
-        back_populates="source_entity", foreign_keys="V14RelationModel.source_entity_id",
+        back_populates="source_entity",
+        foreign_keys="V14RelationModel.source_entity_id",
     )
     incoming_relations: Mapped[list["V14RelationModel"]] = relationship(
-        back_populates="target_entity", foreign_keys="V14RelationModel.target_entity_id",
+        back_populates="target_entity",
+        foreign_keys="V14RelationModel.target_entity_id",
     )
 
 
@@ -103,15 +122,25 @@ class V14EntitySourceModel(Base):
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     entity_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_entities.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     document_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_documents.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_documents.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     chunk_id: Mapped[str | None] = mapped_column(UUID(as_uuid=False), nullable=True)
-    extraction_method: Mapped[str] = mapped_column(String(100), default="rule_based", nullable=False)
+    extraction_method: Mapped[str] = mapped_column(
+        String(100), default="rule_based", nullable=False
+    )
     confidence: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
 
     # Relationships
     entity: Mapped["V14EntityModel"] = relationship(back_populates="sources")
@@ -124,23 +153,33 @@ class V14RelationModel(Base):
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     source_entity_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_entities.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     target_entity_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_entities.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     relation_type: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
     strength: Mapped[str] = mapped_column(String(50), default="medium", nullable=False)
     evidence_chunk_id: Mapped[str | None] = mapped_column(UUID(as_uuid=False), nullable=True)
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
 
     # Relationships
     source_entity: Mapped["V14EntityModel"] = relationship(
-        back_populates="outgoing_relations", foreign_keys=[source_entity_id],
+        back_populates="outgoing_relations",
+        foreign_keys=[source_entity_id],
     )
     target_entity: Mapped["V14EntityModel"] = relationship(
-        back_populates="incoming_relations", foreign_keys=[target_entity_id],
+        back_populates="incoming_relations",
+        foreign_keys=[target_entity_id],
     )
 
 
@@ -151,7 +190,10 @@ class V14ChunkModel(Base):
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     document_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_documents.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_documents.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     content: Mapped[str] = mapped_column(Text, nullable=False)
     section_title: Mapped[str | None] = mapped_column(String(512), nullable=True)
@@ -160,7 +202,9 @@ class V14ChunkModel(Base):
     entity_ids: Mapped[list[str]] = mapped_column(JSONB, default=list, nullable=False)
     # embedding column would be Vector(3072) with pgvector
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
 
     # Relationships
     document: Mapped["V14DocumentModel"] = relationship(back_populates="chunks")
@@ -173,10 +217,17 @@ class V14HierarchyNodeModel(Base):
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     entity_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_entities.id", ondelete="CASCADE"), nullable=False, unique=True, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+        index=True,
     )
     parent_entity_id: Mapped[str | None] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_entities.id", ondelete="SET NULL"), nullable=True, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_entities.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
     )
     hierarchy_type: Mapped[str] = mapped_column(String(50), default="topic", nullable=False)
     depth: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -199,12 +250,17 @@ class V14CourseConfigModel(Base):
     status: Mapped[str] = mapped_column(String(50), default="draft", nullable=False)
     config_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     created_by: Mapped[str] = mapped_column(String(256), default="", nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now, nullable=False
+    )
 
     # Relationships
     blueprints: Mapped[list["V14BlueprintModel"]] = relationship(
-        back_populates="course_config", cascade="all, delete-orphan",
+        back_populates="course_config",
+        cascade="all, delete-orphan",
     )
 
 
@@ -215,7 +271,10 @@ class V14BlueprintModel(Base):
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     course_config_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_course_configs.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_course_configs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     status: Mapped[str] = mapped_column(String(50), default="pending_review", nullable=False)
     estimated_duration_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -223,13 +282,18 @@ class V14BlueprintModel(Base):
     course_arc_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
     resolved_scope_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
     review_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now, nullable=False
+    )
 
     # Relationships
     course_config: Mapped["V14CourseConfigModel"] = relationship(back_populates="blueprints")
     runtime_packages: Mapped[list["V14RuntimePackageModel"]] = relationship(
-        back_populates="blueprint", cascade="all, delete-orphan",
+        back_populates="blueprint",
+        cascade="all, delete-orphan",
     )
 
 
@@ -240,10 +304,16 @@ class V14RuntimePackageModel(Base):
 
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     course_config_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_course_configs.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_course_configs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     blueprint_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_blueprints.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_blueprints.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     version: Mapped[str] = mapped_column(String(50), default="1.0", nullable=False)
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
@@ -253,7 +323,9 @@ class V14RuntimePackageModel(Base):
     opening_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     closing_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     modules_json: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
 
     # Relationships
     blueprint: Mapped["V14BlueprintModel"] = relationship(back_populates="runtime_packages")
@@ -272,16 +344,23 @@ class V14LearnerProgressModel(Base):
     id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True, default=_uuid)
     learner_id: Mapped[str] = mapped_column(String(256), nullable=False, index=True)
     runtime_package_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), ForeignKey("v14_runtime_packages.id", ondelete="CASCADE"), nullable=False, index=True,
+        UUID(as_uuid=False),
+        ForeignKey("v14_runtime_packages.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     status: Mapped[str] = mapped_column(String(50), default="not_started", nullable=False)
     current_module_index: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     current_beat_index: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    modules_progress_json: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list, nullable=False)
+    modules_progress_json: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, default=list, nullable=False
+    )
     overall_score: Mapped[float | None] = mapped_column(Float, nullable=True)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now, nullable=False
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -299,7 +378,9 @@ class V14PipelineRunModel(Base):
     ckb_id: Mapped[str] = mapped_column(String(256), nullable=False, index=True)
     run_type: Mapped[str] = mapped_column(String(50), nullable=False)
     status: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
-    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, index=True
+    )
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Ontology version tracking
@@ -325,18 +406,28 @@ class V14PipelineRunModel(Base):
     triples_by_relation: Mapped[dict[str, int]] = mapped_column(JSONB, default=dict, nullable=False)
 
     # Constraint violation breakdown
-    violations_breakdown: Mapped[dict[str, int]] = mapped_column(JSONB, default=dict, nullable=False)
+    violations_breakdown: Mapped[dict[str, int]] = mapped_column(
+        JSONB, default=dict, nullable=False
+    )
 
     # Component versions
     component_versions: Mapped[dict[str, str]] = mapped_column(JSONB, default=dict, nullable=False)
 
     # Phase 2 readiness flags
-    dual_mode_enabled: Mapped[bool] = mapped_column(CheckConstraint("dual_mode_enabled IN (0, 1)"), default=False, nullable=False)
-    kill_switch_active: Mapped[bool] = mapped_column(CheckConstraint("kill_switch_active IN (0, 1)"), default=False, nullable=False)
-    candidate_serving_enabled: Mapped[bool] = mapped_column(CheckConstraint("candidate_serving_enabled IN (0, 1)"), default=False, nullable=False)
+    dual_mode_enabled: Mapped[bool] = mapped_column(
+        CheckConstraint("dual_mode_enabled IN (0, 1)"), default=False, nullable=False
+    )
+    kill_switch_active: Mapped[bool] = mapped_column(
+        CheckConstraint("kill_switch_active IN (0, 1)"), default=False, nullable=False
+    )
+    candidate_serving_enabled: Mapped[bool] = mapped_column(
+        CheckConstraint("candidate_serving_enabled IN (0, 1)"), default=False, nullable=False
+    )
 
     # Full metadata JSON
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
 
     # Audit timestamps
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )

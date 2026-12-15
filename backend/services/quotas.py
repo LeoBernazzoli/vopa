@@ -1,6 +1,6 @@
 """Quota checking and increment service for VOPA v2."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -30,6 +30,7 @@ def _add_one_month(dt: datetime) -> datetime:
     year = dt.year + (1 if dt.month == 12 else 0)
     # Clamp day to valid range for the target month
     import calendar
+
     max_day = calendar.monthrange(year, month)[1]
     day = min(dt.day, max_day)
     return dt.replace(year=year, month=month, day=day)
@@ -37,16 +38,14 @@ def _add_one_month(dt: datetime) -> datetime:
 
 async def _maybe_reset_monthly(db: AsyncSession, quota: OrgQuota) -> None:
     """Reset monthly counters if past the reset date."""
-    if quota.month_reset_at and datetime.now(timezone.utc) >= quota.month_reset_at:
+    if quota.month_reset_at and datetime.now(UTC) >= quota.month_reset_at:
         quota.current_generations_this_month = 0
         quota.current_tokens_this_month = 0
         quota.month_reset_at = _add_one_month(quota.month_reset_at)
         await db.flush()
 
 
-async def check_quota(
-    db: AsyncSession, org_id: str, quota_type: str, *, amount: int = 1
-) -> None:
+async def check_quota(db: AsyncSession, org_id: str, quota_type: str, *, amount: int = 1) -> None:
     """Raise HTTPException(429) if the org has exceeded the given quota.
 
     If the limit column is NULL the quota is unlimited (no check).
@@ -84,9 +83,7 @@ async def check_quota(
         )
 
 
-async def increment_quota(
-    db: AsyncSession, org_id: str, quota_type: str, amount: int = 1
-) -> None:
+async def increment_quota(db: AsyncSession, org_id: str, quota_type: str, amount: int = 1) -> None:
     """Increment a quota counter after a successful operation."""
     if quota_type not in _QUOTA_MAP:
         raise ValueError(f"Unknown quota type: {quota_type}")
@@ -101,9 +98,7 @@ async def increment_quota(
     await db.flush()
 
 
-async def decrement_quota(
-    db: AsyncSession, org_id: str, quota_type: str, amount: int = 1
-) -> None:
+async def decrement_quota(db: AsyncSession, org_id: str, quota_type: str, amount: int = 1) -> None:
     """Decrement a quota counter (e.g. on document deletion)."""
     if quota_type not in _QUOTA_MAP:
         raise ValueError(f"Unknown quota type: {quota_type}")

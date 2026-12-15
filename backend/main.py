@@ -23,8 +23,9 @@ async def lifespan(app: FastAPI):
     # Startup
     await init_redis(settings)
     init_minio(settings)
-    from backend.services.storage import ensure_buckets
     from backend.dependencies import get_minio
+    from backend.services.storage import ensure_buckets
+
     await ensure_buckets(get_minio())
     logger.info("VOPA v2 backend started (debug=%s)", settings.debug)
 
@@ -33,6 +34,7 @@ async def lifespan(app: FastAPI):
     # Shutdown
     await close_redis()
     from backend.database import engine
+
     await engine.dispose()
     logger.info("VOPA v2 backend shut down")
 
@@ -101,4 +103,5 @@ app = create_app()
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run("backend.main:app", host="0.0.0.0", port=8001, reload=True)

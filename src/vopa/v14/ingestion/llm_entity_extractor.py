@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
-from typing import Any, Optional
+from typing import Any
 
 from vopa.v14.models.ckb import EntityTypeDefinition
 from vopa.v14.prompts import prompt_manager
@@ -13,7 +13,14 @@ from vopa.v14.prompts import prompt_manager
 logger = logging.getLogger(__name__)
 
 DEFAULT_VALID_TYPES = {
-    "concept", "procedure", "term", "role", "tool", "policy", "metric", "reference",
+    "concept",
+    "procedure",
+    "term",
+    "role",
+    "tool",
+    "policy",
+    "metric",
+    "reference",
 }
 
 
@@ -29,7 +36,7 @@ class LLMEntityExtractor:
         self.llm = llm
         self.fallback_extractor = fallback_extractor
         self.max_entities_per_chunk = max_entities_per_chunk
-        self._entity_type_definitions: Optional[list[EntityTypeDefinition]] = None
+        self._entity_type_definitions: list[EntityTypeDefinition] | None = None
 
     def set_entity_types(self, definitions: list[EntityTypeDefinition]) -> None:
         self._entity_type_definitions = definitions
@@ -62,9 +69,7 @@ class LLMEntityExtractor:
             lines.append(f"- {d.name}: {d.description} (es. {examples})")
         return "\n".join(lines)
 
-    def extract_entities(
-        self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
+    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, Any]]:
         if not text.strip():
             return []
 
@@ -244,5 +249,5 @@ class LLMEntityExtractor:
             elif ch == closer:
                 depth -= 1
                 if depth == 0:
-                    return text[start: idx + 1]
+                    return text[start : idx + 1]
         return None

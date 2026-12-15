@@ -10,22 +10,22 @@ describe('Badge', () => {
 
   it('applies default variant styles', () => {
     render(<Badge>Default</Badge>);
-    expect(screen.getByText('Default').className).toContain('bg-stone-100');
+    expect(screen.getByText('Default').className).toContain('text-ink-600');
   });
 
   it('applies success variant styles', () => {
     render(<Badge variant="success">OK</Badge>);
-    expect(screen.getByText('OK').className).toContain('bg-emerald-50');
+    expect(screen.getByText('OK').className).toContain('text-ink-900');
   });
 
   it('applies warning variant styles', () => {
     render(<Badge variant="warning">Warn</Badge>);
-    expect(screen.getByText('Warn').className).toContain('bg-amber-50');
+    expect(screen.getByText('Warn').className).toContain('text-fn-amber');
   });
 
   it('applies error variant styles', () => {
     render(<Badge variant="error">Error</Badge>);
-    expect(screen.getByText('Error').className).toContain('bg-red-50');
+    expect(screen.getByText('Error').className).toContain('text-fn-red');
   });
 
   it('applies custom className', () => {

@@ -17,12 +17,15 @@ from backend.models.document import Document as BackendDocument
 from backend.models.project import Project
 from backend.models.project_knowledge import ProjectKnowledgeBase
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Chunk, Document as CKBDocument, Entity, EntitySource, Relation
+from vopa.v14.models.ckb import Chunk, Entity, EntitySource, Relation
+from vopa.v14.models.ckb import Document as CKBDocument
 from vopa.v14.models.enums import (
     DocumentFormat,
-    DocumentStatus as CKBStatus,
     PrerequisiteStrength,
     RelationType,
+)
+from vopa.v14.models.enums import (
+    DocumentStatus as CKBStatus,
 )
 from vopa.v14.storage.metadata import CKBMetadata
 
@@ -199,7 +202,11 @@ def build_document_ckb_from_v15_result(
                 definition=str(item.get("definition", "") or ""),
                 definition_source=document_id,
                 winning_source_id=document_id,
-                aliases=[str(alias).strip() for alias in (item.get("aliases") or []) if str(alias).strip()],
+                aliases=[
+                    str(alias).strip()
+                    for alias in (item.get("aliases") or [])
+                    if str(alias).strip()
+                ],
                 sources=sources,
                 confidence=float(item.get("confidence", 0.0) or 0.0),
                 importance_score=float(item.get("importance_score", 0.0) or 0.0),
@@ -300,7 +307,9 @@ def merge_document_ckb_into_project(
             confidence=entity.confidence,
             source_priority="primary",
         )
-        merged.importance_score = max(float(merged.importance_score or 0.0), float(entity.importance_score or 0.0))
+        merged.importance_score = max(
+            float(merged.importance_score or 0.0), float(entity.importance_score or 0.0)
+        )
         merged.confidence = max(float(merged.confidence or 0.0), float(entity.confidence or 0.0))
         entity_id_map[entity.id] = merged.id
 
@@ -372,11 +381,7 @@ def remove_document_from_ckb(
 
     removed_entity_ids: set[str] = set()
     for entity_id, entity in list(working.entities.items()):
-        entity.sources = [
-            source
-            for source in entity.sources
-            if source.document_id != document_id
-        ]
+        entity.sources = [source for source in entity.sources if source.document_id != document_id]
         if entity.definition_source == document_id:
             entity.definition_source = entity.sources[0].document_id if entity.sources else ""
         if entity.winning_source_id == document_id:
@@ -395,9 +400,7 @@ def remove_document_from_ckb(
 
     for chunk in working.chunks.values():
         chunk.entity_ids = [
-            entity_id
-            for entity_id in chunk.entity_ids
-            if entity_id in working.entities
+            entity_id for entity_id in chunk.entity_ids if entity_id in working.entities
         ]
 
     working.rebuild_glossary()
@@ -456,7 +459,7 @@ def _stable_entity_id(name: str) -> str:
 def _stable_chunk_id(document_id: str, raw_chunk_id: str) -> str:
     import hashlib
 
-    digest = hashlib.sha1(f"{document_id}:{raw_chunk_id}".encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha1(f"{document_id}:{raw_chunk_id}".encode()).hexdigest()[:16]
     return f"chk_{digest}"
 
 
@@ -470,7 +473,7 @@ def _stable_relation_id(
     import hashlib
 
     digest = hashlib.sha1(
-        f"{document_id}:{source_entity_id}:{target_entity_id}:{relation_type}:{evidence_text}".encode("utf-8")
+        f"{document_id}:{source_entity_id}:{target_entity_id}:{relation_type}:{evidence_text}".encode()
     ).hexdigest()[:16]
     return f"rel_{digest}"
 

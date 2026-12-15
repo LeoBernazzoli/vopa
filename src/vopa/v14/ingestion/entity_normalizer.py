@@ -14,7 +14,7 @@ import logging
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-from typing import Any, Optional
+from typing import Any
 
 from vopa.v14.models.ckb import EntitySource
 
@@ -111,11 +111,13 @@ class EntityNormalizer:
                 all_raw.append((entity, section_idx))
 
         if not all_raw:
-            return EntitySchema(total_sections=total_sections,
-                                top_k=self.top_k,
-                                min_entities=self.min_entities,
-                                min_occurrences=self.min_occurrences,
-                                fuzzy_threshold=self.fuzzy_threshold)
+            return EntitySchema(
+                total_sections=total_sections,
+                top_k=self.top_k,
+                min_entities=self.min_entities,
+                min_occurrences=self.min_occurrences,
+                fuzzy_threshold=self.fuzzy_threshold,
+            )
 
         # Step 1: Deduplicate
         normalized = self._deduplicate(all_raw)
@@ -180,8 +182,10 @@ class EntityNormalizer:
                     if old_name.lower() not in [a.lower() for a in existing.aliases]:
                         existing.aliases.append(old_name)
                 else:
-                    if name_lower not in [a.lower() for a in existing.aliases] and \
-                       name_lower != existing.canonical_name.lower():
+                    if (
+                        name_lower not in [a.lower() for a in existing.aliases]
+                        and name_lower != existing.canonical_name.lower()
+                    ):
                         existing.aliases.append(name)
 
                 # Keep longer definition
@@ -190,8 +194,10 @@ class EntityNormalizer:
 
                 # Add new aliases
                 for alias in aliases:
-                    if alias.lower() not in [a.lower() for a in existing.aliases] and \
-                       alias.lower() != existing.canonical_name.lower():
+                    if (
+                        alias.lower() not in [a.lower() for a in existing.aliases]
+                        and alias.lower() != existing.canonical_name.lower()
+                    ):
                         existing.aliases.append(alias)
 
                 # Keep higher confidence
@@ -219,7 +225,7 @@ class EntityNormalizer:
         name_lower: str,
         existing: list[NormalizedEntity],
         definition: str = "",
-    ) -> Optional[int]:
+    ) -> int | None:
         """Find matching entity by exact, substring, fuzzy, or definition-overlap match.
 
         Match levels (tried in order):
@@ -275,9 +281,7 @@ class EntityNormalizer:
                 if definition.strip().lower() == ne.definition.strip().lower():
                     continue
                 # Definition word overlap
-                existing_defn_words = set(
-                    w for w in ne.definition.lower().split() if len(w) > 2
-                )
+                existing_defn_words = set(w for w in ne.definition.lower().split() if len(w) > 2)
                 overlap = defn_words.intersection(existing_defn_words)
                 smaller = min(len(defn_words), len(existing_defn_words))
                 if smaller > 0 and len(overlap) / smaller >= 0.60:
@@ -287,9 +291,7 @@ class EntityNormalizer:
 
     # === Fallback: Mathematical Scoring + Selection ===
 
-    def _score_entities(
-        self, entities: list[NormalizedEntity], total_sections: int
-    ) -> None:
+    def _score_entities(self, entities: list[NormalizedEntity], total_sections: int) -> None:
         """Score entities based on frequency, distribution, and type.
 
         Weights: frequency=40%, distribution=30%, type=30%.
@@ -318,30 +320,29 @@ class EntityNormalizer:
         self._score_entities(entities, total_sections)
 
         # Filter by min_occurrences
-        filtered = [
-            e for e in entities
-            if len(e.occurrences) >= self.min_occurrences
-        ]
+        filtered = [e for e in entities if len(e.occurrences) >= self.min_occurrences]
 
         # Sort by score descending
         filtered.sort(key=lambda e: e.score, reverse=True)
 
         # Take top_k
-        selected = filtered[:self.top_k]
+        selected = filtered[: self.top_k]
 
         # Diversity constraint: ensure at least 2 entity types
         if len(selected) >= 2:
             types_in_selected = {e.entity_type for e in selected}
             if len(types_in_selected) < 2:
                 selected_names = {e.canonical_name.lower() for e in selected}
-                for e in filtered[self.top_k:]:
+                for e in filtered[self.top_k :]:
                     if e.entity_type not in types_in_selected:
                         selected[-1] = e
                         break
                 else:
                     for e in entities:
-                        if e.entity_type not in types_in_selected and \
-                           e.canonical_name.lower() not in selected_names:
+                        if (
+                            e.entity_type not in types_in_selected
+                            and e.canonical_name.lower() not in selected_names
+                        ):
                             selected[-1] = e
                             break
 
@@ -373,7 +374,9 @@ class EntityNormalizer:
             # Build entity list for prompt
             entity_lines = []
             for i, e in enumerate(entities, 1):
-                defn_preview = e.definition[:100] + "..." if len(e.definition) > 100 else e.definition
+                defn_preview = (
+                    e.definition[:100] + "..." if len(e.definition) > 100 else e.definition
+                )
                 occ_count = len(e.occurrences)
                 if occ_count >= 2:
                     spread = f"sezioni {min(e.occurrences)}-{max(e.occurrences)}"
@@ -400,7 +403,8 @@ class EntityNormalizer:
 
             system_prompt = prompt_manager.get("entity_extraction", "schema_selection_system")
             user_prompt = prompt_manager.render(
-                "entity_extraction", "schema_selection_user",
+                "entity_extraction",
+                "schema_selection_user",
                 entity_list=entity_list,
                 document_context=document_context,
                 max_entities=str(self.top_k),
@@ -418,16 +422,13 @@ class EntityNormalizer:
             selected, rationale = self._parse_selection_response(response, entities)
 
             # Enforce max_entities ceiling
-            selected = selected[:self.top_k]
+            selected = selected[: self.top_k]
 
             # Enforce min_entities floor: pad with top-scored fallback if needed
             if len(selected) < self.min_entities and len(entities) >= self.min_entities:
                 selected = self._pad_to_min(selected, entities, total_sections)
 
-            logger.info(
-                f"LLM selected {len(selected)} entities "
-                f"(from {len(entities)} candidates)"
-            )
+            logger.info(f"LLM selected {len(selected)} entities (from {len(entities)} candidates)")
 
             return EntitySchema(
                 entities=selected,
@@ -456,7 +457,11 @@ class EntityNormalizer:
             if hasattr(audience, "role") and audience.role:
                 parts.append(f"- Audience: {audience.role}")
             if hasattr(audience, "seniority") and audience.seniority:
-                seniority = audience.seniority.value if hasattr(audience.seniority, "value") else str(audience.seniority)
+                seniority = (
+                    audience.seniority.value
+                    if hasattr(audience.seniority, "value")
+                    else str(audience.seniority)
+                )
                 parts.append(f"- Livello: {seniority}")
 
         if hasattr(config, "scope") and config.scope:
@@ -523,7 +528,7 @@ class EntityNormalizer:
 
     def _match_selection_name(
         self, name: str, entities: list[NormalizedEntity], used: set[int]
-    ) -> Optional[int]:
+    ) -> int | None:
         """Match an LLM-selected name to a NormalizedEntity.
 
         Uses 3-step matching (same as _deduplicate):
@@ -577,10 +582,7 @@ class EntityNormalizer:
         self._score_entities(all_entities, total_sections)
 
         selected_names = {e.canonical_name.lower() for e in selected}
-        candidates = [
-            e for e in all_entities
-            if e.canonical_name.lower() not in selected_names
-        ]
+        candidates = [e for e in all_entities if e.canonical_name.lower() not in selected_names]
         candidates.sort(key=lambda e: e.score, reverse=True)
 
         for candidate in candidates:
@@ -614,7 +616,7 @@ class EntityNormalizer:
         lowered = text.lower()
         for prefix in self._PARAPHRASE_PREFIXES:
             if lowered.startswith(prefix):
-                text = text[len(prefix):]
+                text = text[len(prefix) :]
                 # Capitalize first letter after stripping
                 if text:
                     text = text[0].upper() + text[1:]
@@ -687,9 +689,7 @@ class EntityNormalizer:
 
         # Parallel valorization — all sections at once
         with concurrent.futures.ThreadPoolExecutor(max_workers=1000) as pool:
-            future_to_section = {
-                pool.submit(_valorize_one, s): s for s in valid_sections
-            }
+            future_to_section = {pool.submit(_valorize_one, s): s for s in valid_sections}
             for future in concurrent.futures.as_completed(future_to_section):
                 try:
                     results = future.result()
@@ -701,8 +701,11 @@ class EntityNormalizer:
                     name_lower = result["schema_name"].lower()
                     if name_lower in valorizations:
                         valorizations[name_lower].append(
-                            (result["definition"], result.get("evidence", ""),
-                             result.get("relevance", "media"))
+                            (
+                                result["definition"],
+                                result.get("evidence", ""),
+                                result.get("relevance", "media"),
+                            )
                         )
 
         # Merge valorizations into enriched entities
@@ -726,7 +729,8 @@ class EntityNormalizer:
         try:
             system_prompt = prompt_manager.get("entity_extraction", "valorization_system")
             user_prompt = prompt_manager.render(
-                "entity_extraction", "valorization_user",
+                "entity_extraction",
+                "valorization_user",
                 schema_entities=schema_text,
                 section_text=section_text[:4000],
             )
@@ -753,8 +757,7 @@ class EntityNormalizer:
         text_lower = section_text.lower()
 
         for entity in schema.entities:
-            names_to_check = [entity.canonical_name.lower()] + \
-                             [a.lower() for a in entity.aliases]
+            names_to_check = [entity.canonical_name.lower()] + [a.lower() for a in entity.aliases]
 
             for name in names_to_check:
                 if name in text_lower:
@@ -764,12 +767,14 @@ class EntityNormalizer:
                     end = min(len(section_text), idx + len(name) + 100)
                     evidence = section_text[start:end].strip()
 
-                    results.append({
-                        "schema_name": entity.canonical_name,
-                        "definition": entity.definition,
-                        "evidence": evidence,
-                        "relevance": "media",
-                    })
+                    results.append(
+                        {
+                            "schema_name": entity.canonical_name,
+                            "definition": entity.definition,
+                            "evidence": evidence,
+                            "relevance": "media",
+                        }
+                    )
                     break  # One match per entity per section
 
         return results
@@ -859,15 +864,17 @@ class EntityNormalizer:
                 )
                 continue
 
-            enriched.append({
-                "canonical_name": entity.canonical_name,
-                "entity_type": entity.entity_type,
-                "definition": merged_definition,
-                "aliases": list(entity.aliases),
-                "confidence": entity.confidence,
-                "_section": None,
-                "_page": None,
-                "_raw_text": "",
-            })
+            enriched.append(
+                {
+                    "canonical_name": entity.canonical_name,
+                    "entity_type": entity.entity_type,
+                    "definition": merged_definition,
+                    "aliases": list(entity.aliases),
+                    "confidence": entity.confidence,
+                    "_section": None,
+                    "_page": None,
+                    "_raw_text": "",
+                }
+            )
 
         return enriched

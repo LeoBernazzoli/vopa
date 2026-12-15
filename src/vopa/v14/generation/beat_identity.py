@@ -8,7 +8,6 @@ import re
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import Beat, CourseModule
 
-
 _WHITESPACE_RE = re.compile(r"\s+")
 
 
@@ -29,9 +28,7 @@ def resolve_effective_beat_entity_ids(module: CourseModule, beat: Beat) -> list[
     from_points: list[str] = []
     for point in beat.content_points or []:
         from_points.extend(
-            str(item).strip()
-            for item in (point.entity_ids or [])
-            if str(item).strip()
+            str(item).strip() for item in (point.entity_ids or []) if str(item).strip()
         )
     if from_points:
         return _dedupe(from_points)
@@ -41,9 +38,7 @@ def resolve_effective_beat_entity_ids(module: CourseModule, beat: Beat) -> list[
         for candidate in module.skeleton.beats if module.skeleton else []:
             if candidate.id == linked_id:
                 linked_entities = [
-                    str(item).strip()
-                    for item in (candidate.entity_ids or [])
-                    if str(item).strip()
+                    str(item).strip() for item in (candidate.entity_ids or []) if str(item).strip()
                 ]
                 if linked_entities:
                     return _dedupe(linked_entities)
@@ -52,9 +47,7 @@ def resolve_effective_beat_entity_ids(module: CourseModule, beat: Beat) -> list[
     from_objectives: list[str] = []
     for objective in module.objectives or []:
         from_objectives.extend(
-            str(item).strip()
-            for item in (objective.entity_ids or [])
-            if str(item).strip()
+            str(item).strip() for item in (objective.entity_ids or []) if str(item).strip()
         )
     return _dedupe(from_objectives)
 
@@ -112,9 +105,7 @@ def assign_stable_beat_ids(module: CourseModule) -> dict[str, str]:
 
 def _beat_anchor(beat: Beat) -> str:
     if beat.type == BeatType.CHECK:
-        return " ".join(
-            part for part in [beat.topic or "", beat.question or ""] if part
-        )
+        return " ".join(part for part in [beat.topic or "", beat.question or ""] if part)
     if beat.type == BeatType.PRACTICE:
         return " ".join(
             part for part in [beat.topic or "", beat.scenario or "", beat.task or ""] if part
@@ -125,11 +116,7 @@ def _beat_anchor(beat: Beat) -> str:
 
 def _beat_content_signature(beat: Beat) -> str:
     if beat.type == BeatType.CHECK:
-        return " ".join(
-            part
-            for part in [beat.question or "", beat.expected_answer or ""]
-            if part
-        )
+        return " ".join(part for part in [beat.question or "", beat.expected_answer or ""] if part)
     if beat.type == BeatType.PRACTICE:
         return " ".join(
             part

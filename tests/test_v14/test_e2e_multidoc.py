@@ -11,13 +11,13 @@ from pathlib import Path
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.models.enums import AssessmentStyle, BeatType, BlueprintStatus
+from vopa.v14.models.enums import AssessmentStyle, BeatType
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
@@ -62,7 +62,7 @@ class TestE2EMultiDocMock:
 
     def test_entities_extracted_from_all_docs(self, mock_embeddings, sample_multidoc_config):
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
+        _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
 
         # Should have entities from all 3 docs
         assert len(ckb.entities) >= 6, (
@@ -75,12 +75,14 @@ class TestE2EMultiDocMock:
         # These should be found across the 3 docs
         assert any("haccp" in n for n in entity_names), f"HACCP not found in {entity_names}"
         assert any("dpi" in n for n in entity_names), f"DPI not found in {entity_names}"
-        assert any("iso 9001" in n or "iso" in n for n in entity_names), f"ISO 9001 not found in {entity_names}"
+        assert any("iso 9001" in n or "iso" in n for n in entity_names), (
+            f"ISO 9001 not found in {entity_names}"
+        )
 
     def test_cross_doc_entity_reconciliation(self, mock_embeddings, sample_multidoc_config):
         """'Dispositivi DPI' appears in all 3 docs — should be reconciled to a single entity."""
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
+        _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
 
         # Find DPI entity by its multi-word canonical name
         dpi_entity = ckb.find_entity_by_name("Dispositivi DPI")
@@ -116,7 +118,9 @@ class TestE2EMultiDocMock:
 
         assert len(ckb.relations) > 0, "No relations extracted"
 
-    def test_full_pipeline_generates_package(self, mock_llm, mock_embeddings, sample_multidoc_config):
+    def test_full_pipeline_generates_package(
+        self, mock_llm, mock_embeddings, sample_multidoc_config
+    ):
         """Full pipeline: ingest 3 docs → generate course."""
         ckb = CompanyKnowledgeBase()
         docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
@@ -158,8 +162,7 @@ class TestE2EMultiDocMock:
                     source_docs_covered.add(source.document_id)
 
         assert len(source_docs_covered) >= 2, (
-            f"Course should reference entities from at least 2 docs, "
-            f"got {len(source_docs_covered)}"
+            f"Course should reference entities from at least 2 docs, got {len(source_docs_covered)}"
         )
 
     def test_all_entity_refs_resolve_in_ckb(
@@ -227,9 +230,7 @@ class TestE2EMultiDocMock:
             assert len(module.objectives) > 0
             assert len(module.skeleton.beats) > 0
 
-    def test_to_dict_produces_valid_json(
-        self, mock_llm, mock_embeddings, sample_multidoc_config
-    ):
+    def test_to_dict_produces_valid_json(self, mock_llm, mock_embeddings, sample_multidoc_config):
         """to_dict() produces valid JSON-serializable output."""
         ckb = CompanyKnowledgeBase()
         docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)
@@ -270,9 +271,7 @@ class TestE2EMultiDocMock:
                 assert module.assessment.questions is not None
                 assert module.assessment.conversational_criteria is not None
 
-    def test_beat_types_coverage(
-        self, mock_llm, mock_embeddings, sample_multidoc_config
-    ):
+    def test_beat_types_coverage(self, mock_llm, mock_embeddings, sample_multidoc_config):
         """Each module should have at least hook, teach, and recap beats."""
         ckb = CompanyKnowledgeBase()
         docs = _ingest_fixture_docs(ckb, embedding_provider=mock_embeddings)

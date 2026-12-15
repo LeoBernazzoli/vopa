@@ -2,8 +2,6 @@
 
 import uuid
 
-import pytest
-
 
 class TestListDocuments:
     async def test_empty_list(self, client):

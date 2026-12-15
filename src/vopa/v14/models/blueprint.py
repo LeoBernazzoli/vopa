@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any
 from uuid import uuid4
 
 from vopa.v14.models.enums import BloomLevel, BlueprintStatus
@@ -76,7 +76,7 @@ class ModuleBlueprint:
     objectives: list[ObjectiveBlueprint] = field(default_factory=list)
     prerequisite_module_ids: list[str] = field(default_factory=list)
     estimated_duration_minutes: int = 0
-    intro_from_previous: Optional[str] = None
+    intro_from_previous: str | None = None
     # V15: Topic groups from module_clusterer (set by pipeline, not serialized)
     topic_groups: list[Any] = field(default_factory=list)
 
@@ -99,10 +99,7 @@ class ModuleBlueprint:
             sequence_order=data.get("sequence_order", 0),
             title=data.get("title", ""),
             entity_ids=list(data.get("entity_ids", [])),
-            objectives=[
-                ObjectiveBlueprint.from_dict(item)
-                for item in data.get("objectives", [])
-            ],
+            objectives=[ObjectiveBlueprint.from_dict(item) for item in data.get("objectives", [])],
             prerequisite_module_ids=list(data.get("prerequisite_module_ids", [])),
             estimated_duration_minutes=data.get("estimated_duration_minutes", 0),
             intro_from_previous=data.get("intro_from_previous"),
@@ -200,15 +197,10 @@ class CourseBlueprint:
             amendments=list(data.get("amendments", [])),
             approved_by=data.get("approved_by", ""),
             approved_at=(
-                datetime.fromisoformat(data["approved_at"])
-                if data.get("approved_at")
-                else None
+                datetime.fromisoformat(data["approved_at"]) if data.get("approved_at") else None
             ),
             resolved_scope=ResolvedScope.from_dict(data.get("resolved_scope", {})),
             estimated_duration_minutes=data.get("estimated_duration_minutes", 0),
-            modules=[
-                ModuleBlueprint.from_dict(item)
-                for item in data.get("modules", [])
-            ],
+            modules=[ModuleBlueprint.from_dict(item) for item in data.get("modules", [])],
             course_arc=CourseArc.from_dict(data.get("course_arc", {})),
         )

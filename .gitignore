@@ -4,7 +4,6 @@
 .env.*.local
 .env.*
 !.env.example
-!sales/.env.example
 
 # Agent and local tooling state
 .claude/
@@ -23,6 +22,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 .coverage.*
+coverage.xml
 htmlcov/
 .tox/
 .nox/
@@ -31,7 +31,6 @@ htmlcov/
 venv/
 ENV/
 env/
-scorm_research/venv/
 
 # Build artifacts
 build/
@@ -39,32 +38,32 @@ dist/
 *.egg-info/
 .eggs/
 
-# Frontend and app builds
+# Frontend builds and test output
 frontend/node_modules/
 frontend/dist/
-sales/node_modules/
-sales/.next/
-sales/out/
-workbench/frontend/node_modules/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
 
-# Runtime and generated artifacts
-artifacts/logs/
-artifacts/reports/
-artifacts/results/
-artifacts/runs/
-artifacts/tmp/
-artifacts/outputs/
+# Generated output: pipeline runs, exports, reports and checkpoints.
+# artifacts/ keeps only its README; the V15 extractor writes to artifacts/runs/
+# and keeps a legacy copy plus checkpoints next to the script.
+artifacts/*
+!artifacts/README.md
+scripts/experiments/vopa15/results/
 evaluation/runs/
 output/
 tmp/
 knowledge.idx
 knowledge.kg
+# Generated HTML reports must not land in the repository root
+/*.html
 
 # Uploaded or processed local data
 data/uploads/
 data/processed/
 
-# Private or internal-only directories excluded from the public portfolio repo
+# Local-only directories that are not part of this repository
 claudedocs/
 deploy/
 k8s/

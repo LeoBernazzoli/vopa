@@ -4,34 +4,53 @@ Validates that prerequisiteOf(A, B) triples have evidence of directional
 dependency: A must be completed/known BEFORE B.
 """
 
-from .schema import OntologyTriple
 from .constants import OntologyPredicate
-import re
-
+from .schema import OntologyTriple
 
 # Directional keywords that indicate A comes before B
 FORWARD_KEYWORDS_IT = [
-    "prerequisito di", "prerequisito per", "prima di", "necessario per",
-    "propedeutico a", "propedeutico per", "deve precedere",
-    "è necessario conoscere", "richiede la conoscenza di",
-    "prima è necessario", "fondamentale per",
+    "prerequisito di",
+    "prerequisito per",
+    "prima di",
+    "necessario per",
+    "propedeutico a",
+    "propedeutico per",
+    "deve precedere",
+    "è necessario conoscere",
+    "richiede la conoscenza di",
+    "prima è necessario",
+    "fondamentale per",
 ]
 
 FORWARD_KEYWORDS_EN = [
-    "prerequisite of", "prerequisite for", "before",
-    "required before", "required for", "must precede",
-    "necessary for", "prior to", "foundation for",
+    "prerequisite of",
+    "prerequisite for",
+    "before",
+    "required before",
+    "required for",
+    "must precede",
+    "necessary for",
+    "prior to",
+    "foundation for",
 ]
 
 # Keywords that suggest reverse direction (B before A)
 REVERSE_KEYWORDS_IT = [
-    "dopo", "successivo a", "segue", "si basa su",
-    "conseguente a", "deriva da",
+    "dopo",
+    "successivo a",
+    "segue",
+    "si basa su",
+    "conseguente a",
+    "deriva da",
 ]
 
 REVERSE_KEYWORDS_EN = [
-    "after", "follows", "subsequent to", "builds on",
-    "derived from", "based on",
+    "after",
+    "follows",
+    "subsequent to",
+    "builds on",
+    "derived from",
+    "based on",
 ]
 
 ALL_FORWARD = FORWARD_KEYWORDS_IT + FORWARD_KEYWORDS_EN

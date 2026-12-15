@@ -14,7 +14,7 @@ from pathlib import Path
 # Add project root to path so backend imports work
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from sqlalchemy import select, func
+from sqlalchemy import select
 
 from backend.database import async_session_factory
 from backend.models.material import MaterialModule, ModuleVersion

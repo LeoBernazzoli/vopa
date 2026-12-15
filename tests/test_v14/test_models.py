@@ -1,29 +1,11 @@
 """Tests for V14/V15 data models (enums, CKB, config, blueprint, runtime, voice, progress)."""
 
-import pytest
-from vopa.v14.models.enums import (
-    BeatType,
-    BloomLevel,
-    BlueprintStatus,
-    CheckFrequency,
-    CourseDifficulty,
-    DocumentFormat,
-    DocumentPriority,
-    DocumentStatus,
-    EntityType,
-    FallbackApproach,
-    HierarchyType,
-    HookType,
-    InteractionAction,
-    InteractionLevel,
-    MisconceptionCategory,
-    OutputFormat,
-    RelationType,
-    Seniority,
-    Tone,
-    VoiceFlexibility,
-    AssessmentStyle,
-    VerificationMethod,
+from vopa.v14.models.blueprint import (
+    CourseArc,
+    CourseBlueprint,
+    ModuleBlueprint,
+    ObjectiveBlueprint,
+    ResolvedScope,
 )
 from vopa.v14.models.ckb import (
     Chunk,
@@ -44,12 +26,31 @@ from vopa.v14.models.config import (
     Structure,
     VoiceConfig,
 )
-from vopa.v14.models.blueprint import (
-    CourseArc,
-    CourseBlueprint,
-    ModuleBlueprint,
-    ObjectiveBlueprint,
-    ResolvedScope,
+from vopa.v14.models.enums import (
+    AssessmentStyle,
+    BeatType,
+    BloomLevel,
+    BlueprintStatus,
+    CourseDifficulty,
+    DocumentFormat,
+    DocumentPriority,
+    DocumentStatus,
+    EntityType,
+    HierarchyType,
+    HookType,
+    InteractionAction,
+    InteractionLevel,
+    MisconceptionCategory,
+    OutputFormat,
+    RelationType,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
+)
+from vopa.v14.models.progress import (
+    CourseAnalytics,
+    LearnerProgress,
+    ModuleProgress,
 )
 from vopa.v14.models.runtime import (
     Beat,
@@ -65,9 +66,6 @@ from vopa.v14.models.runtime import (
     CoursePackage,
     CourseRuntimePackage,
     LearnerContext,
-    Misconception,
-    ModuleAssessment,
-    ModuleObjective,
     RetrievalContext,
     RuntimeMetadata,
 )
@@ -82,16 +80,11 @@ from vopa.v14.models.voice import (
     VoiceModule,
     VoiceRuntimePackage,
 )
-from vopa.v14.models.progress import (
-    CourseAnalytics,
-    LearnerProgress,
-    ModuleProgress,
-)
-
 
 # -----------------------------------------------------------------------
 # Enum tests
 # -----------------------------------------------------------------------
+
 
 class TestEnums:
     def test_document_status_values(self):
@@ -104,8 +97,14 @@ class TestEnums:
         assert EntityType.ROLE.value == "role"
 
     def test_bloom_level_ordering(self):
-        levels = [BloomLevel.REMEMBER, BloomLevel.UNDERSTAND, BloomLevel.APPLY,
-                  BloomLevel.ANALYZE, BloomLevel.EVALUATE, BloomLevel.CREATE]
+        levels = [
+            BloomLevel.REMEMBER,
+            BloomLevel.UNDERSTAND,
+            BloomLevel.APPLY,
+            BloomLevel.ANALYZE,
+            BloomLevel.EVALUATE,
+            BloomLevel.CREATE,
+        ]
         assert len(levels) == 6
 
     def test_beat_type_values(self):
@@ -137,6 +136,7 @@ class TestEnums:
 # -----------------------------------------------------------------------
 # CKB model tests
 # -----------------------------------------------------------------------
+
 
 class TestCKBModels:
     def test_document_creation(self):
@@ -211,15 +211,18 @@ class TestCKBModels:
 # Config model tests
 # -----------------------------------------------------------------------
 
+
 class TestConfigModels:
     def _make_config(self, **overrides):
         defaults = dict(
             title="Test Course",
             language="it",
             audience=Audience(role="operaio", seniority=Seniority.JUNIOR),
-            scope=Scope(source_documents=[
-                ScopeDocument(document_id="doc-1", priority=DocumentPriority.PRIMARY),
-            ]),
+            scope=Scope(
+                source_documents=[
+                    ScopeDocument(document_id="doc-1", priority=DocumentPriority.PRIMARY),
+                ]
+            ),
             structure=Structure(
                 target_duration_minutes=30,
                 max_modules=5,
@@ -269,9 +272,7 @@ class TestConfigModels:
         assert any("duration" in e.lower() for e in errors)
 
     def test_config_no_documents(self):
-        config = self._make_config(
-            scope=Scope(source_documents=[])
-        )
+        config = self._make_config(scope=Scope(source_documents=[]))
         errors = config.validate()
         assert any("document" in e.lower() for e in errors)
 
@@ -310,7 +311,14 @@ class TestConfigModels:
         assert any("output_format" in e for e in errors)
 
     def test_config_valid_output_formats(self):
-        for fmt in ["full_course", "exercises_only", "concept_map", "remedial", "deep_dive", "summary"]:
+        for fmt in [
+            "full_course",
+            "exercises_only",
+            "concept_map",
+            "remedial",
+            "deep_dive",
+            "summary",
+        ]:
             config = self._make_config(output_format=fmt)
             errors = config.validate()
             assert not any("output_format" in e for e in errors), f"Unexpected error for {fmt}"
@@ -319,6 +327,7 @@ class TestConfigModels:
 # -----------------------------------------------------------------------
 # Blueprint model tests
 # -----------------------------------------------------------------------
+
 
 class TestBlueprintModels:
     def test_objective_blueprint(self):
@@ -376,6 +385,7 @@ class TestBlueprintModels:
 # -----------------------------------------------------------------------
 # Runtime model tests (V15 knowledge-first)
 # -----------------------------------------------------------------------
+
 
 class TestRuntimeModels:
     def test_content_point_creation(self):
@@ -459,8 +469,12 @@ class TestRuntimeModels:
         skeleton = ConversationSkeleton(
             beats=[
                 Beat(sequence=0, type=BeatType.HOOK, topic="Introduction"),
-                Beat(sequence=1, type=BeatType.TEACH, topic="Main content",
-                     content_points=[ContentPoint(point="Key concept explanation")]),
+                Beat(
+                    sequence=1,
+                    type=BeatType.TEACH,
+                    topic="Main content",
+                    content_points=[ContentPoint(point="Key concept explanation")],
+                ),
             ]
         )
         assert len(skeleton.beats) == 2
@@ -549,6 +563,7 @@ class TestRuntimeModels:
 # Voice model tests (V15 delivery layer)
 # -----------------------------------------------------------------------
 
+
 class TestVoiceModels:
     def test_voice_delivery_config(self):
         config = VoiceDeliveryConfig(
@@ -611,6 +626,7 @@ class TestVoiceModels:
 # Concept Map model tests
 # -----------------------------------------------------------------------
 
+
 class TestConceptMapModels:
     def test_concept_map_node(self):
         node = ConceptMapNode(
@@ -655,6 +671,7 @@ class TestConceptMapModels:
 # -----------------------------------------------------------------------
 # Progress model tests
 # -----------------------------------------------------------------------
+
 
 class TestProgressModels:
     def test_learner_progress(self):

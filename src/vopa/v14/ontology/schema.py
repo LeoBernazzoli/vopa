@@ -21,7 +21,6 @@ URI encoding fix (WS5 Wave 3 urgent):
 - Ensures SHACL validation compatibility
 """
 
-import json
 import logging
 import re
 from dataclasses import dataclass
@@ -29,7 +28,7 @@ from enum import Enum
 from typing import Any
 
 from jsonschema import Draft7Validator, ValidationError
-from rdflib import Graph, Namespace, RDF, URIRef, Literal
+from rdflib import RDF, Graph, Literal, Namespace, URIRef
 
 from .constants import OntologyClass, OntologyPredicate
 
@@ -204,9 +203,6 @@ class SchemaValidator:
             Human-readable error message with field path and guidance.
         """
         path = ".".join(str(p) for p in error.path) if error.path else "root"
-
-        # Extract field name for better error messages
-        field_name = error.path[-1] if error.path else "root"
 
         # Add context based on error type
         if error.validator == "enum":
@@ -405,6 +401,8 @@ def triples_to_graph(triples: list[OntologyTriple]) -> Graph:
         # Add confidence as typed literal (required by SHACL BC3)
         if triple.confidence is not None:
             confidence_uri = URIRef(f"{VOPA}confidence")
-            graph.add((subject_uri, confidence_uri, Literal(float(triple.confidence), datatype=XSD.float)))
+            graph.add(
+                (subject_uri, confidence_uri, Literal(float(triple.confidence), datatype=XSD.float))
+            )
 
     return graph

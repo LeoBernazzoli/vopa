@@ -1,14 +1,12 @@
 """Phase 1: Scope Resolution - Graph traversal with optional LLM-powered entity selection."""
 
-import json
 import logging
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.config import CourseConfig, ScopeDocument
-from vopa.v14.models.blueprint import ResolvedScope
-from vopa.v14.models.enums import DocumentPriority
 from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.models.blueprint import ResolvedScope
+from vopa.v14.models.config import CourseConfig, ScopeDocument
+from vopa.v14.models.enums import DocumentPriority
 from vopa.v14.prompts import prompt_manager
 
 logger = logging.getLogger(__name__)
@@ -69,13 +67,9 @@ class ScopeResolver:
         if len(all_entity_ids) > budget:
             candidate_ids = sorted(all_entity_ids)
             if self.llm:
-                all_entity_ids = set(
-                    self._llm_select_entities(candidate_ids, budget, config)
-                )
+                all_entity_ids = set(self._llm_select_entities(candidate_ids, budget, config))
             else:
-                all_entity_ids = set(
-                    self._deterministic_select(candidate_ids, budget)
-                )
+                all_entity_ids = set(self._deterministic_select(candidate_ids, budget))
 
         # Step 5: Expand with prerequisites (transitive)
         expanded = self.ckb.get_entity_ids_with_prerequisites(list(all_entity_ids))
@@ -233,11 +227,22 @@ class ScopeResolver:
         """
         lower = text.lower()
         textbook_keywords = [
-            "libro di testo", "manuale scolastico", "capitolo",
-            "esercizi", "unità didattica", "lezione",
-            "studente", "studenti", "scuola", "liceo",
-            "compito", "verifica", "interrogazione",
-            "paragrafo", "volume", "pagina",
+            "libro di testo",
+            "manuale scolastico",
+            "capitolo",
+            "esercizi",
+            "unità didattica",
+            "lezione",
+            "studente",
+            "studenti",
+            "scuola",
+            "liceo",
+            "compito",
+            "verifica",
+            "interrogazione",
+            "paragrafo",
+            "volume",
+            "pagina",
         ]
         matches = sum(1 for kw in textbook_keywords if kw in lower)
         if matches >= 2:

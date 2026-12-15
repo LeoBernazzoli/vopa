@@ -16,7 +16,9 @@ from vopa.v14.generation.output_profiles import (
 @pytest.fixture(autouse=True)
 def _cleanup_custom_profiles():
     yield
-    custom_names = [name for name in list(OUTPUT_FORMAT_PROFILES.keys()) if name not in BUILTIN_PROFILES]
+    custom_names = [
+        name for name in list(OUTPUT_FORMAT_PROFILES.keys()) if name not in BUILTIN_PROFILES
+    ]
     for name in custom_names:
         unregister_profile(name)
 

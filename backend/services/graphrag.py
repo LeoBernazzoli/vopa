@@ -11,7 +11,6 @@ from __future__ import annotations
 import asyncio
 import logging
 
-from falkordb import FalkorDB
 from graphrag_sdk import KnowledgeGraph, KnowledgeGraphModelConfig
 from graphrag_sdk.attribute import Attribute, AttributeType
 from graphrag_sdk.entity import Entity
@@ -37,9 +36,18 @@ _LEAN_ONTOLOGY = Ontology(
             attributes=[
                 Attribute(name="name", attr_type=AttributeType.STRING, unique=True, required=True),
                 Attribute(name="type", attr_type=AttributeType.STRING, unique=False, required=True),
-                Attribute(name="definition", attr_type=AttributeType.STRING, unique=False, required=False),
-                Attribute(name="confidence", attr_type=AttributeType.NUMBER, unique=False, required=False),
-                Attribute(name="importance_score", attr_type=AttributeType.NUMBER, unique=False, required=False),
+                Attribute(
+                    name="definition", attr_type=AttributeType.STRING, unique=False, required=False
+                ),
+                Attribute(
+                    name="confidence", attr_type=AttributeType.NUMBER, unique=False, required=False
+                ),
+                Attribute(
+                    name="importance_score",
+                    attr_type=AttributeType.NUMBER,
+                    unique=False,
+                    required=False,
+                ),
             ],
         ),
     ],
@@ -50,8 +58,15 @@ _LEAN_ONTOLOGY = Ontology(
             target="Entity",
             attributes=[
                 Attribute(name="type", attr_type=AttributeType.STRING, unique=False, required=True),
-                Attribute(name="evidence_text", attr_type=AttributeType.STRING, unique=False, required=False),
-                Attribute(name="confidence", attr_type=AttributeType.NUMBER, unique=False, required=False),
+                Attribute(
+                    name="evidence_text",
+                    attr_type=AttributeType.STRING,
+                    unique=False,
+                    required=False,
+                ),
+                Attribute(
+                    name="confidence", attr_type=AttributeType.NUMBER, unique=False, required=False
+                ),
             ],
         ),
     ],
@@ -176,17 +191,11 @@ async def query_kg(
             # send_message is sync → run in thread
             result = await asyncio.to_thread(chat.send_message, question)
 
-            response = (
-                result.get("response", "")
-                if isinstance(result, dict)
-                else str(result)
-            )
+            response = result.get("response", "") if isinstance(result, dict) else str(result)
             if response:
                 return response
         except Exception:
-            logger.warning(
-                "GraphRAG query failed for graph %s", gname, exc_info=True
-            )
+            logger.warning("GraphRAG query failed for graph %s", gname, exc_info=True)
             continue
 
     return ""

@@ -2,8 +2,6 @@
 
 import json
 from pathlib import Path
-import sys
-from io import StringIO
 from unittest.mock import patch
 
 import pytest
@@ -47,17 +45,25 @@ def _make_store_with_ckb(name=None):
         EntityTypeDefinition(name="concept", bloom_default="understand", base_type="concept"),
     ]
 
-    e1 = Entity(id="ent-1", canonical_name="Test Entity", entity_type="concept",
-                definition="A test", confidence=0.9,
-                sources=[EntitySource(document_id="doc-1")])
+    e1 = Entity(
+        id="ent-1",
+        canonical_name="Test Entity",
+        entity_type="concept",
+        definition="A test",
+        confidence=0.9,
+        sources=[EntitySource(document_id="doc-1")],
+    )
     ckb.add_entity(e1)
 
-    r1 = Relation(id="rel-1", source_entity_id="ent-1", target_entity_id="ent-1",
-                  relation_type=RelationType.RELATED_TO)
+    r1 = Relation(
+        id="rel-1",
+        source_entity_id="ent-1",
+        target_entity_id="ent-1",
+        relation_type=RelationType.RELATED_TO,
+    )
     ckb.add_relation(r1)
 
-    c1 = Chunk(id="chk-1", document_id="doc-1", content="Test chunk content",
-               entity_ids=["ent-1"])
+    c1 = Chunk(id="chk-1", document_id="doc-1", content="Test chunk content", entity_ids=["ent-1"])
     ckb.add_chunk(c1)
 
     meta = CKBMetadata.from_ckb(ckb, name=name, source_filename="test.pdf")
@@ -165,8 +171,10 @@ class TestCmdDelete:
         args = type("Args", (), {"db": None, "ckb_id": ckb_id, "force": True})()
 
         # Patch close to prevent the command from closing our in-memory store
-        with patch("vopa.v14.cli.commands._get_store", return_value=store), \
-             patch.object(store, "close"):
+        with (
+            patch("vopa.v14.cli.commands._get_store", return_value=store),
+            patch.object(store, "close"),
+        ):
             cmd_delete(args)
 
         out = capsys.readouterr().out
@@ -209,19 +217,25 @@ class TestMainParser:
 class TestCommandExecutionPaths:
     def test_cmd_ingest_executes(self, capsys):
         store = SQLiteCKBStore(":memory:")
-        args = type("Args", (), {
-            "db": None,
-            "pdf_path": str(FIXTURES_DIR / "doc_haccp.md"),
-            "pages": None,
-            "parser": None,
-            "name": "cli-ingest",
-            "model": None,
-            "no_normalize": False,
-            "ocr_backend": "mock",
-        })()
+        args = type(
+            "Args",
+            (),
+            {
+                "db": None,
+                "pdf_path": str(FIXTURES_DIR / "doc_haccp.md"),
+                "pages": None,
+                "parser": None,
+                "name": "cli-ingest",
+                "model": None,
+                "no_normalize": False,
+                "ocr_backend": "mock",
+            },
+        )()
 
-        with patch("vopa.v14.cli.commands._get_store", return_value=store), \
-             patch.object(store, "close"):
+        with (
+            patch("vopa.v14.cli.commands._get_store", return_value=store),
+            patch.object(store, "close"),
+        ):
             cmd_ingest(args)
 
         out = capsys.readouterr().out
@@ -235,15 +249,21 @@ class TestCommandExecutionPaths:
         store, ckb_id, ckb = _make_store_with_ckb(name="cli-generate")
         config_path = _write_config(tmp_path, doc_ids=["doc-1"])
         output_path = tmp_path / "package.json"
-        args = type("Args", (), {
-            "db": None,
-            "ckb_id": "cli-generate",
-            "config": str(config_path),
-            "output": str(output_path),
-        })()
+        args = type(
+            "Args",
+            (),
+            {
+                "db": None,
+                "ckb_id": "cli-generate",
+                "config": str(config_path),
+                "output": str(output_path),
+            },
+        )()
 
-        with patch("vopa.v14.cli.commands._get_store", return_value=store), \
-             patch.object(store, "close"):
+        with (
+            patch("vopa.v14.cli.commands._get_store", return_value=store),
+            patch.object(store, "close"),
+        ):
             cmd_generate(args)
 
         out = capsys.readouterr().out
@@ -256,19 +276,23 @@ class TestCommandExecutionPaths:
     def test_cmd_run_executes(self, tmp_path, capsys):
         config_path = _write_config(tmp_path, doc_ids=[])
         output_path = tmp_path / "run_package.json"
-        args = type("Args", (), {
-            "pdf_path": str(FIXTURES_DIR / "doc_haccp.md"),
-            "config": str(config_path),
-            "pages": None,
-            "parser": None,
-            "ocr_backend": "mock",
-            "model": None,
-            "name": "run-test",
-            "no_normalize": False,
-            "skip_voice": True,
-            "output": str(output_path),
-            "verbose": False,
-        })()
+        args = type(
+            "Args",
+            (),
+            {
+                "pdf_path": str(FIXTURES_DIR / "doc_haccp.md"),
+                "config": str(config_path),
+                "pages": None,
+                "parser": None,
+                "ocr_backend": "mock",
+                "model": None,
+                "name": "run-test",
+                "no_normalize": False,
+                "skip_voice": True,
+                "output": str(output_path),
+                "verbose": False,
+            },
+        )()
 
         cmd_run(args)
 
@@ -280,62 +304,80 @@ class TestCommandExecutionPaths:
 
     def test_cmd_ingest_missing_file(self):
         store = SQLiteCKBStore(":memory:")
-        args = type("Args", (), {
-            "db": None,
-            "pdf_path": "tests/test_v14/fixtures/does_not_exist.md",
-            "pages": None,
-            "parser": None,
-            "name": "missing",
-            "model": None,
-            "no_normalize": False,
-            "ocr_backend": "mock",
-        })()
+        args = type(
+            "Args",
+            (),
+            {
+                "db": None,
+                "pdf_path": "tests/test_v14/fixtures/does_not_exist.md",
+                "pages": None,
+                "parser": None,
+                "name": "missing",
+                "model": None,
+                "no_normalize": False,
+                "ocr_backend": "mock",
+            },
+        )()
 
-        with patch("vopa.v14.cli.commands._get_store", return_value=store), \
-             patch.object(store, "close"), \
-             pytest.raises(FileNotFoundError):
+        with (
+            patch("vopa.v14.cli.commands._get_store", return_value=store),
+            patch.object(store, "close"),
+            pytest.raises(FileNotFoundError),
+        ):
             cmd_ingest(args)
 
     def test_cmd_run_backward_compat(self, tmp_path):
         db_path = tmp_path / "compat.db"
         fixture = str(FIXTURES_DIR / "doc_haccp.md")
 
-        ingest_args = type("Args", (), {
-            "db": str(db_path),
-            "pdf_path": fixture,
-            "pages": None,
-            "parser": None,
-            "name": "compat",
-            "model": None,
-            "no_normalize": False,
-            "ocr_backend": "mock",
-        })()
+        ingest_args = type(
+            "Args",
+            (),
+            {
+                "db": str(db_path),
+                "pdf_path": fixture,
+                "pages": None,
+                "parser": None,
+                "name": "compat",
+                "model": None,
+                "no_normalize": False,
+                "ocr_backend": "mock",
+            },
+        )()
         cmd_ingest(ingest_args)
 
         config_path = _write_config(tmp_path, doc_ids=[])
         separate_output = tmp_path / "separate.json"
-        generate_args = type("Args", (), {
-            "db": str(db_path),
-            "ckb_id": "compat",
-            "config": str(config_path),
-            "output": str(separate_output),
-        })()
+        generate_args = type(
+            "Args",
+            (),
+            {
+                "db": str(db_path),
+                "ckb_id": "compat",
+                "config": str(config_path),
+                "output": str(separate_output),
+            },
+        )()
         cmd_generate(generate_args)
 
         run_output = tmp_path / "run.json"
-        run_args = type("Args", (), {
-            "pdf_path": fixture,
-            "config": str(config_path),
-            "pages": None,
-            "parser": None,
-            "ocr_backend": "mock",
-            "model": None,
-            "name": "compat-run",
-            "no_normalize": False,
-            "skip_voice": True,
-            "output": str(run_output),
-            "verbose": False,
-        })()
+        run_args = type(
+            "Args",
+            (),
+            {
+                "pdf_path": fixture,
+                "config": str(config_path),
+                "pages": None,
+                "parser": None,
+                "ocr_backend": "mock",
+                "model": None,
+                "name": "compat-run",
+                "no_normalize": False,
+                "skip_voice": True,
+                "output": str(run_output),
+                "verbose": False,
+            },
+        )()
         cmd_run(run_args)
 
         separate_data = json.loads(separate_output.read_text(encoding="utf-8"))

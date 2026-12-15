@@ -1,10 +1,12 @@
 """CKB Metadata - tracks provenance and statistics for a saved CKB."""
 
-import json
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
+from typing import TYPE_CHECKING
 from uuid import uuid4
+
+if TYPE_CHECKING:
+    from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 
 
 def generate_ckb_id() -> str:
@@ -17,7 +19,7 @@ class CKBMetadata:
     """Metadata for a persisted CKB."""
 
     ckb_id: str = ""
-    name: Optional[str] = None
+    name: str | None = None
     created_at: datetime = field(default_factory=datetime.utcnow)
     pipeline_version: str = "15.1"
     parser_used: str = "pymupdf"
@@ -26,7 +28,7 @@ class CKBMetadata:
     # Source document info
     source_filename: str = ""
     source_file_hash: str = ""
-    page_range: Optional[str] = None
+    page_range: str | None = None
 
     # Statistics
     n_entities: int = 0
@@ -64,7 +66,9 @@ class CKBMetadata:
         return cls(
             ckb_id=data["ckb_id"],
             name=data.get("name"),
-            created_at=datetime.fromisoformat(data["created_at"]) if data.get("created_at") else datetime.utcnow(),
+            created_at=datetime.fromisoformat(data["created_at"])
+            if data.get("created_at")
+            else datetime.utcnow(),
             pipeline_version=data.get("pipeline_version", "15.1"),
             parser_used=data.get("parser_used", "pymupdf"),
             extraction_model=data.get("extraction_model", "simple"),
@@ -85,10 +89,10 @@ class CKBMetadata:
         cls,
         ckb: "CompanyKnowledgeBase",
         ckb_id: str = "",
-        name: Optional[str] = None,
+        name: str | None = None,
         source_filename: str = "",
         source_file_hash: str = "",
-        page_range: Optional[str] = None,
+        page_range: str | None = None,
         parser_used: str = "pymupdf",
         extraction_model: str = "simple",
         ingestion_time_seconds: float = 0.0,
@@ -97,9 +101,7 @@ class CKBMetadata:
         from collections import Counter
 
         stats = ckb.stats()
-        entity_type_counts = Counter(
-            e.entity_type for e in ckb.entities.values()
-        )
+        entity_type_counts = Counter(e.entity_type for e in ckb.entities.values())
         chunk_sizes = [len(c.content) for c in ckb.chunks.values()]
         avg_chunk = sum(chunk_sizes) / len(chunk_sizes) if chunk_sizes else 0.0
 

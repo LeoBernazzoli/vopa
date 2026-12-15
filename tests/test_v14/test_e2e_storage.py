@@ -3,23 +3,19 @@
 import time
 from pathlib import Path
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import (
-    create_ingestion_pipeline,
-    create_generation_pipeline,
-    create_sqlite_store,
-    create_ingestion_service,
     create_generation_service,
+    create_ingestion_service,
+    create_sqlite_store,
 )
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.models.config import CourseConfig, Audience, Scope, ScopeDocument, Structure
+from vopa.v14.models.config import Audience, CourseConfig, Scope, ScopeDocument, Structure
 from vopa.v14.models.enums import DocumentPriority, Seniority
 from vopa.v14.storage.metadata import CKBMetadata
 from vopa.v14.storage.sqlite_store import SQLiteCKBStore
@@ -58,8 +54,7 @@ def _make_config(doc_ids: list[str]) -> CourseConfig:
         ),
         scope=Scope(
             source_documents=[
-                ScopeDocument(document_id=did, priority=DocumentPriority.PRIMARY)
-                for did in doc_ids
+                ScopeDocument(document_id=did, priority=DocumentPriority.PRIMARY) for did in doc_ids
             ],
         ),
         structure=Structure(
@@ -75,13 +70,15 @@ class TestE2EStorageRoundTrip:
     def test_save_load_preserves_ckb(self):
         # 1. Ingest
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture(ckb)
+        _ingest_fixture(ckb)
         original_stats = ckb.stats()
 
         # 2. Save
         store = SQLiteCKBStore(":memory:")
         metadata = CKBMetadata.from_ckb(
-            ckb, name="test-roundtrip", source_filename="fixtures",
+            ckb,
+            name="test-roundtrip",
+            source_filename="fixtures",
         )
         ckb_id = store.save(ckb, metadata)
 
@@ -103,7 +100,7 @@ class TestE2EStorageRoundTrip:
     def test_save_load_generate_produces_package(self):
         # 1. Ingest
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture(ckb)
+        _ingest_fixture(ckb)
 
         # 2. Save
         store = SQLiteCKBStore(":memory:")
@@ -127,7 +124,7 @@ class TestE2EStorageRoundTrip:
         """Verify that generating from direct CKB vs loaded CKB produces same structure."""
         # Ingest once
         ckb = CompanyKnowledgeBase()
-        docs = _ingest_fixture(ckb)
+        _ingest_fixture(ckb)
         doc_ids = list(ckb.documents.keys())
         config = _make_config(doc_ids)
 

@@ -5,8 +5,8 @@ Revises: cd1aff1ba9b1
 Create Date: 2026-02-09
 """
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
@@ -30,8 +30,12 @@ def upgrade() -> None:
         sa.Column("uploaded_by", sa.String(256), server_default="", nullable=False),
         sa.Column("raw_text", sa.Text, nullable=True),
         sa.Column("metadata_json", postgresql.JSONB, server_default="{}", nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- CKB: Entities ---
@@ -50,8 +54,12 @@ def upgrade() -> None:
             index=True,
         ),
         sa.Column("metadata_json", postgresql.JSONB, server_default="{}", nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- CKB: Entity Sources ---
@@ -75,7 +83,9 @@ def upgrade() -> None:
         sa.Column("chunk_id", postgresql.UUID(as_uuid=False), nullable=True),
         sa.Column("extraction_method", sa.String(100), server_default="rule_based", nullable=False),
         sa.Column("confidence", sa.Float, server_default="1.0", nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- CKB: Relations ---
@@ -100,7 +110,9 @@ def upgrade() -> None:
         sa.Column("strength", sa.String(50), server_default="medium", nullable=False),
         sa.Column("evidence_chunk_id", postgresql.UUID(as_uuid=False), nullable=True),
         sa.Column("metadata_json", postgresql.JSONB, server_default="{}", nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- CKB: Chunks ---
@@ -120,7 +132,9 @@ def upgrade() -> None:
         sa.Column("token_count", sa.Integer, server_default="0", nullable=False),
         sa.Column("entity_ids", postgresql.JSONB, server_default="[]", nullable=False),
         sa.Column("metadata_json", postgresql.JSONB, server_default="{}", nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- CKB: Hierarchy Nodes ---
@@ -156,8 +170,12 @@ def upgrade() -> None:
         sa.Column("status", sa.String(50), server_default="draft", nullable=False),
         sa.Column("config_json", postgresql.JSONB, nullable=False),
         sa.Column("created_by", sa.String(256), server_default="", nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- Blueprints ---
@@ -177,8 +195,12 @@ def upgrade() -> None:
         sa.Column("course_arc_json", postgresql.JSONB, server_default="{}", nullable=False),
         sa.Column("resolved_scope_json", postgresql.JSONB, server_default="{}", nullable=False),
         sa.Column("review_notes", sa.Text, nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- Runtime Packages ---
@@ -207,7 +229,9 @@ def upgrade() -> None:
         sa.Column("opening_json", postgresql.JSONB, nullable=False),
         sa.Column("closing_json", postgresql.JSONB, nullable=False),
         sa.Column("modules_json", postgresql.JSONB, nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
     # --- Learner Progress ---
@@ -229,7 +253,9 @@ def upgrade() -> None:
         sa.Column("overall_score", sa.Float, nullable=True),
         sa.Column("started_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("completed_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
     )
 
 

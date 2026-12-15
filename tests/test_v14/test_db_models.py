@@ -1,6 +1,7 @@
 """Tests for V14 database models (table definitions and column verification)."""
 
 import pytest
+
 from vopa.v14.db.tables import (
     V14BlueprintModel,
     V14ChunkModel,
@@ -18,18 +19,21 @@ from vopa.v14.db.tables import (
 class TestTableNames:
     """Verify all V14 tables use correct prefix."""
 
-    @pytest.mark.parametrize("model,expected_name", [
-        (V14DocumentModel, "v14_documents"),
-        (V14EntityModel, "v14_entities"),
-        (V14EntitySourceModel, "v14_entity_sources"),
-        (V14RelationModel, "v14_relations"),
-        (V14ChunkModel, "v14_chunks"),
-        (V14HierarchyNodeModel, "v14_hierarchy_nodes"),
-        (V14CourseConfigModel, "v14_course_configs"),
-        (V14BlueprintModel, "v14_blueprints"),
-        (V14RuntimePackageModel, "v14_runtime_packages"),
-        (V14LearnerProgressModel, "v14_learner_progress"),
-    ])
+    @pytest.mark.parametrize(
+        "model,expected_name",
+        [
+            (V14DocumentModel, "v14_documents"),
+            (V14EntityModel, "v14_entities"),
+            (V14EntitySourceModel, "v14_entity_sources"),
+            (V14RelationModel, "v14_relations"),
+            (V14ChunkModel, "v14_chunks"),
+            (V14HierarchyNodeModel, "v14_hierarchy_nodes"),
+            (V14CourseConfigModel, "v14_course_configs"),
+            (V14BlueprintModel, "v14_blueprints"),
+            (V14RuntimePackageModel, "v14_runtime_packages"),
+            (V14LearnerProgressModel, "v14_learner_progress"),
+        ],
+    )
     def test_table_name(self, model, expected_name):
         assert model.__tablename__ == expected_name
 
@@ -42,7 +46,15 @@ class TestColumnPresence:
 
     def test_document_columns(self):
         cols = self._column_names(V14DocumentModel)
-        assert {"id", "source_path", "title", "doc_format", "content_hash", "status", "created_at"} <= cols
+        assert {
+            "id",
+            "source_path",
+            "title",
+            "doc_format",
+            "content_hash",
+            "status",
+            "created_at",
+        } <= cols
 
     def test_entity_columns(self):
         cols = self._column_names(V14EntityModel)
@@ -74,7 +86,13 @@ class TestColumnPresence:
 
     def test_runtime_package_columns(self):
         cols = self._column_names(V14RuntimePackageModel)
-        assert {"id", "course_config_id", "blueprint_id", "agent_system_prompt", "modules_json"} <= cols
+        assert {
+            "id",
+            "course_config_id",
+            "blueprint_id",
+            "agent_system_prompt",
+            "modules_json",
+        } <= cols
 
     def test_learner_progress_columns(self):
         cols = self._column_names(V14LearnerProgressModel)

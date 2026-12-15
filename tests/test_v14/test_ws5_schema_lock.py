@@ -11,25 +11,22 @@ Tests:
 """
 
 import json
-import pytest
 from unittest.mock import Mock
 
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.mapping_client import (
+    MAX_PARSE_RETRIES,
+    MAX_SCHEMA_RETRIES,
+    MappingResult,
+    OntologyMappingClient,
+)
 from vopa.v14.ontology.schema import (
     EvidenceSpan,
     OntologyTriple,
     SchemaValidationResult,
-    SchemaValidator,
-    validate_schema,
     parse_triples,
+    validate_schema,
 )
-from vopa.v14.ontology.mapping_client import (
-    OntologyMappingClient,
-    MappingResult,
-    MAX_PARSE_RETRIES,
-    MAX_SCHEMA_RETRIES,
-)
-
 
 # --- Schema Validation Tests ---
 
@@ -284,24 +281,26 @@ def test_mapping_client_success_first_attempt():
     """Test successful mapping on first attempt."""
     # Mock LLM provider
     mock_llm = Mock()
-    mock_llm.generate.return_value = json.dumps({
-        "triples": [
-            {
-                "subject": "haccp",
-                "subject_class": "Procedure",
-                "predicate": "governedBy",
-                "object": "policy",
-                "object_class": "Policy",
-                "confidence": 0.9,
-                "evidence_span": {
-                    "chunk_id": "chunk_1",
-                    "start_offset": 10,
-                    "end_offset": 50,
-                    "text_snippet": "text",
-                },
-            }
-        ]
-    })
+    mock_llm.generate.return_value = json.dumps(
+        {
+            "triples": [
+                {
+                    "subject": "haccp",
+                    "subject_class": "Procedure",
+                    "predicate": "governedBy",
+                    "object": "policy",
+                    "object_class": "Policy",
+                    "confidence": 0.9,
+                    "evidence_span": {
+                        "chunk_id": "chunk_1",
+                        "start_offset": 10,
+                        "end_offset": 50,
+                        "text_snippet": "text",
+                    },
+                }
+            ]
+        }
+    )
 
     # Mock prompt manager
     mock_pm = Mock()
@@ -325,24 +324,26 @@ def test_mapping_client_parse_retry_then_success():
     # First call returns invalid JSON, second call returns valid JSON
     mock_llm.generate.side_effect = [
         "invalid json {{{",  # Parse fail
-        json.dumps({
-            "triples": [
-                {
-                    "subject": "haccp",
-                    "subject_class": "Procedure",
-                    "predicate": "governedBy",
-                    "object": "policy",
-                    "object_class": "Policy",
-                    "confidence": 0.9,
-                    "evidence_span": {
-                        "chunk_id": "chunk_1",
-                        "start_offset": 10,
-                        "end_offset": 50,
-                        "text_snippet": "text",
-                    },
-                }
-            ]
-        }),  # Parse success
+        json.dumps(
+            {
+                "triples": [
+                    {
+                        "subject": "haccp",
+                        "subject_class": "Procedure",
+                        "predicate": "governedBy",
+                        "object": "policy",
+                        "object_class": "Policy",
+                        "confidence": 0.9,
+                        "evidence_span": {
+                            "chunk_id": "chunk_1",
+                            "start_offset": 10,
+                            "end_offset": 50,
+                            "text_snippet": "text",
+                        },
+                    }
+                ]
+            }
+        ),  # Parse success
     ]
 
     mock_pm = Mock()
@@ -380,42 +381,46 @@ def test_mapping_client_schema_retry_then_success():
 
     # First call returns invalid schema, second call returns valid schema
     mock_llm.generate.side_effect = [
-        json.dumps({
-            "triples": [
-                {
-                    "subject": "haccp",
-                    "subject_class": "InvalidClass",  # Schema fail
-                    "predicate": "governedBy",
-                    "object": "policy",
-                    "object_class": "Policy",
-                    "confidence": 0.9,
-                    "evidence_span": {
-                        "chunk_id": "chunk_1",
-                        "start_offset": 10,
-                        "end_offset": 50,
-                        "text_snippet": "text",
-                    },
-                }
-            ]
-        }),
-        json.dumps({
-            "triples": [
-                {
-                    "subject": "haccp",
-                    "subject_class": "Procedure",  # Schema success
-                    "predicate": "governedBy",
-                    "object": "policy",
-                    "object_class": "Policy",
-                    "confidence": 0.9,
-                    "evidence_span": {
-                        "chunk_id": "chunk_1",
-                        "start_offset": 10,
-                        "end_offset": 50,
-                        "text_snippet": "text",
-                    },
-                }
-            ]
-        }),
+        json.dumps(
+            {
+                "triples": [
+                    {
+                        "subject": "haccp",
+                        "subject_class": "InvalidClass",  # Schema fail
+                        "predicate": "governedBy",
+                        "object": "policy",
+                        "object_class": "Policy",
+                        "confidence": 0.9,
+                        "evidence_span": {
+                            "chunk_id": "chunk_1",
+                            "start_offset": 10,
+                            "end_offset": 50,
+                            "text_snippet": "text",
+                        },
+                    }
+                ]
+            }
+        ),
+        json.dumps(
+            {
+                "triples": [
+                    {
+                        "subject": "haccp",
+                        "subject_class": "Procedure",  # Schema success
+                        "predicate": "governedBy",
+                        "object": "policy",
+                        "object_class": "Policy",
+                        "confidence": 0.9,
+                        "evidence_span": {
+                            "chunk_id": "chunk_1",
+                            "start_offset": 10,
+                            "end_offset": 50,
+                            "text_snippet": "text",
+                        },
+                    }
+                ]
+            }
+        ),
     ]
 
     mock_pm = Mock()
@@ -433,24 +438,26 @@ def test_mapping_client_schema_retry_then_success():
 def test_mapping_client_schema_reject_after_max_retries():
     """Test schema reject after MAX_SCHEMA_RETRIES."""
     mock_llm = Mock()
-    mock_llm.generate.return_value = json.dumps({
-        "triples": [
-            {
-                "subject": "haccp",
-                "subject_class": "InvalidClass",  # Always invalid
-                "predicate": "governedBy",
-                "object": "policy",
-                "object_class": "Policy",
-                "confidence": 0.9,
-                "evidence_span": {
-                    "chunk_id": "chunk_1",
-                    "start_offset": 10,
-                    "end_offset": 50,
-                    "text_snippet": "text",
-                },
-            }
-        ]
-    })
+    mock_llm.generate.return_value = json.dumps(
+        {
+            "triples": [
+                {
+                    "subject": "haccp",
+                    "subject_class": "InvalidClass",  # Always invalid
+                    "predicate": "governedBy",
+                    "object": "policy",
+                    "object_class": "Policy",
+                    "confidence": 0.9,
+                    "evidence_span": {
+                        "chunk_id": "chunk_1",
+                        "start_offset": 10,
+                        "end_offset": 50,
+                        "text_snippet": "text",
+                    },
+                }
+            ]
+        }
+    )
 
     mock_pm = Mock()
     mock_pm.get.return_value = "system prompt"

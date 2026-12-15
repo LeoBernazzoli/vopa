@@ -15,7 +15,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 import openai
 from dotenv import load_dotenv
@@ -30,8 +29,8 @@ from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
 from vopa.v14.prompts import PromptManager
 
-
 # ---- OpenRouter adapter (same pattern as generate_candidates.py) ----
+
 
 @dataclass
 class _TextBlock:
@@ -49,7 +48,9 @@ class _OpenRouterMessages:
     def __init__(self, openai_client: openai.OpenAI):
         self._client = openai_client
 
-    def create(self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list) -> _AnthropicLikeResponse:
+    def create(
+        self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list
+    ) -> _AnthropicLikeResponse:
         oai_messages = [{"role": "system", "content": system}]
         for msg in messages:
             oai_messages.append({"role": msg["role"], "content": msg["content"]})
@@ -74,6 +75,7 @@ class OpenRouterAdapter:
         )
         self.messages = _OpenRouterMessages(self._openai)
 
+
 logging.basicConfig(level=logging.WARNING)
 logger = logging.getLogger(__name__)
 
@@ -89,6 +91,7 @@ GOLDEN_SET_FILE = EVAL_DIR / "ws5_final_golden_set.json"
 @dataclass
 class CapturedTriple:
     """A captured triple with pre/post filter status."""
+
     triple_id: str
     subject: str
     subject_class: str
@@ -132,7 +135,7 @@ def _chunk_text(text: str, chunk_size: int = 600, overlap: int = 100) -> list[tu
         if chunk:
             chunks.append((f"chunk_{idx:04d}", chunk))
             idx += 1
-        start += (chunk_size - overlap)
+        start += chunk_size - overlap
     return chunks
 
 
@@ -220,21 +223,23 @@ def _capture_triples_from_chunks(
                 rej_code = ""
                 rej_detail = ""
 
-            captured.append(CapturedTriple(
-                triple_id=tid,
-                subject=triple.subject,
-                subject_class=triple.subject_class.value,
-                predicate=triple.predicate.value,
-                object=triple.object,
-                object_class=triple.object_class.value,
-                confidence=triple.confidence,
-                evidence_span=evidence_dict,
-                document_id=doc_id,
-                chunk_id=f"{doc_id}_{chunk_id}",
-                filter_status=status,
-                filter_rejection_code=rej_code,
-                filter_rejection_detail=rej_detail,
-            ))
+            captured.append(
+                CapturedTriple(
+                    triple_id=tid,
+                    subject=triple.subject,
+                    subject_class=triple.subject_class.value,
+                    predicate=triple.predicate.value,
+                    object=triple.object,
+                    object_class=triple.object_class.value,
+                    confidence=triple.confidence,
+                    evidence_span=evidence_dict,
+                    document_id=doc_id,
+                    chunk_id=f"{doc_id}_{chunk_id}",
+                    filter_status=status,
+                    filter_rejection_code=rej_code,
+                    filter_rejection_detail=rej_detail,
+                )
+            )
 
     return captured, counter
 
@@ -271,6 +276,7 @@ def collect_all_triples(docs: list[Path]) -> list[CapturedTriple]:
     all_triples: list[CapturedTriple] = []
     # Use a shared counter protected by a lock
     import threading
+
     counter_lock = threading.Lock()
     shared_counter = [0]
 
@@ -281,8 +287,10 @@ def collect_all_triples(docs: list[Path]) -> list[CapturedTriple]:
         triples, end_counter = process_document(doc_path, mapping_client, start)
         with counter_lock:
             shared_counter[0] = max(shared_counter[0], end_counter)
-        print(f"  Done: {doc_path.name} → {len(triples)} triples "
-              f"({sum(1 for t in triples if t.filter_status == 'post_filter')} post-filter)")
+        print(
+            f"  Done: {doc_path.name} → {len(triples)} triples "
+            f"({sum(1 for t in triples if t.filter_status == 'post_filter')} post-filter)"
+        )
         return triples
 
     with ThreadPoolExecutor(max_workers=len(docs)) as executor:
@@ -374,15 +382,17 @@ def build_hard_negatives(triples: list[CapturedTriple]) -> list[dict]:
         for entry in golden.get("golden_set", []):
             if entry.get("label") == "INCORRECT":
                 counter += 1
-                hard_negatives.append({
-                    "hn_id": f"hn_{counter:04d}",
-                    "source": "golden_set_incorrect",
-                    "subject": entry["subject"],
-                    "predicate": entry["predicate"],
-                    "object": entry["object"],
-                    "label": "INCORRECT",
-                    "origin_id": entry.get("id"),
-                })
+                hard_negatives.append(
+                    {
+                        "hn_id": f"hn_{counter:04d}",
+                        "source": "golden_set_incorrect",
+                        "subject": entry["subject"],
+                        "predicate": entry["predicate"],
+                        "object": entry["object"],
+                        "label": "INCORRECT",
+                        "origin_id": entry.get("id"),
+                    }
+                )
 
     # 2. Synthetic hard negatives: swap predicates on CORRECT post-filter triples
     # Map predicates to plausible confusable alternatives
@@ -414,21 +424,25 @@ def build_hard_negatives(triples: list[CapturedTriple]) -> list[dict]:
                 continue
             seen_synthetics.add(key)
             counter += 1
-            hard_negatives.append({
-                "hn_id": f"hn_{counter:04d}",
-                "source": "synthetic_predicate_swap",
-                "subject": t.subject,
-                "predicate": wrong_pred,  # WRONG predicate
-                "object": t.object,
-                "label": "INCORRECT",
-                "original_predicate": t.predicate,
-                "evidence_span": t.evidence_span,
-                "document_id": t.document_id,
-            })
+            hard_negatives.append(
+                {
+                    "hn_id": f"hn_{counter:04d}",
+                    "source": "synthetic_predicate_swap",
+                    "subject": t.subject,
+                    "predicate": wrong_pred,  # WRONG predicate
+                    "object": t.object,
+                    "label": "INCORRECT",
+                    "original_predicate": t.predicate,
+                    "evidence_span": t.evidence_span,
+                    "document_id": t.document_id,
+                }
+            )
 
-    print(f"Built {len(hard_negatives)} hard negatives "
-          f"({sum(1 for h in hard_negatives if h['source'] == 'golden_set_incorrect')} from golden, "
-          f"{sum(1 for h in hard_negatives if h['source'] == 'synthetic_predicate_swap')} synthetic)")
+    print(
+        f"Built {len(hard_negatives)} hard negatives "
+        f"({sum(1 for h in hard_negatives if h['source'] == 'golden_set_incorrect')} from golden, "
+        f"{sum(1 for h in hard_negatives if h['source'] == 'synthetic_predicate_swap')} synthetic)"
+    )
     return hard_negatives
 
 
@@ -440,7 +454,6 @@ def build_split_manifest(docs: list[Path], triples: list[CapturedTriple]) -> dic
     random.seed(42)  # Reproducible split
 
     n_holdout = max(1, math.ceil(len(docs) * 0.30))
-    n_dev = len(docs) - n_holdout
 
     # Shuffle documents
     shuffled = sorted(docs, key=lambda d: d.name)  # deterministic order first
@@ -551,7 +564,9 @@ def main():
     split = build_split_manifest(docs, all_triples)
     SPLIT_FILE.write_text(json.dumps(split, indent=2, ensure_ascii=False))
     print(f"Dev: {len(split['dev_documents'])} docs ({split['dev_triple_count']} triples)")
-    print(f"Holdout: {len(split['holdout_documents'])} docs ({split['holdout_triple_count']} triples)")
+    print(
+        f"Holdout: {len(split['holdout_documents'])} docs ({split['holdout_triple_count']} triples)"
+    )
 
     print("\n=== Done ===")
     print(f"  Triples:       {OUTPUT_FILE}")

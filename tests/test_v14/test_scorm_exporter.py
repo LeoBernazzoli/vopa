@@ -1,9 +1,10 @@
 """Tests for V18 B1: SCORM exporter core."""
 
-from pathlib import Path
 import xml.etree.ElementTree as ET
 import zipfile
+from pathlib import Path
 
+from backend.services.visual_asset_resolver import InMemoryVisualAssetResolver, ResolvedVisualAsset
 from vopa.v14.models.ckb import GlossaryEntry
 from vopa.v14.models.enums import AssessmentStyle, BeatType, BloomLevel
 from vopa.v14.models.runtime import (
@@ -20,7 +21,6 @@ from vopa.v14.models.runtime import (
     VisualAssetRef,
 )
 from vopa.v14.rendering.scorm_exporter import SCORMExporter
-from backend.services.visual_asset_resolver import InMemoryVisualAssetResolver, ResolvedVisualAsset
 
 
 def _make_test_package() -> CoursePackage:
@@ -30,12 +30,31 @@ def _make_test_package() -> CoursePackage:
         objectives=[ModuleObjective(statement="Obj 1", bloom_level=BloomLevel.UNDERSTAND)],
         skeleton=ConversationSkeleton(
             beats=[
-                Beat(type=BeatType.HOOK, topic="Hook", content_points=[ContentPoint(point="Intro")]),
-                Beat(type=BeatType.TEACH, topic="Teach", content_points=[ContentPoint(point="Spiegazione")]),
-                Beat(type=BeatType.EXAMPLE, topic="Example", content_points=[ContentPoint(point="Esempio")]),
-                Beat(type=BeatType.CHECK, topic="Check", question="Domanda?", expected_answer="Risposta"),
+                Beat(
+                    type=BeatType.HOOK, topic="Hook", content_points=[ContentPoint(point="Intro")]
+                ),
+                Beat(
+                    type=BeatType.TEACH,
+                    topic="Teach",
+                    content_points=[ContentPoint(point="Spiegazione")],
+                ),
+                Beat(
+                    type=BeatType.EXAMPLE,
+                    topic="Example",
+                    content_points=[ContentPoint(point="Esempio")],
+                ),
+                Beat(
+                    type=BeatType.CHECK,
+                    topic="Check",
+                    question="Domanda?",
+                    expected_answer="Risposta",
+                ),
                 Beat(type=BeatType.PRACTICE, topic="Practice", scenario="Scenario", task="Task"),
-                Beat(type=BeatType.RECAP, topic="Recap", content_points=[ContentPoint(point="Riepilogo")]),
+                Beat(
+                    type=BeatType.RECAP,
+                    topic="Recap",
+                    content_points=[ContentPoint(point="Riepilogo")],
+                ),
             ]
         ),
         assessment=ModuleAssessment(
@@ -68,8 +87,17 @@ def _make_test_package() -> CoursePackage:
         objectives=[ModuleObjective(statement="Obj 2", bloom_level=BloomLevel.APPLY)],
         skeleton=ConversationSkeleton(
             beats=[
-                Beat(type=BeatType.TEACH, topic="Teach 2", content_points=[ContentPoint(point="Spiegazione 2")]),
-                Beat(type=BeatType.CHECK, topic="Check 2", question="Domanda2?", expected_answer="Risposta2"),
+                Beat(
+                    type=BeatType.TEACH,
+                    topic="Teach 2",
+                    content_points=[ContentPoint(point="Spiegazione 2")],
+                ),
+                Beat(
+                    type=BeatType.CHECK,
+                    topic="Check 2",
+                    question="Domanda2?",
+                    expected_answer="Risposta2",
+                ),
             ]
         ),
         assessment=ModuleAssessment(
@@ -86,7 +114,9 @@ def _make_test_package() -> CoursePackage:
     )
 
     return CoursePackage(
-        metadata=RuntimeMetadata(title="Corso Test SCORM", language="it", estimated_duration_minutes=18, total_modules=2),
+        metadata=RuntimeMetadata(
+            title="Corso Test SCORM", language="it", estimated_duration_minutes=18, total_modules=2
+        ),
         modules=[module1, module2],
         course_closing=CourseClosing(summary_points=["Fine"]),
         glossary=[GlossaryEntry(term="HACCP", definition="Sistema", entity_id="e1")],
@@ -186,7 +216,7 @@ def test_prerequisites_for_second_module(tmp_path: Path) -> None:
     SCORMExporter().export(_make_test_package(), str(output))
     manifest = _read_zip_text(output, "imsmanifest.xml")
 
-    assert 'module_1=&quot;completed&quot;' in manifest
+    assert "module_1=&quot;completed&quot;" in manifest
 
 
 def test_assessment_disabled_removes_assessment_section(tmp_path: Path) -> None:
@@ -228,7 +258,9 @@ def test_native_package_sections_render_opening_transitions_and_closing(tmp_path
     package.course_closing.summary_points = ["Sintesi editoriale"]
     package.course_closing.next_steps = "Step successivo"
     package.course_closing.closing_message = "Chiusura editoriale"
-    package.glossary = [GlossaryEntry(term="Policy", definition="Definizione editoriale", entity_id="g2")]
+    package.glossary = [
+        GlossaryEntry(term="Policy", definition="Definizione editoriale", entity_id="g2")
+    ]
 
     SCORMExporter().export(package, str(output))
     first_html = _read_zip_text(output, "modules/module_1.html")
@@ -253,7 +285,9 @@ def test_export_result_metadata(tmp_path: Path) -> None:
     assert result.metadata["scorm_version"] == "1.2"
 
 
-def test_native_visual_asset_renders_inline_figure_and_includes_shared_asset(tmp_path: Path) -> None:
+def test_native_visual_asset_renders_inline_figure_and_includes_shared_asset(
+    tmp_path: Path,
+) -> None:
     output = tmp_path / "visual_asset.zip"
     package = _make_test_package()
     package.modules[0].skeleton.beats[1].visual_assets = [

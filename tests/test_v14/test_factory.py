@@ -1,11 +1,17 @@
 """Tests for Pipeline Factory."""
 
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.factory import create_ingestion_pipeline, create_generation_pipeline
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
+from vopa.v14.factory import create_generation_pipeline, create_ingestion_pipeline
 from vopa.v14.generation.pipeline import CourseGenerationPipeline
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 
 
 @pytest.fixture
@@ -37,9 +43,7 @@ class TestCreateIngestionPipeline:
         from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
 
         mock_client = MagicMock()
-        pipeline = create_ingestion_pipeline(
-            ckb=ckb, anthropic_client=mock_client, k_voting=3
-        )
+        pipeline = create_ingestion_pipeline(ckb=ckb, anthropic_client=mock_client, k_voting=3)
 
         assert isinstance(pipeline, IngestionPipeline)
         assert isinstance(pipeline.entity_extractor, KVotingEntityExtractor)
@@ -71,9 +75,7 @@ class TestCreateIngestionPipeline:
         from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
 
         mock_client = MagicMock()
-        pipeline = create_ingestion_pipeline(
-            ckb=ckb, anthropic_client=mock_client, k_voting=0
-        )
+        pipeline = create_ingestion_pipeline(ckb=ckb, anthropic_client=mock_client, k_voting=0)
 
         assert not isinstance(pipeline.entity_extractor, KVotingEntityExtractor)
 
@@ -82,9 +84,7 @@ class TestCreateIngestionPipeline:
         from vopa.v14.ingestion.kvoting_extractor import KVotingEntityExtractor
 
         mock_client = MagicMock()
-        pipeline = create_ingestion_pipeline(
-            ckb=ckb, anthropic_client=mock_client, k_voting=1
-        )
+        pipeline = create_ingestion_pipeline(ckb=ckb, anthropic_client=mock_client, k_voting=1)
 
         assert not isinstance(pipeline.entity_extractor, KVotingEntityExtractor)
 
@@ -132,11 +132,13 @@ class TestCreateGenerationPipeline:
 
 
 class TestEndToEnd:
-    @pytest.mark.xfail(reason="SimpleEntityExtractor entities not persisted to CKB by factory pipeline")
+    @pytest.mark.xfail(
+        reason="SimpleEntityExtractor entities not persisted to CKB by factory pipeline"
+    )
     def test_simple_pipeline_runs(self, ckb):
         """Simple pipeline can ingest and generate without LLM."""
         ingestion = create_ingestion_pipeline(ckb=ckb)
-        generation = create_generation_pipeline(ckb=ckb)
+        create_generation_pipeline(ckb=ckb)
 
         # Ingest some content
         doc = ingestion.ingest_text(

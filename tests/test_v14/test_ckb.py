@@ -1,17 +1,15 @@
 """Tests for V14 Company Knowledge Base service layer."""
 
 import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Document, Entity, EntitySource, Relation, Chunk
+from vopa.v14.models.ckb import Chunk, Entity, EntitySource, Relation
 from vopa.v14.models.enums import (
-    DocumentFormat,
     DocumentStatus,
     EntityType,
-    RelationType,
     PrerequisiteStrength,
-    HierarchyType,
+    RelationType,
 )
-from vopa.v14.models.ckb import EntitySource
 
 
 @pytest.fixture
@@ -236,11 +234,13 @@ class TestGraphTraversal:
     def test_entity_ids_with_prerequisites(self, ckb, sample_entities):
         e1, e2 = sample_entities
         # e1 is prerequisite for e2 (source=e1, target=e2)
-        ckb.add_relation(Relation(
-            source_entity_id=e1.id,
-            target_entity_id=e2.id,
-            relation_type=RelationType.PREREQUISITE,
-        ))
+        ckb.add_relation(
+            Relation(
+                source_entity_id=e1.id,
+                target_entity_id=e2.id,
+                relation_type=RelationType.PREREQUISITE,
+            )
+        )
         # Expanding e2 should include e1 (its prerequisite)
         result = ckb.get_entity_ids_with_prerequisites([e2.id])
         assert e2.id in result
@@ -258,11 +258,13 @@ class TestGraphTraversal:
 class TestHierarchy:
     def test_build_hierarchy(self, ckb, sample_entities):
         e1, e2 = sample_entities
-        ckb.add_relation(Relation(
-            source_entity_id=e1.id,
-            target_entity_id=e2.id,
-            relation_type=RelationType.PART_OF,
-        ))
+        ckb.add_relation(
+            Relation(
+                source_entity_id=e1.id,
+                target_entity_id=e2.id,
+                relation_type=RelationType.PART_OF,
+            )
+        )
         ckb.build_hierarchy_from_relations()
         roots = ckb.get_root_nodes()
         assert isinstance(roots, list)

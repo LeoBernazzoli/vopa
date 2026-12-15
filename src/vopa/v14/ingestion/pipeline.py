@@ -22,24 +22,22 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
-from typing import Any, Callable, Optional, Protocol
-from uuid import uuid4
+from typing import Any, Protocol
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.docling_parser import _read_text_file
-from vopa.v14.models.enums import (
-    BloomLevel,
-    DocumentStatus,
-    EntityType,
-    PrerequisiteStrength,
-    RelationType,
-)
 from vopa.v14.models.ckb import (
     Chunk,
     Document,
     Entity,
     EntitySource,
     Relation,
+)
+from vopa.v14.models.enums import (
+    DocumentStatus,
+    EntityType,
+    PrerequisiteStrength,
+    RelationType,
 )
 
 logger = logging.getLogger(__name__)
@@ -48,9 +46,7 @@ logger = logging.getLogger(__name__)
 class EntityExtractorProtocol(Protocol):
     """Protocol for entity extraction (can be LLM-based or mock)."""
 
-    def extract_entities(
-        self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
+    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, Any]]:
         """Extract entities from text.
 
         Returns list of dicts with keys:
@@ -112,9 +108,7 @@ class SimpleEntityExtractor:
     looking for capitalized terms, defined terms, and structural patterns.
     """
 
-    def extract_entities(
-        self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
+    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, Any]]:
         """Extract entities using simple heuristics."""
         entities: list[dict[str, Any]] = []
         seen_names: set[str] = set()
@@ -151,13 +145,15 @@ class SimpleEntityExtractor:
                         name = term.lower()
                         if name not in seen_names:
                             seen_names.add(name)
-                            entities.append({
-                                "canonical_name": term,
-                                "entity_type": self._guess_type(term, defn),
-                                "definition": defn[:500],
-                                "aliases": [],
-                                "confidence": 0.7,
-                            })
+                            entities.append(
+                                {
+                                    "canonical_name": term,
+                                    "entity_type": self._guess_type(term, defn),
+                                    "definition": defn[:500],
+                                    "aliases": [],
+                                    "confidence": 0.7,
+                                }
+                            )
                     break
 
             # Pattern: "Term is ..." / "Term are ..." definitional sentences.
@@ -188,13 +184,15 @@ class SimpleEntityExtractor:
                 name = line.strip("*#-•").strip().lower()
                 if name not in seen_names and len(name) > 2:
                     seen_names.add(name)
-                    entities.append({
-                        "canonical_name": line.strip("*#-•").strip(),
-                        "entity_type": EntityType.CONCEPT.value,
-                        "definition": "",
-                        "aliases": [],
-                        "confidence": 0.5,
-                    })
+                    entities.append(
+                        {
+                            "canonical_name": line.strip("*#-•").strip(),
+                            "entity_type": EntityType.CONCEPT.value,
+                            "definition": "",
+                            "aliases": [],
+                            "confidence": 0.5,
+                        }
+                    )
 
         return entities
 
@@ -228,8 +226,6 @@ class SimpleRelationExtractor:
         relations: list[dict[str, Any]] = []
         lower_text = text.lower()
 
-        entity_names = {e.canonical_name.lower(): e for e in entities}
-
         for e1 in entities:
             for e2 in entities:
                 if e1.id == e2.id:
@@ -248,14 +244,16 @@ class SimpleRelationExtractor:
                 ]
                 for pat in prereq_patterns:
                     if pat in lower_text:
-                        relations.append({
-                            "source_name": e1.canonical_name,
-                            "target_name": e2.canonical_name,
-                            "relation_type": RelationType.PREREQUISITE.value,
-                            "confidence": 0.7,
-                            "evidence_text": pat,
-                            "prerequisite_strength": PrerequisiteStrength.SOFT.value,
-                        })
+                        relations.append(
+                            {
+                                "source_name": e1.canonical_name,
+                                "target_name": e2.canonical_name,
+                                "relation_type": RelationType.PREREQUISITE.value,
+                                "confidence": 0.7,
+                                "evidence_text": pat,
+                                "prerequisite_strength": PrerequisiteStrength.SOFT.value,
+                            }
+                        )
                         break
 
                 # Check for part_of patterns
@@ -266,14 +264,16 @@ class SimpleRelationExtractor:
                 ]
                 for pat in part_of_patterns:
                     if pat in lower_text:
-                        relations.append({
-                            "source_name": e1.canonical_name,
-                            "target_name": e2.canonical_name,
-                            "relation_type": RelationType.PART_OF.value,
-                            "confidence": 0.6,
-                            "evidence_text": pat,
-                            "prerequisite_strength": None,
-                        })
+                        relations.append(
+                            {
+                                "source_name": e1.canonical_name,
+                                "target_name": e2.canonical_name,
+                                "relation_type": RelationType.PART_OF.value,
+                                "confidence": 0.6,
+                                "evidence_text": pat,
+                                "prerequisite_strength": None,
+                            }
+                        )
                         break
 
                 # Co-occurrence → related_to (weak signal)
@@ -281,14 +281,16 @@ class SimpleRelationExtractor:
                     # Check they appear in the same paragraph
                     for para in text.split("\n\n"):
                         if e1_name in para.lower() and e2_name in para.lower():
-                            relations.append({
-                                "source_name": e1.canonical_name,
-                                "target_name": e2.canonical_name,
-                                "relation_type": RelationType.RELATED_TO.value,
-                                "confidence": 0.4,
-                                "evidence_text": para[:200],
-                                "prerequisite_strength": None,
-                            })
+                            relations.append(
+                                {
+                                    "source_name": e1.canonical_name,
+                                    "target_name": e2.canonical_name,
+                                    "relation_type": RelationType.RELATED_TO.value,
+                                    "confidence": 0.4,
+                                    "evidence_text": para[:200],
+                                    "prerequisite_strength": None,
+                                }
+                            )
                             break
 
         return relations
@@ -303,11 +305,11 @@ class IngestionPipeline:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        parser: Optional[DocumentParserProtocol] = None,
-        entity_extractor: Optional[EntityExtractorProtocol] = None,
-        relation_extractor: Optional[RelationExtractorProtocol] = None,
-        embedding_provider: Optional[EmbeddingProviderProtocol] = None,
-        entity_validator: Optional[Any] = None,
+        parser: DocumentParserProtocol | None = None,
+        entity_extractor: EntityExtractorProtocol | None = None,
+        relation_extractor: RelationExtractorProtocol | None = None,
+        embedding_provider: EmbeddingProviderProtocol | None = None,
+        entity_validator: Any | None = None,
         max_concepts_per_chunk: int = 5,
         min_concepts_per_chunk: int = 3,
         chunk_target_chars: int = 650,
@@ -321,13 +323,13 @@ class IngestionPipeline:
         fuzzy_threshold: float = 0.85,
         valorize_pass: bool = True,
         max_relations_per_entity: int = 7,
-        llm: Optional[Any] = None,
-        predicate_verifier_llm: Optional[Any] = None,
+        llm: Any | None = None,
+        predicate_verifier_llm: Any | None = None,
         enable_ontology_processing: bool = False,
-        ontology_mapping_client: Optional[Any] = None,
-        shacl_validator: Optional[Any] = None,
-        cycle_validator: Optional[Any] = None,
-        repair_loop: Optional[Any] = None,
+        ontology_mapping_client: Any | None = None,
+        shacl_validator: Any | None = None,
+        cycle_validator: Any | None = None,
+        repair_loop: Any | None = None,
         max_parallel_entity_sections: int = 64,
         max_parallel_relation_chunks: int = 64,
         max_parallel_ontology_mapping_chunks: int = 128,
@@ -360,7 +362,7 @@ class IngestionPipeline:
         self.max_relations_per_entity = max_relations_per_entity
         self.llm = llm
         self.predicate_verifier_llm = predicate_verifier_llm or llm
-        self._current_page_range: Optional[tuple[int, int]] = None
+        self._current_page_range: tuple[int, int] | None = None
 
         # WS5 Ontology processing components (optional)
         self.enable_ontology_processing = enable_ontology_processing
@@ -388,11 +390,13 @@ class IngestionPipeline:
         if enable_ontology_processing:
             try:
                 from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
+
                 self.predicate_quality_filter = PredicateQualityFilter()
             except ImportError as e:
                 logger.warning(f"PredicateQualityFilter not available: {e}")
             try:
                 from vopa.v14.ontology.predicate_verifier import PredicateVerifier
+
                 self.predicate_verifier = PredicateVerifier(
                     llm=self.predicate_verifier_llm,
                     max_workers=self.max_parallel_predicate_verification,
@@ -436,7 +440,9 @@ class IngestionPipeline:
 
         error_rate = failures / max(total, 1)
         current_scale = self._adaptive_stage_scale.get(stage, 1.0)
-        min_scale = min(1.0, max(self.adaptive_min_workers / max(self.adaptive_max_workers, 1), 0.05))
+        min_scale = min(
+            1.0, max(self.adaptive_min_workers / max(self.adaptive_max_workers, 1), 0.05)
+        )
 
         if error_rate >= self.adaptive_error_rate_high:
             next_scale = max(min_scale, current_scale * self.adaptive_throttle_factor)
@@ -460,8 +466,8 @@ class IngestionPipeline:
         self,
         filepath: str,
         *,
-        page_range: Optional[Any] = None,
-        parser: Optional[Any] = None,
+        page_range: Any | None = None,
+        parser: Any | None = None,
         document_priority: str = "primary",
         **kwargs: Any,
     ) -> Document:
@@ -658,7 +664,7 @@ class IngestionPipeline:
         title: str = "Direct Text Input",
         uploaded_by: str = "",
         language: str = "en",
-        sections: Optional[list[dict]] = None,
+        sections: list[dict] | None = None,
     ) -> Document:
         """Ingest raw text directly (without file parsing).
 
@@ -694,9 +700,7 @@ class IngestionPipeline:
             entities = self._stage_extract_entities(parsed, doc)
 
             if self.normalize_entities:
-                entities, reconciled = self._stage_normalize_and_valorize(
-                    entities, parsed, doc
-                )
+                entities, reconciled = self._stage_normalize_and_valorize(entities, parsed, doc)
             else:
                 reconciled = self._stage_reconcile(entities, doc)
                 reconciled = self._stage_validate_entities(reconciled)
@@ -717,7 +721,7 @@ class IngestionPipeline:
             doc.parsed_sections_count = len(sections)
             self.ckb.update_document_status(doc.id, DocumentStatus.INDEXED)
 
-        except Exception as e:
+        except Exception:
             self.ckb.update_document_status(doc.id, DocumentStatus.ERROR)
             raise
 
@@ -747,7 +751,7 @@ class IngestionPipeline:
         }
 
     @staticmethod
-    def _parse_page_range(page_range: Optional[Any]) -> Optional[tuple[int, int]]:
+    def _parse_page_range(page_range: Any | None) -> tuple[int, int] | None:
         """Normalize page range to a 1-indexed inclusive tuple."""
         if page_range is None:
             return None
@@ -816,7 +820,9 @@ class IngestionPipeline:
             content = section.get("content", "")
             heading = section.get("heading", "")
             extracted = self.entity_extractor.extract_entities(
-                text=content, section=heading, document_id=doc.id,
+                text=content,
+                section=heading,
+                document_id=doc.id,
             )
             for e in extracted:
                 e["_section"] = heading
@@ -884,9 +890,7 @@ class IngestionPipeline:
         if self.embedding_provider:
             needs_embedding = [e for e in reconciled if not e.embedding]
             if needs_embedding:
-                texts = [
-                    f"{e.canonical_name}: {e.definition}" for e in needs_embedding
-                ]
+                texts = [f"{e.canonical_name}: {e.definition}" for e in needs_embedding]
                 try:
                     embeddings = self.embedding_provider.embed_batch(texts)
                     for entity, emb in zip(needs_embedding, embeddings):
@@ -897,9 +901,7 @@ class IngestionPipeline:
         logger.info(f"Reconciled to {len(reconciled)} unique entities")
         return reconciled
 
-    def _stage_validate_entities(
-        self, reconciled: list[Entity]
-    ) -> list[Entity]:
+    def _stage_validate_entities(self, reconciled: list[Entity]) -> list[Entity]:
         """Stage 3.5: Validate entities with EntityValidator (optional).
 
         When entity_validator is set, converts Entity objects to dicts,
@@ -921,9 +923,7 @@ class IngestionPipeline:
         valid_names = {d["canonical_name"].lower() for d in valid_dicts}
 
         filtered = [e for e in reconciled if e.canonical_name.lower() in valid_names]
-        logger.info(
-            "Validation kept %d/%d entities", len(filtered), len(reconciled)
-        )
+        logger.info("Validation kept %d/%d entities", len(filtered), len(reconciled))
 
         # Remove rejected entities from the CKB so they don't appear in the
         # final knowledge base (reconcile_entity adds them eagerly).
@@ -932,7 +932,7 @@ class IngestionPipeline:
             self.ckb.entities.pop(entity.id, None)
             # Also clean up indices if they exist
             self.ckb._name_index.pop(entity.canonical_name.lower(), None)
-            for alias in (entity.aliases or []):
+            for alias in entity.aliases or []:
                 self.ckb._alias_index.pop(alias.lower(), None)
 
         return filtered
@@ -985,9 +985,7 @@ class IngestionPipeline:
             section_entities.append((ents, section_idx))
 
         # Normalize (LLM selection if llm available, fallback otherwise)
-        schema = normalizer.normalize(
-            section_entities, total_sections=len(sections), config=config
-        )
+        schema = normalizer.normalize(section_entities, total_sections=len(sections), config=config)
         logger.info(
             f"Normalized to schema: {len(schema.entities)} entities "
             f"(from {len(raw_entities)} raw, method={schema.selection_method})"
@@ -1025,7 +1023,7 @@ class IngestionPipeline:
         entities: list[Entity],
         raw_text: str,
         doc: Document,
-        chunks: Optional[list[Chunk]] = None,
+        chunks: list[Chunk] | None = None,
     ) -> list[Relation]:
         """Stage 5: Extract relations between entities.
 
@@ -1041,19 +1039,21 @@ class IngestionPipeline:
             for chunk in chunks:
                 chunk_entity_ids = set(chunk.entity_ids)
                 chunk_entities = [
-                    entity_by_id[eid]
-                    for eid in chunk_entity_ids
-                    if eid in entity_by_id
+                    entity_by_id[eid] for eid in chunk_entity_ids if eid in entity_by_id
                 ]
                 if len(chunk_entities) >= 2:
                     qualifying.append((chunk, chunk_entities))
 
             if qualifying:
+
                 def _extract_chunk_rels(
-                    c: "Chunk", ents: list["Entity"],
+                    c: "Chunk",
+                    ents: list["Entity"],
                 ) -> list[dict[str, Any]]:
                     return self.relation_extractor.extract_relations(
-                        entities=ents, text=c.content, document_id=doc.id,
+                        entities=ents,
+                        text=c.content,
+                        document_id=doc.id,
                     )
 
                 failures = 0
@@ -1063,10 +1063,7 @@ class IngestionPipeline:
                     configured_cap=self.max_parallel_relation_chunks,
                 )
                 with ThreadPoolExecutor(max_workers=workers) as pool:
-                    futures = [
-                        pool.submit(_extract_chunk_rels, c, ents)
-                        for c, ents in qualifying
-                    ]
+                    futures = [pool.submit(_extract_chunk_rels, c, ents) for c, ents in qualifying]
                     for future in as_completed(futures):
                         try:
                             all_raw_relations.extend(future.result())
@@ -1105,9 +1102,7 @@ class IngestionPipeline:
                 continue
             seen_pairs.add(pair_key)
 
-            existing = self.ckb.find_relation(
-                source_entity.id, target_entity.id, rel_type
-            )
+            existing = self.ckb.find_relation(source_entity.id, target_entity.id, rel_type)
             if existing:
                 if raw["confidence"] > existing.confidence:
                     existing.confidence = raw["confidence"]
@@ -1132,9 +1127,7 @@ class IngestionPipeline:
         logger.info(f"Extracted {len(relations)} new relations")
         return relations
 
-    def _stage_cooccurrence_relations(
-        self, chunks: list[Chunk], doc: Document
-    ) -> list[Relation]:
+    def _stage_cooccurrence_relations(self, chunks: list[Chunk], doc: Document) -> list[Relation]:
         """Stage 5.5: Create co-occurrence RELATED_TO edges.
 
         For each chunk, creates RELATED_TO relations between all entity pairs
@@ -1154,15 +1147,11 @@ class IngestionPipeline:
                     tgt_id = entity_ids[j]
 
                     # Skip if any relation already exists between this pair
-                    existing = self.ckb.find_relation(
-                        src_id, tgt_id, RelationType.RELATED_TO
-                    )
+                    existing = self.ckb.find_relation(src_id, tgt_id, RelationType.RELATED_TO)
                     if existing:
                         continue
                     # Also check reverse direction
-                    existing_rev = self.ckb.find_relation(
-                        tgt_id, src_id, RelationType.RELATED_TO
-                    )
+                    existing_rev = self.ckb.find_relation(tgt_id, src_id, RelationType.RELATED_TO)
                     if existing_rev:
                         continue
 
@@ -1171,7 +1160,7 @@ class IngestionPipeline:
                         target_entity_id=tgt_id,
                         relation_type=RelationType.RELATED_TO,
                         confidence=0.3,
-                        evidence_text=f"Co-occurrence in chunk",
+                        evidence_text="Co-occurrence in chunk",
                         evidence_document_id=doc.id,
                     )
                     self.ckb.add_relation(relation)
@@ -1262,15 +1251,13 @@ class IngestionPipeline:
                 # Tables/formulas get their own chunk
                 if pending_content:
                     self._flush_dotsocr_chunk(
-                        chunks, pending_content, pending_heading,
-                        pending_page, entity_names, doc
+                        chunks, pending_content, pending_heading, pending_page, entity_names, doc
                     )
                     pending_content = []
                     pending_chars = 0
                 for piece in self._split_long_paragraph(content):
                     self._flush_dotsocr_chunk(
-                        chunks, [piece], heading or pending_heading,
-                        page, entity_names, doc
+                        chunks, [piece], heading or pending_heading, page, entity_names, doc
                     )
                 continue
 
@@ -1291,8 +1278,7 @@ class IngestionPipeline:
                 # Flush pending first
                 if pending_content:
                     self._flush_dotsocr_chunk(
-                        chunks, pending_content, pending_heading,
-                        pending_page, entity_names, doc
+                        chunks, pending_content, pending_heading, pending_page, entity_names, doc
                     )
                     pending_content = []
                     pending_chars = 0
@@ -1300,8 +1286,7 @@ class IngestionPipeline:
                 pieces = self._split_long_paragraph(content)
                 for piece in pieces:
                     self._flush_dotsocr_chunk(
-                        chunks, [piece], pending_heading, page,
-                        entity_names, doc
+                        chunks, [piece], pending_heading, page, entity_names, doc
                     )
                 continue
 
@@ -1309,8 +1294,7 @@ class IngestionPipeline:
             new_total = pending_chars + content_len + (2 if pending_content else 0)
             if pending_content and new_total > self.chunk_target_chars:
                 self._flush_dotsocr_chunk(
-                    chunks, pending_content, pending_heading,
-                    pending_page, entity_names, doc
+                    chunks, pending_content, pending_heading, pending_page, entity_names, doc
                 )
                 pending_content = []
                 pending_chars = 0
@@ -1322,8 +1306,7 @@ class IngestionPipeline:
         # Flush remaining
         if pending_content:
             self._flush_dotsocr_chunk(
-                chunks, pending_content, pending_heading,
-                pending_page, entity_names, doc
+                chunks, pending_content, pending_heading, pending_page, entity_names, doc
             )
 
         # Attach buffered footnotes to the last chunk
@@ -1344,9 +1327,7 @@ class IngestionPipeline:
     ) -> None:
         """Create and append a chunk from dots.ocr content parts."""
         section_dict = {"heading": heading, "page": page}
-        chunk = self._create_chunk_from_paragraphs(
-            doc, section_dict, content_parts, entity_names
-        )
+        chunk = self._create_chunk_from_paragraphs(doc, section_dict, content_parts, entity_names)
         chunks.append(chunk)
 
     def _chunk_paragraph_split(
@@ -1417,10 +1398,9 @@ class IngestionPipeline:
                     merged_text = prev.content + "\n\n" + "\n\n".join(current_paras)
                     prev.content = merged_text
                     merged_lower = merged_text.lower()
-                    prev.entity_ids = list({
-                        eid for name, eid in entity_names.items()
-                        if name in merged_lower
-                    })
+                    prev.entity_ids = list(
+                        {eid for name, eid in entity_names.items() if name in merged_lower}
+                    )
                     prev.concept_density = len(prev.entity_ids) / max(len(merged_text.split()), 1)
                 else:
                     chunk = self._create_chunk_from_paragraphs(
@@ -1483,10 +1463,7 @@ class IngestionPipeline:
         """Create a chunk from paragraph list, finding entities automatically."""
         content = "\n\n".join(paragraphs)
         content_lower = content.lower()
-        entity_ids = list({
-            eid for name, eid in entity_names.items()
-            if name in content_lower
-        })
+        entity_ids = list({eid for name, eid in entity_names.items() if name in content_lower})
         return self._create_chunk(doc, section, [content], entity_ids=set(entity_ids))
 
     def _create_chunk(
@@ -1550,7 +1527,7 @@ class IngestionPipeline:
         for eid, rels in entity_rels.items():
             if len(rels) > self.max_relations_per_entity:
                 sorted_rels = sorted(rels, key=lambda r: r.confidence, reverse=True)
-                for rel in sorted_rels[self.max_relations_per_entity:]:
+                for rel in sorted_rels[self.max_relations_per_entity :]:
                     over_cap_remove.add(rel.id)
 
         keep_ids = {r.id for r in unique} - over_cap_remove
@@ -1597,8 +1574,8 @@ class IngestionPipeline:
 
         # Import ontology components
         try:
-            from vopa.v14.ontology.territory_classifier import TerritoryClassifier
             from vopa.v14.ontology.schema import triples_to_graph
+            from vopa.v14.ontology.territory_classifier import TerritoryClassifier
         except ImportError as e:
             logger.warning(f"Ontology components not available: {e}")
             return
@@ -1618,7 +1595,8 @@ class IngestionPipeline:
             # AND are high-quality domain entities (multi-word with definition).
             # Single-word noise extractions should not make a chunk "known".
             valid_entity_ids = [
-                eid for eid in chunk.entity_ids
+                eid
+                for eid in chunk.entity_ids
                 if eid in self.ckb.entities
                 and len(self.ckb.entities[eid].canonical_name.split()) >= 2
                 and len((self.ckb.entities[eid].definition or "").strip()) >= 10
@@ -1657,11 +1635,15 @@ class IngestionPipeline:
                 "document_id": doc.id,
             }
             try:
-                return chunk, self.ontology_mapping_client.map_chunk_to_triples(
-                    chunk_id=chunk.id,
-                    chunk_text=chunk.content,
-                    context=context,
-                ), None
+                return (
+                    chunk,
+                    self.ontology_mapping_client.map_chunk_to_triples(
+                        chunk_id=chunk.id,
+                        chunk_text=chunk.content,
+                        context=context,
+                    ),
+                    None,
+                )
             except Exception as e:
                 return chunk, None, e
 
@@ -1682,13 +1664,17 @@ class IngestionPipeline:
         for chunk, mapping_output, error in mapping_results:
             if error:
                 mapping_failures += 1
-                logger.error(f"Mapping client error for chunk {chunk.id}: {error} - routing to human queue")
+                logger.error(
+                    f"Mapping client error for chunk {chunk.id}: {error} - routing to human queue"
+                )
                 self._ontology_metrics["triples_failed"] += 1
                 continue
 
             if not mapping_output:
                 mapping_failures += 1
-                logger.warning(f"Mapping failed for chunk {chunk.id} after retries - routing to human queue")
+                logger.warning(
+                    f"Mapping failed for chunk {chunk.id} after retries - routing to human queue"
+                )
                 self._ontology_metrics["triples_failed"] += 1
                 continue
 
@@ -1704,25 +1690,23 @@ class IngestionPipeline:
             # P0 Post-filter: deterministic predicate quality enforcement (layer 2)
             if self.predicate_quality_filter:
                 triples, rejected = self.predicate_quality_filter.filter_triples(triples)
-                self._ontology_metrics["triples_filtered"] = (
-                    self._ontology_metrics.get("triples_filtered", 0) + len(rejected)
-                )
+                self._ontology_metrics["triples_filtered"] = self._ontology_metrics.get(
+                    "triples_filtered", 0
+                ) + len(rejected)
                 if rejected:
                     logger.info(
                         f"Post-filter rejected {len(rejected)} triples from chunk {chunk.id}"
                     )
                 if not triples:
-                    logger.info(
-                        f"All triples filtered for chunk {chunk.id} — skipping validation"
-                    )
+                    logger.info(f"All triples filtered for chunk {chunk.id} — skipping validation")
                     continue
 
             # P0.5 LLM verification: borderline triple re-check (layer 2.5)
             if self.predicate_verifier and self.predicate_verifier.llm:
                 triples, verify_rejected = self.predicate_verifier.verify_triples(triples)
-                self._ontology_metrics["triples_verify_rejected"] = (
-                    self._ontology_metrics.get("triples_verify_rejected", 0) + len(verify_rejected)
-                )
+                self._ontology_metrics["triples_verify_rejected"] = self._ontology_metrics.get(
+                    "triples_verify_rejected", 0
+                ) + len(verify_rejected)
                 if verify_rejected:
                     logger.info(
                         f"Predicate verifier rejected {len(verify_rejected)} borderline triples from chunk {chunk.id}"
@@ -1735,7 +1719,9 @@ class IngestionPipeline:
 
             # Stage 9 & 10: SHACL + cycle validation + repair loop
             if not self.shacl_validator or not self.repair_loop:
-                logger.warning("SHACL validator or repair loop not configured - skipping validation")
+                logger.warning(
+                    "SHACL validator or repair loop not configured - skipping validation"
+                )
                 self._ontology_metrics["triples_passed"] += len(triples)
                 continue
 
@@ -1754,7 +1740,9 @@ class IngestionPipeline:
                     data_graph=data_graph,
                 )
             except Exception as e:
-                logger.error(f"Repair loop error for chunk {chunk.id}: {e} - routing to human queue")
+                logger.error(
+                    f"Repair loop error for chunk {chunk.id}: {e} - routing to human queue"
+                )
                 self._ontology_metrics["triples_failed"] += len(triples)
                 continue
 

@@ -8,7 +8,7 @@ from vopa.v14.rendering.export_factory import (
     list_formats,
     register_exporter,
 )
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class _MockExporter(ExporterProtocol):

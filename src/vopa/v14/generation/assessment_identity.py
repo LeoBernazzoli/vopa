@@ -7,7 +7,6 @@ import re
 
 from vopa.v14.models.runtime import AssessmentQuestion, CourseModule
 
-
 _WHITESPACE_RE = re.compile(r"\s+")
 
 
@@ -21,7 +20,11 @@ def stable_assessment_question_id(
         [
             str(module_id or "").strip(),
             str(question.objective_id or "").strip(),
-            str(question.bloom_level.value if hasattr(question.bloom_level, "value") else question.bloom_level or "").strip(),
+            str(
+                question.bloom_level.value
+                if hasattr(question.bloom_level, "value")
+                else question.bloom_level or ""
+            ).strip(),
             _normalize_text(question.question_text),
         ]
     )

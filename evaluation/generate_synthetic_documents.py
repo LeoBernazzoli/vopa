@@ -20,7 +20,6 @@ import argparse
 import hashlib
 import random
 from pathlib import Path
-from typing import List
 
 
 def main():
@@ -100,8 +99,8 @@ def main():
     print("=" * 60)
     print(f"✓ Generated {len(generated)} synthetic documents")
     print(f"  Output directory: {output_dir}")
-    print(f"\nWARNING: These are synthetic variants. Real documents strongly preferred.")
-    print(f"\nUsage:")
+    print("\nWARNING: These are synthetic variants. Real documents strongly preferred.")
+    print("\nUsage:")
     print(f"  python evaluation/run_real_benchmark.py --documents {output_dir}/*.md")
 
 
@@ -158,11 +157,15 @@ def apply_variations(content: str, variant_id: int) -> str:
     # Add cross-references between sections
     if len(sections) >= 3:
         # Insert a cross-reference in the second section
-        sections[1] += f"\n\n**Nota:** Vedere anche la sezione successiva per approfondimenti (variant {variant_id}).\n"
+        sections[1] += (
+            f"\n\n**Nota:** Vedere anche la sezione successiva per approfondimenti (variant {variant_id}).\n"
+        )
 
     # Add synthetic examples in random sections
     for i in range(1, len(sections), 3):  # Every 3rd section
-        sections[i] += f"\n\n**Esempio {variant_id}:** Caso d'uso specifico per la validazione del sistema.\n"
+        sections[i] += (
+            f"\n\n**Esempio {variant_id}:** Caso d'uso specifico per la validazione del sistema.\n"
+        )
 
     # Reassemble
     varied_content = variant_header + "\n\n".join(sections)

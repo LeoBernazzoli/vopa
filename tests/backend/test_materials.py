@@ -2,10 +2,9 @@
 
 import uuid
 
-import pytest
 from sqlalchemy import select
 
-from backend.models.material import Material, MaterialCanonicalState, MaterialModule, ModuleVersion
+from backend.models.material import MaterialCanonicalState, MaterialModule, ModuleVersion
 from backend.services.versioning import create_version as svc_create_version
 
 
@@ -67,7 +66,11 @@ class TestGetMaterial:
 
         resp = await client.post(
             f"/api/v1/materials/{test_material.id}/course-edit",
-            json={"operation_type": "rename_module", "params": {"module_idx": 0, "new_title": "Nuovo"}, "reason": "Rename"},
+            json={
+                "operation_type": "rename_module",
+                "params": {"module_idx": 0, "new_title": "Nuovo"},
+                "reason": "Rename",
+            },
         )
         assert resp.status_code == 200
         assert resp.json()["operation"] == "rename_module"
@@ -136,9 +139,7 @@ class TestModules:
         await db.commit()
         await db.refresh(module)
 
-        resp = await client.get(
-            f"/api/v1/materials/{test_material.id}/modules/{module.id}"
-        )
+        resp = await client.get(f"/api/v1/materials/{test_material.id}/modules/{module.id}")
         assert resp.status_code == 200
         assert resp.json()["title"] == "Module 1"
 
@@ -421,7 +422,9 @@ class TestModules:
         assert body["beat"]["id"] == "beat_1"
         assert body["candidates"][0]["document_image_asset_id"] == "img_001"
         assert body["candidates"][0]["content_url"].endswith("/img_001/content")
-        assert body["visual_asset_warnings"][0]["dropped_asset_document_image_asset_id"] == "img_old"
+        assert (
+            body["visual_asset_warnings"][0]["dropped_asset_document_image_asset_id"] == "img_old"
+        )
 
     async def test_replace_beat_visual_asset_endpoint_uses_canonical_edit(
         self,
@@ -572,7 +575,17 @@ class TestModules:
 
         captured = {}
 
-        async def fake_replace_notes(*, db, material_id, module_id, notes_md, reason, actor, version_source="user", snapshot_before_apply=True):
+        async def fake_replace_notes(
+            *,
+            db,
+            material_id,
+            module_id,
+            notes_md,
+            reason,
+            actor,
+            version_source="user",
+            snapshot_before_apply=True,
+        ):
             captured["material_id"] = material_id
             captured["module_id"] = module_id
             captured["notes_md"] = notes_md
@@ -629,7 +642,17 @@ class TestModules:
 
         captured = {}
 
-        async def fake_replace_speaker_notes(*, db, material_id, module_id, speaker_notes_md, reason, actor, version_source="user", snapshot_before_apply=True):
+        async def fake_replace_speaker_notes(
+            *,
+            db,
+            material_id,
+            module_id,
+            speaker_notes_md,
+            reason,
+            actor,
+            version_source="user",
+            snapshot_before_apply=True,
+        ):
             captured["material_id"] = material_id
             captured["module_id"] = module_id
             captured["speaker_notes_md"] = speaker_notes_md
@@ -643,7 +666,9 @@ class TestModules:
                 "base_content_json": {"version": 1, "blocks": []},
                 "base_notes_md": None,
                 "base_speaker_notes_md": None,
-                "overlay_ops_json": [{"op": "replace_speaker_notes", "speaker_notes_md": speaker_notes_md}],
+                "overlay_ops_json": [
+                    {"op": "replace_speaker_notes", "speaker_notes_md": speaker_notes_md}
+                ],
                 "resolved_content_json": {"version": 1, "blocks": []},
                 "resolved_content_html": "",
                 "resolved_content_md": "",
@@ -708,7 +733,9 @@ class TestModules:
         assert resp.status_code == 200
         assert resp.json()["projection_version"] == 1
 
-    async def test_update_module_manual_path_creates_version_for_legacy_material(self, client, db, test_material):
+    async def test_update_module_manual_path_creates_version_for_legacy_material(
+        self, client, db, test_material
+    ):
         module = MaterialModule(
             material_id=test_material.id,
             order_index=0,
@@ -775,7 +802,19 @@ class TestModules:
 
         captured = {}
 
-        async def fake_replace_projection(*, db, material_id, module_id, content_json, content_html, content_md, reason, actor, version_source="user", snapshot_before_apply=True):
+        async def fake_replace_projection(
+            *,
+            db,
+            material_id,
+            module_id,
+            content_json,
+            content_html,
+            content_md,
+            reason,
+            actor,
+            version_source="user",
+            snapshot_before_apply=True,
+        ):
             captured["material_id"] = material_id
             captured["module_id"] = module_id
             captured["content_md"] = content_md
@@ -820,7 +859,17 @@ class TestModules:
 
         captured = {}
 
-        async def fake_replace_notes(*, db, material_id, module_id, notes_md, reason, actor, version_source="user", snapshot_before_apply=True):
+        async def fake_replace_notes(
+            *,
+            db,
+            material_id,
+            module_id,
+            notes_md,
+            reason,
+            actor,
+            version_source="user",
+            snapshot_before_apply=True,
+        ):
             captured["material_id"] = material_id
             captured["module_id"] = module_id
             captured["notes_md"] = notes_md
@@ -921,7 +970,19 @@ class TestModules:
             await db.commit()
             return {"operation": operation_type}
 
-        async def fake_replace_projection(*, db, material_id, module_id, content_json, content_html, content_md, reason, actor, version_source="user", snapshot_before_apply=True):
+        async def fake_replace_projection(
+            *,
+            db,
+            material_id,
+            module_id,
+            content_json,
+            content_html,
+            content_md,
+            reason,
+            actor,
+            version_source="user",
+            snapshot_before_apply=True,
+        ):
             calls.append(("overlay", content_md))
             module.content_md = content_md
             await db.commit()
@@ -1001,9 +1062,9 @@ class TestModules:
             "manual_dirty:update_module_fields_not_representable_in_v15"
             in test_material.generation_stats["canonical_projection_dirty_reasons"]
         )
-        assert test_material.generation_stats["canonical_projection_dirty_events"][-1]["fields"] == [
-            "assessment"
-        ]
+        assert test_material.generation_stats["canonical_projection_dirty_events"][-1][
+            "fields"
+        ] == ["assessment"]
 
     async def test_delete_module(self, client, db, test_material):
         module = MaterialModule(
@@ -1015,9 +1076,7 @@ class TestModules:
         await db.commit()
         await db.refresh(module)
 
-        resp = await client.delete(
-            f"/api/v1/materials/{test_material.id}/modules/{module.id}"
-        )
+        resp = await client.delete(f"/api/v1/materials/{test_material.id}/modules/{module.id}")
         assert resp.status_code == 204
 
     async def test_delete_module_reindexes_and_marks_canonical_material_dirty(
@@ -1045,9 +1104,7 @@ class TestModules:
         await db.commit()
         await db.refresh(module_b)
 
-        resp = await client.delete(
-            f"/api/v1/materials/{test_material.id}/modules/{module_a.id}"
-        )
+        resp = await client.delete(f"/api/v1/materials/{test_material.id}/modules/{module_a.id}")
 
         assert resp.status_code == 204
         await db.refresh(module_b)
@@ -1277,7 +1334,12 @@ class TestModules:
                 "patch_ops": [
                     {
                         "op": "append_block",
-                        "block": {"id": "b2", "type": "paragraph", "html": "Nuovo", "outer_tag": "p"},
+                        "block": {
+                            "id": "b2",
+                            "type": "paragraph",
+                            "html": "Nuovo",
+                            "outer_tag": "p",
+                        },
                     }
                 ],
                 "reason": "Append block",
@@ -1417,9 +1479,9 @@ class TestModules:
             "manual_dirty:restore_version_fields_not_representable_in_v15"
             in test_material.generation_stats["canonical_projection_dirty_reasons"]
         )
-        assert test_material.generation_stats["canonical_projection_dirty_events"][-1]["fields"] == [
-            "assessment"
-        ]
+        assert test_material.generation_stats["canonical_projection_dirty_events"][-1][
+            "fields"
+        ] == ["assessment"]
 
 
 class TestStructure:
@@ -1456,9 +1518,7 @@ class TestStructure:
 
     async def test_approve_structure_wrong_status(self, client, test_material):
         # Material is "pending", not "awaiting_approval"
-        resp = await client.post(
-            f"/api/v1/materials/{test_material.id}/structure/approve"
-        )
+        resp = await client.post(f"/api/v1/materials/{test_material.id}/structure/approve")
         assert resp.status_code == 409
 
 
@@ -1549,7 +1609,12 @@ class TestExport:
             order_index=0,
             title="Module 1",
             canonical_module_id="mod_001",
-            overlay_ops_json=[{"op": "append_block", "block": {"id": "b2", "type": "paragraph", "html": "Nuovo", "outer_tag": "p"}}],
+            overlay_ops_json=[
+                {
+                    "op": "append_block",
+                    "block": {"id": "b2", "type": "paragraph", "html": "Nuovo", "outer_tag": "p"},
+                }
+            ],
             content_json={
                 "version": 1,
                 "blocks": [

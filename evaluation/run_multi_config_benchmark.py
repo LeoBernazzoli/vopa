@@ -17,12 +17,13 @@ import argparse
 import json
 import os
 import sys
-import time
 import threading
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
+
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -31,20 +32,21 @@ load_dotenv()
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from dataclasses import dataclass
+
+# Import OpenRouter adapter from evaluation utils
+import openai
+
 from vopa.v14.factory import (
     create_ingestion_pipeline,
     create_sqlite_store,
 )
 from vopa.v14.llm.claude_provider import ClaudeLLMProvider
-from vopa.v14.prompts import PromptManager
-from vopa.v14.ontology.mapping_client import OntologyMappingClient
-from vopa.v14.ontology.shacl_validator import SHACLValidator
 from vopa.v14.ontology.cycle_validator import CycleValidator
+from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.ontology.repair_loop import SHACLRepairLoop
-
-# Import OpenRouter adapter from evaluation utils
-import openai
-from dataclasses import dataclass
+from vopa.v14.ontology.shacl_validator import SHACLValidator
+from vopa.v14.prompts import PromptManager
 
 
 @dataclass
@@ -63,7 +65,9 @@ class _OpenRouterMessages:
     def __init__(self, openai_client: openai.OpenAI):
         self._client = openai_client
 
-    def create(self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list) -> _AnthropicLikeResponse:
+    def create(
+        self, *, model: str, max_tokens: int, temperature: float, system: str, messages: list
+    ) -> _AnthropicLikeResponse:
         oai_messages = [{"role": "system", "content": system}]
         for msg in messages:
             oai_messages.append({"role": msg["role"], "content": msg["content"]})
@@ -192,7 +196,7 @@ def main():
             print("Non-interactive mode: continuing anyway")
 
     # Initialize store
-    store = create_sqlite_store()
+    create_sqlite_store()
 
     # Check for API key and initialize ontology components
     api_key = os.getenv("OPENROUTER_API_KEY")
@@ -264,6 +268,7 @@ def main():
         try:
             # Create fresh CKB for this run (thread-local, no shared state)
             from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+
             ckb = CompanyKnowledgeBase()
 
             # For non-PDF files (markdown, txt), skip PDF parsers and use
@@ -333,7 +338,9 @@ def main():
 
                 # Calculate SHACL pass rate
                 if triples_generated > 0:
-                    run_result["shacl_pass_rate"] = (triples_passed + triples_warned) / triples_generated
+                    run_result["shacl_pass_rate"] = (
+                        triples_passed + triples_warned
+                    ) / triples_generated
                 else:
                     run_result["shacl_pass_rate"] = 0.0
 
@@ -351,7 +358,9 @@ def main():
             run_result["error"] = str(e)
             with results_lock:
                 completed_count[0] += 1
-            print(f"  [{completed_count[0]}/{total_runs}] ✗ {doc_path.name} × {config['name']}: {e}")
+            print(
+                f"  [{completed_count[0]}/{total_runs}] ✗ {doc_path.name} × {config['name']}: {e}"
+            )
 
         finally:
             run_result["total_time_seconds"] = time.time() - run_start
@@ -389,7 +398,9 @@ def main():
     # Sort results by run_index for deterministic output
     run_results.sort(key=lambda r: r["run_index"])
 
-    print(f"\n⏱  All {total_runs} runs completed in {time.time() - benchmark_start:.1f}s (wall clock)")
+    print(
+        f"\n⏱  All {total_runs} runs completed in {time.time() - benchmark_start:.1f}s (wall clock)"
+    )
 
     # Calculate aggregate metrics
     print("\n" + "=" * 70)
@@ -399,42 +410,36 @@ def main():
     success_count = sum(1 for r in run_results if r["status"] == "success")
     failure_count = len(run_results) - success_count
 
-    print(f"\nOverall:")
+    print("\nOverall:")
     print(f"  Total runs: {len(run_results)}")
-    print(f"  Successes: {success_count} ({success_count/len(run_results)*100:.1f}%)")
-    print(f"  Failures: {failure_count} ({failure_count/len(run_results)*100:.1f}%)")
+    print(f"  Successes: {success_count} ({success_count / len(run_results) * 100:.1f}%)")
+    print(f"  Failures: {failure_count} ({failure_count / len(run_results) * 100:.1f}%)")
 
     # Per-configuration breakdown
-    print(f"\nPer-configuration breakdown:")
+    print("\nPer-configuration breakdown:")
     for config in configs_to_run:
         config_runs = [r for r in run_results if r["config_name"] == config["name"]]
         config_success = sum(1 for r in config_runs if r["status"] == "success")
         print(
-            f"  {config['name']:20s}: {config_success}/{len(config_runs)} success ({config_success/len(config_runs)*100:.0f}%)"
+            f"  {config['name']:20s}: {config_success}/{len(config_runs)} success ({config_success / len(config_runs) * 100:.0f}%)"
         )
 
     # Per-document breakdown
-    print(f"\nPer-document breakdown:")
+    print("\nPer-document breakdown:")
     for doc_path in valid_docs:
         doc_runs = [r for r in run_results if r["doc_name"] == doc_path.name]
         doc_success = sum(1 for r in doc_runs if r["status"] == "success")
         print(
-            f"  {doc_path.name:30s}: {doc_success}/{len(doc_runs)} success ({doc_success/len(doc_runs)*100:.0f}%)"
+            f"  {doc_path.name:30s}: {doc_success}/{len(doc_runs)} success ({doc_success / len(doc_runs) * 100:.0f}%)"
         )
 
     if success_count > 0:
         successful_runs = [r for r in run_results if r["status"] == "success"]
-        avg_time = sum(r["total_time_seconds"] for r in successful_runs) / len(
-            successful_runs
-        )
-        avg_entities = sum(r["entity_count"] for r in successful_runs) / len(
-            successful_runs
-        )
-        avg_relations = sum(r["relation_count"] for r in successful_runs) / len(
-            successful_runs
-        )
+        avg_time = sum(r["total_time_seconds"] for r in successful_runs) / len(successful_runs)
+        avg_entities = sum(r["entity_count"] for r in successful_runs) / len(successful_runs)
+        avg_relations = sum(r["relation_count"] for r in successful_runs) / len(successful_runs)
 
-        print(f"\nSuccessful runs averages:")
+        print("\nSuccessful runs averages:")
         print(f"  Time: {avg_time:.2f}s")
         print(f"  Entities: {avg_entities:.1f}")
         print(f"  Relations: {avg_relations:.1f}")
@@ -443,16 +448,24 @@ def main():
         if enable_ontology:
             runs_with_triples = [r for r in successful_runs if "triples_generated" in r]
             if runs_with_triples:
-                avg_triples = sum(r["triples_generated"] for r in runs_with_triples) / len(runs_with_triples)
-                avg_passed = sum(r["triples_passed_shacl"] for r in runs_with_triples) / len(runs_with_triples)
-                avg_failed = sum(r["triples_failed_shacl"] for r in runs_with_triples) / len(runs_with_triples)
-                avg_pass_rate = sum(r["shacl_pass_rate"] for r in runs_with_triples) / len(runs_with_triples)
+                avg_triples = sum(r["triples_generated"] for r in runs_with_triples) / len(
+                    runs_with_triples
+                )
+                avg_passed = sum(r["triples_passed_shacl"] for r in runs_with_triples) / len(
+                    runs_with_triples
+                )
+                avg_failed = sum(r["triples_failed_shacl"] for r in runs_with_triples) / len(
+                    runs_with_triples
+                )
+                avg_pass_rate = sum(r["shacl_pass_rate"] for r in runs_with_triples) / len(
+                    runs_with_triples
+                )
 
-                print(f"\n✓ Ontology Processing Metrics:")
+                print("\n✓ Ontology Processing Metrics:")
                 print(f"  Triples Generated: {avg_triples:.1f}")
                 print(f"  Triples Passed SHACL: {avg_passed:.1f}")
                 print(f"  Triples Failed SHACL: {avg_failed:.1f}")
-                print(f"  SHACL Pass Rate: {avg_pass_rate*100:.1f}%")
+                print(f"  SHACL Pass Rate: {avg_pass_rate * 100:.1f}%")
 
                 # P0 BLOCKER CHECK
                 if avg_triples == 0:
@@ -536,7 +549,7 @@ def generate_latency_report(
         "",
         "## Execution Strategy",
         "",
-        f"**Approach:** Multi-configuration integration validation",
+        "**Approach:** Multi-configuration integration validation",
         f"**Documents:** {len(documents)} unique documents",
         f"**Configurations:** {len(configurations)} parameter variants",
         f"**Total Runs:** {len(run_results)} ({len(documents)} docs × {len(configurations)} configs)",
@@ -574,14 +587,14 @@ def generate_latency_report(
             "## Results Summary",
             "",
             f"**Total Runs:** {len(run_results)}",
-            f"**Successful:** {len(successful_runs)} ({len(successful_runs)/len(run_results)*100:.1f}%)",
-            f"**Failed:** {len(run_results) - len(successful_runs)} ({(len(run_results) - len(successful_runs))/len(run_results)*100:.1f}%)",
+            f"**Successful:** {len(successful_runs)} ({len(successful_runs) / len(run_results) * 100:.1f}%)",
+            f"**Failed:** {len(run_results) - len(successful_runs)} ({(len(run_results) - len(successful_runs)) / len(run_results) * 100:.1f}%)",
             "",
             "## Overall Latency",
             "",
             "| Metric | Time (seconds) |",
             "|--------|----------------|",
-            f"| Mean | {sum(total_times)/len(total_times) if total_times else 0:.2f} |",
+            f"| Mean | {sum(total_times) / len(total_times) if total_times else 0:.2f} |",
             f"| Median (p50) | {percentile(total_times, 0.50):.2f} |",
             f"| p95 | {percentile(total_times, 0.95):.2f} |",
             f"| p99 | {percentile(total_times, 0.99):.2f} |",
@@ -609,8 +622,8 @@ def generate_latency_report(
         if config_times:
             lines.append(
                 f"| {config['name']} | {len(config_runs)} | "
-                f"{len(config_success)/len(config_runs)*100:.0f}% | "
-                f"{sum(config_times)/len(config_times):.2f} | "
+                f"{len(config_success) / len(config_runs) * 100:.0f}% | "
+                f"{sum(config_times) / len(config_times):.2f} | "
                 f"{percentile(config_times, 0.50):.2f} | "
                 f"{percentile(config_times, 0.95):.2f} |"
             )
@@ -660,7 +673,7 @@ def generate_latency_report(
         for stage_name in sorted(stage_latencies.keys()):
             timings = stage_latencies[stage_name]
             lines.append(
-                f"| {stage_name} | {sum(timings)/len(timings):.2f} | "
+                f"| {stage_name} | {sum(timings) / len(timings):.2f} | "
                 f"{percentile(timings, 0.50):.2f} | "
                 f"{percentile(timings, 0.95):.2f} | "
                 f"{percentile(timings, 0.99):.2f} |"

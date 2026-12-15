@@ -12,7 +12,6 @@ from pathlib import Path
 
 import networkx as nx
 
-
 TYPE_COLORS = {
     "concept": "#1f77b4",
     "procedure": "#ff7f0e",
@@ -466,11 +465,14 @@ def _render_classic_html(nodes: list[dict], edges: list[dict], meta: dict, sourc
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render V15.2 extraction JSON to HTML graph viewer.")
+    parser = argparse.ArgumentParser(
+        description="Render V15.2 extraction JSON to HTML graph viewer."
+    )
     parser.add_argument("--input", required=True, help="Path to extraction_*.json")
     parser.add_argument("--output", default="", help="Output HTML path (default: next to input)")
-    parser.add_argument("--mode", choices=["offline", "classic"], default="offline",
-                        help="Viewer mode")
+    parser.add_argument(
+        "--mode", choices=["offline", "classic"], default="offline", help="Viewer mode"
+    )
     parser.add_argument("--max-nodes", type=int, default=1400, help="Max nodes to render (0 = all)")
     args = parser.parse_args()
 
@@ -480,7 +482,11 @@ def main() -> None:
     if args.output:
         output_path = Path(args.output).expanduser().resolve()
     else:
-        default_name = "knowledge_graph_view_offline.html" if args.mode == "offline" else "knowledge_graph_view.html"
+        default_name = (
+            "knowledge_graph_view_offline.html"
+            if args.mode == "offline"
+            else "knowledge_graph_view.html"
+        )
         output_path = input_path.with_name(default_name)
 
     data = json.loads(input_path.read_text(encoding="utf-8"))

@@ -1,12 +1,11 @@
 """Tests for the OIDC auth middleware behavior."""
 
 import pytest
-
 from fastapi import FastAPI, Request
 from httpx import ASGITransport, AsyncClient
 
 from backend.config import get_settings
-from backend.middleware.auth import OIDCAuthMiddleware, PUBLIC_PATHS
+from backend.middleware.auth import PUBLIC_PATHS, OIDCAuthMiddleware
 
 
 class TestPublicPaths:

@@ -1,9 +1,7 @@
 """Impact Graph — dependency analysis for selective regeneration."""
 
 import logging
-from dataclasses import dataclass, field
 
-from vopa.v14.models.enums import BeatType
 from vopa.v14.models.review import EditOperation, EditOperationType, ImpactReport
 from vopa.v14.models.runtime import CoursePackage
 
@@ -46,9 +44,7 @@ class ImpactAnalyzer:
 
     # ── Per-operation handlers ──
 
-    def _impact_split_module(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_split_module(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         idx = edit.params.get("module_idx", -1)
         module_impacts = [idx]
         obj_ids, beat_ids, q_ids = self._all_ids_for_modules(pkg, module_impacts)
@@ -62,9 +58,7 @@ class ImpactAnalyzer:
             reason=f"Split affects module {idx} only",
         )
 
-    def _impact_merge_modules(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_merge_modules(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         indices = edit.params.get("module_indices", [])
         obj_ids, beat_ids, q_ids = self._all_ids_for_modules(pkg, indices)
         return ImpactReport(
@@ -77,9 +71,7 @@ class ImpactAnalyzer:
             reason=f"Merge affects modules {indices}",
         )
 
-    def _impact_move_entity(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_move_entity(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         from_idx = edit.params.get("from_module_idx", -1)
         to_idx = edit.params.get("to_module_idx", -1)
         entity_id = edit.params.get("entity_id", "")
@@ -115,9 +107,7 @@ class ImpactAnalyzer:
             reason=f"Move entity {entity_id} affects modules {module_impacts}",
         )
 
-    def _impact_set_bloom(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_set_bloom(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         idx = edit.params.get("module_idx", -1)
         obj_ids, beat_ids, q_ids = self._all_ids_for_modules(pkg, [idx])
         return ImpactReport(
@@ -130,9 +120,7 @@ class ImpactAnalyzer:
             reason=f"Bloom change affects module {idx}",
         )
 
-    def _impact_force_include(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_force_include(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         target_idx = edit.params.get("module_idx", len(pkg.modules) - 1)
         obj_ids, beat_ids, q_ids = self._all_ids_for_modules(pkg, [target_idx])
         return ImpactReport(
@@ -145,9 +133,7 @@ class ImpactAnalyzer:
             reason=f"Force include affects module {target_idx}",
         )
 
-    def _impact_force_exclude(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_force_exclude(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         idx = edit.params.get("module_idx", -1)
         entity_id = edit.params.get("entity_id", "")
         obj_ids: list[str] = []
@@ -177,9 +163,7 @@ class ImpactAnalyzer:
             reason=f"Force exclude entity {entity_id} from module {idx}",
         )
 
-    def _impact_regenerate_module(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_regenerate_module(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         idx = edit.params.get("module_idx", -1)
         scope = str(edit.params.get("regeneration_scope") or "full_module")
         obj_ids, beat_ids, q_ids = self._all_ids_for_modules(pkg, [idx])
@@ -187,9 +171,7 @@ class ImpactAnalyzer:
             module = pkg.modules[idx]
             target_indices = set(edit.params.get("target_beat_indices") or [])
             beat_ids = [
-                beat.id
-                for beat in module.skeleton.beats
-                if beat.sequence in target_indices
+                beat.id for beat in module.skeleton.beats if beat.sequence in target_indices
             ]
         elif scope == "intro":
             beat_ids = []
@@ -209,9 +191,7 @@ class ImpactAnalyzer:
             reason=f"{scope} regeneration of module {idx}",
         )
 
-    def _impact_visual_asset_edit(
-        self, pkg: CoursePackage, edit: EditOperation
-    ) -> ImpactReport:
+    def _impact_visual_asset_edit(self, pkg: CoursePackage, edit: EditOperation) -> ImpactReport:
         idx = edit.params.get("module_idx", -1)
         beat_id = str(edit.params.get("beat_id", ""))
         return ImpactReport(

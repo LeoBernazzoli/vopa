@@ -7,11 +7,9 @@ Covers 4 root-cause categories from the annotation report:
 - D: Domain-knowledge inference (compito high bar)
 """
 
-import pytest
-
-from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.predicate_quality_filter import PredicateQualityFilter
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 
 
 def _make_triple(
@@ -50,6 +48,7 @@ def _rejected_code(triple: OntologyTriple) -> str | None:
 # ---------------------------------------------------------------------------
 # Category A: Object type violation — non-normative objects
 # ---------------------------------------------------------------------------
+
 
 def test_governedby_object_blocklist_concetto_rejected():
     """'Concetto Authentication' is not a normative artifact — must be rejected."""
@@ -119,6 +118,7 @@ def test_governedby_object_missing_required_type_rejected():
 # Category C: No explicit govern verb binding subject to object
 # ---------------------------------------------------------------------------
 
+
 def test_governedby_verb_not_binding_rejected():
     """Govern verb exists but entity tokens are far from it — verb not binding."""
     triple = _make_triple(
@@ -167,6 +167,7 @@ def test_governedby_verb_not_binding_rejected():
 # Category D: Domain-knowledge inference (compito high bar)
 # ---------------------------------------------------------------------------
 
+
 def test_governedby_compito_high_bar_low_confidence_rejected():
     """compito subject with confidence < 0.90 must be rejected."""
     triple = _make_triple(
@@ -211,6 +212,7 @@ def test_governedby_compito_high_bar_passes_at_090():
 # Confidence threshold checks (GOVERNED_BY uses 0.85)
 # ---------------------------------------------------------------------------
 
+
 def test_governedby_confidence_below_085_rejected():
     """governedBy with confidence < 0.85 must be rejected via PF_LOW_CONFIDENCE."""
     triple = _make_triple(
@@ -231,6 +233,7 @@ def test_governedby_confidence_below_085_rejected():
 # ---------------------------------------------------------------------------
 # Valid governedBy — must pass through
 # ---------------------------------------------------------------------------
+
 
 def test_governedby_valid_normative_passes():
     """Valid governedBy triple with normative object and governing verb passes."""

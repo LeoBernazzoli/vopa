@@ -1,7 +1,5 @@
 """Tests for variable skeleton structure per content type."""
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
@@ -29,7 +27,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 # ── Helpers ──
 
@@ -291,10 +288,7 @@ class TestTeachBeatSizing:
 
     def test_no_teach_beat_exceeds_3_entities(self):
         ckb = CompanyKnowledgeBase()
-        entities = [
-            _make_entity(ckb, f"Concetto {i}", EntityType.CONCEPT)
-            for i in range(6)
-        ]
+        entities = [_make_entity(ckb, f"Concetto {i}", EntityType.CONCEPT) for i in range(6)]
         bp = _make_blueprint([e.id for e in entities])
         config = _make_config()
 
@@ -309,10 +303,7 @@ class TestTeachBeatSizing:
 
     def test_6_entities_produce_2_teach_beats(self):
         ckb = CompanyKnowledgeBase()
-        entities = [
-            _make_entity(ckb, f"Entità {i}", EntityType.CONCEPT)
-            for i in range(6)
-        ]
+        entities = [_make_entity(ckb, f"Entità {i}", EntityType.CONCEPT) for i in range(6)]
         bp = _make_blueprint([e.id for e in entities])
         config = _make_config()
 
@@ -324,10 +315,7 @@ class TestTeachBeatSizing:
 
     def test_3_entities_produce_1_teach_beat(self):
         ckb = CompanyKnowledgeBase()
-        entities = [
-            _make_entity(ckb, f"Concetto {i}", EntityType.CONCEPT)
-            for i in range(3)
-        ]
+        entities = [_make_entity(ckb, f"Concetto {i}", EntityType.CONCEPT) for i in range(3)]
         bp = _make_blueprint([e.id for e in entities])
         config = _make_config()
 
@@ -356,10 +344,7 @@ class TestTeachBeatSizing:
 
     def test_teach_duration_scales_with_entities(self):
         ckb = CompanyKnowledgeBase()
-        entities = [
-            _make_entity(ckb, f"Concetto {i}", EntityType.CONCEPT)
-            for i in range(3)
-        ]
+        entities = [_make_entity(ckb, f"Concetto {i}", EntityType.CONCEPT) for i in range(3)]
         bp = _make_blueprint([e.id for e in entities])
         config = _make_config()
 
@@ -384,8 +369,9 @@ class TestPracticeScenario:
 
     def test_llm_practice_scenario_used(self):
         from unittest.mock import MagicMock
+
         ckb = CompanyKnowledgeBase()
-        e = _make_entity(ckb, "Sistema HACCP", EntityType.PROCEDURE)
+        _make_entity(ckb, "Sistema HACCP", EntityType.PROCEDURE)
         mock_llm = MagicMock()
         mock_llm.generate_json.return_value = {
             "scenario": "Sei il responsabile della sicurezza alimentare in un ristorante. Un cliente segnala un caso di intossicazione. Devi attivare le procedure HACCP per identificare il punto critico di controllo compromesso.",
@@ -394,8 +380,11 @@ class TestPracticeScenario:
         }
         gen = SkeletonGenerator(ckb=ckb, llm=mock_llm)
         result = gen._generate_practice_scenario(
-            ["Sistema HACCP"], {"Sistema HACCP": "sistema di sicurezza alimentare"},
-            ["Il sistema HACCP prevede 7 principi"], BloomLevel.APPLY, _make_config(),
+            ["Sistema HACCP"],
+            {"Sistema HACCP": "sistema di sicurezza alimentare"},
+            ["Il sistema HACCP prevede 7 principi"],
+            BloomLevel.APPLY,
+            _make_config(),
         )
         assert len(result["scenario"]) >= 100
         assert "Immagina una situazione reale" not in result["scenario"]
@@ -404,18 +393,27 @@ class TestPracticeScenario:
         ckb = CompanyKnowledgeBase()
         gen = SkeletonGenerator(ckb=ckb, llm=None)
         result = gen._generate_practice_scenario(
-            ["Qualità"], {"Qualità": "gestione"}, [], BloomLevel.APPLY, _make_config(),
+            ["Qualità"],
+            {"Qualità": "gestione"},
+            [],
+            BloomLevel.APPLY,
+            _make_config(),
         )
         assert "Qualità" in result["scenario"]
 
     def test_practice_fallback_when_llm_fails(self):
         from unittest.mock import MagicMock
+
         ckb = CompanyKnowledgeBase()
         mock_llm = MagicMock()
         mock_llm.generate_json.side_effect = RuntimeError("API error")
         gen = SkeletonGenerator(ckb=ckb, llm=mock_llm)
         result = gen._generate_practice_scenario(
-            ["DPI"], {"DPI": "dispositivi protezione"}, [], BloomLevel.APPLY, _make_config(),
+            ["DPI"],
+            {"DPI": "dispositivi protezione"},
+            [],
+            BloomLevel.APPLY,
+            _make_config(),
         )
         assert "DPI" in result["scenario"]
 
@@ -432,6 +430,7 @@ class TestRecapContent:
 
     def test_llm_recap_used(self):
         from unittest.mock import MagicMock
+
         ckb = CompanyKnowledgeBase()
         e = _make_entity(ckb, "ISO 9001", EntityType.CONCEPT)
         mock_llm = MagicMock()
@@ -443,8 +442,11 @@ class TestRecapContent:
         }
         gen = SkeletonGenerator(ckb=ckb, llm=mock_llm)
         result = gen._generate_recap_content(
-            ["ISO 9001"], {"ISO 9001": "standard di qualità"},
-            [e.id], ["ISO 9001 definisce requisiti"], _make_config(),
+            ["ISO 9001"],
+            {"ISO 9001": "standard di qualità"},
+            [e.id],
+            ["ISO 9001 definisce requisiti"],
+            _make_config(),
         )
         assert len(result) == 2
         assert not any(cp.point.startswith("Punto chiave:") for cp in result)
@@ -454,22 +456,29 @@ class TestRecapContent:
         e = _make_entity(ckb, "Qualità", EntityType.CONCEPT)
         gen = SkeletonGenerator(ckb=ckb, llm=None)
         result = gen._generate_recap_content(
-            ["Qualità"], {"Qualità": "gestione qualità"},
-            [e.id], [], _make_config(),
+            ["Qualità"],
+            {"Qualità": "gestione qualità"},
+            [e.id],
+            [],
+            _make_config(),
         )
         assert len(result) == 1
         assert "Qualità" in result[0].point
 
     def test_recap_fallback_when_llm_fails(self):
         from unittest.mock import MagicMock
+
         ckb = CompanyKnowledgeBase()
         e = _make_entity(ckb, "HACCP", EntityType.CONCEPT)
         mock_llm = MagicMock()
         mock_llm.generate_json.side_effect = RuntimeError("API error")
         gen = SkeletonGenerator(ckb=ckb, llm=mock_llm)
         result = gen._generate_recap_content(
-            ["HACCP"], {"HACCP": "sistema di sicurezza"},
-            [e.id], [], _make_config(),
+            ["HACCP"],
+            {"HACCP": "sistema di sicurezza"},
+            [e.id],
+            [],
+            _make_config(),
         )
         assert len(result) == 1
         assert "HACCP" in result[0].point
@@ -479,7 +488,6 @@ class TestCheckQuestionVariety:
     """Fix 4: Check questions should vary, not always 'Puoi spiegarmi...'."""
 
     def test_template_check_fallback_produces_valid_question(self):
-        from vopa.v14.models.ckb import Entity
         ckb = CompanyKnowledgeBase()
         e = _make_entity(ckb, "Sistema HACCP", EntityType.CONCEPT)
         gen = SkeletonGenerator(ckb=ckb)
@@ -491,6 +499,7 @@ class TestCheckQuestionVariety:
 
     def test_llm_check_question_used(self):
         from unittest.mock import MagicMock
+
         ckb = CompanyKnowledgeBase()
         e = _make_entity(ckb, "ISO 9001", EntityType.CONCEPT)
         mock_llm = MagicMock()
@@ -498,12 +507,18 @@ class TestCheckQuestionVariety:
             "question": "Quali sono i principi fondamentali dello standard ISO 9001?",
             "expected_answer": "Il learner menziona miglioramento continuo e soddisfazione cliente",
             "wrong_answer_patterns": [
-                {"pattern": "confonde ISO 9001 con ISO 14001", "misconception": "terminology_confusion"}
+                {
+                    "pattern": "confonde ISO 9001 con ISO 14001",
+                    "misconception": "terminology_confusion",
+                }
             ],
         }
         gen = SkeletonGenerator(ckb=ckb, llm=mock_llm)
         result = gen._generate_check_question(
-            ckb.get_entity(e.id), ["ISO 9001 definisce requisiti di qualità"], BloomLevel.UNDERSTAND, _make_config()
+            ckb.get_entity(e.id),
+            ["ISO 9001 definisce requisiti di qualità"],
+            BloomLevel.UNDERSTAND,
+            _make_config(),
         )
         assert "principi fondamentali" in result["question"]
 
@@ -518,6 +533,7 @@ class TestCheckQuestionVariety:
 
     def test_check_fallback_when_llm_fails(self):
         from unittest.mock import MagicMock
+
         ckb = CompanyKnowledgeBase()
         e = _make_entity(ckb, "Procedure DPI", EntityType.PROCEDURE)
         mock_llm = MagicMock()
@@ -603,10 +619,12 @@ class TestV167PromptAssertions:
 
     def test_practice_prompt_contains_char_limit(self):
         from vopa.v14.prompts import prompt_manager
+
         text = prompt_manager.get("skeleton", "practice_scenario_user")
         assert "300 caratteri" in text or "300" in text
 
     def test_practice_prompt_contains_compatto(self):
         from vopa.v14.prompts import prompt_manager
+
         text = prompt_manager.get("skeleton", "practice_scenario_user")
         assert "compatto" in text

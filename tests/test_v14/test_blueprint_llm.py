@@ -1,22 +1,39 @@
 """Tests for LLM-enhanced BlueprintGenerator."""
 
-import json
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
-from vopa.v14.generation.scope_resolver import ScopeResolver
-from vopa.v14.generation.module_clusterer import ModuleClusterer
 from vopa.v14.generation.blueprint_generator import BlueprintGenerator
+from vopa.v14.generation.module_clusterer import ModuleClusterer
+from vopa.v14.generation.scope_resolver import ScopeResolver
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 from vopa.v14.models.config import (
-    Audience, CourseAssessment, CourseConfig, ModuleFormat,
-    Scope, ScopeDocument, Structure, VoiceConfig,
+    Audience,
+    CourseAssessment,
+    CourseConfig,
+    ModuleFormat,
+    Scope,
+    ScopeDocument,
+    Structure,
+    VoiceConfig,
 )
 from vopa.v14.models.enums import (
-    AssessmentStyle, BlueprintStatus, CheckFrequency, CourseDifficulty,
-    DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+    AssessmentStyle,
+    BlueprintStatus,
+    CheckFrequency,
+    CourseDifficulty,
+    DocumentPriority,
+    InteractionLevel,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Gestione Qualita
@@ -76,18 +93,27 @@ def config(populated_ckb):
 class MockLLMProvider:
     """Mock LLM that returns structured responses."""
 
-    def generate(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3) -> str:
+    def generate(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3
+    ) -> str:
         if "titolo" in system_prompt.lower() or "titolo" in user_prompt.lower():
             return "Verificare la Qualità: dall'Audit alla Conformità"
         if "arco narrativo" in system_prompt.lower() or "arco narrativo" in user_prompt.lower():
             return "Il tuo primo giorno come quality manager | Padroneggiare ISO 9001 e audit | Ora sei pronto"
         return "Generated response"
 
-    def generate_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1) -> dict:
-        return {"items": [
-            {"statement": "Pianificare un audit interno secondo ISO 9001", "entity_id_index": 0},
-            {"statement": "Valutare la conformità di un processo", "entity_id_index": 1},
-        ]}
+    def generate_json(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1
+    ) -> dict:
+        return {
+            "items": [
+                {
+                    "statement": "Pianificare un audit interno secondo ISO 9001",
+                    "entity_id_index": 0,
+                },
+                {"statement": "Valutare la conformità di un processo", "entity_id_index": 1},
+            ]
+        }
 
 
 class TestBlueprintWithLLM:
@@ -114,7 +140,10 @@ class TestBlueprintWithLLM:
         generator = BlueprintGenerator(ckb, llm=MockLLMProvider())
         blueprint = generator.generate(clusters, scope, config)
 
-        assert "quality manager" in blueprint.course_arc.opening_hook.lower() or blueprint.course_arc.opening_hook != ""
+        assert (
+            "quality manager" in blueprint.course_arc.opening_hook.lower()
+            or blueprint.course_arc.opening_hook != ""
+        )
         assert blueprint.course_arc.course_goal != ""
         assert blueprint.course_arc.closing_message != ""
 
@@ -172,7 +201,10 @@ class TestTitleSanitization:
     """Fix 7: Module titles must not contain markdown formatting."""
 
     def test_sanitize_strips_bold_markdown(self):
-        assert BlueprintGenerator._sanitize_title("**La Cultura Carolingia**") == "La Cultura Carolingia"
+        assert (
+            BlueprintGenerator._sanitize_title("**La Cultura Carolingia**")
+            == "La Cultura Carolingia"
+        )
 
     def test_sanitize_strips_heading_markdown(self):
         assert BlueprintGenerator._sanitize_title("## Modulo Uno") == "Modulo Uno"
@@ -199,9 +231,11 @@ class TestTitleSanitization:
         # LLM returns markdown-formatted title
         md_llm = MagicMock()
         md_llm.generate.return_value = "**La Qualità Totale**"
-        md_llm.generate_json.return_value = {"items": [
-            {"statement": "Obiettivo test", "entity_id_index": 0},
-        ]}
+        md_llm.generate_json.return_value = {
+            "items": [
+                {"statement": "Obiettivo test", "entity_id_index": 0},
+            ]
+        }
         generator = BlueprintGenerator(ckb, llm=md_llm)
         blueprint = generator.generate(clusters, scope, config)
 
@@ -217,5 +251,6 @@ class TestV167BlueprintPromptAssertions:
 
     def test_objectives_prompt_contains_count_guidance(self):
         from vopa.v14.prompts import prompt_manager
+
         text = prompt_manager.get("blueprint", "objectives_user")
         assert "3-5" in text

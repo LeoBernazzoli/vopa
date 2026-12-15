@@ -1,7 +1,6 @@
 """Tests for the Structure Builder algorithm (zero-LLM, pure logic)."""
 
 from backend.services.structure_builder import (
-    BLOOM_ORDER,
     MAX_ENTITIES_PER_MODULE,
     MAX_NEW_CONCEPTS_PER_MODULE,
     EntityNode,
@@ -16,10 +15,10 @@ from backend.services.structure_builder import (
     _validate_structure,
 )
 
-
 # ---------------------------------------------------------------------------
 # Topological sort
 # ---------------------------------------------------------------------------
+
 
 class TestTopologicalSort:
     def test_simple_chain(self):
@@ -65,21 +64,16 @@ class TestTopologicalSort:
 # Group into modules
 # ---------------------------------------------------------------------------
 
+
 class TestGroupIntoModules:
     def test_respects_max_entities(self):
-        entities = [
-            EntityNode(name=f"e{i}", entity_type="concept")
-            for i in range(20)
-        ]
+        entities = [EntityNode(name=f"e{i}", entity_type="concept") for i in range(20)]
         modules = _group_into_modules(entities, {})
         for module in modules:
             assert len(module.entities) <= MAX_ENTITIES_PER_MODULE
 
     def test_respects_max_new_concepts(self):
-        entities = [
-            EntityNode(name=f"e{i}", entity_type="concept")
-            for i in range(10)
-        ]
+        entities = [EntityNode(name=f"e{i}", entity_type="concept") for i in range(10)]
         modules = _group_into_modules(entities, {})
         for module in modules:
             assert len(module.new_entities) <= MAX_NEW_CONCEPTS_PER_MODULE
@@ -90,20 +84,14 @@ class TestGroupIntoModules:
 
     def test_review_entities_from_previous_module(self):
         """After the first module, subsequent modules should include review entities."""
-        entities = [
-            EntityNode(name=f"e{i}", entity_type="concept")
-            for i in range(10)
-        ]
+        entities = [EntityNode(name=f"e{i}", entity_type="concept") for i in range(10)]
         modules = _group_into_modules(entities, {})
         if len(modules) >= 2:
             # Second module should have review entities from first
             assert len(modules[1].review_entities) >= 1
 
     def test_max_modules_limit(self):
-        entities = [
-            EntityNode(name=f"e{i}", entity_type="concept")
-            for i in range(100)
-        ]
+        entities = [EntityNode(name=f"e{i}", entity_type="concept") for i in range(100)]
         modules = _group_into_modules(entities, {"max_modules": 5})
         assert len(modules) <= 5
 
@@ -111,6 +99,7 @@ class TestGroupIntoModules:
 # ---------------------------------------------------------------------------
 # Helper functions
 # ---------------------------------------------------------------------------
+
 
 class TestEstimateDuration:
     def test_min_duration(self):
@@ -195,10 +184,15 @@ class TestValidateStructure:
     def test_uncovered_entities_warning(self):
         modules = [
             ModuleSpec(
-                order_index=0, title="M1", entities=["a"],
-                new_entities=["a"], review_entities=[],
-                bloom_target="understand", estimated_duration_min=5,
-                gagne_sections=[], transition_hints=[],
+                order_index=0,
+                title="M1",
+                entities=["a"],
+                new_entities=["a"],
+                review_entities=[],
+                bloom_target="understand",
+                estimated_duration_min=5,
+                gagne_sections=[],
+                transition_hints=[],
             ),
         ]
         all_entities = [
@@ -211,10 +205,15 @@ class TestValidateStructure:
     def test_no_warnings_for_full_coverage(self):
         modules = [
             ModuleSpec(
-                order_index=0, title="M1", entities=["a", "b"],
-                new_entities=["a", "b"], review_entities=[],
-                bloom_target="understand", estimated_duration_min=5,
-                gagne_sections=[], transition_hints=[],
+                order_index=0,
+                title="M1",
+                entities=["a", "b"],
+                new_entities=["a", "b"],
+                review_entities=[],
+                bloom_target="understand",
+                estimated_duration_min=5,
+                gagne_sections=[],
+                transition_hints=[],
             ),
         ]
         all_entities = [
@@ -229,16 +228,26 @@ class TestGenerateTransitionHints:
     def test_review_hints_generated(self):
         modules = [
             ModuleSpec(
-                order_index=0, title="M1", entities=["a", "b"],
-                new_entities=["a", "b"], review_entities=[],
-                bloom_target="understand", estimated_duration_min=5,
-                gagne_sections=[], transition_hints=[],
+                order_index=0,
+                title="M1",
+                entities=["a", "b"],
+                new_entities=["a", "b"],
+                review_entities=[],
+                bloom_target="understand",
+                estimated_duration_min=5,
+                gagne_sections=[],
+                transition_hints=[],
             ),
             ModuleSpec(
-                order_index=1, title="M2", entities=["b", "c"],
-                new_entities=["c"], review_entities=["b"],
-                bloom_target="apply", estimated_duration_min=5,
-                gagne_sections=[], transition_hints=[],
+                order_index=1,
+                title="M2",
+                entities=["b", "c"],
+                new_entities=["c"],
+                review_entities=["b"],
+                bloom_target="apply",
+                estimated_duration_min=5,
+                gagne_sections=[],
+                transition_hints=[],
             ),
         ]
         _generate_transition_hints(modules)

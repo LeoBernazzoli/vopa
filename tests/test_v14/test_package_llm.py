@@ -1,21 +1,39 @@
 """Tests for LLM-enhanced PackageAssembler."""
 
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
+from vopa.v14.generation.package_assembler import PackageAssembler
 from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
-from vopa.v14.generation.package_assembler import PackageAssembler
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
 from vopa.v14.models.config import (
-    Audience, CourseAssessment, CourseConfig, ModuleFormat,
-    Scope, ScopeDocument, Structure, VoiceConfig,
+    Audience,
+    CourseAssessment,
+    CourseConfig,
+    ModuleFormat,
+    Scope,
+    ScopeDocument,
+    Structure,
+    VoiceConfig,
 )
 from vopa.v14.models.enums import (
-    AssessmentStyle, BlueprintStatus, CheckFrequency, CourseDifficulty,
-    DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+    AssessmentStyle,
+    BlueprintStatus,
+    CheckFrequency,
+    CourseDifficulty,
+    DocumentPriority,
+    InteractionLevel,
+    Seniority,
+    Tone,
+    VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Gestione Qualita
@@ -91,10 +109,14 @@ def modules_and_blueprint(populated_ckb, config):
 class MockPackageLLM:
     """Mock LLM for package assembler tests (V15 knowledge-first architecture)."""
 
-    def generate(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3) -> str:
+    def generate(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.3
+    ) -> str:
         return "Generated response"
 
-    def generate_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1) -> dict:
+    def generate_json(
+        self, system_prompt: str, user_prompt: str, max_tokens: int = 4096, temperature: float = 0.1
+    ) -> dict:
         if "apertura" in system_prompt.lower() or "opening" in system_prompt.lower():
             return {
                 "hook": "Immagina: sei al tuo primo audit interno.",

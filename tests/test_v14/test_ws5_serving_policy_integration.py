@@ -9,10 +9,8 @@ Tests prove that:
 6. All CKB retrieval methods respect the policy
 """
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Entity, Relation, EntitySource
+from vopa.v14.models.ckb import Entity, EntitySource, Relation
 from vopa.v14.models.enums import RelationType
 from vopa.v14.ontology.serving_policy import ServingPolicyEnforcer
 
@@ -146,13 +144,15 @@ class TestCKBServingPolicyIntegration:
         ckb = CompanyKnowledgeBase()
 
         # Add 3 concepts: known, unknown, SHACL-failed
-        ckb.add_entity(Entity(
-            id="e1",
-            canonical_name="Known Concept",
-            entity_type="concept",
-            territory="known",
-            shacl_validated=True,
-        ))
+        ckb.add_entity(
+            Entity(
+                id="e1",
+                canonical_name="Known Concept",
+                entity_type="concept",
+                territory="known",
+                shacl_validated=True,
+            )
+        )
 
         ckb.entities["e2"] = Entity(
             id="e2",
@@ -212,8 +212,12 @@ class TestCKBServingPolicyIntegration:
         ckb = CompanyKnowledgeBase()
 
         # Add entities
-        ckb.add_entity(Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True))
-        ckb.add_entity(Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True))
+        ckb.add_entity(
+            Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True)
+        )
+        ckb.add_entity(
+            Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True)
+        )
 
         # Add known relation
         known_rel = Relation(
@@ -247,19 +251,27 @@ class TestCKBServingPolicyIntegration:
         ckb = CompanyKnowledgeBase()
 
         # Add entities
-        ckb.add_entity(Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True))
-        ckb.add_entity(Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True))
-        ckb.entities["e3"] = Entity(id="e3", canonical_name="E3", territory="unknown", shacl_validated=True)
+        ckb.add_entity(
+            Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True)
+        )
+        ckb.add_entity(
+            Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True)
+        )
+        ckb.entities["e3"] = Entity(
+            id="e3", canonical_name="E3", territory="unknown", shacl_validated=True
+        )
 
         # Add prerequisite relations: e2 -> e1 (known), e3 -> e1 (unknown)
-        ckb.add_relation(Relation(
-            id="r1",
-            source_entity_id="e2",
-            target_entity_id="e1",
-            relation_type=RelationType.PREREQUISITE,
-            territory="known",
-            shacl_validated=True,
-        ))
+        ckb.add_relation(
+            Relation(
+                id="r1",
+                source_entity_id="e2",
+                target_entity_id="e1",
+                relation_type=RelationType.PREREQUISITE,
+                territory="known",
+                shacl_validated=True,
+            )
+        )
 
         ckb.relations["r2"] = Relation(
             id="r2",
@@ -280,19 +292,27 @@ class TestCKBServingPolicyIntegration:
         ckb = CompanyKnowledgeBase()
 
         # Add entities
-        ckb.add_entity(Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True))
-        ckb.add_entity(Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True))
-        ckb.entities["e3"] = Entity(id="e3", canonical_name="E3", territory="candidate", shacl_validated=True)
+        ckb.add_entity(
+            Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True)
+        )
+        ckb.add_entity(
+            Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True)
+        )
+        ckb.entities["e3"] = Entity(
+            id="e3", canonical_name="E3", territory="candidate", shacl_validated=True
+        )
 
         # Add prerequisite relations: e1 -> e2 (known), e1 -> e3 (candidate)
-        ckb.add_relation(Relation(
-            id="r1",
-            source_entity_id="e1",
-            target_entity_id="e2",
-            relation_type=RelationType.PREREQUISITE,
-            territory="known",
-            shacl_validated=True,
-        ))
+        ckb.add_relation(
+            Relation(
+                id="r1",
+                source_entity_id="e1",
+                target_entity_id="e2",
+                relation_type=RelationType.PREREQUISITE,
+                territory="known",
+                shacl_validated=True,
+            )
+        )
 
         ckb.relations["r2"] = Relation(
             id="r2",
@@ -334,8 +354,12 @@ class TestServingPolicyLeakagePrevention:
         ckb = CompanyKnowledgeBase()
 
         # Add known entities
-        ckb.add_entity(Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True))
-        ckb.add_entity(Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True))
+        ckb.add_entity(
+            Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True)
+        )
+        ckb.add_entity(
+            Entity(id="e2", canonical_name="E2", territory="known", shacl_validated=True)
+        )
 
         # Add candidate relation directly
         candidate_rel = Relation(
@@ -400,25 +424,35 @@ class TestServingPolicyLeakagePrevention:
         ckb = CompanyKnowledgeBase()
 
         # Chain: e1 (known) -> e2 (unknown) -> e3 (known)
-        ckb.add_entity(Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True))
-        ckb.entities["e2"] = Entity(id="e2", canonical_name="E2", territory="unknown", shacl_validated=True)
-        ckb.add_entity(Entity(id="e3", canonical_name="E3", territory="known", shacl_validated=True))
+        ckb.add_entity(
+            Entity(id="e1", canonical_name="E1", territory="known", shacl_validated=True)
+        )
+        ckb.entities["e2"] = Entity(
+            id="e2", canonical_name="E2", territory="unknown", shacl_validated=True
+        )
+        ckb.add_entity(
+            Entity(id="e3", canonical_name="E3", territory="known", shacl_validated=True)
+        )
 
         # Add relations
-        ckb.add_relation(Relation(
-            source_entity_id="e2",
-            target_entity_id="e1",
-            relation_type=RelationType.PREREQUISITE,
-            territory="known",
-            shacl_validated=True,
-        ))
-        ckb.add_relation(Relation(
-            source_entity_id="e3",
-            target_entity_id="e2",
-            relation_type=RelationType.PREREQUISITE,
-            territory="known",
-            shacl_validated=True,
-        ))
+        ckb.add_relation(
+            Relation(
+                source_entity_id="e2",
+                target_entity_id="e1",
+                relation_type=RelationType.PREREQUISITE,
+                territory="known",
+                shacl_validated=True,
+            )
+        )
+        ckb.add_relation(
+            Relation(
+                source_entity_id="e3",
+                target_entity_id="e2",
+                relation_type=RelationType.PREREQUISITE,
+                territory="known",
+                shacl_validated=True,
+            )
+        )
 
         # e1 should have no prerequisites (e2 is filtered out)
         prereqs_e1 = ckb.get_prerequisites_for("e1")
@@ -438,12 +472,49 @@ class TestServingPolicyEndToEnd:
         ckb = CompanyKnowledgeBase()
 
         # Add 5 entities: 3 known, 1 unknown, 1 SHACL-failed
-        ckb.add_entity(Entity(id="e1", canonical_name="Concept A", entity_type="concept", territory="known", shacl_validated=True))
-        ckb.add_entity(Entity(id="e2", canonical_name="Concept B", entity_type="concept", territory="known", shacl_validated=True))
-        ckb.add_entity(Entity(id="e3", canonical_name="Concept C", entity_type="concept", territory="known", shacl_validated=True))
+        ckb.add_entity(
+            Entity(
+                id="e1",
+                canonical_name="Concept A",
+                entity_type="concept",
+                territory="known",
+                shacl_validated=True,
+            )
+        )
+        ckb.add_entity(
+            Entity(
+                id="e2",
+                canonical_name="Concept B",
+                entity_type="concept",
+                territory="known",
+                shacl_validated=True,
+            )
+        )
+        ckb.add_entity(
+            Entity(
+                id="e3",
+                canonical_name="Concept C",
+                entity_type="concept",
+                territory="known",
+                shacl_validated=True,
+            )
+        )
 
-        ckb.entities["e4"] = Entity(id="e4", canonical_name="Concept D", entity_type="concept", territory="unknown", shacl_validated=True)
-        ckb.entities["e5"] = Entity(id="e5", canonical_name="Concept E", entity_type="concept", territory="known", shacl_validated=False, blocking_violations=["BC2"])
+        ckb.entities["e4"] = Entity(
+            id="e4",
+            canonical_name="Concept D",
+            entity_type="concept",
+            territory="unknown",
+            shacl_validated=True,
+        )
+        ckb.entities["e5"] = Entity(
+            id="e5",
+            canonical_name="Concept E",
+            entity_type="concept",
+            territory="known",
+            shacl_validated=False,
+            blocking_violations=["BC2"],
+        )
 
         # Simulate scope resolution: get all concepts
         all_concepts = ckb.find_entities_by_type("concept")
@@ -459,17 +530,21 @@ class TestServingPolicyEndToEnd:
 
         # Create entity graph
         for i in range(1, 5):
-            ckb.add_entity(Entity(id=f"e{i}", canonical_name=f"E{i}", territory="known", shacl_validated=True))
+            ckb.add_entity(
+                Entity(id=f"e{i}", canonical_name=f"E{i}", territory="known", shacl_validated=True)
+            )
 
         # Add relations: e1 -> e2 (known), e1 -> e3 (unknown), e2 -> e4 (SHACL-failed)
-        ckb.add_relation(Relation(
-            id="r1",
-            source_entity_id="e1",
-            target_entity_id="e2",
-            relation_type=RelationType.RELATED_TO,
-            territory="known",
-            shacl_validated=True,
-        ))
+        ckb.add_relation(
+            Relation(
+                id="r1",
+                source_entity_id="e1",
+                target_entity_id="e2",
+                relation_type=RelationType.RELATED_TO,
+                territory="known",
+                shacl_validated=True,
+            )
+        )
 
         ckb.relations["r2"] = Relation(
             id="r2",

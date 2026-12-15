@@ -8,7 +8,13 @@ from vopa.v14.generation.beat_identity import (
     stable_beat_id,
 )
 from vopa.v14.models.enums import BeatType, BloomLevel
-from vopa.v14.models.runtime import Beat, ContentPoint, ConversationSkeleton, CourseModule, ModuleObjective
+from vopa.v14.models.runtime import (
+    Beat,
+    ContentPoint,
+    ConversationSkeleton,
+    CourseModule,
+    ModuleObjective,
+)
 
 
 def _make_module(module_id: str = "mod_a") -> CourseModule:
@@ -63,7 +69,9 @@ def test_stable_beat_id_changes_when_beat_moves_between_modules():
     module_b = _make_module("mod_b")
     beat = deepcopy(module_a.skeleton.beats[0])
 
-    assert stable_beat_id(module_a.id, beat, module_a) != stable_beat_id(module_b.id, beat, module_b)
+    assert stable_beat_id(module_a.id, beat, module_a) != stable_beat_id(
+        module_b.id, beat, module_b
+    )
 
 
 def test_resolve_effective_beat_entity_ids_falls_back_to_linked_teach_and_objectives():

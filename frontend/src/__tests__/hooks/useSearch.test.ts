@@ -1,5 +1,6 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 
 // We need to un-mock react-router-dom here since useSearch doesn't use it
 // But we need the hook module to NOT be mocked
@@ -11,6 +12,12 @@ const { useSearch } = await import('../../hooks/useSearch');
 describe('useSearch', () => {
   beforeEach(() => {
     localStorage.clear();
+    vi.spyOn(apiClient, 'get').mockResolvedValue({
+      data: {
+        documents: [{ id: 'doc-1', original_filename: 'Manuale sicurezza.pdf', snippet: 'DPI e rischi' }],
+        materials: [{ id: 'mat-1', title: 'Corso sicurezza', description: 'Modulo 1' }],
+      },
+    });
   });
 
   it('returns empty query and results initially', () => {
@@ -33,10 +40,16 @@ describe('useSearch', () => {
     act(() => {
       result.current.setQuery('sicurezza');
     });
-    // Wait for debounce + mock search
+    // Wait for the debounce and the mocked API call
     await waitFor(() => {
       expect(result.current.results.length).toBeGreaterThan(0);
     }, { timeout: 1000 });
+    expect(apiClient.get).toHaveBeenCalledWith('/search', { params: { q: 'sicurezza' } });
+    expect(result.current.results).toEqual([
+      { id: 'doc-1', type: 'document', title: 'Manuale sicurezza.pdf', subtitle: 'DPI e rischi', url: '/documents' },
+      { id: 'mat-1', type: 'material', title: 'Corso sicurezza', subtitle: 'Modulo 1', url: '/materials' },
+    ]);
+    expect(result.current.isLoading).toBe(false);
   });
 
   it('returns empty results for empty query', async () => {

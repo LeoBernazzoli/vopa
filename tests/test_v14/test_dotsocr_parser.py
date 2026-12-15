@@ -1,8 +1,9 @@
 """Tests for DotsOCRParser."""
 
+from types import SimpleNamespace
+
 import httpx
 import pytest
-from types import SimpleNamespace
 
 from vopa.v14.ingestion.dotsocr_parser import CATEGORY_ZONE_MAP, DotsOCRParser
 from vopa.v14.models.enums import ZoneType
@@ -14,10 +15,26 @@ MOCK_PAGES = [
         "page_no": 0,
         "cells": [
             {"bbox": [0, 0, 100, 20], "category": "Title", "text": "La civiltà comunale"},
-            {"bbox": [0, 30, 100, 50], "category": "Text", "text": "Nel XIII secolo le città dell'Italia centro-settentrionale..."},
-            {"bbox": [0, 60, 100, 80], "category": "Text", "text": "I comuni si svilupparono come centri autonomi..."},
-            {"bbox": [0, 90, 100, 110], "category": "Section-header", "text": "Le istituzioni comunali"},
-            {"bbox": [0, 120, 100, 140], "category": "Text", "text": "Il governo del comune era affidato..."},
+            {
+                "bbox": [0, 30, 100, 50],
+                "category": "Text",
+                "text": "Nel XIII secolo le città dell'Italia centro-settentrionale...",
+            },
+            {
+                "bbox": [0, 60, 100, 80],
+                "category": "Text",
+                "text": "I comuni si svilupparono come centri autonomi...",
+            },
+            {
+                "bbox": [0, 90, 100, 110],
+                "category": "Section-header",
+                "text": "Le istituzioni comunali",
+            },
+            {
+                "bbox": [0, 120, 100, 140],
+                "category": "Text",
+                "text": "Il governo del comune era affidato...",
+            },
             {"bbox": [0, 150, 100, 170], "category": "Footnote", "text": "130-31 Ora..."},
             {"bbox": [0, 180, 100, 200], "category": "Page-footer", "text": "Pagina 126"},
         ],
@@ -26,8 +43,16 @@ MOCK_PAGES = [
         "page_no": 1,
         "cells": [
             {"bbox": [0, 0, 100, 20], "category": "Page-header", "text": "Capitolo 5"},
-            {"bbox": [0, 30, 100, 50], "category": "Text", "text": "Le corporazioni delle arti e dei mestieri..."},
-            {"bbox": [0, 60, 100, 80], "category": "Caption", "text": "Figura 1: Mappa dei comuni italiani"},
+            {
+                "bbox": [0, 30, 100, 50],
+                "category": "Text",
+                "text": "Le corporazioni delle arti e dei mestieri...",
+            },
+            {
+                "bbox": [0, 60, 100, 80],
+                "category": "Caption",
+                "text": "Figura 1: Mappa dei comuni italiani",
+            },
             {"bbox": [0, 90, 100, 110], "category": "Picture", "text": ""},
         ],
     },
@@ -38,9 +63,19 @@ class TestCategoryZoneMapping:
     def test_category_zone_mapping_all_categories(self):
         """Verify all 13 dots.ocr categories map to a ZoneType."""
         expected_categories = [
-            "Text", "List-item", "Section-header", "Title",
-            "Footnote", "Caption", "Page-header", "Page-footer",
-            "Table", "Formula", "Picture", "Other", "Unknown",
+            "Text",
+            "List-item",
+            "Section-header",
+            "Title",
+            "Footnote",
+            "Caption",
+            "Page-header",
+            "Page-footer",
+            "Table",
+            "Formula",
+            "Picture",
+            "Other",
+            "Unknown",
         ]
         assert len(expected_categories) == 13
         for cat in expected_categories:
@@ -95,8 +130,7 @@ class TestDotsOCRParser:
         # After "Le istituzioni comunali" heading, the next text section
         # should carry that heading
         heading_sections = [
-            s for s in result["sections"]
-            if s["heading"] == "Le istituzioni comunali"
+            s for s in result["sections"] if s["heading"] == "Le istituzioni comunali"
         ]
         assert len(heading_sections) >= 1
         text_section = [s for s in heading_sections if s["_zone"] == "main_content"]

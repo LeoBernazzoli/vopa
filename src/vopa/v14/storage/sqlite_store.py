@@ -4,8 +4,6 @@ import gzip
 import json
 import logging
 import sqlite3
-from pathlib import Path
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.storage.metadata import CKBMetadata, generate_ckb_id
@@ -97,13 +95,22 @@ class SQLiteCKBStore(CKBStoreProtocol):
                 avg_chunk_size, ingestion_time_seconds, entity_types_json)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
-                ckb_id, metadata.name, metadata.created_at.isoformat(),
-                metadata.pipeline_version, metadata.parser_used,
-                metadata.extraction_model, metadata.source_filename,
-                metadata.source_file_hash, metadata.page_range,
-                metadata.n_entities, metadata.n_relations, metadata.n_chunks,
-                metadata.n_entity_types, metadata.avg_chunk_size,
-                metadata.ingestion_time_seconds, entity_types_json,
+                ckb_id,
+                metadata.name,
+                metadata.created_at.isoformat(),
+                metadata.pipeline_version,
+                metadata.parser_used,
+                metadata.extraction_model,
+                metadata.source_filename,
+                metadata.source_file_hash,
+                metadata.page_range,
+                metadata.n_entities,
+                metadata.n_relations,
+                metadata.n_chunks,
+                metadata.n_entity_types,
+                metadata.avg_chunk_size,
+                metadata.ingestion_time_seconds,
+                entity_types_json,
             ),
         )
 
@@ -125,7 +132,9 @@ class SQLiteCKBStore(CKBStoreProtocol):
             )
 
         self._conn.commit()
-        logger.info(f"Saved CKB {ckb_id} ({metadata.n_entities} entities, {metadata.n_relations} relations)")
+        logger.info(
+            f"Saved CKB {ckb_id} ({metadata.n_entities} entities, {metadata.n_relations} relations)"
+        )
         return ckb_id
 
     def load(self, ckb_id: str) -> tuple[CompanyKnowledgeBase, CKBMetadata]:
@@ -159,9 +168,7 @@ class SQLiteCKBStore(CKBStoreProtocol):
         return ckb, metadata
 
     def list(self) -> list[CKBMetadata]:
-        rows = self._conn.execute(
-            "SELECT * FROM ckb_metadata ORDER BY created_at DESC"
-        ).fetchall()
+        rows = self._conn.execute("SELECT * FROM ckb_metadata ORDER BY created_at DESC").fetchall()
         return [self._row_to_metadata(row) for row in rows]
 
     def delete(self, ckb_id: str) -> bool:
@@ -177,7 +184,7 @@ class SQLiteCKBStore(CKBStoreProtocol):
     def exists(self, ckb_id: str) -> bool:
         return self._resolve_id(ckb_id) is not None
 
-    def _resolve_id(self, ckb_id: str) -> Optional[str]:
+    def _resolve_id(self, ckb_id: str) -> str | None:
         """Resolve a ckb_id or name to the actual ckb_id."""
         # Direct ID lookup
         row = self._conn.execute(
@@ -195,6 +202,7 @@ class SQLiteCKBStore(CKBStoreProtocol):
 
     def _row_to_metadata(self, row: sqlite3.Row) -> CKBMetadata:
         from datetime import datetime
+
         return CKBMetadata(
             ckb_id=row["ckb_id"],
             name=row["name"],

@@ -10,19 +10,17 @@ Tests for production hardening improvements:
 
 import json
 import time
-import pytest
 from unittest.mock import Mock
 
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.mapping_client import (
+    MappingResult,
+    OntologyMappingClient,
+)
 from vopa.v14.ontology.schema import (
     SchemaValidationResult,
     validate_schema,
 )
-from vopa.v14.ontology.mapping_client import (
-    OntologyMappingClient,
-    MappingResult,
-)
-
 
 # --- Enhanced Error Messages ---
 
@@ -222,22 +220,24 @@ That's the mapping result.
 def test_parse_json_array_format():
     """Test JSON extraction when LLM returns array directly."""
     mock_llm = Mock()
-    mock_llm.generate.return_value = json.dumps([
-        {
-            "subject": "haccp",
-            "subject_class": "Procedure",
-            "predicate": "governedBy",
-            "object": "policy",
-            "object_class": "Policy",
-            "confidence": 0.9,
-            "evidence_span": {
-                "chunk_id": "chunk_1",
-                "start_offset": 10,
-                "end_offset": 50,
-                "text_snippet": "text",
-            },
-        }
-    ])
+    mock_llm.generate.return_value = json.dumps(
+        [
+            {
+                "subject": "haccp",
+                "subject_class": "Procedure",
+                "predicate": "governedBy",
+                "object": "policy",
+                "object_class": "Policy",
+                "confidence": 0.9,
+                "evidence_span": {
+                    "chunk_id": "chunk_1",
+                    "start_offset": 10,
+                    "end_offset": 50,
+                    "text_snippet": "text",
+                },
+            }
+        ]
+    )
 
     mock_pm = Mock()
     mock_pm.get.return_value = "system"
@@ -254,20 +254,22 @@ def test_parse_json_array_format():
 def test_parse_json_single_triple_format():
     """Test JSON extraction when LLM returns single triple object."""
     mock_llm = Mock()
-    mock_llm.generate.return_value = json.dumps({
-        "subject": "haccp",
-        "subject_class": "Procedure",
-        "predicate": "governedBy",
-        "object": "policy",
-        "object_class": "Policy",
-        "confidence": 0.9,
-        "evidence_span": {
-            "chunk_id": "chunk_1",
-            "start_offset": 10,
-            "end_offset": 50,
-            "text_snippet": "text",
-        },
-    })
+    mock_llm.generate.return_value = json.dumps(
+        {
+            "subject": "haccp",
+            "subject_class": "Procedure",
+            "predicate": "governedBy",
+            "object": "policy",
+            "object_class": "Policy",
+            "confidence": 0.9,
+            "evidence_span": {
+                "chunk_id": "chunk_1",
+                "start_offset": 10,
+                "end_offset": 50,
+                "text_snippet": "text",
+            },
+        }
+    )
 
     mock_pm = Mock()
     mock_pm.get.return_value = "system"
@@ -284,17 +286,19 @@ def test_parse_json_single_triple_format():
 def test_mapping_normalizes_relations_aliases_and_nested_entities():
     """Normalize non-canonical model output (relations key + aliases + nested entities)."""
     mock_llm = Mock()
-    mock_llm.generate.return_value = json.dumps({
-        "relations": [
-            {
-                "subject": {"label": "Piano HACCP", "class": "Task"},
-                "predicate": "relatesTo",
-                "object": {"label": "Regolamento interno", "class": "Regulation"},
-                "confidence": "85",
-                "evidence_span": "Il piano HACCP è correlato al regolamento interno.",
-            }
-        ]
-    })
+    mock_llm.generate.return_value = json.dumps(
+        {
+            "relations": [
+                {
+                    "subject": {"label": "Piano HACCP", "class": "Task"},
+                    "predicate": "relatesTo",
+                    "object": {"label": "Regolamento interno", "class": "Regulation"},
+                    "confidence": "85",
+                    "evidence_span": "Il piano HACCP è correlato al regolamento interno.",
+                }
+            ]
+        }
+    )
 
     mock_pm = Mock()
     mock_pm.get.return_value = "system"
@@ -320,24 +324,26 @@ def test_parse_retry_on_non_schema_json_shape_value_error():
     mock_llm = Mock()
     mock_llm.generate.side_effect = [
         json.dumps({"foo": "bar"}),  # parse-level shape error
-        json.dumps({
-            "triples": [
-                {
-                    "subject": "haccp",
-                    "subject_class": "Procedure",
-                    "predicate": "governedBy",
-                    "object": "policy",
-                    "object_class": "Policy",
-                    "confidence": 0.9,
-                    "evidence_span": {
-                        "chunk_id": "chunk_1",
-                        "start_offset": 10,
-                        "end_offset": 50,
-                        "text_snippet": "text",
-                    },
-                }
-            ]
-        }),
+        json.dumps(
+            {
+                "triples": [
+                    {
+                        "subject": "haccp",
+                        "subject_class": "Procedure",
+                        "predicate": "governedBy",
+                        "object": "policy",
+                        "object_class": "Policy",
+                        "confidence": 0.9,
+                        "evidence_span": {
+                            "chunk_id": "chunk_1",
+                            "start_offset": 10,
+                            "end_offset": 50,
+                            "text_snippet": "text",
+                        },
+                    }
+                ]
+            }
+        ),
     ]
 
     mock_pm = Mock()
@@ -359,18 +365,18 @@ def test_parse_json_sanitizes_control_chars_and_bom():
     mock_llm.generate.return_value = (
         "\ufeff\x00\x1f```json\n"
         "{"
-        "\"triples\":[{"
-        "\"subject\":\"haccp\","
-        "\"subject_class\":\"Procedure\","
-        "\"predicate\":\"governedBy\","
-        "\"object\":\"policy\","
-        "\"object_class\":\"Policy\","
-        "\"confidence\":0.9,"
-        "\"evidence_span\":{"
-        "\"chunk_id\":\"chunk_1\","
-        "\"start_offset\":10,"
-        "\"end_offset\":50,"
-        "\"text_snippet\":\"text\""
+        '"triples":[{'
+        '"subject":"haccp",'
+        '"subject_class":"Procedure",'
+        '"predicate":"governedBy",'
+        '"object":"policy",'
+        '"object_class":"Policy",'
+        '"confidence":0.9,'
+        '"evidence_span":{'
+        '"chunk_id":"chunk_1",'
+        '"start_offset":10,'
+        '"end_offset":50,'
+        '"text_snippet":"text"'
         "}"
         "}]"
         "}\n```"
@@ -411,24 +417,26 @@ def test_rejection_context_on_parse_fail():
 def test_rejection_context_on_schema_fail():
     """Test that rejection context is populated on schema validation failure."""
     mock_llm = Mock()
-    mock_llm.generate.return_value = json.dumps({
-        "triples": [
-            {
-                "subject": "haccp",
-                "subject_class": "InvalidClass",  # Always invalid
-                "predicate": "governedBy",
-                "object": "policy",
-                "object_class": "Policy",
-                "confidence": 0.9,
-                "evidence_span": {
-                    "chunk_id": "chunk_1",
-                    "start_offset": 10,
-                    "end_offset": 50,
-                    "text_snippet": "text",
-                },
-            }
-        ]
-    })
+    mock_llm.generate.return_value = json.dumps(
+        {
+            "triples": [
+                {
+                    "subject": "haccp",
+                    "subject_class": "InvalidClass",  # Always invalid
+                    "predicate": "governedBy",
+                    "object": "policy",
+                    "object_class": "Policy",
+                    "confidence": 0.9,
+                    "evidence_span": {
+                        "chunk_id": "chunk_1",
+                        "start_offset": 10,
+                        "end_offset": 50,
+                        "text_snippet": "text",
+                    },
+                }
+            ]
+        }
+    )
 
     mock_pm = Mock()
     mock_pm.get.return_value = "system"
@@ -450,24 +458,26 @@ def test_retry_backoff_timing():
     # First call fails, second call succeeds (testing 1 backoff)
     mock_llm.generate.side_effect = [
         "invalid json {{{",  # Fail
-        json.dumps({
-            "triples": [
-                {
-                    "subject": "haccp",
-                    "subject_class": "Procedure",
-                    "predicate": "governedBy",
-                    "object": "policy",
-                    "object_class": "Policy",
-                    "confidence": 0.9,
-                    "evidence_span": {
-                        "chunk_id": "chunk_1",
-                        "start_offset": 10,
-                        "end_offset": 50,
-                        "text_snippet": "text",
-                    },
-                }
-            ]
-        }),  # Success
+        json.dumps(
+            {
+                "triples": [
+                    {
+                        "subject": "haccp",
+                        "subject_class": "Procedure",
+                        "predicate": "governedBy",
+                        "object": "policy",
+                        "object_class": "Policy",
+                        "confidence": 0.9,
+                        "evidence_span": {
+                            "chunk_id": "chunk_1",
+                            "start_offset": 10,
+                            "end_offset": 50,
+                            "text_snippet": "text",
+                        },
+                    }
+                ]
+            }
+        ),  # Success
     ]
 
     mock_pm = Mock()

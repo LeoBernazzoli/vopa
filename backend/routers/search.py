@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Query
 
-from backend.dependencies import CurrentUser, DB
+from backend.dependencies import DB, CurrentUser
 from backend.services.search import search
 
 router = APIRouter(prefix="/api/v1/search", tags=["search"])

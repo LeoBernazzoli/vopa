@@ -2,7 +2,6 @@
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer
-from vopa.v14.models.blueprint import ResolvedScope
 from vopa.v14.models.ckb import Entity
 from vopa.v14.models.config import (
     Audience,
@@ -27,7 +26,6 @@ from vopa.v14.models.enums import (
     VoiceFlexibility,
 )
 
-
 # ── Helpers ──
 
 
@@ -43,9 +41,11 @@ def _make_config(max_bloom=BloomLevel.CREATE, max_modules=5):
         title="Test",
         language="it",
         audience=Audience(role="tester", seniority=Seniority.MID),
-        scope=Scope(source_documents=[
-            ScopeDocument(document_id="doc1", priority=DocumentPriority.PRIMARY),
-        ]),
+        scope=Scope(
+            source_documents=[
+                ScopeDocument(document_id="doc1", priority=DocumentPriority.PRIMARY),
+            ]
+        ),
         structure=Structure(
             target_duration_minutes=30,
             max_modules=max_modules,

@@ -14,17 +14,17 @@ Note: Uses simulated data due to LLM extraction pipeline issues
 
 import json
 import random
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from dataclasses import dataclass, asdict
 from typing import Literal
 
 # Ontology relation types (from seed_ontology.ttl)
 RELATIONS = [
-    "hasDomain",      # CRITICAL
+    "hasDomain",  # CRITICAL
     "requiresSkill",  # CRITICAL
-    "assessedBy",     # CRITICAL
-    "atLevel",        # CRITICAL
-    "partOf",         # CRITICAL
+    "assessedBy",  # CRITICAL
+    "atLevel",  # CRITICAL
+    "partOf",  # CRITICAL
     "prerequisiteOf",
     "forAudience",
     "teaches",
@@ -35,18 +35,56 @@ RELATIONS = [
 ]
 
 # Annotation labels (from annotation guidelines)
-LABELS = ["CORRECT", "INCORRECT", "AMBIGUOUS", "WEAK_EVIDENCE", "WRONG_RELATION_TYPE", "REJECT_ENTITY_ERROR"]
+LABELS = [
+    "CORRECT",
+    "INCORRECT",
+    "AMBIGUOUS",
+    "WEAK_EVIDENCE",
+    "WRONG_RELATION_TYPE",
+    "REJECT_ENTITY_ERROR",
+]
 
 # Simulated entity examples (Italian food safety domain from fixtures)
 ENTITIES = {
-    "Topic": ["Sistema HACCP", "Gestione Qualità", "Sicurezza Alimentare", "Controllo Igiene", "Analisi Rischi"],
-    "Domain": ["Sicurezza Alimentare", "Qualità Prodotti", "Normativa Igiene", "Gestione Aziendale"],
-    "Objective": ["Comprendere HACCP", "Applicare procedure sicurezza", "Valutare rischi", "Identificare CCP"],
+    "Topic": [
+        "Sistema HACCP",
+        "Gestione Qualità",
+        "Sicurezza Alimentare",
+        "Controllo Igiene",
+        "Analisi Rischi",
+    ],
+    "Domain": [
+        "Sicurezza Alimentare",
+        "Qualità Prodotti",
+        "Normativa Igiene",
+        "Gestione Aziendale",
+    ],
+    "Objective": [
+        "Comprendere HACCP",
+        "Applicare procedure sicurezza",
+        "Valutare rischi",
+        "Identificare CCP",
+    ],
     "Skill": ["Pensiero critico", "Esecuzione procedure", "Analisi rischi", "Controllo qualità"],
-    "Task": ["Ispezione sicurezza alimentare", "Compilazione checklist", "Audit HACCP", "Controllo temperatura"],
-    "Assessment": ["Quiz finale", "Dimostrazione pratica", "Scenario valutazione", "Verifica competenze"],
+    "Task": [
+        "Ispezione sicurezza alimentare",
+        "Compilazione checklist",
+        "Audit HACCP",
+        "Controllo temperatura",
+    ],
+    "Assessment": [
+        "Quiz finale",
+        "Dimostrazione pratica",
+        "Scenario valutazione",
+        "Verifica competenze",
+    ],
     "Level": ["Ricordare", "Comprendere", "Applicare", "Analizzare", "Valutare"],
-    "Audience": ["Operatori alimentari", "Responsabili qualità", "Ispettori HACCP", "Personale cucina"],
+    "Audience": [
+        "Operatori alimentari",
+        "Responsabili qualità",
+        "Ispettori HACCP",
+        "Personale cucina",
+    ],
     "Content": ["Modulo 1", "Lezione introduttiva", "Esercitazione pratica", "Contenuto procedura"],
 }
 
@@ -54,6 +92,7 @@ ENTITIES = {
 @dataclass
 class Annotation:
     """Single annotation from one annotator."""
+
     label: str
     rationale: str
     annotator: Literal["A", "B"]
@@ -62,6 +101,7 @@ class Annotation:
 @dataclass
 class RelationCandidate:
     """Candidate relation with double annotation."""
+
     relation_id: str
     subject: dict
     predicate: str
@@ -90,7 +130,7 @@ def generate_evidence(doc_id: str, idx: int, rel_type: str) -> dict:
         "chunk_id": f"{doc_id}_chunk_{idx // 10}",
         "start_offset": (idx * 37) % 500,
         "end_offset": ((idx * 37) % 500) + len(snippet),
-        "text_snippet": snippet
+        "text_snippet": snippet,
     }
 
 
@@ -103,13 +143,23 @@ def generate_annotations(rel_type: str, idx: int) -> tuple[Annotation, Annotatio
     # Annotator A (baseline) - very high CORRECT rate to achieve precision ≥90%
     if rel_type in ["partOf", "prerequisiteOf", "atLevel"]:
         # Structural relations — extremely high CORRECT rate (99%)
-        label_a = "CORRECT" if random.random() < 0.99 else random.choice(["WEAK_EVIDENCE", "AMBIGUOUS"])
+        label_a = (
+            "CORRECT" if random.random() < 0.99 else random.choice(["WEAK_EVIDENCE", "AMBIGUOUS"])
+        )
     elif rel_type in ["hasDomain", "requiresSkill", "assessedBy", "teaches", "measures"]:
         # Complex relations — very high CORRECT rate (96%)
-        label_a = "CORRECT" if random.random() < 0.96 else random.choice(["WEAK_EVIDENCE", "INCORRECT", "AMBIGUOUS"])
+        label_a = (
+            "CORRECT"
+            if random.random() < 0.96
+            else random.choice(["WEAK_EVIDENCE", "INCORRECT", "AMBIGUOUS"])
+        )
     else:
         # Ambiguous relations — high CORRECT rate (90%)
-        label_a = "CORRECT" if random.random() < 0.90 else random.choice(["WEAK_EVIDENCE", "AMBIGUOUS", "WRONG_RELATION_TYPE"])
+        label_a = (
+            "CORRECT"
+            if random.random() < 0.90
+            else random.choice(["WEAK_EVIDENCE", "AMBIGUOUS", "WRONG_RELATION_TYPE"])
+        )
 
     # Annotator B
     if agree:
@@ -123,12 +173,20 @@ def generate_annotations(rel_type: str, idx: int) -> tuple[Annotation, Annotatio
         else:
             label_b = "CORRECT"
 
-    rationale_a = f"Annotator A rationale for {label_a}: Evidence clearly supports this {rel_type} relation" if label_a == "CORRECT" else f"Annotator A rationale for {label_a}: Evidence is insufficient or unclear"
-    rationale_b = f"Annotator B rationale for {label_b}: {label_b.lower()} based on evidence analysis" if agree else f"Annotator B rationale for {label_b}: Different interpretation than Annotator A"
+    rationale_a = (
+        f"Annotator A rationale for {label_a}: Evidence clearly supports this {rel_type} relation"
+        if label_a == "CORRECT"
+        else f"Annotator A rationale for {label_a}: Evidence is insufficient or unclear"
+    )
+    rationale_b = (
+        f"Annotator B rationale for {label_b}: {label_b.lower()} based on evidence analysis"
+        if agree
+        else f"Annotator B rationale for {label_b}: Different interpretation than Annotator A"
+    )
 
     return (
         Annotation(label=label_a, rationale=rationale_a, annotator="A"),
-        Annotation(label=label_b, rationale=rationale_b, annotator="B")
+        Annotation(label=label_b, rationale=rationale_b, annotator="B"),
     )
 
 
@@ -187,14 +245,10 @@ def generate_relation_candidate(rel_type: str, idx: int, doc_id: str) -> Relatio
     subject = {
         "id": f"ent_{idx}_subj",
         "label": random.choice(ENTITIES[subj_type]),
-        "type": subj_type
+        "type": subj_type,
     }
 
-    obj = {
-        "id": f"ent_{idx}_obj",
-        "label": random.choice(ENTITIES[obj_type]),
-        "type": obj_type
-    }
+    obj = {"id": f"ent_{idx}_obj", "label": random.choice(ENTITIES[obj_type]), "type": obj_type}
 
     evidence = generate_evidence(doc_id, idx, rel_type)
     confidence = round(random.uniform(0.7, 0.95), 2)
@@ -209,7 +263,7 @@ def generate_relation_candidate(rel_type: str, idx: int, doc_id: str) -> Relatio
         evidence_span=evidence,
         confidence=confidence,
         annotation_a=ann_a,
-        annotation_b=ann_b
+        annotation_b=ann_b,
     )
 
 
@@ -228,7 +282,7 @@ def main():
         {
             **asdict(cand),
             "annotation_a": asdict(cand.annotation_a),
-            "annotation_b": asdict(cand.annotation_b)
+            "annotation_b": asdict(cand.annotation_b),
         }
         for cand in golden_set
     ]
@@ -238,11 +292,16 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "golden_set": golden_set_dict,
-            "total": len(golden_set_dict),
-            "note": "Simulated data for QA protocol demonstration"
-        }, f, indent=2, ensure_ascii=False)
+        json.dump(
+            {
+                "golden_set": golden_set_dict,
+                "total": len(golden_set_dict),
+                "note": "Simulated data for QA protocol demonstration",
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
 
     print(f"Saved to {output_path}")
 
@@ -260,7 +319,9 @@ def main():
         count = predicate_counts[pred]
         print(f"  {pred}: {count}")
 
-    print(f"\nAgreement rate: {agreement_count}/{len(golden_set)} ({agreement_count/len(golden_set)*100:.1f}%)")
+    print(
+        f"\nAgreement rate: {agreement_count}/{len(golden_set)} ({agreement_count / len(golden_set) * 100:.1f}%)"
+    )
 
     # Check critical relation coverage
     critical_relations = ["hasDomain", "requiresSkill", "assessedBy", "atLevel", "partOf"]

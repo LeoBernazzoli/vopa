@@ -1,15 +1,16 @@
 """Tests for EntityTypeDiscoverer with mock Anthropic client."""
 
 import json
-import pytest
 from unittest.mock import MagicMock
 
+import pytest
+
+from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.entity_type_discoverer import (
-    EntityTypeDiscoverer,
     DEFAULT_ENTITY_TYPES,
+    EntityTypeDiscoverer,
 )
 from vopa.v14.models.ckb import EntityTypeDefinition
-from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 
 
 class MockTextBlock:
@@ -22,81 +23,85 @@ class MockResponse:
         self.content = [MockTextBlock(text)]
 
 
-SAMPLE_LITERATURE_TYPES = json.dumps([
-    {
-        "name": "movimento_letterario",
-        "description": "Correnti, scuole, tradizioni letterarie",
-        "examples": ["Stil novo", "letteratura cortese"],
-        "bloom_default": "understand",
-        "teachability": "alta",
-    },
-    {
-        "name": "genere_letterario",
-        "description": "Forme e generi di produzione letteraria",
-        "examples": ["epica", "lirica", "romanzo cortese"],
-        "bloom_default": "understand",
-        "teachability": "alta",
-    },
-    {
-        "name": "figura_storica",
-        "description": "Autori, personaggi, figure chiave",
-        "examples": ["Dante Alighieri", "Raimbaut de Vaqueiras"],
-        "bloom_default": "remember",
-        "teachability": "media",
-    },
-    {
-        "name": "opera",
-        "description": "Testi e opere specifiche",
-        "examples": ["Beowulf", "Cantar de mio Cid"],
-        "bloom_default": "remember",
-        "teachability": "bassa",
-    },
-    {
-        "name": "concetto_culturale",
-        "description": "Idee, valori, sistemi culturali",
-        "examples": ["cortesia", "assetto feudale"],
-        "bloom_default": "understand",
-        "teachability": "alta",
-    },
-    {
-        "name": "termine_tecnico",
-        "description": "Lessico specialistico del dominio",
-        "examples": ["volgare", "lingua d'oïl"],
-        "bloom_default": "remember",
-        "teachability": "media",
-    },
-])
+SAMPLE_LITERATURE_TYPES = json.dumps(
+    [
+        {
+            "name": "movimento_letterario",
+            "description": "Correnti, scuole, tradizioni letterarie",
+            "examples": ["Stil novo", "letteratura cortese"],
+            "bloom_default": "understand",
+            "teachability": "alta",
+        },
+        {
+            "name": "genere_letterario",
+            "description": "Forme e generi di produzione letteraria",
+            "examples": ["epica", "lirica", "romanzo cortese"],
+            "bloom_default": "understand",
+            "teachability": "alta",
+        },
+        {
+            "name": "figura_storica",
+            "description": "Autori, personaggi, figure chiave",
+            "examples": ["Dante Alighieri", "Raimbaut de Vaqueiras"],
+            "bloom_default": "remember",
+            "teachability": "media",
+        },
+        {
+            "name": "opera",
+            "description": "Testi e opere specifiche",
+            "examples": ["Beowulf", "Cantar de mio Cid"],
+            "bloom_default": "remember",
+            "teachability": "bassa",
+        },
+        {
+            "name": "concetto_culturale",
+            "description": "Idee, valori, sistemi culturali",
+            "examples": ["cortesia", "assetto feudale"],
+            "bloom_default": "understand",
+            "teachability": "alta",
+        },
+        {
+            "name": "termine_tecnico",
+            "description": "Lessico specialistico del dominio",
+            "examples": ["volgare", "lingua d'oïl"],
+            "bloom_default": "remember",
+            "teachability": "media",
+        },
+    ]
+)
 
-SAMPLE_SAFETY_TYPES = json.dumps([
-    {
-        "name": "procedura",
-        "description": "Processo operativo, workflow da seguire",
-        "examples": ["audit interno", "procedura di evacuazione"],
-        "bloom_default": "apply",
-        "teachability": "alta",
-    },
-    {
-        "name": "normativa",
-        "description": "Legge, regolamento, standard applicabile",
-        "examples": ["D.Lgs 81/08", "GDPR"],
-        "bloom_default": "understand",
-        "teachability": "media",
-    },
-    {
-        "name": "ruolo",
-        "description": "Ruolo organizzativo con responsabilità specifiche",
-        "examples": ["RSPP", "preposto"],
-        "bloom_default": "understand",
-        "teachability": "media",
-    },
-    {
-        "name": "dispositivo",
-        "description": "Strumento, attrezzatura, DPI",
-        "examples": ["estintore", "casco protettivo"],
-        "bloom_default": "apply",
-        "teachability": "media",
-    },
-])
+SAMPLE_SAFETY_TYPES = json.dumps(
+    [
+        {
+            "name": "procedura",
+            "description": "Processo operativo, workflow da seguire",
+            "examples": ["audit interno", "procedura di evacuazione"],
+            "bloom_default": "apply",
+            "teachability": "alta",
+        },
+        {
+            "name": "normativa",
+            "description": "Legge, regolamento, standard applicabile",
+            "examples": ["D.Lgs 81/08", "GDPR"],
+            "bloom_default": "understand",
+            "teachability": "media",
+        },
+        {
+            "name": "ruolo",
+            "description": "Ruolo organizzativo con responsabilità specifiche",
+            "examples": ["RSPP", "preposto"],
+            "bloom_default": "understand",
+            "teachability": "media",
+        },
+        {
+            "name": "dispositivo",
+            "description": "Strumento, attrezzatura, DPI",
+            "examples": ["estintore", "casco protettivo"],
+            "bloom_default": "apply",
+            "teachability": "media",
+        },
+    ]
+)
 
 
 @pytest.fixture
@@ -190,11 +195,13 @@ class TestParseResponse:
         assert len(result) == 6
 
     def test_normalizes_name_spaces(self, mock_client):
-        types_json = json.dumps([
-            {"name": "My Type Name", "description": "desc", "examples": []},
-            {"name": "another one", "description": "desc", "examples": []},
-            {"name": "UPPER_CASE", "description": "desc", "examples": []},
-        ])
+        types_json = json.dumps(
+            [
+                {"name": "My Type Name", "description": "desc", "examples": []},
+                {"name": "another one", "description": "desc", "examples": []},
+                {"name": "UPPER_CASE", "description": "desc", "examples": []},
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(types_json)
         discoverer = EntityTypeDiscoverer(client=mock_client)
         result = discoverer.discover(sample_text="Text")
@@ -203,11 +210,13 @@ class TestParseResponse:
         assert result[2].name == "upper_case"
 
     def test_validates_bloom_level(self, mock_client):
-        types_json = json.dumps([
-            {"name": "a", "description": "d", "bloom_default": "INVALID"},
-            {"name": "b", "description": "d", "bloom_default": "apply"},
-            {"name": "c", "description": "d"},  # Missing defaults to understand
-        ])
+        types_json = json.dumps(
+            [
+                {"name": "a", "description": "d", "bloom_default": "INVALID"},
+                {"name": "b", "description": "d", "bloom_default": "apply"},
+                {"name": "c", "description": "d"},  # Missing defaults to understand
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(types_json)
         discoverer = EntityTypeDiscoverer(client=mock_client)
         result = discoverer.discover(sample_text="Text")
@@ -216,11 +225,13 @@ class TestParseResponse:
         assert result[2].bloom_default == "understand"  # Missing → default
 
     def test_validates_teachability(self, mock_client):
-        types_json = json.dumps([
-            {"name": "a", "description": "d", "teachability": "INVALID"},
-            {"name": "b", "description": "d", "teachability": "bassa"},
-            {"name": "c", "description": "d"},
-        ])
+        types_json = json.dumps(
+            [
+                {"name": "a", "description": "d", "teachability": "INVALID"},
+                {"name": "b", "description": "d", "teachability": "bassa"},
+                {"name": "c", "description": "d"},
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(types_json)
         discoverer = EntityTypeDiscoverer(client=mock_client)
         result = discoverer.discover(sample_text="Text")
@@ -229,21 +240,22 @@ class TestParseResponse:
         assert result[2].teachability == "alta"  # Missing → default
 
     def test_caps_at_8_types(self, mock_client):
-        many_types = json.dumps([
-            {"name": f"type_{i}", "description": f"desc {i}"}
-            for i in range(12)
-        ])
+        many_types = json.dumps(
+            [{"name": f"type_{i}", "description": f"desc {i}"} for i in range(12)]
+        )
         mock_client.messages.create.return_value = MockResponse(many_types)
         discoverer = EntityTypeDiscoverer(client=mock_client)
         result = discoverer.discover(sample_text="Text")
         assert len(result) == 8
 
     def test_skips_items_without_name(self, mock_client):
-        types_json = json.dumps([
-            {"description": "no name"},
-            {"name": "valid", "description": "has name"},
-            {"name": "also_valid", "description": "has name too"},
-        ])
+        types_json = json.dumps(
+            [
+                {"description": "no name"},
+                {"name": "valid", "description": "has name"},
+                {"name": "also_valid", "description": "has name too"},
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(types_json)
         discoverer = EntityTypeDiscoverer(client=mock_client)
         result = discoverer.discover(sample_text="Text")

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from io import BytesIO
 import os
+from io import BytesIO
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -13,7 +13,8 @@ from pptx.util import Inches, Pt
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_factory import register_exporter
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class SlideExporter(ExporterProtocol):
@@ -253,7 +254,13 @@ class SlideExporter(ExporterProtocol):
 
     @staticmethod
     def _beat_body(beat_type: BeatType, beat) -> str:
-        if beat_type in {BeatType.TEACH, BeatType.EXAMPLE, BeatType.HOOK, BeatType.RECAP, BeatType.BRIDGE}:
+        if beat_type in {
+            BeatType.TEACH,
+            BeatType.EXAMPLE,
+            BeatType.HOOK,
+            BeatType.RECAP,
+            BeatType.BRIDGE,
+        }:
             points = [cp.point for cp in (beat.content_points or []) if getattr(cp, "point", "")]
             if not points:
                 return beat.topic or "Nessun contenuto disponibile"
@@ -375,8 +382,6 @@ class SlideExporter(ExporterProtocol):
         except Exception:
             return BeatType.TEACH
 
-
-from vopa.v14.rendering.export_factory import register_exporter
 
 try:
     register_exporter("slides", SlideExporter)

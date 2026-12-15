@@ -5,12 +5,12 @@ description = "Source-grounded AI system for learning asset generation"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "VOPA Team" }]
+authors = [{ name = "Leo Bernazzoli" }]
 dependencies = [
     # Web Framework
     "fastapi>=0.109.0",
     "uvicorn[standard]>=0.27.0",
-    "pydantic>=2.5.0",
+    "pydantic[email]>=2.5.0",
     "pydantic-settings>=2.1.0",
     # Database
     "sqlalchemy>=2.0.25",
@@ -18,29 +18,19 @@ dependencies = [
     "alembic>=1.13.0",
     "greenlet>=3.0.0",
     # Task Queue
-    "celery>=5.3.6",
+    "arq>=0.26.0",
     "redis>=5.0.1,<7",
+    # Object Storage
+    "miniopy-async>=1.21.0",
     # Document Processing
     "PyMuPDF>=1.23.0",
-    "pdfplumber>=0.10.0",
     "python-pptx>=0.6.23",
     "python-docx>=1.1.0",
-    "python-magic>=0.4.27",
     "markdown>=3.5.0",
-    "openpyxl>=3.1.0",
-    "beautifulsoup4>=4.12.0",
-    "pytesseract>=0.3.10",
     "Pillow>=10.0.0",
-    "chardet>=5.0.0",
     "pyyaml>=6.0.0",
-    # NLP & ML
-    "spacy>=3.7.0",
-    "transformers>=4.36.0",
-    "sentence-transformers>=2.2.0",
-    "torch>=2.1.0",
+    "weasyprint>=62.0",
     # Embeddings & Vector Search
-    "gensim>=4.3.0",
-    "faiss-cpu>=1.7.4",
     "numpy>=1.26.0",
     "pgvector>=0.2.0",
     # FalkorDB (knowledge graph)
@@ -49,8 +39,6 @@ dependencies = [
     # Graph Processing
     "networkx>=3.2.0",
     "python-louvain>=0.16",
-    "leidenalg>=0.10.0",
-    "igraph>=0.11.0",
     # RDF & Ontology (WS5)
     "rdflib>=7.0.0",
     "pyshacl>=0.26.0",
@@ -58,16 +46,12 @@ dependencies = [
     # LLM Integration
     "anthropic>=0.18.0",
     "openai>=1.10.0",
-    # Statistics & Text Analysis
+    # networkx.pagerank needs scipy
     "scipy>=1.11.0",
-    "textstat>=0.7.3",
     # Utilities
     "structlog>=24.1.0",
     "httpx>=0.26.0",
-    "tenacity>=8.2.0",
     "python-multipart>=0.0.9",
-    "aiofiles>=23.2.0",
-    "tiktoken>=0.5.0",
     # Authentication
     "python-jose[cryptography]>=3.3.0",
 ]
@@ -97,8 +81,18 @@ packages = ["src/vopa", "backend"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+
+[tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Standalone evaluation scripts load .env and extend sys.path before importing vopa.
+"evaluation/*.py" = ["E402"]
+
+[tool.ruff.lint.pep8-naming]
+# `G` is the conventional name for a networkx graph.
+extend-ignore-names = ["G"]
 
 [tool.mypy]
 python_version = "3.12"

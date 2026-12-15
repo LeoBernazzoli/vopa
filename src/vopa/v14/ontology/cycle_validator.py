@@ -5,7 +5,11 @@ Detects cycles in prerequisiteOf and partOf relations to ensure graph integrity.
 """
 
 from dataclasses import dataclass
-from typing import Dict, List, Set, Tuple
+
+# DFS node states used by CycleValidator._detect_cycles
+_WHITE = 0  # Unvisited
+_GRAY = 1  # Currently visiting (in DFS stack)
+_BLACK = 2  # Finished visiting
 
 
 @dataclass
@@ -13,7 +17,7 @@ class CycleValidationResult:
     """Result of cycle validation."""
 
     has_cycles: bool
-    cycles: List[List[str]]  # Each cycle is a list of entity IDs forming a loop
+    cycles: list[list[str]]  # Each cycle is a list of entity IDs forming a loop
     relation_type: str  # e.g., "prerequisiteOf" or "partOf"
 
     def __str__(self) -> str:
@@ -34,8 +38,7 @@ class CycleValidator:
         pass
 
     def validate_prerequisite_cycles(
-        self,
-        relations: List[Tuple[str, str]]
+        self, relations: list[tuple[str, str]]
     ) -> CycleValidationResult:
         """
         Detect cycles in prerequisiteOf relations.
@@ -49,10 +52,7 @@ class CycleValidator:
         """
         return self._detect_cycles(relations, "prerequisiteOf")
 
-    def validate_part_of_cycles(
-        self,
-        relations: List[Tuple[str, str]]
-    ) -> CycleValidationResult:
+    def validate_part_of_cycles(self, relations: list[tuple[str, str]]) -> CycleValidationResult:
         """
         Detect cycles in partOf relations.
 
@@ -66,9 +66,7 @@ class CycleValidator:
         return self._detect_cycles(relations, "partOf")
 
     def _detect_cycles(
-        self,
-        relations: List[Tuple[str, str]],
-        relation_type: str
+        self, relations: list[tuple[str, str]], relation_type: str
     ) -> CycleValidationResult:
         """
         Detect cycles using DFS with three states: WHITE (unvisited), GRAY (visiting), BLACK (done).
@@ -81,8 +79,8 @@ class CycleValidator:
             CycleValidationResult
         """
         # Build adjacency list
-        graph: Dict[str, List[str]] = {}
-        all_nodes: Set[str] = set()
+        graph: dict[str, list[str]] = {}
+        all_nodes: set[str] = set()
 
         for source, target in relations:
             all_nodes.add(source)
@@ -91,25 +89,20 @@ class CycleValidator:
                 graph[source] = []
             graph[source].append(target)
 
-        # Track node states
-        WHITE = 0  # Unvisited
-        GRAY = 1   # Currently visiting (in DFS stack)
-        BLACK = 2  # Finished visiting
+        state: dict[str, int] = {node: _WHITE for node in all_nodes}
+        parent: dict[str, str] = {}
+        cycles: list[list[str]] = []
 
-        state: Dict[str, int] = {node: WHITE for node in all_nodes}
-        parent: Dict[str, str] = {}
-        cycles: List[List[str]] = []
-
-        def dfs(node: str, path: List[str]) -> None:
+        def dfs(node: str, path: list[str]) -> None:
             """DFS to detect cycles."""
-            state[node] = GRAY
+            state[node] = _GRAY
             path.append(node)
 
             for neighbor in graph.get(node, []):
-                if state[neighbor] == WHITE:
+                if state[neighbor] == _WHITE:
                     parent[neighbor] = node
                     dfs(neighbor, path)
-                elif state[neighbor] == GRAY:
+                elif state[neighbor] == _GRAY:
                     # Back edge found - cycle detected
                     # Extract cycle from path
                     cycle_start = path.index(neighbor)
@@ -117,11 +110,11 @@ class CycleValidator:
                     cycles.append(cycle)
 
             path.pop()
-            state[node] = BLACK
+            state[node] = _BLACK
 
         # Run DFS from all unvisited nodes
         for node in all_nodes:
-            if state[node] == WHITE:
+            if state[node] == _WHITE:
                 dfs(node, [])
 
         # Remove duplicate cycles (same cycle detected from different starting points)
@@ -134,7 +127,5 @@ class CycleValidator:
                 unique_cycles.append(cycle[:-1])  # Store without duplicate
 
         return CycleValidationResult(
-            has_cycles=len(unique_cycles) > 0,
-            cycles=unique_cycles,
-            relation_type=relation_type
+            has_cycles=len(unique_cycles) > 0, cycles=unique_cycles, relation_type=relation_type
         )

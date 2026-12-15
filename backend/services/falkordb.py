@@ -289,14 +289,16 @@ def get_chunks_by_ids(graph_names: list[str], chunk_ids: list[str]) -> list[dict
             params={"ids": chunk_ids},
         ).result_set:
             node = row[0]
-            results.append({
-                "chunk_id": node.properties.get("chunk_id"),
-                "text": node.properties.get("text", ""),
-                "page": node.properties.get("page"),
-                "chapter_id": node.properties.get("chapter_id", ""),
-                "section_id": node.properties.get("section_id", ""),
-                "graph": gname,
-            })
+            results.append(
+                {
+                    "chunk_id": node.properties.get("chunk_id"),
+                    "text": node.properties.get("text", ""),
+                    "page": node.properties.get("page"),
+                    "chapter_id": node.properties.get("chapter_id", ""),
+                    "section_id": node.properties.get("section_id", ""),
+                    "graph": gname,
+                }
+            )
     return results
 
 
@@ -315,13 +317,15 @@ def get_entity_evidence(graph_names: list[str], entity_names: list[str]) -> list
             params={"names": entity_names},
         ).result_set:
             if row[2]:  # has evidence_text
-                results.append({
-                    "entity": row[0],
-                    "relation_type": row[1],
-                    "evidence_text": row[2],
-                    "related_entity": row[3],
-                    "graph": gname,
-                })
+                results.append(
+                    {
+                        "entity": row[0],
+                        "relation_type": row[1],
+                        "evidence_text": row[2],
+                        "related_entity": row[3],
+                        "graph": gname,
+                    }
+                )
     return results
 
 
@@ -339,18 +343,20 @@ def get_image_evidence(graph_names: list[str], entity_names: list[str]) -> list[
             RETURN e.name, i.description, i.ocr_text, i.page, i.visual_type, i.storage_path, r.type, r.confidence, i.decorative_candidate""",
             params={"names": entity_names},
         ).result_set:
-            results.append({
-                "entity": row[0],
-                "description": row[1] or "",
-                "ocr_text": row[2] or "",
-                "page": row[3] or 0,
-                "visual_type": row[4] or "other",
-                "storage_path": row[5] or "",
-                "relation_type": row[6] or "ILLUSTRATES",
-                "confidence": row[7] or 0.0,
-                "decorative_candidate": bool(row[8]) if row[8] is not None else False,
-                "graph": gname,
-            })
+            results.append(
+                {
+                    "entity": row[0],
+                    "description": row[1] or "",
+                    "ocr_text": row[2] or "",
+                    "page": row[3] or 0,
+                    "visual_type": row[4] or "other",
+                    "storage_path": row[5] or "",
+                    "relation_type": row[6] or "ILLUSTRATES",
+                    "confidence": row[7] or 0.0,
+                    "decorative_candidate": bool(row[8]) if row[8] is not None else False,
+                    "graph": gname,
+                }
+            )
     return results
 
 
@@ -373,5 +379,7 @@ def get_graph_stats(document_id: str) -> dict:
         "relation_count": _count("MATCH ()-[r:RELATES_TO]->() RETURN count(r)"),
         "chunk_count": _count("MATCH (c:Chunk) RETURN count(c)"),
         "image_count": _count("MATCH (i:Image) RETURN count(i)"),
-        "image_relation_count": _count("MATCH (:Image)-[r:IMAGE_RELATES]->(:Entity) RETURN count(r)"),
+        "image_relation_count": _count(
+            "MATCH (:Image)-[r:IMAGE_RELATES]->(:Entity) RETURN count(r)"
+        ),
     }

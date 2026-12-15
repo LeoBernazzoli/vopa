@@ -3,11 +3,11 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Optional
 
 
 class ReviewState(str, Enum):
     """Package review state machine states."""
+
     DRAFT = "draft"
     REVIEW_READY = "review_ready"
     APPROVED = "approved"
@@ -23,6 +23,7 @@ LEGAL_TRANSITIONS = {
 
 class EditOperationType(str, Enum):
     """Supported edit operation types."""
+
     SPLIT_MODULE = "split_module"
     MERGE_MODULES = "merge_modules"
     MOVE_ENTITY = "move_entity"
@@ -47,6 +48,7 @@ class EditOperation:
         reason: Why this edit was made.
         timestamp: When the operation was created.
     """
+
     operation: EditOperationType
     params: dict = field(default_factory=dict)
     actor: str = ""
@@ -107,9 +109,7 @@ class EditOperation:
                 "assessment_context",
             }
             if scope is not None and scope not in valid_scopes:
-                errors.append(
-                    f"regenerate_module has invalid 'regeneration_scope': {scope}"
-                )
+                errors.append(f"regenerate_module has invalid 'regeneration_scope': {scope}")
             if scope == "beats_subset":
                 target = p.get("target_beat_indices")
                 if not isinstance(target, list) or not target:
@@ -131,9 +131,7 @@ class EditOperation:
                 "deepen",
             }
             if rewrite_mode is not None and rewrite_mode not in valid_rewrite_modes:
-                errors.append(
-                    f"regenerate_module has invalid 'rewrite_mode': {rewrite_mode}"
-                )
+                errors.append(f"regenerate_module has invalid 'rewrite_mode': {rewrite_mode}")
 
             retrieval_scope = p.get("retrieval_scope")
             valid_retrieval_scopes = {
@@ -142,9 +140,7 @@ class EditOperation:
                 "project_context",
             }
             if retrieval_scope is not None and retrieval_scope not in valid_retrieval_scopes:
-                errors.append(
-                    f"regenerate_module has invalid 'retrieval_scope': {retrieval_scope}"
-                )
+                errors.append(f"regenerate_module has invalid 'retrieval_scope': {retrieval_scope}")
 
             preserve = p.get("preserve")
             valid_preserve = {
@@ -158,13 +154,10 @@ class EditOperation:
                 if not isinstance(preserve, list):
                     errors.append("regenerate_module requires 'preserve' to be a list")
                 else:
-                    invalid_preserve = [
-                        item for item in preserve if item not in valid_preserve
-                    ]
+                    invalid_preserve = [item for item in preserve if item not in valid_preserve]
                     if invalid_preserve:
                         errors.append(
-                            "regenerate_module has invalid preserve fields: "
-                            f"{invalid_preserve}"
+                            f"regenerate_module has invalid preserve fields: {invalid_preserve}"
                         )
 
             target_bloom = p.get("target_bloom_level")
@@ -177,9 +170,7 @@ class EditOperation:
                 "create",
             }
             if target_bloom is not None and target_bloom not in valid_bloom:
-                errors.append(
-                    f"regenerate_module has invalid 'target_bloom_level': {target_bloom}"
-                )
+                errors.append(f"regenerate_module has invalid 'target_bloom_level': {target_bloom}")
 
         elif op == EditOperationType.RENAME_MODULE:
             if "module_idx" not in p:
@@ -223,6 +214,7 @@ class ImpactReport:
         safe_to_regenerate_scoped: Whether scoped regen is safe (vs full regen).
         reason: Explanation of impact.
     """
+
     operation: EditOperation
     impacted_modules: list[int] = field(default_factory=list)
     impacted_objectives: list[str] = field(default_factory=list)
@@ -245,6 +237,7 @@ class AuditEntry:
         actor: Who made the change.
         reason: Why.
     """
+
     timestamp: datetime = field(default_factory=datetime.utcnow)
     operation: str = ""
     target: str = ""

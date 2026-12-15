@@ -4,15 +4,13 @@ NOTE: These tests validate the repository logic and data transformations.
 Full integration tests with PostgreSQL will be done in the real benchmark execution.
 """
 
-import pytest
-from datetime import datetime, UTC
+from datetime import datetime
 
 from vopa.v14.db.tables import V14PipelineRunModel
 from vopa.v14.ontology.run_metadata import (
-    PipelineRunMetadata,
+    complete_run,
     create_run_metadata,
     update_triple_metrics,
-    complete_run,
 )
 
 
@@ -258,7 +256,6 @@ class TestIngestionServiceIntegration:
     def test_run_metadata_with_shacl_hash(self):
         """Test run metadata can include SHACL shapes hash."""
         from pathlib import Path
-        from vopa.v14.ontology.run_metadata import calculate_shacl_shapes_hash
 
         # Check if shacl_shapes.ttl exists
         shacl_path = Path(__file__).parent.parent.parent / "src/vopa/v14/ontology/shacl_shapes.ttl"
@@ -288,10 +285,17 @@ class TestAcceptanceCriteria:
 
         # All required table columns present
         required_fields = [
-            "id", "ckb_id", "run_type", "status", "started_at",
-            "ontology_uri", "ontology_version",
-            "shacl_version", "shacl_shapes_hash",
-            "triples_ingested", "triples_shacl_passed",
+            "id",
+            "ckb_id",
+            "run_type",
+            "status",
+            "started_at",
+            "ontology_uri",
+            "ontology_version",
+            "shacl_version",
+            "shacl_shapes_hash",
+            "triples_ingested",
+            "triples_shacl_passed",
             "component_versions",
         ]
 

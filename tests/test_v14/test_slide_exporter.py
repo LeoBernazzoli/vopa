@@ -1,8 +1,8 @@
 """Tests for V18 C1: slide exporter."""
 
 import base64
-from pathlib import Path
 import uuid
+from pathlib import Path
 
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
@@ -27,7 +27,6 @@ from vopa.v14.models.runtime import (
 )
 from vopa.v14.rendering.slide_exporter import SlideExporter
 
-
 _PNG_BYTES = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Zl7kAAAAASUVORK5CYII="
 )
@@ -40,11 +39,34 @@ def _make_test_package() -> CoursePackage:
         objectives=[ModuleObjective(statement="Capire HACCP", bloom_level=BloomLevel.UNDERSTAND)],
         skeleton=ConversationSkeleton(
             beats=[
-                Beat(type=BeatType.HOOK, topic="Hook", content_points=[ContentPoint(point="Introduzione")]),
-                Beat(type=BeatType.TEACH, topic="Teach", content_points=[ContentPoint(point="Concetto 1")]),
-                Beat(type=BeatType.CHECK, topic="Check", question="Domanda", expected_answer="Risposta"),
-                Beat(type=BeatType.PRACTICE, topic="Practice", scenario="Scenario", task="Task", success_criteria="Criterio"),
-                Beat(type=BeatType.RECAP, topic="Recap", content_points=[ContentPoint(point="Riepilogo")]),
+                Beat(
+                    type=BeatType.HOOK,
+                    topic="Hook",
+                    content_points=[ContentPoint(point="Introduzione")],
+                ),
+                Beat(
+                    type=BeatType.TEACH,
+                    topic="Teach",
+                    content_points=[ContentPoint(point="Concetto 1")],
+                ),
+                Beat(
+                    type=BeatType.CHECK,
+                    topic="Check",
+                    question="Domanda",
+                    expected_answer="Risposta",
+                ),
+                Beat(
+                    type=BeatType.PRACTICE,
+                    topic="Practice",
+                    scenario="Scenario",
+                    task="Task",
+                    success_criteria="Criterio",
+                ),
+                Beat(
+                    type=BeatType.RECAP,
+                    topic="Recap",
+                    content_points=[ContentPoint(point="Riepilogo")],
+                ),
             ]
         ),
         assessment=ModuleAssessment(
@@ -53,7 +75,10 @@ def _make_test_package() -> CoursePackage:
             questions=[
                 AssessmentQuestion(
                     question_text="Q1",
-                    evaluation={"correct_answer_key_points": ["kp1"], "common_wrong_answers": ["wrong1"]},
+                    evaluation={
+                        "correct_answer_key_points": ["kp1"],
+                        "common_wrong_answers": ["wrong1"],
+                    },
                 )
             ],
         ),
@@ -65,19 +90,33 @@ def _make_test_package() -> CoursePackage:
         objectives=[ModuleObjective(statement="Applicare checklist", bloom_level=BloomLevel.APPLY)],
         skeleton=ConversationSkeleton(
             beats=[
-                Beat(type=BeatType.TEACH, topic="Teach2", content_points=[ContentPoint(point="Concetto 2")]),
-                Beat(type=BeatType.EXAMPLE, topic="Example2", content_points=[ContentPoint(point="Esempio 2")]),
+                Beat(
+                    type=BeatType.TEACH,
+                    topic="Teach2",
+                    content_points=[ContentPoint(point="Concetto 2")],
+                ),
+                Beat(
+                    type=BeatType.EXAMPLE,
+                    topic="Example2",
+                    content_points=[ContentPoint(point="Esempio 2")],
+                ),
             ]
         ),
         assessment=ModuleAssessment(
             type=AssessmentStyle.QUIZ,
             passing_score=0.7,
-            questions=[AssessmentQuestion(question_text="Q2", evaluation={"correct_answer_key_points": ["kp2"]})],
+            questions=[
+                AssessmentQuestion(
+                    question_text="Q2", evaluation={"correct_answer_key_points": ["kp2"]}
+                )
+            ],
         ),
     )
 
     return CoursePackage(
-        metadata=RuntimeMetadata(title="Corso Slide Test", language="it", estimated_duration_minutes=16, total_modules=2),
+        metadata=RuntimeMetadata(
+            title="Corso Slide Test", language="it", estimated_duration_minutes=16, total_modules=2
+        ),
         modules=[module1, module2],
         course_closing=CourseClosing(summary_points=["Sintesi finale"], closing_message="Fine"),
     )
@@ -135,7 +174,9 @@ def test_speaker_notes_present_for_teach_slide(tmp_path: Path) -> None:
     SlideExporter().export(_make_test_package(), str(output), include_speaker_notes=True)
     prs = Presentation(str(output))
 
-    notes_text = [slide.notes_slide.notes_text_frame.text for slide in prs.slides if slide.has_notes_slide]
+    notes_text = [
+        slide.notes_slide.notes_text_frame.text for slide in prs.slides if slide.has_notes_slide
+    ]
     assert any(text is not None for text in notes_text)
 
 
@@ -173,7 +214,9 @@ def test_module_render_overrides_replace_beat_slides(tmp_path: Path) -> None:
     prs = Presentation(str(output))
 
     all_text = "\n".join(_slide_text(slide) for slide in prs.slides)
-    notes_text = [slide.notes_slide.notes_text_frame.text for slide in prs.slides if slide.has_notes_slide]
+    notes_text = [
+        slide.notes_slide.notes_text_frame.text for slide in prs.slides if slide.has_notes_slide
+    ]
 
     assert "Titolo editoriale" in all_text
     assert "Concetto 1" not in all_text
@@ -311,15 +354,15 @@ def test_native_visual_asset_adds_extra_slide_after_the_beat(tmp_path: Path) -> 
                 page=2,
                 caption="Schema DPI",
                 alt_text="Schema DPI",
-                    source_heading="DPI",
-                    mime_type="image/png",
-                    width=640,
-                    height=360,
-                    minio_path="images/schema.png",
-                    bytes_data=_PNG_BYTES,
-                )
-            }
-        )
+                source_heading="DPI",
+                mime_type="image/png",
+                width=640,
+                height=360,
+                minio_path="images/schema.png",
+                bytes_data=_PNG_BYTES,
+            )
+        }
+    )
 
     SlideExporter().export(
         package,

@@ -1,6 +1,5 @@
 """Tests for ImpactAnalyzer — dependency analysis for selective regeneration."""
 
-import pytest
 from uuid import uuid4
 
 from vopa.v14.generation.impact_graph import ImpactAnalyzer
@@ -21,7 +20,6 @@ from vopa.v14.models.runtime import (
     ModuleObjective,
     RuntimeMetadata,
 )
-
 
 # ── Helpers ──
 
@@ -102,12 +100,17 @@ def _make_linked_module(entity_id="e1", title="Linked Module"):
     b = _beat(entity_ids=[entity_id], beat_id=beat_id)
     q = _question(objective_id=obj_id, q_id=q_id)
 
-    return _module(
-        beats=[b],
-        objectives=[obj],
-        questions=[q],
-        title=title,
-    ), obj_id, beat_id, q_id
+    return (
+        _module(
+            beats=[b],
+            objectives=[obj],
+            questions=[q],
+            title=title,
+        ),
+        obj_id,
+        beat_id,
+        q_id,
+    )
 
 
 # ── TestImpactAnalyzer ──
@@ -256,14 +259,13 @@ class TestImpactAnalyzer:
         # Create a fake operation type by using a string that doesn't match any enum
         # We can test with a valid enum but no handler by temporarily modifying dispatch
         # Instead, just verify the fallback by subclassing
-        edit = EditOperation(
+        EditOperation(
             operation=EditOperationType.SPLIT_MODULE,
             params={"module_idx": 0, "split_after_beat_idx": 0},
         )
 
         # Monkey-patch to test the unknown path
         analyzer = ImpactAnalyzer()
-        original_analyze = analyzer.analyze
 
         def patched_analyze(package, edit):
             # Bypass dispatch to hit the None handler path

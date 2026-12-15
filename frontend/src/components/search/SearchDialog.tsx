@@ -60,6 +60,8 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
     if (open) {
       previousFocusRef.current = document.activeElement as HTMLElement;
       setQuery('');
+      // Reset together with the focus handling above, which needs this effect.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveIndex(-1);
       requestAnimationFrame(() => inputRef.current?.focus());
     } else if (previousFocusRef.current) {
@@ -70,6 +72,8 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 
   // Reset active index when results change
   useEffect(() => {
+    // An effect keeps this safe when `flatResults` is not referentially stable.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setActiveIndex(flatResults.length > 0 ? 0 : -1);
   }, [flatResults]);
 

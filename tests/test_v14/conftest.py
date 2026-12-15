@@ -2,7 +2,6 @@
 
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock
 
 import pytest
 
@@ -22,7 +21,6 @@ from vopa.v14.models.enums import (
     CourseDifficulty,
     DocumentPriority,
     InteractionLevel,
-    MisconceptionCategory,
     Seniority,
     Tone,
     VoiceFlexibility,
@@ -48,7 +46,10 @@ class MockLLMProvider:
         # Return contextual responses based on prompt content
         if "domanda di valutazione" in system_prompt.lower() or "question" in system_prompt.lower():
             return "Quali sono i principi fondamentali di questo concetto e come si applicano?"
-        if "module_prompt" in system_prompt.lower() or "instructional designer" in system_prompt.lower():
+        if (
+            "module_prompt" in system_prompt.lower()
+            or "instructional designer" in system_prompt.lower()
+        ):
             return (
                 "## Prompt per Voice Agent\n\n"
                 "Questo modulo copre i concetti fondamentali. "
@@ -141,8 +142,9 @@ class MockEmbeddingProvider:
             return self._cache[text]
         # Generate a deterministic vector from text hash
         import hashlib
+
         h = hashlib.sha256(text.encode()).hexdigest()
-        vec = [int(h[i:i+2], 16) / 255.0 for i in range(0, self.dimension * 2, 2)]
+        vec = [int(h[i : i + 2], 16) / 255.0 for i in range(0, self.dimension * 2, 2)]
         self._cache[text] = vec
         return vec
 
@@ -162,6 +164,7 @@ def mock_embeddings():
 @pytest.fixture
 def sample_multidoc_config():
     """Config factory for multi-document scenarios."""
+
     def _make(doc_ids: list[str]) -> CourseConfig:
         return CourseConfig(
             title="Corso Sicurezza e Qualità",
@@ -199,4 +202,5 @@ def sample_multidoc_config():
                 passing_score=0.7,
             ),
         )
+
     return _make

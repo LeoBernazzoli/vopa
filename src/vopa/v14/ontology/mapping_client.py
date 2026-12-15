@@ -28,9 +28,9 @@ from typing import Any
 
 from ..llm.protocol import LLMProviderProtocol
 from ..prompts import PromptManager
-from .schema import SchemaValidationResult, SchemaValidator, parse_triples, OntologyTriple
 from .constants import OntologyClass, OntologyPredicate
 from .predicate_quality_filter import SPECIFIC_PREDICATE_MAP
+from .schema import OntologyTriple, SchemaValidationResult, SchemaValidator, parse_triples
 
 logger = logging.getLogger(__name__)
 
@@ -178,7 +178,6 @@ class OntologyMappingClient:
 
         # Phase 1: Parse retry loop (max 2 attempts)
         parsed_data: dict[str, Any] | None = None
-        last_raw_response: str = ""
 
         for attempt in range(1, self.max_parse_retries + 1):
             metrics.parse_attempts = attempt
@@ -187,7 +186,6 @@ class OntologyMappingClient:
 
             try:
                 raw_response = self._call_llm(chunk_id, chunk_text, context, attempt)
-                last_raw_response = raw_response
                 parsed_data = self._parse_json(raw_response)
                 parsed_data = self._normalize_mapping_payload(
                     parsed_data=parsed_data,
@@ -206,8 +204,12 @@ class OntologyMappingClient:
                     metrics.final_result = MappingResult.PARSE_FAIL
                     metrics.rejection_context = {
                         "chunk_id": chunk_id,
-                        "chunk_text_preview": chunk_text[:200] + "..." if len(chunk_text) > 200 else chunk_text,
-                        "last_raw_response": raw_response[:500] + "..." if len(raw_response) > 500 else raw_response,
+                        "chunk_text_preview": chunk_text[:200] + "..."
+                        if len(chunk_text) > 200
+                        else chunk_text,
+                        "last_raw_response": raw_response[:500] + "..."
+                        if len(raw_response) > 500
+                        else raw_response,
                         "parse_attempts": attempt,
                         "error_type": "json_decode_failure",
                     }
@@ -240,7 +242,9 @@ class OntologyMappingClient:
 
         for attempt in range(1, self.max_schema_retries + 1):
             metrics.schema_validation_attempts = attempt
-            logger.debug(f"Schema validation attempt {attempt}/{self.max_schema_retries} for chunk {chunk_id}")
+            logger.debug(
+                f"Schema validation attempt {attempt}/{self.max_schema_retries} for chunk {chunk_id}"
+            )
 
             result, errors = self.schema_validator.validate(parsed_data)
 
@@ -267,8 +271,12 @@ class OntologyMappingClient:
                 metrics.final_result = MappingResult.SCHEMA_FAIL
                 metrics.rejection_context = {
                     "chunk_id": chunk_id,
-                    "chunk_text_preview": chunk_text[:200] + "..." if len(chunk_text) > 200 else chunk_text,
-                    "parsed_data_sample": str(parsed_data)[:500] + "..." if len(str(parsed_data)) > 500 else str(parsed_data),
+                    "chunk_text_preview": chunk_text[:200] + "..."
+                    if len(chunk_text) > 200
+                    else chunk_text,
+                    "parsed_data_sample": str(parsed_data)[:500] + "..."
+                    if len(str(parsed_data)) > 500
+                    else str(parsed_data),
                     "validation_errors": errors,
                     "schema_attempts": attempt,
                     "error_type": "schema_validation_failure",
@@ -286,7 +294,9 @@ class OntologyMappingClient:
             try:
                 retry_context = (context or {}).copy()
                 retry_context["validation_errors"] = errors
-                raw_response = self._call_llm(chunk_id, chunk_text, retry_context, attempt, is_retry=True)
+                raw_response = self._call_llm(
+                    chunk_id, chunk_text, retry_context, attempt, is_retry=True
+                )
                 parsed_data = self._parse_json(raw_response)
                 parsed_data = self._normalize_mapping_payload(
                     parsed_data=parsed_data,
@@ -541,7 +551,7 @@ class OntologyMappingClient:
             if ch == closer:
                 depth -= 1
                 if depth == 0:
-                    return text[start:idx + 1].strip()
+                    return text[start : idx + 1].strip()
         return None
 
     @staticmethod
@@ -866,7 +876,9 @@ class OntologyMappingClient:
         if "invalid_enum" in unique_types:
             guidance.append("Use only valid OntologyClass and OntologyPredicate enum values")
         if "missing_field" in unique_types:
-            guidance.append("Ensure all required fields are present (subject, predicate, object, classes, confidence, evidence_span)")
+            guidance.append(
+                "Ensure all required fields are present (subject, predicate, object, classes, confidence, evidence_span)"
+            )
         if "invalid_offset" in unique_types:
             guidance.append("Ensure end_offset > start_offset in evidence_span")
         if "invalid_confidence" in unique_types:

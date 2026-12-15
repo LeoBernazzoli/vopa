@@ -90,9 +90,7 @@ async def upload_document_image(
     """Upload an ingestion-time document image with deterministic pathing."""
     settings = get_settings()
     safe_ext = (ext or "png").strip(".").lower()
-    storage_path = (
-        f"{user_id}/documents/{document_id}/images/{page}/{image_id}.{safe_ext}"
-    )
+    storage_path = f"{user_id}/documents/{document_id}/images/{page}/{image_id}.{safe_ext}"
     await client.put_object(
         bucket_name=settings.minio_images_bucket,
         object_name=storage_path,

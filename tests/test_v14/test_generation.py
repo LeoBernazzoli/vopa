@@ -10,19 +10,20 @@ Tests cover the complete knowledge-first architecture with V15 models:
 """
 
 import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.assessment_generator import AssessmentGenerator
+from vopa.v14.generation.blueprint_generator import BlueprintGenerator
+from vopa.v14.generation.module_clusterer import ModuleClusterer
+from vopa.v14.generation.package_assembler import PackageAssembler
+from vopa.v14.generation.pipeline import CourseGenerationPipeline, QualityGateError
+from vopa.v14.generation.scope_resolver import ScopeResolver
+from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline, QualityGateError
-from vopa.v14.generation.scope_resolver import ScopeResolver
-from vopa.v14.generation.module_clusterer import ModuleClusterer
-from vopa.v14.generation.blueprint_generator import BlueprintGenerator
-from vopa.v14.generation.skeleton_generator import SkeletonGenerator
-from vopa.v14.generation.assessment_generator import AssessmentGenerator
-from vopa.v14.generation.package_assembler import PackageAssembler
 from vopa.v14.models.config import (
     Audience,
     CourseAssessment,
@@ -45,7 +46,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 SAMPLE_CONTENT = """
 # Gestione Qualita

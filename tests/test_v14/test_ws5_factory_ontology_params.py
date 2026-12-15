@@ -4,7 +4,6 @@ Tests that factory correctly accepts and propagates all ontology parameters
 to the ingestion pipeline.
 """
 
-import pytest
 from unittest.mock import MagicMock
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase

@@ -3,20 +3,19 @@
 import logging
 import time
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import IngestionPipeline
-from vopa.v14.storage.metadata import CKBMetadata
-from vopa.v14.storage.protocol import CKBStoreProtocol
 from vopa.v14.ontology.run_metadata import (
+    complete_run,
     create_run_metadata,
     update_triple_metrics,
-    complete_run,
 )
 from vopa.v14.ontology.run_metadata_repository import RunMetadataRepository
+from vopa.v14.storage.metadata import CKBMetadata
+from vopa.v14.storage.protocol import CKBStoreProtocol
 
 logger = logging.getLogger(__name__)
 
@@ -31,8 +30,8 @@ class IngestionService:
         self,
         pipeline: IngestionPipeline,
         store: CKBStoreProtocol,
-        db_session: Optional[AsyncSession] = None,
-        shacl_shapes_path: Optional[Path | str] = None,
+        db_session: AsyncSession | None = None,
+        shacl_shapes_path: Path | str | None = None,
     ) -> None:
         """Initialize IngestionService.
 
@@ -50,10 +49,10 @@ class IngestionService:
     def ingest_and_save(
         self,
         filepath: str | list[dict[str, Any]],
-        name: Optional[str] = None,
+        name: str | None = None,
         parser_used: str = "pymupdf",
         extraction_model: str = "simple",
-        page_range: Optional[str] = None,
+        page_range: str | None = None,
         **kwargs,
     ) -> str:
         """Ingest file via pipeline, then save CKB to store.
@@ -72,7 +71,11 @@ class IngestionService:
             source_names = [Path(item["path"]).name for item in filepath if item.get("path")]
             if not source_names:
                 raise ValueError("ingest_and_save received an empty file list")
-            source_filename = source_names[0] if len(source_names) == 1 else f"{source_names[0]} +{len(source_names)-1}"
+            source_filename = (
+                source_names[0]
+                if len(source_names) == 1
+                else f"{source_names[0]} +{len(source_names) - 1}"
+            )
         else:
             self.pipeline.ingest_file(filepath, page_range=page_range, **kwargs)
             source_filename = Path(filepath).name
@@ -96,10 +99,10 @@ class IngestionService:
     async def async_ingest_and_save(
         self,
         filepath: str | list[dict[str, Any]],
-        name: Optional[str] = None,
+        name: str | None = None,
         parser_used: str = "pymupdf",
         extraction_model: str = "simple",
-        page_range: Optional[str] = None,
+        page_range: str | None = None,
         **kwargs,
     ) -> tuple[str, str]:
         """Ingest file via pipeline, save CKB, and persist run metadata.
@@ -139,7 +142,9 @@ class IngestionService:
                 if not source_names:
                     raise ValueError("ingest_and_save received an empty file list")
                 source_filename = (
-                    source_names[0] if len(source_names) == 1 else f"{source_names[0]} +{len(source_names)-1}"
+                    source_names[0]
+                    if len(source_names) == 1
+                    else f"{source_names[0]} +{len(source_names) - 1}"
                 )
             else:
                 self.pipeline.ingest_file(filepath, **kwargs)

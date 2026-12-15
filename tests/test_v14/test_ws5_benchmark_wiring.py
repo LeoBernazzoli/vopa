@@ -5,17 +5,16 @@ Verifies that the benchmark script correctly initializes and wires
 ontology components into the ingestion pipeline.
 """
 
-import pytest
-from unittest.mock import Mock, MagicMock, patch
+from unittest.mock import MagicMock, Mock, patch
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import create_ingestion_pipeline
 from vopa.v14.llm.claude_provider import ClaudeLLMProvider
-from vopa.v14.prompts import PromptManager
-from vopa.v14.ontology.mapping_client import OntologyMappingClient
-from vopa.v14.ontology.shacl_validator import SHACLValidator
 from vopa.v14.ontology.cycle_validator import CycleValidator
+from vopa.v14.ontology.mapping_client import OntologyMappingClient
 from vopa.v14.ontology.repair_loop import SHACLRepairLoop
+from vopa.v14.ontology.shacl_validator import SHACLValidator
+from vopa.v14.prompts import PromptManager
 
 
 def test_factory_accepts_ontology_components():

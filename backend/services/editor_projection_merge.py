@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 import hashlib
+from copy import deepcopy
 from typing import Any
 
 from backend.models.material import MaterialModule
@@ -285,5 +285,5 @@ def _stable_block_id(namespace: str, index: int, block: dict[str, Any]) -> str:
         "caption": block.get("caption"),
         "alt": block.get("alt"),
     }
-    digest = hashlib.sha1(f"{namespace}:{index}:{relevant}".encode("utf-8")).hexdigest()
+    digest = hashlib.sha1(f"{namespace}:{index}:{relevant}".encode()).hexdigest()
     return digest[:12]

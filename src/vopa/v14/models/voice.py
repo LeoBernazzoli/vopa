@@ -10,11 +10,9 @@ The ``VoiceRenderer`` transforms a ``CoursePackage`` into a
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
 from vopa.v14.models.enums import InteractionAction
-
 
 # === Interaction Models (moved from runtime.py) ===
 
@@ -29,7 +27,7 @@ class InteractionBranch:
     """
 
     action: InteractionAction = InteractionAction.NEXT_BEAT
-    message_hint: Optional[str] = None
+    message_hint: str | None = None
 
 
 @dataclass
@@ -66,7 +64,7 @@ class IncorrectBranch(InteractionBranch):
         fallback_id: ID of a FallbackExplanation to use for re-teaching.
     """
 
-    fallback_id: Optional[str] = None
+    fallback_id: str | None = None
 
 
 @dataclass
@@ -133,11 +131,13 @@ class VoiceBeat:
 
     source_beat_id: str = ""
     agent_directive: str = ""
-    pacing: dict = field(default_factory=lambda: {
-        "duration_seconds": 60,
-        "pause_after": False,
-    })
-    interaction: Optional[BeatInteraction] = None
+    pacing: dict = field(
+        default_factory=lambda: {
+            "duration_seconds": 60,
+            "pause_after": False,
+        }
+    )
+    interaction: BeatInteraction | None = None
 
 
 @dataclass

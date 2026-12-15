@@ -2,12 +2,11 @@
 
 import logging
 from collections import defaultdict
-from typing import Optional
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.models.blueprint import ResolvedScope
 from vopa.v14.models.config import CourseConfig
-from vopa.v14.models.enums import BloomLevel, EntityType, RelationType
+from vopa.v14.models.enums import BloomLevel, EntityType
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +124,7 @@ class ModuleClusterer:
     def group_into_topics(
         self,
         cluster: ModuleCluster,
-        config: Optional[CourseConfig] = None,
+        config: CourseConfig | None = None,
     ) -> list[TopicGroup]:
         """Group entities within a cluster into topic groups.
 
@@ -150,9 +149,7 @@ class ModuleClusterer:
         for eid in entity_ids:
             for rel in self.ckb.get_relations_for_entity(eid):
                 other = (
-                    rel.target_entity_id
-                    if rel.source_entity_id == eid
-                    else rel.source_entity_id
+                    rel.target_entity_id if rel.source_entity_id == eid else rel.source_entity_id
                 )
                 if other in entity_set:
                     neighbors[eid].add(other)
@@ -211,7 +208,9 @@ class ModuleClusterer:
                     best_score = -1
                     for idx, mg in enumerate(multi_groups):
                         mg_set = set(mg)
-                        score = sum(1 for e in single for n in neighbors.get(e, set()) if n in mg_set)
+                        score = sum(
+                            1 for e in single for n in neighbors.get(e, set()) if n in mg_set
+                        )
                         if score > best_score:
                             best_score = score
                             best_target = idx
@@ -244,11 +243,13 @@ class ModuleClusterer:
             if bloom_order.index(bloom) < bloom_order.index(cluster.bloom_level):
                 bloom = cluster.bloom_level
 
-            topic_groups.append(TopicGroup(
-                entity_ids=group_eids,
-                topic_label=label,
-                dominant_bloom=bloom,
-            ))
+            topic_groups.append(
+                TopicGroup(
+                    entity_ids=group_eids,
+                    topic_label=label,
+                    dominant_bloom=bloom,
+                )
+            )
 
         # Store on cluster for downstream access
         cluster.topic_groups = topic_groups
@@ -259,7 +260,7 @@ class ModuleClusterer:
         entity_ids: list[str],
         group_index: int = 0,
         total_groups: int = 1,
-        config: Optional[CourseConfig] = None,
+        config: CourseConfig | None = None,
     ) -> BloomLevel:
         """Determine Bloom level for a topic group using multi-factor scoring.
 
@@ -320,12 +321,7 @@ class ModuleClusterer:
             difficulty_idx = min(type_idx, cap)
 
         # Weighted average
-        weighted = (
-            type_idx * 0.4
-            + position_idx * 0.2
-            + format_idx * 0.2
-            + difficulty_idx * 0.2
-        )
+        weighted = type_idx * 0.4 + position_idx * 0.2 + format_idx * 0.2 + difficulty_idx * 0.2
         final_idx = min(round(weighted), len(bloom_order) - 1)
 
         # Hard clamp: difficulty cap is a ceiling, not just a factor
@@ -358,7 +354,9 @@ class ModuleClusterer:
             override = getattr(entity, "bloom_level", None)
             if override:
                 try:
-                    override_bloom = override if isinstance(override, BloomLevel) else BloomLevel(str(override))
+                    override_bloom = (
+                        override if isinstance(override, BloomLevel) else BloomLevel(str(override))
+                    )
                     override_counts[override_bloom] += 1
                     continue
                 except Exception:
@@ -429,14 +427,10 @@ class ModuleClusterer:
         clusters than max_modules.
         """
         try:
-            return self._detect_communities_louvain(
-                entity_ids, adjacency, max_communities
-            )
+            return self._detect_communities_louvain(entity_ids, adjacency, max_communities)
         except Exception:
             logger.warning("Louvain failed, falling back to greedy merge")
-            return self._detect_communities_greedy(
-                entity_ids, adjacency, max_communities
-            )
+            return self._detect_communities_greedy(entity_ids, adjacency, max_communities)
 
     def _detect_communities_louvain(
         self,
@@ -492,9 +486,7 @@ class ModuleClusterer:
 
             i, j = best_pair
             merged = communities[i] | communities[j]
-            communities = [
-                c for idx, c in enumerate(communities) if idx != i and idx != j
-            ]
+            communities = [c for idx, c in enumerate(communities) if idx != i and idx != j]
             communities.append(merged)
 
         return [sorted(c) for c in communities]
@@ -516,15 +508,11 @@ class ModuleClusterer:
 
         # Merge
         merged = communities[idx_a] + communities[idx_b]
-        result = [
-            c for i, c in enumerate(communities) if i != idx_a and i != idx_b
-        ]
+        result = [c for i, c in enumerate(communities) if i != idx_a and i != idx_b]
         result.append(sorted(merged))
         return result
 
-    def _connection_score(
-        self, c1: set[str], c2: set[str], adjacency: dict[str, set[str]]
-    ) -> int:
+    def _connection_score(self, c1: set[str], c2: set[str], adjacency: dict[str, set[str]]) -> int:
         """Score the connection between two communities."""
         score = 0
         for eid in c1:
@@ -552,9 +540,7 @@ class ModuleClusterer:
         EntityType.PLACE: BloomLevel.REMEMBER,
     }
 
-    def _assign_bloom_levels(
-        self, clusters: list[ModuleCluster], config: CourseConfig
-    ) -> None:
+    def _assign_bloom_levels(self, clusters: list[ModuleCluster], config: CourseConfig) -> None:
         """Assign Bloom levels to clusters based on entity types + module position.
 
         Primary: derive from the dominant entity type in the cluster.
@@ -593,9 +579,7 @@ class ModuleClusterer:
 
             cluster.bloom_level = bloom_order[level_idx]
 
-    def _bloom_from_entity_types(
-        self, cluster: ModuleCluster
-    ) -> Optional[BloomLevel]:
+    def _bloom_from_entity_types(self, cluster: ModuleCluster) -> BloomLevel | None:
         """Derive Bloom level from the dominant entity type in a cluster.
 
         Returns None if no entities have a recognized type.
@@ -611,7 +595,9 @@ class ModuleClusterer:
             override = getattr(entity, "bloom_level", None)
             if override:
                 try:
-                    override_bloom = override if isinstance(override, BloomLevel) else BloomLevel(str(override))
+                    override_bloom = (
+                        override if isinstance(override, BloomLevel) else BloomLevel(str(override))
+                    )
                     override_counts[override_bloom] += 1
                     continue
                 except Exception:
@@ -676,7 +662,6 @@ class ModuleClusterer:
         )
 
         # Build position maps to check prerequisite preservation
-        orig_id_to_pos = {id(c): i for i, c in enumerate(clusters)}
         sorted_id_to_pos = {id(c): i for i, c in enumerate(sorted_clusters)}
 
         # Verify every cluster's prerequisites still appear before it

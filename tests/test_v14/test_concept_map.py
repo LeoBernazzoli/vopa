@@ -5,12 +5,12 @@ from pathlib import Path
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.models.runtime import ConceptMapPackage
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
@@ -37,12 +37,24 @@ def _build_concept_map(mock_embeddings):
         docs.append(doc)
 
     from vopa.v14.models.config import (
-        Audience, CourseAssessment, CourseConfig, ModuleFormat,
-        Scope, ScopeDocument, Structure, VoiceConfig,
+        Audience,
+        CourseAssessment,
+        CourseConfig,
+        ModuleFormat,
+        Scope,
+        ScopeDocument,
+        Structure,
+        VoiceConfig,
     )
     from vopa.v14.models.enums import (
-        AssessmentStyle, CheckFrequency, CourseDifficulty,
-        DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+        AssessmentStyle,
+        CheckFrequency,
+        CourseDifficulty,
+        DocumentPriority,
+        InteractionLevel,
+        Seniority,
+        Tone,
+        VoiceFlexibility,
     )
 
     config = CourseConfig(
@@ -57,8 +69,7 @@ def _build_concept_map(mock_embeddings):
         ),
         scope=Scope(
             source_documents=[
-                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY)
-                for d in docs
+                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY) for d in docs
             ],
         ),
         structure=Structure(
@@ -93,7 +104,6 @@ def concept_map_result(mock_embeddings):
 
 
 class TestConceptMap:
-
     def test_returns_concept_map_package(self, concept_map_result):
         result, ckb = concept_map_result
         assert isinstance(result, ConceptMapPackage)
@@ -125,9 +135,7 @@ class TestConceptMap:
 
     def test_full_fixture_concept_map(self, concept_map_result):
         result, ckb = concept_map_result
-        assert len(result.nodes) >= 3, (
-            f"Expected >=3 nodes from 3 docs, got {len(result.nodes)}"
-        )
+        assert len(result.nodes) >= 3, f"Expected >=3 nodes from 3 docs, got {len(result.nodes)}"
         # Verify to_dict works
         d = result.to_dict()
         assert isinstance(d, dict)

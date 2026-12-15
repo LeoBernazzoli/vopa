@@ -1,6 +1,5 @@
 """Tests for the prompt template management system."""
 
-import os
 import tempfile
 from pathlib import Path
 
@@ -8,7 +7,6 @@ import pytest
 import yaml
 
 from vopa.v14.prompts import PromptManager, prompt_manager
-
 
 # ── Singleton tests ──────────────────────────────────────────────
 
@@ -50,7 +48,7 @@ def test_component_yaml_parses(component):
 def test_component_yaml_version(component):
     """Each YAML file should have version metadata."""
     path = Path(prompt_manager._dir) / f"{component}.yaml"
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         data = yaml.safe_load(f)
     assert "version" in data
     assert "prompts" in data
@@ -80,8 +78,10 @@ def test_get_missing_prompt_raises():
 
 def test_render_substitutes_variables():
     result = prompt_manager.render(
-        "entity_extraction", "user",
-        section="Introduzione", text="Testo di prova",
+        "entity_extraction",
+        "user",
+        section="Introduzione",
+        text="Testo di prova",
     )
     assert "Introduzione" in result
     assert "Testo di prova" in result
@@ -100,9 +100,12 @@ def test_render_assessment_bloom():
 
 def test_render_reconciliation_verify():
     result = prompt_manager.render(
-        "reconciliation", "verify_user",
-        name_a="DPI", def_a_part=" (definizione: dispositivi di protezione individuale)",
-        name_b="PPE", def_b_part="",
+        "reconciliation",
+        "verify_user",
+        name_a="DPI",
+        def_a_part=" (definizione: dispositivi di protezione individuale)",
+        name_b="PPE",
+        def_b_part="",
     )
     assert "DPI" in result
     assert "PPE" in result
@@ -110,7 +113,8 @@ def test_render_reconciliation_verify():
 
 def test_render_blueprint_title():
     result = prompt_manager.render(
-        "blueprint", "title_user",
+        "blueprint",
+        "title_user",
         concepts="ISO 9001, audit interno",
         context="Formazione qualità",
         language="it",
@@ -121,7 +125,8 @@ def test_render_blueprint_title():
 
 def test_render_skeleton_fallback():
     result = prompt_manager.render(
-        "skeleton", "fallback_analogy",
+        "skeleton",
+        "fallback_analogy",
         entity_name="HACCP",
     )
     assert "HACCP" in result
@@ -225,11 +230,17 @@ def test_relation_extraction_system_contains_relation_types():
 def test_skeleton_has_all_expected_prompts():
     prompts = prompt_manager.list_prompts("skeleton")
     expected = [
-        "content_points_system", "content_points_user",
-        "misconceptions_system", "misconceptions_user",
-        "hook_default", "teach_default", "check_default",
-        "fallback_analogy", "fallback_simplification",
-        "fallback_example", "fallback_contrast",
+        "content_points_system",
+        "content_points_user",
+        "misconceptions_system",
+        "misconceptions_user",
+        "hook_default",
+        "teach_default",
+        "check_default",
+        "fallback_analogy",
+        "fallback_simplification",
+        "fallback_example",
+        "fallback_contrast",
     ]
     for p in expected:
         assert p in prompts, f"Missing skeleton prompt: {p}"
@@ -238,8 +249,10 @@ def test_skeleton_has_all_expected_prompts():
 def test_package_has_all_expected_prompts():
     prompts = prompt_manager.list_prompts("package")
     expected = [
-        "opening_system", "opening_user",
-        "closing_system", "closing_user",
+        "opening_system",
+        "opening_user",
+        "closing_system",
+        "closing_user",
         "closing_message_template",
         "closing_next_steps_default",
     ]
@@ -250,15 +263,29 @@ def test_package_has_all_expected_prompts():
 def test_voice_rendering_has_all_expected_prompts():
     prompts = prompt_manager.list_prompts("voice_rendering")
     expected = [
-        "system_prompt_llm_system", "system_prompt_llm_user",
+        "system_prompt_llm_system",
+        "system_prompt_llm_user",
         "system_prompt_template",
-        "tone_friendly", "tone_professional", "tone_coaching", "tone_formal",
-        "interaction_low", "interaction_medium", "interaction_high",
-        "module_prompt_system", "module_prompt_user", "module_prompt_template",
-        "on_correct_praise", "on_partial_hint", "on_incorrect_reteach",
-        "on_correct_practice", "on_partial_practice", "on_incorrect_practice",
-        "directive_system", "directive_user",
-        "interaction_system", "interaction_user",
+        "tone_friendly",
+        "tone_professional",
+        "tone_coaching",
+        "tone_formal",
+        "interaction_low",
+        "interaction_medium",
+        "interaction_high",
+        "module_prompt_system",
+        "module_prompt_user",
+        "module_prompt_template",
+        "on_correct_praise",
+        "on_partial_hint",
+        "on_incorrect_reteach",
+        "on_correct_practice",
+        "on_partial_practice",
+        "on_incorrect_practice",
+        "directive_system",
+        "directive_user",
+        "interaction_system",
+        "interaction_user",
     ]
     for p in expected:
         assert p in prompts, f"Missing voice_rendering prompt: {p}"

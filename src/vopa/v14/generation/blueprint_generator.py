@@ -7,12 +7,11 @@ simple templates as fallback (no LLM required for basic operation).
 import logging
 import re
 from collections import Counter
-from typing import Any, Callable, Optional, Protocol
-from uuid import uuid4
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.module_clusterer import ModuleCluster
+from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
 from vopa.v14.llm.protocol import LLMProviderProtocol
-from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.blueprint import (
     CourseArc,
     CourseBlueprint,
@@ -20,9 +19,8 @@ from vopa.v14.models.blueprint import (
     ObjectiveBlueprint,
     ResolvedScope,
 )
+from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.enums import BloomLevel
-from vopa.v14.generation.module_clusterer import ModuleCluster
-from vopa.v14.generation.regeneration_prompting import append_regeneration_prompt_brief
 from vopa.v14.prompts import prompt_manager
 
 logger = logging.getLogger(__name__)
@@ -42,7 +40,7 @@ class BlueprintGenerator:
     def __init__(
         self,
         ckb: CompanyKnowledgeBase,
-        llm: Optional[LLMProviderProtocol] = None,
+        llm: LLMProviderProtocol | None = None,
     ) -> None:
         self.ckb = ckb
         self.llm = llm
@@ -64,9 +62,7 @@ class BlueprintGenerator:
         """
         modules: list[ModuleBlueprint] = []
         total_entities = sum(len(c.entity_ids) for c in clusters)
-        duration_per_entity = (
-            config.structure.target_duration_minutes / max(total_entities, 1)
-        )
+        duration_per_entity = config.structure.target_duration_minutes / max(total_entities, 1)
 
         for i, cluster in enumerate(clusters):
             # Get entity names for this cluster
@@ -80,9 +76,7 @@ class BlueprintGenerator:
             title = self._generate_title(entity_names, i + 1, config)
 
             # Generate objectives
-            objectives = self._generate_objectives(
-                cluster, entity_names, config
-            )
+            objectives = self._generate_objectives(cluster, entity_names, config)
 
             # Find relevant chunks
             chunk_ids = []
@@ -92,9 +86,7 @@ class BlueprintGenerator:
                         chunk_ids.append(chunk.id)
 
             # Estimate duration
-            est_duration = max(
-                3, int(len(cluster.entity_ids) * duration_per_entity)
-            )
+            est_duration = max(3, int(len(cluster.entity_ids) * duration_per_entity))
 
             # Transition from previous
             intro = None
@@ -135,38 +127,33 @@ class BlueprintGenerator:
             course_arc=course_arc,
         )
 
-        logger.info(
-            f"Blueprint generated: {len(modules)} modules, "
-            f"{total_duration} min estimated"
-        )
+        logger.info(f"Blueprint generated: {len(modules)} modules, {total_duration} min estimated")
         return blueprint
 
     @staticmethod
     def _sanitize_title(title: str) -> str:
         """Strip markdown formatting, quotes, double spaces, and noise from a title."""
-        title = re.sub(r'[*#_`~]', '', title)
+        title = re.sub(r"[*#_`~]", "", title)
         title = title.strip().strip('"').strip("'").strip()
         # Collapse multiple spaces (entity names can have leading spaces)
-        title = re.sub(r'\s+', ' ', title).strip()
+        title = re.sub(r"\s+", " ", title).strip()
         # If title starts with articles/pronouns that indicate it's a sentence fragment,
         # strip the leading article to get a cleaner noun phrase
-        sentence_starters = ('I ', 'Il ', 'La ', 'Le ', 'Gli ', 'Lo ', 'Un ', 'Una ')
+        sentence_starters = ("I ", "Il ", "La ", "Le ", "Gli ", "Lo ", "Un ", "Una ")
         for starter in sentence_starters:
             if title.startswith(starter) and len(title) > 40:
                 # Long sentence-like title: truncate at first verb indicator
                 # e.g. "I DPI nelle aree alimentari includono" → "DPI nelle aree alimentari"
-                title = title[len(starter):]
+                title = title[len(starter) :]
                 break
         # Truncate very long titles
         if len(title) > 50:
             # Find last space before char 50
-            cut = title[:50].rfind(' ')
+            cut = title[:50].rfind(" ")
             title = title[:cut] if cut > 20 else title[:50]
         return title
 
-    def _generate_title(
-        self, entity_names: list[str], sequence: int, config: CourseConfig
-    ) -> str:
+    def _generate_title(self, entity_names: list[str], sequence: int, config: CourseConfig) -> str:
         """Generate module title."""
         if not entity_names:
             return f"Modulo {sequence}"
@@ -174,13 +161,16 @@ class BlueprintGenerator:
         if self.llm:
             system_prompt = prompt_manager.get("blueprint", "title_system")
             user_prompt = prompt_manager.render(
-                "blueprint", "title_user",
+                "blueprint",
+                "title_user",
                 concepts=", ".join(entity_names[:5]),
                 context=config.title,
                 language=config.language,
             )
             try:
-                title = self.llm.generate(system_prompt, user_prompt, max_tokens=50).strip().strip('"')
+                title = (
+                    self.llm.generate(system_prompt, user_prompt, max_tokens=50).strip().strip('"')
+                )
                 return self._sanitize_title(title)
             except Exception:
                 pass
@@ -188,7 +178,7 @@ class BlueprintGenerator:
         # Template fallback — use smart title case that preserves acronyms
         def _smart_title(name: str) -> str:
             """Title-case a name while preserving all-uppercase tokens (acronyms)."""
-            name = re.sub(r'\s+', ' ', name).strip()
+            name = re.sub(r"\s+", " ", name).strip()
             tokens = name.split()
             result = []
             for tok in tokens:
@@ -197,7 +187,7 @@ class BlueprintGenerator:
                     result.append(tok)
                 else:
                     result.append(tok.capitalize())
-            return ' '.join(result)
+            return " ".join(result)
 
         if len(entity_names) == 1:
             return self._sanitize_title(_smart_title(entity_names[0]))
@@ -269,7 +259,11 @@ class BlueprintGenerator:
             if obj.source_entity_ids:
                 entity = self.ckb.get_entity(obj.source_entity_ids[0])
                 if entity and entity.entity_type:
-                    etype = entity.entity_type.value if hasattr(entity.entity_type, 'value') else str(entity.entity_type)
+                    etype = (
+                        entity.entity_type.value
+                        if hasattr(entity.entity_type, "value")
+                        else str(entity.entity_type)
+                    )
                     for defn in self.ckb.entity_type_definitions:
                         if defn.name == etype:
                             entity_bloom = base_type_bloom.get(defn.base_type)
@@ -306,7 +300,7 @@ class BlueprintGenerator:
         seen: set[str] = set()
         deduped: list[ObjectiveBlueprint] = []
         for obj in objectives:
-            norm = re.sub(r'[^\w\s]', '', obj.statement.lower()).strip()
+            norm = re.sub(r"[^\w\s]", "", obj.statement.lower()).strip()
             if norm not in seen:
                 seen.add(norm)
                 deduped.append(obj)
@@ -329,7 +323,7 @@ class BlueprintGenerator:
             space = self.MAX_OBJECTIVES_PER_MODULE - len(kept)
             kept.extend(overflow[:space])
 
-        return kept[:self.MAX_OBJECTIVES_PER_MODULE]
+        return kept[: self.MAX_OBJECTIVES_PER_MODULE]
 
     def _generate_objectives_llm(
         self,
@@ -348,7 +342,8 @@ class BlueprintGenerator:
 
         system_prompt = prompt_manager.get("blueprint", "objectives_system")
         user_prompt = prompt_manager.render(
-            "blueprint", "objectives_user",
+            "blueprint",
+            "objectives_user",
             entity_info=chr(10).join(entity_info),
             bloom_level=bloom.value,
             audience_role=config.audience.role,
@@ -490,10 +485,7 @@ class BlueprintGenerator:
             except Exception:
                 pass
         if prev_names and next_names:
-            return (
-                f"Ora che abbiamo visto {prev_names[0]}, "
-                f"passiamo a {next_names[0]}..."
-            )
+            return f"Ora che abbiamo visto {prev_names[0]}, passiamo a {next_names[0]}..."
         return ""
 
     def _generate_course_arc(
@@ -504,7 +496,8 @@ class BlueprintGenerator:
             module_titles = [m.title for m in modules]
             system_prompt = prompt_manager.get("blueprint", "arc_system")
             user_prompt = prompt_manager.render(
-                "blueprint", "arc_user",
+                "blueprint",
+                "arc_user",
                 title=config.title,
                 modules=", ".join(module_titles),
                 audience_role=config.audience.role,
@@ -524,7 +517,6 @@ class BlueprintGenerator:
                 pass
 
         # Template fallback
-        first_module = modules[0].title if modules else config.title
         return CourseArc(
             opening_hook=(
                 f"Immagina il tuo primo giorno nel ruolo di {config.audience.role}. "
@@ -532,11 +524,9 @@ class BlueprintGenerator:
                 f"senza sapere come comportarti?"
             ),
             course_goal=(
-                f"Alla fine di questo corso, saprai tutto quello che serve su "
-                f"{config.title}."
+                f"Alla fine di questo corso, saprai tutto quello che serve su {config.title}."
             ),
             closing_message=(
-                f"Complimenti! Ora hai le conoscenze necessarie. "
-                f"Mettile in pratica fin da subito."
+                "Complimenti! Ora hai le conoscenze necessarie. Mettile in pratica fin da subito."
             ),
         )

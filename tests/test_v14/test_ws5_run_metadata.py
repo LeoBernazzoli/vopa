@@ -1,19 +1,19 @@
 """Tests for WS5 Phase 1 run metadata tracking."""
 
-import pytest
 from pathlib import Path
-from datetime import datetime, UTC
+
+import pytest
 
 from vopa.v14.ontology.run_metadata import (
+    BLOCKING_CONSTRAINTS,
+    WARNING_CONSTRAINTS,
     PipelineRunMetadata,
     PipelineRunMetrics,
     calculate_shacl_shapes_hash,
-    get_component_versions,
-    create_run_metadata,
-    update_triple_metrics,
     complete_run,
-    BLOCKING_CONSTRAINTS,
-    WARNING_CONSTRAINTS,
+    create_run_metadata,
+    get_component_versions,
+    update_triple_metrics,
 )
 
 

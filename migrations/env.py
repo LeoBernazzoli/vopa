@@ -16,10 +16,11 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 
 # Import ALL models so metadata is populated
-from backend.models import Base  # noqa: E402,F401
+from backend.config import get_settings  # noqa: E402
 from backend.models import (  # noqa: E402,F401
     AIImage,
     AuditLog,
+    Base,  # noqa: E402,F401
     ChatMessage,
     ChatSession,
     Document,
@@ -35,7 +36,6 @@ from backend.models import (  # noqa: E402,F401
     User,
     UserPreferences,
 )
-from backend.config import get_settings  # noqa: E402
 
 # Alembic Config object
 config = context.config

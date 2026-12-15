@@ -1,14 +1,13 @@
 """Chat session and message endpoints with SSE streaming."""
 
-import json
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 
-from backend.dependencies import CurrentUser, DB
+from backend.dependencies import DB, CurrentUser
 from backend.models.chat import ChatMessage, ChatSession
 from backend.models.material import Material
 from backend.schemas.chat import (
@@ -28,6 +27,7 @@ router = APIRouter(prefix="/api/v1/chat", tags=["chat"])
 
 # ----- Chat session detail -----
 
+
 @router.get("/sessions/{session_id}", response_model=ChatSessionRead)
 async def get_session(session_id: uuid.UUID, user: CurrentUser, db: DB):
     session = await _get_user_session(db, session_id, user.id)
@@ -42,6 +42,7 @@ async def delete_session(session_id: uuid.UUID, user: CurrentUser, db: DB):
 
 
 # ----- Messages -----
+
 
 @router.get("/sessions/{session_id}/messages", response_model=list[ChatMessageRead])
 async def list_messages(session_id: uuid.UUID, user: CurrentUser, db: DB):
@@ -79,13 +80,15 @@ async def send_message(
     )
     db.add(user_msg)
     session.message_count = (session.message_count or 0) + 1
-    session.last_message_at = datetime.now(timezone.utc)
+    session.last_message_at = datetime.now(UTC)
     await db.commit()
 
     # Stream AI response
     async def event_stream():
         async for frame in handle_message(
-            db, session, body.content,
+            db,
+            session,
+            body.content,
             document_context=body.document_context,
             active_section=body.active_section,
         ):
@@ -103,6 +106,7 @@ async def send_message(
 
 
 # ----- Configuration state (for configuration sessions) -----
+
 
 @router.get("/sessions/{session_id}/config", response_model=ConfigState)
 async def get_config_state(session_id: uuid.UUID, user: CurrentUser, db: DB):
@@ -154,9 +158,7 @@ async def approve_config(
             session.config_status = "ready"
 
     material_type = (
-        config_state.get("material_type")
-        or current_config.get("material_type")
-        or "course"
+        config_state.get("material_type") or current_config.get("material_type") or "course"
     )
 
     # Extract title with fallback for various naming conventions
@@ -216,16 +218,13 @@ async def approve_config(
 
 # ----- Helpers -----
 
+
 async def _get_user_session(db, session_id: uuid.UUID, user_id: uuid.UUID):
-    stmt = select(ChatSession).where(
-        ChatSession.id == session_id, ChatSession.user_id == user_id
-    )
+    stmt = select(ChatSession).where(ChatSession.id == session_id, ChatSession.user_id == user_id)
     result = await db.execute(stmt)
     session = result.scalar_one_or_none()
     if session is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Chat session not found"
-        )
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chat session not found")
     return session
 
 
@@ -265,9 +264,7 @@ async def _recover_config_state_from_messages(
     repaired_state["current_config"] = proposed_config
 
     material_type = (
-        repaired_state.get("material_type")
-        or proposed_config.get("material_type")
-        or "course"
+        repaired_state.get("material_type") or proposed_config.get("material_type") or "course"
     )
     repaired_state["material_type"] = material_type
 

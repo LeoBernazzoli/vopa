@@ -17,9 +17,11 @@ from backend.services.dev_bootstrap import ensure_local_public_runtime_user
 # Database session
 # ---------------------------------------------------------------------------
 
+
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     async for session in get_async_session():
         yield session
+
 
 DB = Annotated[AsyncSession, Depends(get_db)]
 
@@ -50,6 +52,7 @@ async def get_redis() -> aioredis.Redis:
         raise RuntimeError("Redis pool not initialised — call init_redis first")
     return _redis_pool
 
+
 Redis = Annotated[aioredis.Redis, Depends(get_redis)]
 
 # ---------------------------------------------------------------------------
@@ -74,11 +77,13 @@ def get_minio() -> Minio:
         raise RuntimeError("MinIO client not initialised — call init_minio first")
     return _minio_client
 
+
 MinIO = Annotated[Minio, Depends(get_minio)]
 
 # ---------------------------------------------------------------------------
 # Current user (extracted from OIDC token by middleware)
 # ---------------------------------------------------------------------------
+
 
 async def get_current_user(
     request: Request,
@@ -90,10 +95,12 @@ async def get_current_user(
         user = await ensure_local_public_runtime_user(db, settings)
     if user is None:
         from fastapi import HTTPException, status
+
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not authenticated",
         )
     return user
+
 
 CurrentUser = Annotated[User, Depends(get_current_user)]

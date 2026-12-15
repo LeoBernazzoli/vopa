@@ -1,5 +1,4 @@
-# VOPA public backend image
-# The portfolio slice stays backend-first: one runtime, no parallel demo container.
+# VOPA backend image: the FastAPI app and the ARQ worker share it (see docker-compose.yml).
 
 FROM python:3.12-slim AS builder
 
@@ -12,17 +11,23 @@ WORKDIR /build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
-    libmagic-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
+# Install from uv.lock, so the image runs the dependency versions CI tests.
+# Without the lock, pip resolves the newest releases instead, which pulled in
+# graphrag-sdk 1.x and with it PyTorch and CUDA libraries the code never uses.
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /bin/uv
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never
 
-COPY pyproject.toml README.md ./
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --locked --no-dev --no-install-project
+
 COPY backend ./backend
 COPY src ./src
-
-RUN pip install --upgrade pip && pip install .
+RUN uv sync --locked --no-dev --no-editable
 
 FROM python:3.12-slim AS runtime
 
@@ -36,7 +41,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
-    libmagic1 \
     libpango-1.0-0 \
     libpangoft2-1.0-0 \
     libharfbuzz0b \
@@ -55,8 +59,11 @@ COPY --chown=vopa:vopa src ./src
 COPY --chown=vopa:vopa pyproject.toml README.md ./
 COPY --chown=vopa:vopa alembic.ini ./alembic.ini
 COPY --chown=vopa:vopa migrations ./migrations
+# The ingestion pipeline runs the V15 extractor as a subprocess.
+COPY --chown=vopa:vopa scripts/experiments/vopa15/extract.py scripts/experiments/vopa15/render_graph_html.py ./scripts/experiments/vopa15/
 
-RUN mkdir -p /app/data/uploads /app/data/processed && chown -R vopa:vopa /app/data
+RUN mkdir -p /app/data/uploads /app/data/processed /app/artifacts/runs \
+    && chown -R vopa:vopa /app/data /app/artifacts /app/scripts
 
 USER vopa
 

@@ -6,7 +6,7 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 
@@ -18,7 +18,7 @@ class MistralOCRParser:
 
     def __init__(
         self,
-        api_key: Optional[str] = None,
+        api_key: str | None = None,
         model: str = "mistral-ocr-2512",
         api_url: str = "https://api.mistral.ai/v1/ocr",
         timeout: float = 120.0,
@@ -36,8 +36,8 @@ class MistralOCRParser:
     def parse(
         self,
         filepath: str,
-        page_range: Optional[tuple[int, int]] = None,
-        pages: Optional[list[int]] = None,
+        page_range: tuple[int, int] | None = None,
+        pages: list[int] | None = None,
     ) -> dict[str, Any]:
         """Parse a document via Mistral OCR API.
 
@@ -52,9 +52,7 @@ class MistralOCRParser:
             raise FileNotFoundError(filepath)
 
         if not self.api_key:
-            raise RuntimeError(
-                "Mistral OCR requires MISTRAL_API_KEY (missing)."
-            )
+            raise RuntimeError("Mistral OCR requires MISTRAL_API_KEY (missing).")
 
         encoded = base64.b64encode(file_path.read_bytes()).decode("utf-8")
         payload: dict[str, Any] = {
@@ -110,7 +108,7 @@ class MistralOCRParser:
             "Content-Type": "application/json",
         }
         total_attempts = self.max_retries + 1
-        last_error: Optional[Exception] = None
+        last_error: Exception | None = None
 
         for attempt in range(total_attempts):
             try:
@@ -129,12 +127,14 @@ class MistralOCRParser:
                 last_error = exc
                 status_code = exc.response.status_code if exc.response else None
                 if status_code == 401:
-                    raise RuntimeError("Mistral OCR auth failed (401). Check MISTRAL_API_KEY.") from exc
+                    raise RuntimeError(
+                        "Mistral OCR auth failed (401). Check MISTRAL_API_KEY."
+                    ) from exc
                 if status_code == 413:
                     raise RuntimeError("Mistral OCR rejected document size (413).") from exc
                 can_retry = status_code in {408, 409, 425, 429, 500, 502, 503, 504}
                 if attempt < self.max_retries and can_retry:
-                    sleep_seconds = self.retry_backoff_seconds * (2 ** attempt)
+                    sleep_seconds = self.retry_backoff_seconds * (2**attempt)
                     logger.warning(
                         "Mistral OCR HTTP %s attempt %d/%d retrying in %.1fs",
                         status_code,
@@ -149,7 +149,7 @@ class MistralOCRParser:
             except httpx.RequestError as exc:
                 last_error = exc
                 if attempt < self.max_retries:
-                    sleep_seconds = self.retry_backoff_seconds * (2 ** attempt)
+                    sleep_seconds = self.retry_backoff_seconds * (2**attempt)
                     logger.warning(
                         "Mistral OCR request error attempt %d/%d retrying in %.1fs: %s",
                         attempt + 1,

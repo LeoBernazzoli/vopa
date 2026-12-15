@@ -83,7 +83,9 @@ def load_model_routing_profile() -> ModelRoutingProfile:
 
     return ModelRoutingProfile(
         chat_setup=_env("VOPA_MODEL_CHAT_SETUP", str(chat.get("setup", "minimax/minimax-m2.5"))),
-        chat_default=_env("VOPA_MODEL_CHAT_DEFAULT", str(chat.get("default", "minimax/minimax-m2.5"))),
+        chat_default=_env(
+            "VOPA_MODEL_CHAT_DEFAULT", str(chat.get("default", "minimax/minimax-m2.5"))
+        ),
         ingestion_entity_extraction=_env(
             "VOPA_MODEL_ENTITY_EXTRACTION",
             str(ingestion.get("entity_extraction", "qwen/qwen3-30b-a3b-instruct-2507")),
@@ -121,17 +123,35 @@ def load_concurrency_profile() -> ConcurrencyProfile:
     adaptive = data.get("adaptive", {})
 
     return ConcurrencyProfile(
-        entity_extraction_workers=_env_int("VOPA_MAX_WORKERS_ENTITY_EXTRACTION", int(stages.get("entity_extraction", 64))),
-        relation_extraction_workers=_env_int("VOPA_MAX_WORKERS_RELATION_EXTRACTION", int(stages.get("relation_extraction", 64))),
-        ontology_mapping_workers=_env_int("VOPA_MAX_WORKERS_ONTOLOGY_MAPPING", int(stages.get("ontology_mapping", 128))),
+        entity_extraction_workers=_env_int(
+            "VOPA_MAX_WORKERS_ENTITY_EXTRACTION", int(stages.get("entity_extraction", 64))
+        ),
+        relation_extraction_workers=_env_int(
+            "VOPA_MAX_WORKERS_RELATION_EXTRACTION", int(stages.get("relation_extraction", 64))
+        ),
+        ontology_mapping_workers=_env_int(
+            "VOPA_MAX_WORKERS_ONTOLOGY_MAPPING", int(stages.get("ontology_mapping", 128))
+        ),
         predicate_verification_workers=_env_int(
             "VOPA_MAX_WORKERS_PREDICATE_VERIFICATION",
             int(stages.get("predicate_verification", 64)),
         ),
-        adaptive_enabled=_env_bool("VOPA_ADAPTIVE_CONCURRENCY_ENABLED", bool(adaptive.get("enabled", True))),
-        adaptive_min_workers=_env_int("VOPA_ADAPTIVE_MIN_WORKERS", int(adaptive.get("min_workers", 8))),
-        adaptive_max_workers=_env_int("VOPA_ADAPTIVE_MAX_WORKERS", int(adaptive.get("max_workers", 256))),
-        adaptive_error_rate_high=_env_float("VOPA_ADAPTIVE_ERROR_RATE_HIGH", float(adaptive.get("error_rate_high", 0.08))),
-        adaptive_throttle_factor=_env_float("VOPA_ADAPTIVE_THROTTLE_FACTOR", float(adaptive.get("throttle_factor", 0.75))),
-        adaptive_recovery_factor=_env_float("VOPA_ADAPTIVE_RECOVERY_FACTOR", float(adaptive.get("recovery_factor", 1.10))),
+        adaptive_enabled=_env_bool(
+            "VOPA_ADAPTIVE_CONCURRENCY_ENABLED", bool(adaptive.get("enabled", True))
+        ),
+        adaptive_min_workers=_env_int(
+            "VOPA_ADAPTIVE_MIN_WORKERS", int(adaptive.get("min_workers", 8))
+        ),
+        adaptive_max_workers=_env_int(
+            "VOPA_ADAPTIVE_MAX_WORKERS", int(adaptive.get("max_workers", 256))
+        ),
+        adaptive_error_rate_high=_env_float(
+            "VOPA_ADAPTIVE_ERROR_RATE_HIGH", float(adaptive.get("error_rate_high", 0.08))
+        ),
+        adaptive_throttle_factor=_env_float(
+            "VOPA_ADAPTIVE_THROTTLE_FACTOR", float(adaptive.get("throttle_factor", 0.75))
+        ),
+        adaptive_recovery_factor=_env_float(
+            "VOPA_ADAPTIVE_RECOVERY_FACTOR", float(adaptive.get("recovery_factor", 1.10))
+        ),
     )

@@ -26,9 +26,7 @@ class OrgQuota(Base):
     max_users: Mapped[int | None] = mapped_column(Integer)
     max_projects: Mapped[int | None] = mapped_column(Integer)
     # Usage counters
-    current_documents: Mapped[int] = mapped_column(
-        Integer, default=0, server_default=text("0")
-    )
+    current_documents: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     current_storage_bytes: Mapped[int] = mapped_column(
         BigInteger, default=0, server_default=text("0")
     )
@@ -38,9 +36,7 @@ class OrgQuota(Base):
     current_tokens_this_month: Mapped[int] = mapped_column(
         BigInteger, default=0, server_default=text("0")
     )
-    current_users: Mapped[int] = mapped_column(
-        Integer, default=0, server_default=text("0")
-    )
+    current_users: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     month_reset_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     plan_name: Mapped[str] = mapped_column(
         String(50), default="unlimited", server_default=text("'unlimited'")

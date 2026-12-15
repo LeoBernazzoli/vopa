@@ -53,9 +53,7 @@ async def subscribe_progress(
     keep the connection alive through proxies.
     """
     redis_conn: aioredis.Redis = await get_redis()
-    channel_name = channel_template.format(
-        document_id=resource_id, material_id=resource_id
-    )
+    channel_name = channel_template.format(document_id=resource_id, material_id=resource_id)
 
     pubsub = redis_conn.pubsub()
     await pubsub.subscribe(channel_name)
@@ -73,7 +71,7 @@ async def subscribe_progress(
                     pubsub.get_message(ignore_subscribe_messages=True),
                     timeout=heartbeat_interval,
                 )
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 # Send heartbeat comment to keep connection alive
                 yield ": heartbeat\n\n"
                 continue
@@ -112,6 +110,7 @@ async def subscribe_progress(
 # Publisher helpers (used by ARQ workers)
 # ---------------------------------------------------------------------------
 
+
 async def publish_document_progress(
     redis_conn: aioredis.Redis,
     document_id: uuid.UUID,
@@ -123,12 +122,14 @@ async def publish_document_progress(
 ) -> None:
     """Publish a document pipeline progress event."""
     channel = DOCUMENT_PROGRESS_CHANNEL.format(document_id=document_id)
-    payload = json.dumps({
-        "step": step,
-        "progress": progress,
-        "message": message,
-        "done": done,
-    })
+    payload = json.dumps(
+        {
+            "step": step,
+            "progress": progress,
+            "message": message,
+            "done": done,
+        }
+    )
     await redis_conn.publish(channel, payload)
 
 

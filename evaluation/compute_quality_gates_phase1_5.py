@@ -12,10 +12,9 @@ This script:
 """
 
 import json
-from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Dict, List, Literal
+from pathlib import Path
 
 # Hard quality gate thresholds (from execution plan)
 HARD_GATES = {
@@ -73,7 +72,7 @@ class FailureRateResult:
     shacl_rate: float  # % that failed at SHACL
 
 
-def calculate_metrics(runs_data: Dict) -> Dict[str, MetricsResult]:
+def calculate_metrics(runs_data: dict) -> dict[str, MetricsResult]:
     """Calculate precision/recall/F1 globally and per-relation.
 
     Args:
@@ -112,7 +111,9 @@ def calculate_metrics(runs_data: Dict) -> Dict[str, MetricsResult]:
     global_total_pred = 0
     global_total_gt = 0
 
-    relation_stats = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "total_pred": 0, "total_gt": 0})
+    relation_stats = defaultdict(
+        lambda: {"tp": 0, "fp": 0, "fn": 0, "total_pred": 0, "total_gt": 0}
+    )
 
     for run in runs_data.get("runs", []):
         for triple in run.get("triples", []):
@@ -190,7 +191,7 @@ def calculate_metrics(runs_data: Dict) -> Dict[str, MetricsResult]:
     return {"global": global_result, "per_relation": relation_results}
 
 
-def calculate_failure_rates(runs_data: Dict) -> FailureRateResult:
+def calculate_failure_rates(runs_data: dict) -> FailureRateResult:
     """Calculate parse/schema/SHACL rejection rates.
 
     Args:
@@ -227,7 +228,7 @@ def calculate_failure_rates(runs_data: Dict) -> FailureRateResult:
     )
 
 
-def enforce_hard_gates(metrics: Dict[str, MetricsResult], failure_rates: FailureRateResult) -> Dict:
+def enforce_hard_gates(metrics: dict[str, MetricsResult], failure_rates: FailureRateResult) -> dict:
     """Enforce all 6 hard quality gates.
 
     Args:
@@ -302,7 +303,13 @@ def enforce_hard_gates(metrics: Dict[str, MetricsResult], failure_rates: Failure
     }
 
     # Overall status
-    blocking_gates = ["precision_global", "recall_global", "f1_global", "critical_relation_coverage", "relation_precision"]
+    blocking_gates = [
+        "precision_global",
+        "recall_global",
+        "f1_global",
+        "critical_relation_coverage",
+        "relation_precision",
+    ]
     all_pass = all(gates[g]["status"] == "PASS" for g in blocking_gates)
 
     return {
@@ -314,7 +321,10 @@ def enforce_hard_gates(metrics: Dict[str, MetricsResult], failure_rates: Failure
 
 
 def generate_quality_gates_report(
-    metrics: Dict[str, MetricsResult], failure_rates: FailureRateResult, gate_results: Dict, runs_data: Dict
+    metrics: dict[str, MetricsResult],
+    failure_rates: FailureRateResult,
+    gate_results: dict,
+    runs_data: dict,
 ) -> str:
     """Generate markdown quality gates report.
 
@@ -399,18 +409,23 @@ def generate_quality_gates_report(
 
     # Gate 3: F1
     lines.append(
-        f"| Global F1 | ≥{gates['f1_global']['threshold']:.0%} | " f"{gates['f1_global']['actual']:.1%} | **{gates['f1_global']['status']}** |"
+        f"| Global F1 | ≥{gates['f1_global']['threshold']:.0%} | "
+        f"{gates['f1_global']['actual']:.1%} | **{gates['f1_global']['status']}** |"
     )
 
     # Gate 4: Critical relation coverage
-    coverage_status = "All pass" if len(gates["critical_relation_coverage"]["failures"]) == 0 else "FAILURES"
+    coverage_status = (
+        "All pass" if len(gates["critical_relation_coverage"]["failures"]) == 0 else "FAILURES"
+    )
     lines.append(
         f"| Critical Relations (5) | Each ≥{gates['critical_relation_coverage']['min_samples']} samples | "
         f"{coverage_status} | **{gates['critical_relation_coverage']['status']}** |"
     )
 
     # Gate 5: Relation precision
-    relation_precision_status = "All pass" if len(gates["relation_precision"]["failures"]) == 0 else "FAILURES"
+    relation_precision_status = (
+        "All pass" if len(gates["relation_precision"]["failures"]) == 0 else "FAILURES"
+    )
     lines.append(
         f"| Relations (≥8 samples) | Precision ≥{gates['relation_precision']['min_precision']:.0%} | "
         f"{relation_precision_status} | **{gates['relation_precision']['status']}** |"
@@ -428,7 +443,9 @@ def generate_quality_gates_report(
             ]
         )
         for rel, count in gates["critical_relation_coverage"]["failures"]:
-            lines.append(f"| {rel} | {count} | {gates['critical_relation_coverage']['min_samples']} |")
+            lines.append(
+                f"| {rel} | {count} | {gates['critical_relation_coverage']['min_samples']} |"
+            )
 
     if gates["relation_precision"]["failures"]:
         lines.extend(
@@ -441,7 +458,9 @@ def generate_quality_gates_report(
             ]
         )
         for rel, precision, count in gates["relation_precision"]["failures"]:
-            lines.append(f"| {rel} | {precision:.1%} | {count} | {gates['relation_precision']['min_precision']:.0%} |")
+            lines.append(
+                f"| {rel} | {precision:.1%} | {count} | {gates['relation_precision']['min_precision']:.0%} |"
+            )
 
     lines.extend(
         [

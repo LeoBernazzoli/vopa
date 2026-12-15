@@ -7,10 +7,10 @@ Only verifies triples where:
 - confidence is between VERIFY_MIN_CONFIDENCE and VERIFY_MAX_CONFIDENCE
 - predicate is in VERIFIED_PREDICATES set
 """
+
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 from .constants import OntologyPredicate
 from .schema import OntologyTriple
@@ -35,7 +35,7 @@ class VerificationResult:
     """Result of a single triple LLM verification."""
 
     triple_id: str
-    verified: bool          # True = keep, False = reject
+    verified: bool  # True = keep, False = reject
     reason: str
     original_confidence: float
 
@@ -119,10 +119,7 @@ class PredicateVerifier:
 
         workers = max(1, min(len(to_verify), self.max_workers))
         with ThreadPoolExecutor(max_workers=workers) as executor:
-            futures = {
-                executor.submit(self._verify_one, triple): triple
-                for triple in to_verify
-            }
+            futures = {executor.submit(self._verify_one, triple): triple for triple in to_verify}
             for future in as_completed(futures):
                 triple = futures[future]
                 try:
@@ -210,9 +207,7 @@ class PredicateVerifier:
             )
 
         except Exception as e:
-            logger.warning(
-                f"LLM error verifying {triple_id}: {e} — accepting (conservative)"
-            )
+            logger.warning(f"LLM error verifying {triple_id}: {e} — accepting (conservative)")
             return VerificationResult(
                 triple_id=triple_id,
                 verified=True,

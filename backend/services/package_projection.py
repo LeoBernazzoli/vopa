@@ -16,8 +16,8 @@ from backend.services.document_converter import (
     html_to_document_json,
 )
 from backend.services.editor_projection_merge import (
-    apply_overlay_ops,
     apply_notes_overlay_ops,
+    apply_overlay_ops,
     apply_speaker_notes_overlay_ops,
     stabilize_document_json_ids,
 )
@@ -82,7 +82,9 @@ async def project_package_to_material_rows(
         resolved_html = document_json_to_html(resolved_content_json)
         resolved_markdown = document_json_to_markdown(resolved_content_json)
         resolved_notes_md = apply_notes_overlay_ops(base_notes_md, overlay_ops)
-        resolved_speaker_notes_md = apply_speaker_notes_overlay_ops(base_speaker_notes_md, overlay_ops)
+        resolved_speaker_notes_md = apply_speaker_notes_overlay_ops(
+            base_speaker_notes_md, overlay_ops
+        )
         canonical_projection_version = int(
             package.generation_metadata.get("canonical_state_version") or 1
         )
@@ -288,7 +290,9 @@ def _render_content_points(content_points: list[Any]) -> list[str]:
 def _render_course_closing(package: CoursePackage) -> list[str]:
     lines: list[str] = []
     closing = package.course_closing
-    if not any([closing.summary_points, closing.next_steps, closing.closing_message, package.glossary]):
+    if not any(
+        [closing.summary_points, closing.next_steps, closing.closing_message, package.glossary]
+    ):
         return lines
 
     lines.append("## Chiusura del corso")

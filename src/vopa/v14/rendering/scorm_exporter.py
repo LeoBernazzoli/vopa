@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 import io
-from mimetypes import guess_extension
 import os
 import re
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
+from mimetypes import guess_extension
 from xml.dom import minidom
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_factory import register_exporter
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class SCORMExporter(ExporterProtocol):
@@ -108,9 +109,8 @@ class SCORMExporter(ExporterProtocol):
             {
                 "identifier": f"manifest_{self._sanitize_identifier(package.metadata.title or 'course')}",
                 "version": "1.0",
-                "{%s}schemaLocation" % ns_xsi: (
-                    f"{ns_imscp} imscp_rootv1p1p2.xsd "
-                    f"{ns_adlcp} adlcp_rootv1p2.xsd"
+                f"{{{ns_xsi}}}schemaLocation": (
+                    f"{ns_imscp} imscp_rootv1p1p2.xsd {ns_adlcp} adlcp_rootv1p2.xsd"
                 ),
             },
         )
@@ -131,12 +131,14 @@ class SCORMExporter(ExporterProtocol):
                 "identifierref": f"RES_{i}",
             }
             if i > 1:
-                item_attrib["{%s}prerequisites" % ns_adlcp] = f'module_{i-1}="completed"'
+                item_attrib[f"{{{ns_adlcp}}}prerequisites"] = f'module_{i - 1}="completed"'
             item = ET.SubElement(organization, "item", item_attrib)
             ET.SubElement(item, "title").text = module.title or f"Modulo {i}"
 
-            passing = int(round((module.assessment.passing_score if module.assessment else 0.7) * 100))
-            ET.SubElement(item, "{%s}masteryscore" % ns_adlcp).text = str(passing)
+            passing = int(
+                round((module.assessment.passing_score if module.assessment else 0.7) * 100)
+            )
+            ET.SubElement(item, f"{{{ns_adlcp}}}masteryscore").text = str(passing)
 
             resource = ET.SubElement(
                 resources,
@@ -144,7 +146,7 @@ class SCORMExporter(ExporterProtocol):
                 {
                     "identifier": f"RES_{i}",
                     "type": "webcontent",
-                    "{%s}scormtype" % ns_adlcp: "sco",
+                    f"{{{ns_adlcp}}}scormtype": "sco",
                     "href": f"modules/module_{i}.html",
                 },
             )
@@ -157,7 +159,7 @@ class SCORMExporter(ExporterProtocol):
             {
                 "identifier": "shared_resources",
                 "type": "webcontent",
-                "{%s}scormtype" % ns_adlcp: "asset",
+                f"{{{ns_adlcp}}}scormtype": "asset",
             },
         )
         ET.SubElement(shared, "file", {"href": "css/style.css"})
@@ -257,21 +259,16 @@ class SCORMExporter(ExporterProtocol):
                     question = self._escape_html(beat.question or "Domanda di verifica")
                     expected = self._escape_html(beat.expected_answer or "Risposta attesa")
                     beat_sections.append(
-                        """
+                        f"""
                         <section class='beat beat-check'>
                           <h3>Verifica</h3>
                           <div class='question'>{question}</div>
-                          <input type='text' id='check_{idx}' placeholder='Scrivi la tua risposta'>
-                          <button onclick='checkAnswer({idx})'>Verifica</button>
-                          <div class='feedback' id='feedback_{idx}' style='display:none'>{expected}</div>
+                          <input type='text' id='check_{check_counter}' placeholder='Scrivi la tua risposta'>
+                          <button onclick='checkAnswer({check_counter})'>Verifica</button>
+                          <div class='feedback' id='feedback_{check_counter}' style='display:none'>{expected}</div>
                           {figure_html}
                         </section>
-                        """.format(
-                            question=question,
-                            idx=check_counter,
-                            expected=expected,
-                            figure_html=figure_html,
-                        )
+                        """
                     )
                 elif beat_type == BeatType.PRACTICE:
                     scenario = self._escape_html(beat.scenario or "Scenario")
@@ -311,7 +308,11 @@ class SCORMExporter(ExporterProtocol):
         closing_html = ""
         if module_index == total_modules:
             closing_sections: list[str] = []
-            if package.course_closing.summary_points or package.course_closing.next_steps or package.course_closing.closing_message:
+            if (
+                package.course_closing.summary_points
+                or package.course_closing.next_steps
+                or package.course_closing.closing_message
+            ):
                 closing_lines = "".join(
                     f"<li>{self._escape_html(point)}</li>"
                     for point in (package.course_closing.summary_points or [])
@@ -342,12 +343,12 @@ class SCORMExporter(ExporterProtocol):
             closing_html = "".join(closing_sections)
 
         nav_prev = (
-            f"<a class='nav-link' href='module_{module_index-1}.html'>&laquo; Modulo precedente</a>"
+            f"<a class='nav-link' href='module_{module_index - 1}.html'>&laquo; Modulo precedente</a>"
             if module_index > 1
             else ""
         )
         nav_next = (
-            f"<a class='nav-link' href='module_{module_index+1}.html'>Modulo successivo &raquo;</a>"
+            f"<a class='nav-link' href='module_{module_index + 1}.html'>Modulo successivo &raquo;</a>"
             if module_index < total_modules
             else ""
         )
@@ -547,8 +548,6 @@ function submitAssessment() {
         except Exception:
             return BeatType.TEACH
 
-
-from vopa.v14.rendering.export_factory import register_exporter
 
 try:
     register_exporter("scorm", SCORMExporter)

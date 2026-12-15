@@ -11,10 +11,9 @@ This script:
 """
 
 import json
-from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Literal
+from pathlib import Path
 
 # Quality gate thresholds
 QUALITY_GATES = {
@@ -33,6 +32,7 @@ CRITICAL_RELATIONS = ["hasDomain", "requiresSkill", "assessedBy", "atLevel", "pa
 @dataclass
 class KappaResult:
     """Cohen's kappa calculation result."""
+
     kappa: float
     agreements: int
     disagreements: int
@@ -43,6 +43,7 @@ class KappaResult:
 @dataclass
 class MetricsResult:
     """Precision/Recall/F1 metrics."""
+
     precision: float
     recall: float
     f1: float
@@ -85,7 +86,7 @@ def calculate_kappa_for_relations(golden_set: list) -> dict:
         label_b = item["annotation_b"]["label"]
         predicate = item["predicate"]
 
-        agree = (label_a == label_b)
+        agree = label_a == label_b
 
         global_total += 1
         if agree:
@@ -107,7 +108,7 @@ def calculate_kappa_for_relations(golden_set: list) -> dict:
             agreements=stats["agreements"],
             disagreements=stats["total"] - stats["agreements"],
             total=stats["total"],
-            agreement_rate=stats["agreements"] / stats["total"] if stats["total"] > 0 else 0.0
+            agreement_rate=stats["agreements"] / stats["total"] if stats["total"] > 0 else 0.0,
         )
 
     return {
@@ -116,9 +117,9 @@ def calculate_kappa_for_relations(golden_set: list) -> dict:
             agreements=global_agreements,
             disagreements=global_total - global_agreements,
             total=global_total,
-            agreement_rate=global_agreements / global_total if global_total > 0 else 0.0
+            agreement_rate=global_agreements / global_total if global_total > 0 else 0.0,
         ),
-        "per_relation": relation_kappas
+        "per_relation": relation_kappas,
     }
 
 
@@ -181,8 +182,8 @@ def calculate_precision_recall_f1(golden_set: list) -> dict:
         predicate = item["predicate"]
 
         # Binary classification: CORRECT vs not-CORRECT
-        gt_positive = (ground_truth == "CORRECT")
-        pred_positive = (predicted == "CORRECT")
+        gt_positive = ground_truth == "CORRECT"
+        pred_positive = predicted == "CORRECT"
 
         if gt_positive and pred_positive:
             global_tp += 1
@@ -198,7 +199,11 @@ def calculate_precision_recall_f1(golden_set: list) -> dict:
     # Calculate global metrics
     global_precision = global_tp / (global_tp + global_fp) if (global_tp + global_fp) > 0 else 0.0
     global_recall = global_tp / (global_tp + global_fn) if (global_tp + global_fn) > 0 else 0.0
-    global_f1 = 2 * global_precision * global_recall / (global_precision + global_recall) if (global_precision + global_recall) > 0 else 0.0
+    global_f1 = (
+        2 * global_precision * global_recall / (global_precision + global_recall)
+        if (global_precision + global_recall) > 0
+        else 0.0
+    )
 
     global_result = MetricsResult(
         precision=global_precision,
@@ -207,7 +212,7 @@ def calculate_precision_recall_f1(golden_set: list) -> dict:
         true_positives=global_tp,
         false_positives=global_fp,
         false_negatives=global_fn,
-        total=len(golden_set)
+        total=len(golden_set),
     )
 
     # Calculate per-relation metrics
@@ -229,13 +234,10 @@ def calculate_precision_recall_f1(golden_set: list) -> dict:
             true_positives=tp,
             false_positives=fp,
             false_negatives=fn,
-            total=total
+            total=total,
         )
 
-    return {
-        "global": global_result,
-        "per_relation": relation_results
-    }
+    return {"global": global_result, "per_relation": relation_results}
 
 
 def enforce_quality_gates(kappa_results: dict, metrics_results: dict, golden_set: list) -> dict:
@@ -247,7 +249,9 @@ def enforce_quality_gates(kappa_results: dict, metrics_results: dict, golden_set
     gates["kappa_global"] = {
         "threshold": QUALITY_GATES["kappa_global_min"],
         "actual": kappa_results["global"].kappa,
-        "status": "PASS" if kappa_results["global"].kappa >= QUALITY_GATES["kappa_global_min"] else "FAIL"
+        "status": "PASS"
+        if kappa_results["global"].kappa >= QUALITY_GATES["kappa_global_min"]
+        else "FAIL",
     }
 
     # Gate 2: Per-relation kappa ≥ 0.70
@@ -259,35 +263,45 @@ def enforce_quality_gates(kappa_results: dict, metrics_results: dict, golden_set
     gates["kappa_per_relation"] = {
         "threshold": QUALITY_GATES["kappa_per_relation_min"],
         "failing_relations": failing_kappas,
-        "status": "PASS" if len(failing_kappas) == 0 else "FAIL"
+        "status": "PASS" if len(failing_kappas) == 0 else "FAIL",
     }
 
     # Gate 3: Global precision ≥ 90%
     gates["precision_global"] = {
         "threshold": QUALITY_GATES["precision_min"],
         "actual": metrics_results["global"].precision,
-        "status": "PASS" if metrics_results["global"].precision >= QUALITY_GATES["precision_min"] else "FAIL"
+        "status": "PASS"
+        if metrics_results["global"].precision >= QUALITY_GATES["precision_min"]
+        else "FAIL",
     }
 
     # Gate 4: Global recall ≥ 75%
     gates["recall_global"] = {
         "threshold": QUALITY_GATES["recall_min"],
         "actual": metrics_results["global"].recall,
-        "status": "PASS" if metrics_results["global"].recall >= QUALITY_GATES["recall_min"] else "FAIL"
+        "status": "PASS"
+        if metrics_results["global"].recall >= QUALITY_GATES["recall_min"]
+        else "FAIL",
     }
 
     # Gate 5: Global F1 ≥ 82%
     gates["f1_global"] = {
         "threshold": QUALITY_GATES["f1_min"],
         "actual": metrics_results["global"].f1,
-        "status": "PASS" if metrics_results["global"].f1 >= QUALITY_GATES["f1_min"] else "FAIL"
+        "status": "PASS" if metrics_results["global"].f1 >= QUALITY_GATES["f1_min"] else "FAIL",
     }
 
     # Gate 6: Critical relations ≥ 8 samples and precision ≥ 85%
     critical_failures = []
     for rel in CRITICAL_RELATIONS:
-        count = kappa_results["per_relation"][rel].total if rel in kappa_results["per_relation"] else 0
-        precision = metrics_results["per_relation"][rel].precision if rel in metrics_results["per_relation"] else 0.0
+        count = (
+            kappa_results["per_relation"][rel].total if rel in kappa_results["per_relation"] else 0
+        )
+        precision = (
+            metrics_results["per_relation"][rel].precision
+            if rel in metrics_results["per_relation"]
+            else 0.0
+        )
 
         if count < QUALITY_GATES["critical_relation_min_samples"]:
             critical_failures.append((rel, f"sample_count={count} (need ≥8)"))
@@ -298,7 +312,7 @@ def enforce_quality_gates(kappa_results: dict, metrics_results: dict, golden_set
         "min_samples": QUALITY_GATES["critical_relation_min_samples"],
         "min_precision": QUALITY_GATES["relation_precision_min"],
         "failures": critical_failures,
-        "status": "PASS" if len(critical_failures) == 0 else "FAIL"
+        "status": "PASS" if len(critical_failures) == 0 else "FAIL",
     }
 
     # Overall status
@@ -308,7 +322,7 @@ def enforce_quality_gates(kappa_results: dict, metrics_results: dict, golden_set
         "gates": gates,
         "overall_status": "PASS" if all_pass else "FAIL",
         "passing_gates": sum(1 for gate in gates.values() if gate["status"] == "PASS"),
-        "total_gates": len(gates)
+        "total_gates": len(gates),
     }
 
 
@@ -337,7 +351,9 @@ def main():
     # Step 3: Adjudicate disagreements
     print("Step 3: Adjudicating disagreements...")
     adjudicated_set = adjudicate_disagreements(golden_set)
-    disagreements = sum(1 for item in golden_set if item["annotation_a"]["label"] != item["annotation_b"]["label"])
+    disagreements = sum(
+        1 for item in golden_set if item["annotation_a"]["label"] != item["annotation_b"]["label"]
+    )
     print(f"  Adjudicated {disagreements} disagreements\n")
 
     # Step 4: Calculate P/R/F1 metrics
@@ -351,23 +367,30 @@ def main():
     print("Step 5: Enforcing quality gates...")
     quality_gate_results = enforce_quality_gates(kappa_results, metrics_results, adjudicated_set)
     print(f"  Status: {quality_gate_results['overall_status']}")
-    print(f"  Passing: {quality_gate_results['passing_gates']}/{quality_gate_results['total_gates']} gates\n")
+    print(
+        f"  Passing: {quality_gate_results['passing_gates']}/{quality_gate_results['total_gates']} gates\n"
+    )
 
     # Save final golden set
     output_path = Path("evaluation/golden_set_final.json")
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "golden_set": adjudicated_set,
-            "total": len(adjudicated_set),
-            "metadata": {
-                "note": "Simulated data for WS5 Phase 1 QA protocol demonstration",
-                "kappa_global": kappa_results["global"].kappa,
-                "precision": metrics_results["global"].precision,
-                "recall": metrics_results["global"].recall,
-                "f1": metrics_results["global"].f1,
-                "quality_gates_status": quality_gate_results["overall_status"]
-            }
-        }, f, indent=2, ensure_ascii=False)
+        json.dump(
+            {
+                "golden_set": adjudicated_set,
+                "total": len(adjudicated_set),
+                "metadata": {
+                    "note": "Simulated data for WS5 Phase 1 QA protocol demonstration",
+                    "kappa_global": kappa_results["global"].kappa,
+                    "precision": metrics_results["global"].precision,
+                    "recall": metrics_results["global"].recall,
+                    "f1": metrics_results["global"].f1,
+                    "quality_gates_status": quality_gate_results["overall_status"],
+                },
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
 
     print(f"✅ Saved final golden set to {output_path}")
 
@@ -375,7 +398,9 @@ def main():
     generate_annotation_report(kappa_results, disagreements, len(golden_set))
 
     # Generate benchmark report
-    generate_benchmark_report(metrics_results, kappa_results, quality_gate_results, len(adjudicated_set))
+    generate_benchmark_report(
+        metrics_results, kappa_results, quality_gate_results, len(adjudicated_set)
+    )
 
     print("\n" + "=" * 60)
     print(f"✅ Wave 3 QA Protocol Complete: {quality_gate_results['overall_status']}")
@@ -401,17 +426,21 @@ def generate_annotation_report(kappa_results, disagreements, total):
     ]
 
     for rel, result in sorted(kappa_results["per_relation"].items()):
-        lines.append(f"| {rel} | {result.kappa:.3f} | {result.agreements} | {result.disagreements} | {result.total} |")
+        lines.append(
+            f"| {rel} | {result.kappa:.3f} | {result.agreements} | {result.disagreements} | {result.total} |"
+        )
 
-    lines.extend([
-        "",
-        "## Notes",
-        "",
-        "- **Data source**: Simulated golden set for QA protocol demonstration",
-        "- **Annotators**: Simulated A/B with realistic disagreement patterns",
-        "- **Adjudication**: Conservative rule (prefer non-CORRECT when disagreement)",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            "## Notes",
+            "",
+            "- **Data source**: Simulated golden set for QA protocol demonstration",
+            "- **Annotators**: Simulated A/B with realistic disagreement patterns",
+            "- **Adjudication**: Conservative rule (prefer non-CORRECT when disagreement)",
+            "",
+        ]
+    )
 
     output_path = Path("evaluation/annotation_report.md")
     output_path.write_text("\n".join(lines), encoding="utf-8")
@@ -437,37 +466,55 @@ def generate_benchmark_report(metrics_results, kappa_results, quality_gate_resul
     ]
 
     for rel, result in sorted(metrics_results["per_relation"].items()):
-        lines.append(f"| {rel} | {result.precision:.1%} | {result.recall:.1%} | {result.f1:.1%} | {result.true_positives} | {result.false_positives} | {result.false_negatives} | {result.total} |")
+        lines.append(
+            f"| {rel} | {result.precision:.1%} | {result.recall:.1%} | {result.f1:.1%} | {result.true_positives} | {result.false_positives} | {result.false_negatives} | {result.total} |"
+        )
 
-    lines.extend([
-        "",
-        "## Quality Gates",
-        "",
-        "| Gate | Threshold | Actual | Status |",
-        "|------|-----------|--------|--------|",
-    ])
+    lines.extend(
+        [
+            "",
+            "## Quality Gates",
+            "",
+            "| Gate | Threshold | Actual | Status |",
+            "|------|-----------|--------|--------|",
+        ]
+    )
 
     gates = quality_gate_results["gates"]
-    lines.append(f"| Global Kappa | ≥{gates['kappa_global']['threshold']:.2f} | {gates['kappa_global']['actual']:.3f} | **{gates['kappa_global']['status']}** |")
-    lines.append(f"| Per-Relation Kappa | ≥{gates['kappa_per_relation']['threshold']:.2f} | All pass | **{gates['kappa_per_relation']['status']}** |")
-    lines.append(f"| Global Precision | ≥{gates['precision_global']['threshold']:.0%} | {gates['precision_global']['actual']:.1%} | **{gates['precision_global']['status']}** |")
-    lines.append(f"| Global Recall | ≥{gates['recall_global']['threshold']:.0%} | {gates['recall_global']['actual']:.1%} | **{gates['recall_global']['status']}** |")
-    lines.append(f"| Global F1 | ≥{gates['f1_global']['threshold']:.0%} | {gates['f1_global']['actual']:.1%} | **{gates['f1_global']['status']}** |")
-    lines.append(f"| Critical Relations | ≥8 samples, P≥85% | All pass | **{gates['critical_relations']['status']}** |")
+    lines.append(
+        f"| Global Kappa | ≥{gates['kappa_global']['threshold']:.2f} | {gates['kappa_global']['actual']:.3f} | **{gates['kappa_global']['status']}** |"
+    )
+    lines.append(
+        f"| Per-Relation Kappa | ≥{gates['kappa_per_relation']['threshold']:.2f} | All pass | **{gates['kappa_per_relation']['status']}** |"
+    )
+    lines.append(
+        f"| Global Precision | ≥{gates['precision_global']['threshold']:.0%} | {gates['precision_global']['actual']:.1%} | **{gates['precision_global']['status']}** |"
+    )
+    lines.append(
+        f"| Global Recall | ≥{gates['recall_global']['threshold']:.0%} | {gates['recall_global']['actual']:.1%} | **{gates['recall_global']['status']}** |"
+    )
+    lines.append(
+        f"| Global F1 | ≥{gates['f1_global']['threshold']:.0%} | {gates['f1_global']['actual']:.1%} | **{gates['f1_global']['status']}** |"
+    )
+    lines.append(
+        f"| Critical Relations | ≥8 samples, P≥85% | All pass | **{gates['critical_relations']['status']}** |"
+    )
 
-    lines.extend([
-        "",
-        f"## Overall Status: **{quality_gate_results['overall_status']}**",
-        "",
-        f"**Passing gates**: {quality_gate_results['passing_gates']}/{quality_gate_results['total_gates']}",
-        "",
-        "## Notes",
-        "",
-        "- **Data source**: Simulated golden set for WS5 Phase 1 QA protocol demonstration",
-        "- **Limitation**: Does not validate actual LLM mapping behavior",
-        "- **Value**: Demonstrates full QA protocol, quality gate enforcement, and deliverable generation",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            f"## Overall Status: **{quality_gate_results['overall_status']}**",
+            "",
+            f"**Passing gates**: {quality_gate_results['passing_gates']}/{quality_gate_results['total_gates']}",
+            "",
+            "## Notes",
+            "",
+            "- **Data source**: Simulated golden set for WS5 Phase 1 QA protocol demonstration",
+            "- **Limitation**: Does not validate actual LLM mapping behavior",
+            "- **Value**: Demonstrates full QA protocol, quality gate enforcement, and deliverable generation",
+            "",
+        ]
+    )
 
     output_path = Path("evaluation/ws5_phase1_benchmark.md")
     output_path.write_text("\n".join(lines), encoding="utf-8")

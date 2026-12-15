@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field, is_dataclass
 from datetime import datetime
 from enum import Enum
-from typing import Any, Sequence
+from typing import Any
 
 from backend.models.material import Material
 from vopa.v14.models.admin import AdminInstructions
@@ -75,9 +76,10 @@ def adapt_material_to_course_config(
         default=_default_bloom_for_difficulty(difficulty),
     )
 
-    role = _string_value(
-        _first_non_empty(config_data, "role", "target_audience", "audience")
-    ) or "learner"
+    role = (
+        _string_value(_first_non_empty(config_data, "role", "target_audience", "audience"))
+        or "learner"
+    )
     seniority = _parse_seniority(_first_non_empty(config_data, "seniority", "experience_level"))
     department = _string_value(config_data.get("department"))
     assumed_knowledge = _list_value(
@@ -130,7 +132,8 @@ def adapt_material_to_course_config(
         or _first_non_empty(config_data, "assessment_style", "assessment")
     )
     passing_score = _coerce_float(
-        _nested_lookup(config_data, "assessment", "passing_score") or config_data.get("passing_score"),
+        _nested_lookup(config_data, "assessment", "passing_score")
+        or config_data.get("passing_score"),
         default=0.7,
     )
     max_retries = _coerce_int(
@@ -200,9 +203,7 @@ def adapt_material_to_course_config(
 
     warnings.extend(course_config.get_warnings())
     if selected_doc_ids and len(selected_doc_ids) < len(all_project_doc_ids):
-        warnings.append(
-            "Material uses a scoped document subset inside a project-level CKB bridge"
-        )
+        warnings.append("Material uses a scoped document subset inside a project-level CKB bridge")
 
     return CourseConfigAdapterResult(config=course_config, warnings=warnings)
 
@@ -335,15 +336,12 @@ def _build_scope_documents(
 
     doc_ids = list(dict.fromkeys(project_document_ids))
     return [
-        ScopeDocument(document_id=doc_id, priority=DocumentPriority.PRIMARY)
-        for doc_id in doc_ids
+        ScopeDocument(document_id=doc_id, priority=DocumentPriority.PRIMARY) for doc_id in doc_ids
     ]
 
 
 def _resolve_output_format(material_type: str, config_data: dict[str, Any]) -> str:
-    explicit = _string_value(
-        _first_non_empty(config_data, "generation_profile", "output_format")
-    )
+    explicit = _string_value(_first_non_empty(config_data, "generation_profile", "output_format"))
     if explicit:
         return explicit
     return _OUTPUT_PROFILE_BY_MATERIAL_TYPE.get(material_type, "full_course")

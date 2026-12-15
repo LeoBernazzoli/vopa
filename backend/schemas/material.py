@@ -52,6 +52,7 @@ class MaterialCanonicalStateRead(BaseModel):
 
 class MaterialProgress(BaseModel):
     """SSE event for material generation progress."""
+
     step: str  # kg_quality_gate | structure | content | assessment | quality_check
     module: int | None = None
     total: int | None = None
@@ -384,6 +385,7 @@ class ModuleVersionRead(BaseModel):
 
 class ModuleVersionSummary(BaseModel):
     """Lightweight version listing (no content)."""
+
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID

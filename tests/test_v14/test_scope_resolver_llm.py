@@ -1,16 +1,17 @@
 """Tests for LLM-enhanced ScopeResolver (A5 — Scope Resolver LLM-powered)."""
 
-import pytest
 from unittest.mock import MagicMock
 
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.generation.scope_resolver import ScopeResolver
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.scope_resolver import ScopeResolver
-from vopa.v14.generation.output_profiles import get_profile
 from vopa.v14.models.config import (
     Audience,
     CourseAssessment,
@@ -31,7 +32,6 @@ from vopa.v14.models.enums import (
     Tone,
     VoiceFlexibility,
 )
-
 
 # Content with MANY entities so we can exceed budget easily
 LARGE_CONTENT = """
@@ -239,12 +239,10 @@ class TestLLMSelection:
 
         # Spy on generate_json
         spy_llm = MagicMock(wraps=mock_llm)
-        spy_llm.generate_json = MagicMock(
-            return_value={"selected_entity_ids": entity_ids[:6]}
-        )
+        spy_llm.generate_json = MagicMock(return_value={"selected_entity_ids": entity_ids[:6]})
         resolver.llm = spy_llm
 
-        scope = resolver.resolve(config)
+        resolver.resolve(config)
 
         # If there are more entities than budget, LLM should be called
         if len(ckb.entities) > 12:
@@ -257,7 +255,7 @@ class TestLLMSelection:
 
         spy_llm = MagicMock()
         resolver = ScopeResolver(ckb, llm=spy_llm)
-        scope = resolver.resolve(config)
+        resolver.resolve(config)
 
         spy_llm.generate_json.assert_not_called()
 
@@ -477,6 +475,7 @@ class TestDeterministicSelect:
 
 
 # === V16.3 Fix B: Audience Detection Tests ===
+
 
 class TestAudienceDetection:
     """Tests for audience detection from document text."""

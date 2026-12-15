@@ -11,7 +11,6 @@ from vopa.v14.models.runtime import (
     CoursePackage,
     ModuleAssessment,
     ModuleObjective,
-    RuntimeMetadata,
 )
 
 
@@ -57,15 +56,13 @@ def test_assign_stable_assessment_question_ids_is_order_independent() -> None:
 
     assign_stable_assessment_question_ids(module)
     first_mapping = {
-        question.question_text: question.id
-        for question in module.assessment.questions
+        question.question_text: question.id for question in module.assessment.questions
     }
 
     module.assessment.questions = list(reversed(module.assessment.questions))
     assign_stable_assessment_question_ids(module)
     second_mapping = {
-        question.question_text: question.id
-        for question in module.assessment.questions
+        question.question_text: question.id for question in module.assessment.questions
     }
 
     assert second_mapping == first_mapping

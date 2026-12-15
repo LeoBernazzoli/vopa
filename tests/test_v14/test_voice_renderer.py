@@ -5,13 +5,13 @@ from pathlib import Path
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+from vopa.v14.generation.pipeline import CourseGenerationPipeline
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.generation.pipeline import CourseGenerationPipeline
-from vopa.v14.models.enums import BeatType, BlueprintStatus
+from vopa.v14.models.enums import BeatType
 from vopa.v14.models.voice import (
     BeatInteraction,
     VoiceDeliveryConfig,
@@ -42,12 +42,24 @@ def _build_course_package(ckb, mock_embeddings):
         docs.append(doc)
 
     from vopa.v14.models.config import (
-        Audience, CourseAssessment, CourseConfig, ModuleFormat,
-        Scope, ScopeDocument, Structure, VoiceConfig,
+        Audience,
+        CourseAssessment,
+        CourseConfig,
+        ModuleFormat,
+        Scope,
+        ScopeDocument,
+        Structure,
+        VoiceConfig,
     )
     from vopa.v14.models.enums import (
-        AssessmentStyle, CheckFrequency, CourseDifficulty,
-        DocumentPriority, InteractionLevel, Seniority, Tone, VoiceFlexibility,
+        AssessmentStyle,
+        CheckFrequency,
+        CourseDifficulty,
+        DocumentPriority,
+        InteractionLevel,
+        Seniority,
+        Tone,
+        VoiceFlexibility,
     )
 
     config = CourseConfig(
@@ -61,8 +73,7 @@ def _build_course_package(ckb, mock_embeddings):
         ),
         scope=Scope(
             source_documents=[
-                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY)
-                for d in docs
+                ScopeDocument(document_id=d.id, priority=DocumentPriority.PRIMARY) for d in docs
             ],
         ),
         structure=Structure(
@@ -155,7 +166,10 @@ class TestVoiceRendererTemplate:
                 # Find corresponding source beat
                 for module in package.modules:
                     for beat in module.skeleton.beats:
-                        if beat.id == vb.source_beat_id and beat.type in (BeatType.CHECK, BeatType.PRACTICE):
+                        if beat.id == vb.source_beat_id and beat.type in (
+                            BeatType.CHECK,
+                            BeatType.PRACTICE,
+                        ):
                             assert vb.interaction is not None, (
                                 f"CHECK/PRACTICE beat {beat.id} has no interaction"
                             )
@@ -236,6 +250,7 @@ class TestVoiceRendererLLM:
         class FailingLLM:
             def generate(self, *a, **kw):
                 raise RuntimeError("LLM unavailable")
+
             def generate_json(self, *a, **kw):
                 raise RuntimeError("LLM unavailable")
 

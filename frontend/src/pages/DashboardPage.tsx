@@ -2,7 +2,6 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore.ts';
 import { FormatChip } from '../components/ui/FormatChip.tsx';
-import { Card } from '../components/ui/Card.tsx';
 import { getLocalPublicRuntimeBootstrap } from '../api/dev.ts';
 import { listProjects, createProject, type ProjectResponse } from '../api/projects.ts';
 import { apiClient } from '../api/client.ts';

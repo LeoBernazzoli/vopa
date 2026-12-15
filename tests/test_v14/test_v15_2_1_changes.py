@@ -48,7 +48,9 @@ class TestDynamicAlphaDoc:
         }
         strong_sections = [{"heading": "H1"}, {"heading": "H2"}, {"heading": "H3"}]
         weak_sections = [{"heading": ""}, {"heading": ""}, {"heading": ""}]
-        assert compute_dynamic_alpha_doc(strong_meta, strong_sections) > compute_dynamic_alpha_doc(weak_meta, weak_sections)
+        assert compute_dynamic_alpha_doc(strong_meta, strong_sections) > compute_dynamic_alpha_doc(
+            weak_meta, weak_sections
+        )
 
     def test_cap_entities_uses_alpha_doc(self):
         entities = [
@@ -100,7 +102,9 @@ class TestSimilarityResolverV2:
                 "aliases": [],
                 "confidence": 0.8,
                 "vote_count": 2,
-                "_provenances": [{"chunk_start": 10, "chunk_end": 30, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 10, "chunk_end": 30, "chapter_id": 1, "section_id": "1"}
+                ],
             },
             {
                 "name": "Langue d’oil",
@@ -108,7 +112,9 @@ class TestSimilarityResolverV2:
                 "aliases": [],
                 "confidence": 0.9,
                 "vote_count": 3,
-                "_provenances": [{"chunk_start": 40, "chunk_end": 70, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 40, "chunk_end": 70, "chapter_id": 1, "section_id": "1"}
+                ],
             },
         ]
         merged, events, review, counts = similarity_resolver_v2(entities)
@@ -125,7 +131,9 @@ class TestSimilarityResolverV2:
                 "aliases": [],
                 "confidence": 0.7,
                 "vote_count": 3,
-                "_provenances": [{"chunk_start": 0, "chunk_end": 100, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 0, "chunk_end": 100, "chapter_id": 1, "section_id": "1"}
+                ],
             },
             {
                 "name": "Sistemi HACCP",
@@ -133,7 +141,9 @@ class TestSimilarityResolverV2:
                 "aliases": [],
                 "confidence": 0.71,
                 "vote_count": 3,
-                "_provenances": [{"chunk_start": 120, "chunk_end": 200, "chapter_id": 2, "section_id": "2"}],
+                "_provenances": [
+                    {"chunk_start": 120, "chunk_end": 200, "chapter_id": 2, "section_id": "2"}
+                ],
             },
         ]
         merged, events, review, counts = similarity_resolver_v2(entities)
@@ -149,7 +159,9 @@ class TestSimilarityResolverV2:
                 "definition": "Corrente poetica del Duecento.",
                 "confidence": 0.9,
                 "vote_count": 4,
-                "_provenances": [{"chunk_start": 0, "chunk_end": 120, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 0, "chunk_end": 120, "chapter_id": 1, "section_id": "1"}
+                ],
             },
             {
                 "name": "manifesto della nuova linea stilnovistica",
@@ -158,7 +170,9 @@ class TestSimilarityResolverV2:
                 "definition": "Manifesto della linea poetica dello Stilnovo.",
                 "confidence": 0.9,
                 "vote_count": 1,
-                "_provenances": [{"chunk_start": 130, "chunk_end": 260, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 130, "chunk_end": 260, "chapter_id": 1, "section_id": "1"}
+                ],
             },
         ]
         merged, events, review, counts = similarity_resolver_v2(
@@ -181,7 +195,9 @@ class TestHierarchicalRelationBatches:
                 "vote_count": 4,
                 "confidence": 0.9,
                 "structural_signal": 0.9,
-                "_provenances": [{"chunk_start": 0, "chunk_end": 100, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 0, "chunk_end": 100, "chapter_id": 1, "section_id": "1"}
+                ],
             },
             {
                 "name": "Tempo della Chiesa",
@@ -189,7 +205,9 @@ class TestHierarchicalRelationBatches:
                 "vote_count": 3,
                 "confidence": 0.8,
                 "structural_signal": 0.8,
-                "_provenances": [{"chunk_start": 120, "chunk_end": 220, "chapter_id": 1, "section_id": "1"}],
+                "_provenances": [
+                    {"chunk_start": 120, "chunk_end": 220, "chapter_id": 1, "section_id": "1"}
+                ],
             },
             {
                 "name": "Mercanti",
@@ -197,7 +215,9 @@ class TestHierarchicalRelationBatches:
                 "vote_count": 3,
                 "confidence": 0.8,
                 "structural_signal": 0.75,
-                "_provenances": [{"chunk_start": 300, "chunk_end": 380, "chapter_id": 2, "section_id": "3"}],
+                "_provenances": [
+                    {"chunk_start": 300, "chunk_end": 380, "chapter_id": 2, "section_id": "3"}
+                ],
             },
             {
                 "name": "Mercatura",
@@ -205,7 +225,9 @@ class TestHierarchicalRelationBatches:
                 "vote_count": 2,
                 "confidence": 0.75,
                 "structural_signal": 0.7,
-                "_provenances": [{"chunk_start": 400, "chunk_end": 520, "chapter_id": 2, "section_id": "4"}],
+                "_provenances": [
+                    {"chunk_start": 400, "chunk_end": 520, "chapter_id": 2, "section_id": "4"}
+                ],
             },
         ]
         batches = _build_hierarchical_relation_batches(entities)
@@ -315,7 +337,12 @@ class TestRelationQualityMetrics:
 
     def test_prune_weak_related_to_on_dense_nodes(self):
         relations = [
-            {"source_name": "A", "target_name": "B", "relation_type": "related_to", "confidence": 0.5},
+            {
+                "source_name": "A",
+                "target_name": "B",
+                "relation_type": "related_to",
+                "confidence": 0.5,
+            },
             {"source_name": "A", "target_name": "C", "relation_type": "is_a", "confidence": 0.9},
             {"source_name": "A", "target_name": "D", "relation_type": "part_of", "confidence": 0.9},
             {"source_name": "X", "target_name": "B", "relation_type": "is_a", "confidence": 0.9},
@@ -343,7 +370,15 @@ class TestRelationQualityMetrics:
             {
                 "name": "fotosintesi clorofilliana",
                 "type": "concept",
-                "_provenances": [{"chunk_start": 0, "chunk_end": len(text), "page": 12, "chapter_id": 2, "section_id": "2.1"}],
+                "_provenances": [
+                    {
+                        "chunk_start": 0,
+                        "chunk_end": len(text),
+                        "page": 12,
+                        "chapter_id": 2,
+                        "section_id": "2.1",
+                    }
+                ],
             }
         ]
         changed = attach_definition_spans(entities, text)

@@ -2,7 +2,9 @@
 
 import os
 import tempfile
+
 import pytest
+
 from vopa.v14.ingestion.docling_parser import DoclingParser
 
 
@@ -96,11 +98,15 @@ class TestParsePlainText:
 
 class TestLanguageDetection:
     def test_detect_italian(self, parser):
-        lang = parser._detect_language("Questa è una procedura della sicurezza che deve essere applicata.")
+        lang = parser._detect_language(
+            "Questa è una procedura della sicurezza che deve essere applicata."
+        )
         assert lang == "it"
 
     def test_detect_english(self, parser):
-        lang = parser._detect_language("This is a safety procedure that must be applied with the team.")
+        lang = parser._detect_language(
+            "This is a safety procedure that must be applied with the team."
+        )
         assert lang == "en"
 
 
@@ -129,7 +135,9 @@ class TestUTF8Encoding:
     def test_utf8_accented_chars_preserved(self, parser):
         """UTF-8 files with Italian accented chars should be read correctly."""
         content = "L'università è un'istituzione fondamentale. Perché la qualità è priorità."
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False, encoding="utf-8") as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".txt", delete=False, encoding="utf-8"
+        ) as f:
             f.write(content)
             path = f.name
         result = parser.parse(path)
@@ -166,8 +174,11 @@ class TestUTF8Encoding:
     def test_read_text_file_utf8(self):
         """_read_text_file preserves UTF-8 accented characters."""
         from vopa.v14.ingestion.docling_parser import _read_text_file
+
         content = "àèìòù ÀÈÌÒÙ éêë"
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False, encoding="utf-8") as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".txt", delete=False, encoding="utf-8"
+        ) as f:
             f.write(content)
             path = f.name
         result = _read_text_file(path)
@@ -177,6 +188,7 @@ class TestUTF8Encoding:
     def test_read_text_file_latin1(self):
         """_read_text_file detects and decodes latin-1 files."""
         from vopa.v14.ingestion.docling_parser import _read_text_file
+
         content = "àèìòù café"
         raw_bytes = content.encode("latin-1")
         with tempfile.NamedTemporaryFile(mode="wb", suffix=".txt", delete=False) as f:

@@ -58,7 +58,7 @@ describe('SearchDialog', () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
     render(<SearchDialog open={true} onClose={onClose} />);
-    const backdrop = document.querySelector('.bg-black\\/20') as HTMLElement;
+    const backdrop = document.querySelector('.bg-ink-900\\/10') as HTMLElement;
     await user.click(backdrop);
     expect(onClose).toHaveBeenCalledOnce();
   });

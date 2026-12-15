@@ -17,8 +17,7 @@ class EntityExtractorProtocol(Protocol):
 
     def extract_entities(
         self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
-        ...
+    ) -> list[dict[str, Any]]: ...
 
 
 class KVotingEntityExtractor:
@@ -42,9 +41,7 @@ class KVotingEntityExtractor:
         self.k = max(1, k)
         self.consensus_threshold = consensus_threshold
 
-    def extract_entities(
-        self, text: str, section: str, document_id: str
-    ) -> list[dict[str, Any]]:
+    def extract_entities(self, text: str, section: str, document_id: str) -> list[dict[str, Any]]:
         """Run K extractions and return consensus entities."""
         if not text.strip():
             return []
@@ -61,7 +58,7 @@ class KVotingEntityExtractor:
                 try:
                     all_runs.append(future.result())
                 except Exception:
-                    logger.warning(f"K-Voting: extraction round {futures[future]+1} failed")
+                    logger.warning(f"K-Voting: extraction round {futures[future] + 1} failed")
 
         if not all_runs:
             return []
@@ -71,16 +68,12 @@ class KVotingEntityExtractor:
 
         # Filter by consensus threshold
         min_appearances = max(1, math.ceil(self.consensus_threshold * len(all_runs)))
-        consensus_entities = [
-            c for c in candidates if c["appearances"] >= min_appearances
-        ]
+        consensus_entities = [c for c in candidates if c["appearances"] >= min_appearances]
 
         # Convert back to standard entity dict format
         return [self._to_entity_dict(c) for c in consensus_entities]
 
-    def _collect_candidates(
-        self, all_runs: list[list[dict[str, Any]]]
-    ) -> list[dict[str, Any]]:
+    def _collect_candidates(self, all_runs: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
         """Collect and merge entity candidates across all runs.
 
         Groups entities by normalized canonical_name using fuzzy matching.
@@ -102,9 +95,7 @@ class KVotingEntityExtractor:
                     # Merge into existing candidate
                     existing = merged[match_key]
                     existing["appearances"] += 1
-                    existing["confidences"].append(
-                        entity.get("confidence", 0.5)
-                    )
+                    existing["confidences"].append(entity.get("confidence", 0.5))
                     # Keep longest definition
                     new_def = entity.get("definition", "")
                     if len(new_def) > len(existing.get("definition", "")):
@@ -122,7 +113,9 @@ class KVotingEntityExtractor:
                         "canonical_name": name,
                         "entity_type": entity.get("entity_type", "concept"),
                         "definition": entity.get("definition", ""),
-                        "aliases": list(entity.get("aliases", [])) if isinstance(entity.get("aliases"), list) else [],
+                        "aliases": list(entity.get("aliases", []))
+                        if isinstance(entity.get("aliases"), list)
+                        else [],
                         "confidence": entity.get("confidence", 0.5),
                         "confidences": [entity.get("confidence", 0.5)],
                         "appearances": 1,
@@ -130,9 +123,7 @@ class KVotingEntityExtractor:
 
         return list(merged.values())
 
-    def _find_match(
-        self, key: str, merged: dict[str, dict[str, Any]]
-    ) -> str | None:
+    def _find_match(self, key: str, merged: dict[str, dict[str, Any]]) -> str | None:
         """Find a matching key in merged candidates using fuzzy matching."""
         # Exact match
         if key in merged:

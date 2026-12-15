@@ -129,7 +129,7 @@ export function InlineBlockEditor({
     if (editor.isFocused) return;
     const currentHtml = editor.getHTML();
     if (currentHtml !== html) {
-      editor.commands.setContent(html, false);
+      editor.commands.setContent(html, { emitUpdate: false });
       isDirtyRef.current = false;
     }
   }, [html, editor]);
@@ -138,14 +138,7 @@ export function InlineBlockEditor({
 
   return (
     <div ref={wrapperRef}>
-      <BubbleMenu
-        editor={editor}
-        tippyOptions={{
-          duration: 100,
-          placement: 'top',
-          appendTo: () => document.body,
-        }}
-      >
+      <BubbleMenu editor={editor}>
         <BlockBubbleMenu
           editor={editor}
           onAIRewrite={onAIRewrite}

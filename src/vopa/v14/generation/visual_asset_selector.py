@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import re
+from dataclasses import dataclass, field
 
 from vopa.v14.generation.beat_identity import resolve_effective_beat_entity_ids
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CourseModule, VisualAssetRef
-
 
 _ELIGIBLE_BEAT_TYPES = {
     BeatType.HOOK,
@@ -83,7 +82,11 @@ def rank_candidates_for_beat(
     candidates: list[VisualAssetCandidate],
 ) -> list[VisualAssetCandidate]:
     beat = next(
-        (candidate for candidate in (module.skeleton.beats if module.skeleton else []) if candidate.id == beat_id),
+        (
+            candidate
+            for candidate in (module.skeleton.beats if module.skeleton else [])
+            if candidate.id == beat_id
+        ),
         None,
     )
     if beat is None or beat.type not in _ELIGIBLE_BEAT_TYPES:
@@ -107,7 +110,11 @@ def rank_candidates_for_beat(
         if overlap <= 0:
             continue
         confidence = float(candidate.analysis_confidence or 0.0)
-        heading_bonus = 0 if normalized_topic and normalized_topic in _normalize_text(candidate.source_heading) else 1
+        heading_bonus = (
+            0
+            if normalized_topic and normalized_topic in _normalize_text(candidate.source_heading)
+            else 1
+        )
         page_rank = int(candidate.page or 10**6)
         ranked.append((-overlap, -confidence, heading_bonus, page_rank, candidate))
 

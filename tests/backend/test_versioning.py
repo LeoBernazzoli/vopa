@@ -1,7 +1,5 @@
 """Tests for the module versioning service."""
 
-import uuid
-
 import pytest
 from sqlalchemy import select
 
@@ -64,7 +62,9 @@ class TestCreateVersion:
         await db.refresh(module)
 
         version = await create_version(
-            db, module.id, source="ai",
+            db,
+            module.id,
+            source="ai",
             content_md="Explicit content",
             notes_md="Explicit notes",
             speaker_notes_md="Explicit speaker notes",
@@ -127,6 +127,7 @@ class TestGetVersions:
         await db.refresh(module)
 
         from fastapi import HTTPException
+
         with pytest.raises(HTTPException) as exc_info:
             await get_version(db, module.id, 999)
         assert exc_info.value.status_code == 404
@@ -226,12 +227,9 @@ class TestPruneVersions:
         assert deleted == 2  # oldest 2 user versions deleted
 
         # AI versions should still be present
-        stmt = (
-            select(ModuleVersion)
-            .where(
-                ModuleVersion.module_id == module.id,
-                ModuleVersion.source == "ai",
-            )
+        stmt = select(ModuleVersion).where(
+            ModuleVersion.module_id == module.id,
+            ModuleVersion.source == "ai",
         )
         result = await db.execute(stmt)
         ai_versions = result.scalars().all()

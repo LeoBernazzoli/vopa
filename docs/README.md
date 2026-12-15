@@ -1,43 +1,26 @@
-# Documentation Index
+# Documentation
 
-This repository is presented as a public portfolio slice of VOPA: a source-grounded AI system for learning asset generation with production-oriented architecture.
+Start with the four architecture documents, then read the background and research notes as needed.
 
-Start with these documents:
+## Architecture
 
-## Canonical Documents
+- [production_target_architecture.md](production_target_architecture.md): the system split, which component owns what, the three canonical data forms (knowledge, course, editor) and the direction for each phase from upload to export.
+- [quality_result_definition.md](quality_result_definition.md): the five quality gates (knowledge, retrieval, generation, editing, export) a result must pass.
+- [v15_langchain_backend_integration_blueprint.md](v15_langchain_backend_integration_blueprint.md): canonical ownership and runtime contracts between the V15 core, the backend, the tool-calling layer and FalkorDB.
+- [editor_agent_retrieval_pipeline_review.md](editor_agent_retrieval_pipeline_review.md): a review of the retrieval and editor flow, with the places where the runtime graph is leaner than the extraction output.
 
-- `docs/production_target_architecture.md`
-  Defines the target system split, component ownership, and why the public slice must remain aligned with production.
+## Background (in Italian)
 
-- `docs/quality_result_definition.md`
-  Defines the five quality gates: knowledge, retrieval, generation, editing, and export.
+- [ARCHITECTURE_V2.md](ARCHITECTURE_V2.md): the full product architecture: services, data model, auth, deployment and security.
+- [v15_2_architecture.md](v15_2_architecture.md): the knowledge-graph extraction pipeline step by step.
+- [PROJECT_PAGE_REDESIGN.md](PROJECT_PAGE_REDESIGN.md): the project page as a live editor, with chat and course preview side by side.
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): the frontend design system: palette, typography and components.
 
-- `docs/v15_langchain_backend_integration_blueprint.md`
-  Explains canonical ownership, runtime contracts, and how V15, backend, LangChain, and FalkorDB fit together.
+## Reference
 
-- `docs/editor_agent_retrieval_pipeline_review.md`
-  Reviews the current retrieval/editor flow and highlights where runtime behavior is strong, lossy, or transitional.
+- [VOICE_AGENT_CONTRACT.md](VOICE_AGENT_CONTRACT.md) and [example_runtime_package.json](example_runtime_package.json): the runtime package a voice agent consumes to deliver a course.
+- [DEPLOY_DOTSOCR.md](DEPLOY_DOTSOCR.md): deploying a dots.ocr service on a GPU host and using it as a parser backend.
 
-## Product Framing
+## Research
 
-- `docs/PROJECT_DIRECTION.md`
-  Public-facing product framing for the repository.
-
-## Research Notes
-
-- `docs/research/README.md`
-- selected files under `docs/research/`
-
-These notes exist to show applied AI depth behind ingestion, retrieval, pedagogy, and generation quality. They are supporting material, not the main architecture path.
-
-## Background Context
-
-- `docs/ARCHITECTURE_V2.md`
-
-This remains useful background, but current work should stay aligned with the production target architecture and quality definition above.
-
-## Notes on Scope
-
-- The public runnable happy path is `upload -> ingestion -> knowledge layer -> configuration chat -> generation -> PDF export`.
-- `SCORM` and `PPTX` remain first-class in the target architecture even though `PDF` is the public runnable default.
-- Historical, internal status, and time-boxed execution documents are not the primary reading path for this repository.
+[research/](research/README.md) collects the notes behind ingestion, retrieval, pedagogy and generation quality: entity resolution, prerequisite learning, GraphRAG, chunking, curriculum generation, instructional design and prompt patterns.

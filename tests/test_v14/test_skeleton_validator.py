@@ -3,40 +3,30 @@
 Covers: SkeletonValidator, SkeletonCritic, SkeletonRepairer.
 """
 
-import copy
-
-import pytest
 from uuid import uuid4
 
-from vopa.v14.models.runtime import (
-    CoursePackage,
-    CourseModule,
-    ConversationSkeleton,
-    Beat,
-    ContentPoint,
-    ModuleObjective,
-    ModuleAssessment,
-    AssessmentQuestion,
-    RuntimeMetadata,
+from vopa.v14.generation.skeleton_critic import RepairAction, SkeletonCritic
+from vopa.v14.generation.skeleton_repairer import SkeletonRepairer
+from vopa.v14.generation.skeleton_validator import (
+    QualityVerdict,
+    SkeletonValidator,
 )
 from vopa.v14.models.enums import (
+    AssessmentStyle,
     BeatType,
     BloomLevel,
-    AssessmentStyle,
 )
-
-from vopa.v14.generation.skeleton_validator import (
-    SkeletonValidator,
-    ValidationResult,
-    Violation,
-    AlignmentMatrix,
-    AlignmentEntry,
-    QualityScore,
-    QualityVerdict,
+from vopa.v14.models.runtime import (
+    AssessmentQuestion,
+    Beat,
+    ContentPoint,
+    ConversationSkeleton,
+    CourseModule,
+    CoursePackage,
+    ModuleAssessment,
+    ModuleObjective,
+    RuntimeMetadata,
 )
-from vopa.v14.generation.skeleton_critic import SkeletonCritic, RepairAction
-from vopa.v14.generation.skeleton_repairer import SkeletonRepairer, RepairLog
-
 
 # ── Helpers ──
 
@@ -83,9 +73,7 @@ def _make_objective(entity_ids=None, bloom=BloomLevel.UNDERSTAND, obj_id=None):
     )
 
 
-def _make_module(
-    beats=None, objectives=None, questions=None, title="Test Module", duration=10
-):
+def _make_module(beats=None, objectives=None, questions=None, title="Test Module", duration=10):
     """Create a CourseModule with all required fields."""
     module = CourseModule(
         title=title,
@@ -130,12 +118,26 @@ def _make_good_module(entity_id="e1"):
     obj_id = str(uuid4())
     obj = _make_objective(entity_ids=[entity_id], obj_id=obj_id)
     beats = [
-        _make_beat(type=BeatType.HOOK, entity_ids=[entity_id], sequence=0, bloom=BloomLevel.REMEMBER),
-        _make_beat(type=BeatType.TEACH, entity_ids=[entity_id], sequence=1, bloom=BloomLevel.UNDERSTAND),
-        _make_beat(type=BeatType.EXAMPLE, entity_ids=[entity_id], sequence=2, bloom=BloomLevel.APPLY),
-        _make_beat(type=BeatType.CHECK, entity_ids=[entity_id], sequence=3, bloom=BloomLevel.APPLY,
-                   question="Check?", expected_answer="Yes"),
-        _make_beat(type=BeatType.RECAP, entity_ids=[entity_id], sequence=4, bloom=BloomLevel.UNDERSTAND),
+        _make_beat(
+            type=BeatType.HOOK, entity_ids=[entity_id], sequence=0, bloom=BloomLevel.REMEMBER
+        ),
+        _make_beat(
+            type=BeatType.TEACH, entity_ids=[entity_id], sequence=1, bloom=BloomLevel.UNDERSTAND
+        ),
+        _make_beat(
+            type=BeatType.EXAMPLE, entity_ids=[entity_id], sequence=2, bloom=BloomLevel.APPLY
+        ),
+        _make_beat(
+            type=BeatType.CHECK,
+            entity_ids=[entity_id],
+            sequence=3,
+            bloom=BloomLevel.APPLY,
+            question="Check?",
+            expected_answer="Yes",
+        ),
+        _make_beat(
+            type=BeatType.RECAP, entity_ids=[entity_id], sequence=4, bloom=BloomLevel.UNDERSTAND
+        ),
     ]
     question = _make_question(obj_id)
     return _make_module(beats=beats, objectives=[obj], questions=[question], title="Good Module")
@@ -417,7 +419,9 @@ class TestQualityScore:
         m3 = _make_module(
             beats=[
                 _make_beat(type=BeatType.TEACH, sequence=0),
-                _make_beat(type=BeatType.PRACTICE, sequence=1, scenario="S", task="T", success_criteria="C"),
+                _make_beat(
+                    type=BeatType.PRACTICE, sequence=1, scenario="S", task="T", success_criteria="C"
+                ),
                 _make_beat(type=BeatType.RECAP, sequence=2),
             ],
             title="Module 3",
@@ -449,13 +453,17 @@ class TestQualityScore:
 
     def test_grounding_measures_source_chunk_ids(self):
         # Grounded content points
-        grounded_cp = ContentPoint(point="Grounded content", source_chunk_id="c1", entity_ids=["e1"])
+        grounded_cp = ContentPoint(
+            point="Grounded content", source_chunk_id="c1", entity_ids=["e1"]
+        )
         beat_grounded = _make_beat(type=BeatType.TEACH, content_points=[grounded_cp])
         module_grounded = _make_module(beats=[beat_grounded])
         pkg_grounded = _make_package(modules=[module_grounded])
 
         # Ungrounded content points
-        ungrounded_cp = ContentPoint(point="Ungrounded content", source_chunk_id="", entity_ids=["e1"])
+        ungrounded_cp = ContentPoint(
+            point="Ungrounded content", source_chunk_id="", entity_ids=["e1"]
+        )
         beat_ungrounded = _make_beat(type=BeatType.TEACH, content_points=[ungrounded_cp])
         module_ungrounded = _make_module(beats=[beat_ungrounded])
         pkg_ungrounded = _make_package(modules=[module_ungrounded])
@@ -779,8 +787,11 @@ class TestRepairer:
         repaired_types = [b.type for b in repaired.modules[1].skeleton.beats]
         original_blooms = [b.bloom_level for b in pkg.modules[1].skeleton.beats]
         repaired_blooms = [b.bloom_level for b in repaired.modules[1].skeleton.beats]
-        changed = (original_types != repaired_types) or (original_blooms != repaired_blooms) or \
-                  (len(repaired.modules[1].skeleton.beats) != len(pkg.modules[1].skeleton.beats))
+        changed = (
+            (original_types != repaired_types)
+            or (original_blooms != repaired_blooms)
+            or (len(repaired.modules[1].skeleton.beats) != len(pkg.modules[1].skeleton.beats))
+        )
         assert changed
 
     def test_invalid_module_idx_skipped(self):
@@ -892,7 +903,9 @@ class TestRepairLoop:
             entity_ids=["e1"],
             sequence=0,
             content_points=[
-                ContentPoint(point="Important grounded content", source_chunk_id="c1", entity_ids=["e1"])
+                ContentPoint(
+                    point="Important grounded content", source_chunk_id="c1", entity_ids=["e1"]
+                )
             ],
         )
         # Add a second uncovered objective to trigger repair
@@ -928,9 +941,13 @@ class TestQualityGateHardening:
 
     def test_repair_with_unfixable_violation_blocks_flow(self):
         """MISSING_OBJECTIVES is classified as blocking (unfixable)."""
-        mod = _make_module(title="Test", objectives=[], beats=[
-            _make_beat(type=BeatType.TEACH, entity_ids=["e1"]),
-        ])
+        mod = _make_module(
+            title="Test",
+            objectives=[],
+            beats=[
+                _make_beat(type=BeatType.TEACH, entity_ids=["e1"]),
+            ],
+        )
         pkg = _make_package(modules=[mod])
         validator = SkeletonValidator()
         result = validator.validate(pkg)
@@ -939,11 +956,15 @@ class TestQualityGateHardening:
 
     def test_repair_with_no_applicable_actions_returns_unfixable(self):
         """Critic reports MISSING_OBJECTIVES as unfixable."""
-        from vopa.v14.generation.skeleton_critic import SkeletonCritic, CritiqueResult
+        from vopa.v14.generation.skeleton_critic import SkeletonCritic
 
-        mod = _make_module(title="Test", objectives=[], beats=[
-            _make_beat(type=BeatType.TEACH, entity_ids=["e1"]),
-        ])
+        mod = _make_module(
+            title="Test",
+            objectives=[],
+            beats=[
+                _make_beat(type=BeatType.TEACH, entity_ids=["e1"]),
+            ],
+        )
         pkg = _make_package(modules=[mod])
         result = SkeletonValidator().validate(pkg)
         critic = SkeletonCritic()
@@ -970,18 +991,19 @@ class TestQualityGateHardening:
 
     def test_placeholder_content_detected(self):
         """Validator detects placeholder content from auto-repair."""
-        from vopa.v14.generation.skeleton_validator import PLACEHOLDER_PATTERNS
 
         mod = _make_good_module()
         # Add a beat with placeholder content
         placeholder_beat = _make_beat(
             type=BeatType.TEACH,
             entity_ids=["e_placeholder"],
-            content_points=[ContentPoint(
-                point="Content about e_placeholder",
-                source_chunk_id="",
-                entity_ids=["e_placeholder"],
-            )],
+            content_points=[
+                ContentPoint(
+                    point="Content about e_placeholder",
+                    source_chunk_id="",
+                    entity_ids=["e_placeholder"],
+                )
+            ],
         )
         mod.skeleton.beats.append(placeholder_beat)
         pkg = _make_package(modules=[mod])
@@ -991,8 +1013,8 @@ class TestQualityGateHardening:
 
     def test_generation_metadata_contains_quality_gate_contract(self):
         """Quality gate metadata has all required fields."""
-        from vopa.v14.generation.pipeline import CourseGenerationPipeline
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+        from vopa.v14.generation.pipeline import CourseGenerationPipeline
 
         # Build a minimal CKB + good package, run quality gate directly
         pkg = _make_good_package()
@@ -1015,8 +1037,8 @@ class TestQualityGateHardening:
 
     def test_backward_compat_metadata_optional(self):
         """Old packages without quality_gate metadata still work."""
-        from vopa.v14.generation.pipeline import CourseGenerationPipeline
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
+        from vopa.v14.generation.pipeline import CourseGenerationPipeline
 
         # Simulate old package without quality_gate
         pkg = _make_good_package()
@@ -1024,7 +1046,9 @@ class TestQualityGateHardening:
         # Verify it can be serialized and deserialized
         data = pkg.to_dict()
         restored = CoursePackage.from_dict(data)
-        assert restored.generation_metadata == {} or "quality_gate" not in restored.generation_metadata
+        assert (
+            restored.generation_metadata == {} or "quality_gate" not in restored.generation_metadata
+        )
 
         # Now run through quality gate
         ckb = CompanyKnowledgeBase()

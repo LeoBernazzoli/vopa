@@ -3,8 +3,6 @@
 import json
 from datetime import datetime
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.models.ckb import (
     Chunk,
@@ -24,7 +22,6 @@ from vopa.v14.models.enums import (
     PrerequisiteStrength,
     RelationType,
 )
-
 
 # === Model-level round-trip tests ===
 
@@ -250,10 +247,20 @@ def _build_test_ckb() -> CompanyKnowledgeBase:
     ckb = CompanyKnowledgeBase()
 
     # Documents
-    doc1 = Document(id="doc-001", filename="textbook.pdf", title="Medieval Lit",
-                    status=DocumentStatus.INDEXED, content_hash="hash1")
-    doc2 = Document(id="doc-002", filename="manual.pdf", title="Training Manual",
-                    status=DocumentStatus.INDEXED, content_hash="hash2")
+    doc1 = Document(
+        id="doc-001",
+        filename="textbook.pdf",
+        title="Medieval Lit",
+        status=DocumentStatus.INDEXED,
+        content_hash="hash1",
+    )
+    doc2 = Document(
+        id="doc-002",
+        filename="manual.pdf",
+        title="Training Manual",
+        status=DocumentStatus.INDEXED,
+        content_hash="hash2",
+    )
     ckb.documents[doc1.id] = doc1
     ckb.documents[doc2.id] = doc2
     ckb._doc_entity_index[doc1.id] = []
@@ -261,69 +268,139 @@ def _build_test_ckb() -> CompanyKnowledgeBase:
 
     # Entity type definitions
     ckb.entity_type_definitions = [
-        EntityTypeDefinition(name="contesto_storico", bloom_default="understand", base_type="concept"),
+        EntityTypeDefinition(
+            name="contesto_storico", bloom_default="understand", base_type="concept"
+        ),
         EntityTypeDefinition(name="generi_letterari", bloom_default="analyze", base_type="concept"),
-        EntityTypeDefinition(name="procedure_operative", bloom_default="apply", base_type="procedure"),
+        EntityTypeDefinition(
+            name="procedure_operative", bloom_default="apply", base_type="procedure"
+        ),
     ]
 
     # Entities
-    e1 = Entity(id="ent-001", canonical_name="Letteratura Medievale",
-                entity_type="contesto_storico", definition="Studio della lit. medievale",
-                aliases=["Lit. Medievale"], confidence=0.9,
-                sources=[EntitySource(document_id="doc-001", page=1)])
-    e2 = Entity(id="ent-002", canonical_name="Dolce Stil Novo",
-                entity_type="generi_letterari", definition="Movimento poetico del XIII secolo",
-                confidence=0.85,
-                sources=[EntitySource(document_id="doc-001", page=5)])
-    e3 = Entity(id="ent-003", canonical_name="Divina Commedia",
-                entity_type="generi_letterari", definition="Opera di Dante Alighieri",
-                aliases=["Commedia"], confidence=0.95,
-                sources=[EntitySource(document_id="doc-001", page=10),
-                         EntitySource(document_id="doc-002", page=3)])
+    e1 = Entity(
+        id="ent-001",
+        canonical_name="Letteratura Medievale",
+        entity_type="contesto_storico",
+        definition="Studio della lit. medievale",
+        aliases=["Lit. Medievale"],
+        confidence=0.9,
+        sources=[EntitySource(document_id="doc-001", page=1)],
+    )
+    e2 = Entity(
+        id="ent-002",
+        canonical_name="Dolce Stil Novo",
+        entity_type="generi_letterari",
+        definition="Movimento poetico del XIII secolo",
+        confidence=0.85,
+        sources=[EntitySource(document_id="doc-001", page=5)],
+    )
+    e3 = Entity(
+        id="ent-003",
+        canonical_name="Divina Commedia",
+        entity_type="generi_letterari",
+        definition="Opera di Dante Alighieri",
+        aliases=["Commedia"],
+        confidence=0.95,
+        sources=[
+            EntitySource(document_id="doc-001", page=10),
+            EntitySource(document_id="doc-002", page=3),
+        ],
+    )
     for e in [e1, e2, e3]:
         ckb.add_entity(e)
 
     # Relations
-    r1 = Relation(id="rel-001", source_entity_id="ent-001", target_entity_id="ent-002",
-                  relation_type=RelationType.RELATED_TO, confidence=0.8)
-    r2 = Relation(id="rel-002", source_entity_id="ent-002", target_entity_id="ent-003",
-                  relation_type=RelationType.PREREQUISITE, confidence=0.9,
-                  prerequisite_strength=PrerequisiteStrength.SOFT)
-    r3 = Relation(id="rel-003", source_entity_id="ent-003", target_entity_id="ent-001",
-                  relation_type=RelationType.PART_OF, confidence=0.7)
+    r1 = Relation(
+        id="rel-001",
+        source_entity_id="ent-001",
+        target_entity_id="ent-002",
+        relation_type=RelationType.RELATED_TO,
+        confidence=0.8,
+    )
+    r2 = Relation(
+        id="rel-002",
+        source_entity_id="ent-002",
+        target_entity_id="ent-003",
+        relation_type=RelationType.PREREQUISITE,
+        confidence=0.9,
+        prerequisite_strength=PrerequisiteStrength.SOFT,
+    )
+    r3 = Relation(
+        id="rel-003",
+        source_entity_id="ent-003",
+        target_entity_id="ent-001",
+        relation_type=RelationType.PART_OF,
+        confidence=0.7,
+    )
     for r in [r1, r2, r3]:
         ckb.add_relation(r)
 
     # Chunks
-    c1 = Chunk(id="chk-001", document_id="doc-001", content="Il Medioevo...",
-               page=1, entity_ids=["ent-001", "ent-002"], concept_density=0.6,
-               bloom_level_hint=BloomLevel.UNDERSTAND)
-    c2 = Chunk(id="chk-002", document_id="doc-001", content="Dante scrisse...",
-               page=10, entity_ids=["ent-003"], concept_density=0.8,
-               bloom_level_hint=BloomLevel.ANALYZE)
-    c3 = Chunk(id="chk-003", document_id="doc-002", content="La Commedia...",
-               page=3, entity_ids=["ent-003", "ent-001"])
+    c1 = Chunk(
+        id="chk-001",
+        document_id="doc-001",
+        content="Il Medioevo...",
+        page=1,
+        entity_ids=["ent-001", "ent-002"],
+        concept_density=0.6,
+        bloom_level_hint=BloomLevel.UNDERSTAND,
+    )
+    c2 = Chunk(
+        id="chk-002",
+        document_id="doc-001",
+        content="Dante scrisse...",
+        page=10,
+        entity_ids=["ent-003"],
+        concept_density=0.8,
+        bloom_level_hint=BloomLevel.ANALYZE,
+    )
+    c3 = Chunk(
+        id="chk-003",
+        document_id="doc-002",
+        content="La Commedia...",
+        page=3,
+        entity_ids=["ent-003", "ent-001"],
+    )
     for c in [c1, c2, c3]:
         ckb.add_chunk(c)
 
     # Hierarchy
     ckb.hierarchy["ent-001"] = HierarchyNode(
-        entity_id="ent-001", parent_id=None, children_ids=["ent-002", "ent-003"],
-        depth=0, hierarchy_type=HierarchyType.DOMAIN)
+        entity_id="ent-001",
+        parent_id=None,
+        children_ids=["ent-002", "ent-003"],
+        depth=0,
+        hierarchy_type=HierarchyType.DOMAIN,
+    )
     ckb.hierarchy["ent-002"] = HierarchyNode(
-        entity_id="ent-002", parent_id="ent-001", children_ids=[],
-        depth=1, hierarchy_type=HierarchyType.CATEGORY)
+        entity_id="ent-002",
+        parent_id="ent-001",
+        children_ids=[],
+        depth=1,
+        hierarchy_type=HierarchyType.CATEGORY,
+    )
     ckb.hierarchy["ent-003"] = HierarchyNode(
-        entity_id="ent-003", parent_id="ent-001", children_ids=[],
-        depth=1, hierarchy_type=HierarchyType.CATEGORY)
+        entity_id="ent-003",
+        parent_id="ent-001",
+        children_ids=[],
+        depth=1,
+        hierarchy_type=HierarchyType.CATEGORY,
+    )
 
     # Glossary
     ckb.glossary["Letteratura Medievale"] = GlossaryEntry(
-        term="Letteratura Medievale", definition="Studio della lit. medievale",
-        entity_id="ent-001", related_terms=["Dolce Stil Novo"])
+        term="Letteratura Medievale",
+        definition="Studio della lit. medievale",
+        entity_id="ent-001",
+        related_terms=["Dolce Stil Novo"],
+    )
     ckb.glossary["Divina Commedia"] = GlossaryEntry(
-        term="Divina Commedia", definition="Opera di Dante",
-        entity_id="ent-003", related_terms=["Letteratura Medievale"])
+        term="Divina Commedia",
+        definition="Opera di Dante",
+        entity_id="ent-003",
+        related_terms=["Letteratura Medievale"],
+    )
 
     return ckb
 

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import re
 from copy import deepcopy
 from dataclasses import dataclass, field
 from html import unescape
-import re
 from typing import Any
 
 from backend.models.material import MaterialModule
@@ -15,7 +15,6 @@ from vopa.v14.generation.assessment_identity import stable_assessment_question_i
 from vopa.v14.models.ckb import GlossaryEntry
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import Beat, ContentPoint, CoursePackage
-
 
 _HEADING_NORMALIZER = re.compile(r"\s+")
 _MARKDOWN_HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s*(.+?)\s*$")
@@ -92,9 +91,7 @@ def build_transient_editorial_package(
     """Apply editor projection deltas onto a transient package for export/preview."""
     patched_package = deepcopy(package)
     by_canonical = {
-        module.canonical_module_id: module
-        for module in modules
-        if module.canonical_module_id
+        module.canonical_module_id: module for module in modules if module.canonical_module_id
     }
     by_order = {module.order_index: module for module in modules}
     render_only_fallbacks: dict[str, ModuleEditorialFallback] = {}
@@ -205,8 +202,6 @@ def _apply_projection_document_to_package(
     opening_seen = False
     overview_seen = False
     intro_seen = False
-    objectives_seen = False
-    assessment_seen = False
     transition_seen = False
     closing_seen = False
     glossary_seen = False
@@ -242,7 +237,6 @@ def _apply_projection_document_to_package(
                 return ["objectives_count_mismatch"]
             for idx, objective_text in enumerate(parsed_objectives):
                 module.objectives[idx].statement = objective_text
-            objectives_seen = True
             _append_unique(mapping.native_patches_applied, "objectives")
             continue
 
@@ -254,7 +248,6 @@ def _apply_projection_document_to_package(
             for idx, question_text in enumerate(parsed_questions):
                 existing_questions[idx].question_text = question_text
             module.assessment.questions = existing_questions or None
-            assessment_seen = True
             _append_unique(mapping.native_patches_applied, "assessment_text")
             continue
 
@@ -303,12 +296,16 @@ def _apply_projection_document_to_package(
     if not transition_seen and module.transition_out:
         module.transition_out = None
         _append_unique(mapping.native_patches_applied, "transition")
-    if is_last and not closing_seen and any(
-        [
-            package.course_closing.summary_points,
-            package.course_closing.next_steps,
-            package.course_closing.closing_message,
-        ]
+    if (
+        is_last
+        and not closing_seen
+        and any(
+            [
+                package.course_closing.summary_points,
+                package.course_closing.next_steps,
+                package.course_closing.closing_message,
+            ]
+        )
     ):
         package.course_closing.summary_points = []
         package.course_closing.next_steps = None
@@ -348,16 +345,8 @@ def _patch_beat_from_section(original: Beat, section: _ParsedBeatSection) -> Bea
         beat.content_points = [
             ContentPoint(
                 point=point,
-                source_chunk_id=(
-                    preserved[idx].source_chunk_id
-                    if idx < len(preserved)
-                    else ""
-                ),
-                entity_ids=(
-                    list(preserved[idx].entity_ids or [])
-                    if idx < len(preserved)
-                    else []
-                ),
+                source_chunk_id=(preserved[idx].source_chunk_id if idx < len(preserved) else ""),
+                entity_ids=(list(preserved[idx].entity_ids or []) if idx < len(preserved) else []),
             )
             for idx, point in enumerate(points)
         ]
@@ -390,28 +379,21 @@ def _apply_module_speaker_notes_to_package(
         return reasons
 
     module.intro_speaker_notes_md = None
-    for beat in (module.skeleton.beats if module.skeleton else []):
+    for beat in module.skeleton.beats if module.skeleton else []:
         beat.speaker_notes_md = None
     for question in (
-        module.assessment.questions
-        if module.assessment and module.assessment.questions
-        else []
+        module.assessment.questions if module.assessment and module.assessment.questions else []
     ):
         question.speaker_notes_md = None
 
     if not assignments:
         return []
 
-    beat_by_id = {
-        str(beat.id): beat
-        for beat in (module.skeleton.beats if module.skeleton else [])
-    }
+    beat_by_id = {str(beat.id): beat for beat in (module.skeleton.beats if module.skeleton else [])}
     question_by_id = {
         str(question.id): question
         for question in (
-            module.assessment.questions
-            if module.assessment and module.assessment.questions
-            else []
+            module.assessment.questions if module.assessment and module.assessment.questions else []
         )
     }
 
@@ -497,11 +479,15 @@ def _resolve_speaker_notes_section_target(
         return _resolve_prefixed_assessment_speaker_notes_target(module, token, body)
 
     candidate_beats = [
-        beat for beat in (module.skeleton.beats if module.skeleton else [])
+        beat
+        for beat in (module.skeleton.beats if module.skeleton else [])
         if _normalize_heading(beat.topic or "") == normalized
     ]
     candidate_questions = [
-        question for question in (module.assessment.questions if module.assessment and module.assessment.questions else [])
+        question
+        for question in (
+            module.assessment.questions if module.assessment and module.assessment.questions else []
+        )
         if _normalize_heading(question.question_text or "") == normalized
     ]
     total_matches = len(candidate_beats) + len(candidate_questions)
@@ -528,9 +514,7 @@ def _resolve_prefixed_beat_speaker_notes_target(
 
     normalized_token = _normalize_heading(token)
     topic_matches = [
-        beat
-        for beat in beats
-        if _normalize_heading(beat.topic or "") == normalized_token
+        beat for beat in beats if _normalize_heading(beat.topic or "") == normalized_token
     ]
     if len(topic_matches) == 1:
         return _SpeakerNotesAssignment("beat", str(topic_matches[0].id), body), None
@@ -683,9 +667,7 @@ def _split_document_sections(
         return _DocumentStructure()
 
     heading_positions = [
-        idx
-        for idx, block in enumerate(blocks)
-        if _is_document_section_heading(block)
+        idx for idx, block in enumerate(blocks) if _is_document_section_heading(block)
     ]
 
     if not heading_positions:
@@ -731,7 +713,9 @@ def _split_document_sections(
 
 
 def _is_document_section_heading(block: dict[str, Any]) -> bool:
-    return str(block.get("type") or "").strip() == "heading" and int(block.get("level", 2) or 2) <= 2
+    return (
+        str(block.get("type") or "").strip() == "heading" and int(block.get("level", 2) or 2) <= 2
+    )
 
 
 def _supports_passive_preamble(blocks: list[dict[str, Any]]) -> bool:
@@ -1020,9 +1004,7 @@ def _parse_glossary_entries(
                 definition=definition,
                 entity_id=(preserved.entity_id if preserved is not None else ""),
                 related_terms=(
-                    list(preserved.related_terms or [])
-                    if preserved is not None
-                    else []
+                    list(preserved.related_terms or []) if preserved is not None else []
                 ),
                 usage_example=(preserved.usage_example if preserved is not None else None),
             )
@@ -1096,10 +1078,6 @@ def _normalize_beat_type(value: Any) -> BeatType:
 
 def _normalize_heading(value: str) -> str:
     return _HEADING_NORMALIZER.sub(" ", (value or "").strip().lower())
-
-
-def _topic_after_prefix(heading: str) -> str:
-    return heading.split(":", 1)[1].strip() if ":" in heading else heading.strip()
 
 
 def _parse_typed_beat_heading(heading: str) -> tuple[BeatType, str] | None:

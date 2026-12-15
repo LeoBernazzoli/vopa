@@ -9,7 +9,6 @@ import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import IngestionPipeline
-from vopa.v14.models.enums import EntityType
 
 
 def test_pipeline_backward_compatibility_without_ontology():
@@ -31,7 +30,7 @@ def test_pipeline_with_ontology_disabled():
     pipeline = IngestionPipeline(ckb, enable_ontology_processing=False)
 
     text = "Safety Training includes DPI usage and emergency procedures."
-    doc = pipeline.ingest_text(text, title="Safety Doc")
+    pipeline.ingest_text(text, title="Safety Doc")
 
     # Ontology metrics should be at zero (not processed)
     metrics = pipeline.get_ontology_metrics()
@@ -116,7 +115,6 @@ def test_pipeline_constructor_accepts_ontology_params():
 def test_ontology_processing_stage_integration_mock():
     """Test ontology processing stage with mock components."""
     from unittest.mock import Mock
-    from vopa.v14.ontology.territory_classifier import TerritoryClassification, TerritoryType
 
     ckb = CompanyKnowledgeBase()
 

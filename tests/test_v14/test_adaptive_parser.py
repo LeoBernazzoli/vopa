@@ -6,12 +6,11 @@ import pytest
 
 from vopa.v14.ingestion.adaptive_parser import (
     AdaptiveParser,
-    PageInfo,
-    ParseReport,
 )
 
 try:
     import fitz  # type: ignore # noqa: F401
+
     HAS_FITZ = True
 except Exception:
     HAS_FITZ = False
@@ -84,8 +83,10 @@ class TestOCRFallback:
         monkeypatch.delenv("DOTSOCR_API_URL", raising=False)
 
         parser = AdaptiveParser(ocr_backend="local")
-        with patch.object(parser, "_ocr_mlx", return_value=None), \
-             patch.object(parser, "_ocr_mistral", return_value={1: "ocr text"}):
+        with (
+            patch.object(parser, "_ocr_mlx", return_value=None),
+            patch.object(parser, "_ocr_mistral", return_value={1: "ocr text"}),
+        ):
             result = parser._ocr_pages("fake.pdf", [1])
             assert result == {1: "ocr text"}
 
@@ -95,8 +96,10 @@ class TestOCRFallback:
         monkeypatch.setenv("DOTSOCR_API_URL", "http://localhost:9000")
 
         parser = AdaptiveParser(ocr_backend="local")
-        with patch.object(parser, "_ocr_mlx", return_value=None), \
-             patch.object(parser, "_ocr_via_dotsocr", return_value={2: "ocr http text"}):
+        with (
+            patch.object(parser, "_ocr_mlx", return_value=None),
+            patch.object(parser, "_ocr_via_dotsocr", return_value={2: "ocr http text"}),
+        ):
             result = parser._ocr_pages("fake.pdf", [2])
             assert result == {2: "ocr http text"}
 
@@ -162,7 +165,7 @@ class TestParseReport:
         with patch.object(parser, "_extract_pymupdf") as mock_extract:
             mock_extract.return_value = {
                 1: "A" * 100,  # text page
-                2: "Short",    # scanned page
+                2: "Short",  # scanned page
                 3: "B" * 200,  # text page
             }
             result = parser.parse("test.pdf")
@@ -254,7 +257,9 @@ class TestAdaptiveParserIntegration:
             "page_count": 1,
             "language": "it",
         }
-        with patch("vopa.v14.ingestion.docling_parser.DoclingParser.parse", return_value=fake_result) as mock_parse:
+        with patch(
+            "vopa.v14.ingestion.docling_parser.DoclingParser.parse", return_value=fake_result
+        ) as mock_parse:
             result = parser.parse("example.md")
             assert result["raw_text"] == "ciao"
             mock_parse.assert_called_once()
@@ -269,8 +274,12 @@ class TestAdaptiveParserIntegration:
             "page_count": 1,
             "language": "it",
         }
-        with patch.object(parser, "_extract_pymupdf", return_value={1: ""}), \
-             patch("vopa.v14.ingestion.docling_parser.DoclingParser.parse", return_value=fallback) as mock_parse:
+        with (
+            patch.object(parser, "_extract_pymupdf", return_value={1: ""}),
+            patch(
+                "vopa.v14.ingestion.docling_parser.DoclingParser.parse", return_value=fallback
+            ) as mock_parse,
+        ):
             result = parser.parse("empty.pdf")
             assert result["raw_text"] == "testo recuperato"
             mock_parse.assert_called_once()
@@ -279,11 +288,13 @@ class TestAdaptiveParserIntegration:
         """Scanned pages should call dots.ocr backend when configured."""
         parser = AdaptiveParser(min_text_threshold=50, ocr_backend="http")
 
-        with patch.object(parser, "_extract_pymupdf") as mock_extract, \
-                patch("vopa.v14.ingestion.dotsocr_parser.DotsOCRParser.parse") as mock_parse:
+        with (
+            patch.object(parser, "_extract_pymupdf") as mock_extract,
+            patch("vopa.v14.ingestion.dotsocr_parser.DotsOCRParser.parse") as mock_parse,
+        ):
             mock_extract.return_value = {
-                1: "",                  # scanned
-                2: "A" * 120,           # text
+                1: "",  # scanned
+                2: "A" * 120,  # text
             }
             mock_parse.return_value = {
                 "raw_text": "OCR page one text",
@@ -308,11 +319,13 @@ class TestAdaptiveParserIntegration:
         """When remote OCR fails, scanned pages are reported as unresolved."""
         parser = AdaptiveParser(min_text_threshold=50, ocr_backend="http")
 
-        with patch.object(parser, "_extract_pymupdf") as mock_extract, \
-                patch("vopa.v14.ingestion.dotsocr_parser.DotsOCRParser.parse") as mock_parse:
+        with (
+            patch.object(parser, "_extract_pymupdf") as mock_extract,
+            patch("vopa.v14.ingestion.dotsocr_parser.DotsOCRParser.parse") as mock_parse,
+        ):
             mock_extract.return_value = {
-                1: "",                  # scanned
-                2: "A" * 120,           # text
+                1: "",  # scanned
+                2: "A" * 120,  # text
             }
             mock_parse.side_effect = RuntimeError("upstream ocr error")
 

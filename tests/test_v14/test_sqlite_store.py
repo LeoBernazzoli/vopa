@@ -1,7 +1,5 @@
 """Tests for SQLiteCKBStore — CRUD operations on CKB persistence."""
 
-import json
-
 import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
@@ -29,8 +27,13 @@ def _make_ckb() -> CompanyKnowledgeBase:
     """Build a small but complete CKB for tests."""
     ckb = CompanyKnowledgeBase()
 
-    doc = Document(id="doc-1", filename="test.pdf", title="Test Doc",
-                   status=DocumentStatus.INDEXED, content_hash="abc")
+    doc = Document(
+        id="doc-1",
+        filename="test.pdf",
+        title="Test Doc",
+        status=DocumentStatus.INDEXED,
+        content_hash="abc",
+    )
     ckb.documents[doc.id] = doc
     ckb._doc_entity_index[doc.id] = []
 
@@ -39,36 +42,66 @@ def _make_ckb() -> CompanyKnowledgeBase:
         EntityTypeDefinition(name="procedure_type", bloom_default="apply", base_type="procedure"),
     ]
 
-    e1 = Entity(id="ent-1", canonical_name="Alpha Concept",
-                entity_type="concept_type", definition="First concept",
-                aliases=["Alpha"], confidence=0.9,
-                sources=[EntitySource(document_id="doc-1", page=1)])
-    e2 = Entity(id="ent-2", canonical_name="Beta Procedure",
-                entity_type="procedure_type", definition="A procedure",
-                confidence=0.8,
-                sources=[EntitySource(document_id="doc-1", page=5)])
+    e1 = Entity(
+        id="ent-1",
+        canonical_name="Alpha Concept",
+        entity_type="concept_type",
+        definition="First concept",
+        aliases=["Alpha"],
+        confidence=0.9,
+        sources=[EntitySource(document_id="doc-1", page=1)],
+    )
+    e2 = Entity(
+        id="ent-2",
+        canonical_name="Beta Procedure",
+        entity_type="procedure_type",
+        definition="A procedure",
+        confidence=0.8,
+        sources=[EntitySource(document_id="doc-1", page=5)],
+    )
     ckb.add_entity(e1)
     ckb.add_entity(e2)
 
-    r1 = Relation(id="rel-1", source_entity_id="ent-1", target_entity_id="ent-2",
-                  relation_type=RelationType.RELATED_TO, confidence=0.7)
+    r1 = Relation(
+        id="rel-1",
+        source_entity_id="ent-1",
+        target_entity_id="ent-2",
+        relation_type=RelationType.RELATED_TO,
+        confidence=0.7,
+    )
     ckb.add_relation(r1)
 
-    c1 = Chunk(id="chk-1", document_id="doc-1", content="Alpha and Beta content",
-               entity_ids=["ent-1", "ent-2"], page=1,
-               bloom_level_hint=BloomLevel.UNDERSTAND)
+    c1 = Chunk(
+        id="chk-1",
+        document_id="doc-1",
+        content="Alpha and Beta content",
+        entity_ids=["ent-1", "ent-2"],
+        page=1,
+        bloom_level_hint=BloomLevel.UNDERSTAND,
+    )
     ckb.add_chunk(c1)
 
     ckb.hierarchy["ent-1"] = HierarchyNode(
-        entity_id="ent-1", parent_id=None, children_ids=["ent-2"],
-        depth=0, hierarchy_type=HierarchyType.DOMAIN)
+        entity_id="ent-1",
+        parent_id=None,
+        children_ids=["ent-2"],
+        depth=0,
+        hierarchy_type=HierarchyType.DOMAIN,
+    )
     ckb.hierarchy["ent-2"] = HierarchyNode(
-        entity_id="ent-2", parent_id="ent-1", children_ids=[],
-        depth=1, hierarchy_type=HierarchyType.CATEGORY)
+        entity_id="ent-2",
+        parent_id="ent-1",
+        children_ids=[],
+        depth=1,
+        hierarchy_type=HierarchyType.CATEGORY,
+    )
 
     ckb.glossary["Alpha Concept"] = GlossaryEntry(
-        term="Alpha Concept", definition="First concept",
-        entity_id="ent-1", related_terms=["Beta Procedure"])
+        term="Alpha Concept",
+        definition="First concept",
+        entity_id="ent-1",
+        related_terms=["Beta Procedure"],
+    )
 
     return ckb
 
@@ -230,9 +263,7 @@ class TestSQLiteStoreDelete:
         store.delete(ckb_id)
 
         # Data and entity types should be gone too
-        data = store._conn.execute(
-            "SELECT * FROM ckb_data WHERE ckb_id = ?", (ckb_id,)
-        ).fetchone()
+        data = store._conn.execute("SELECT * FROM ckb_data WHERE ckb_id = ?", (ckb_id,)).fetchone()
         assert data is None
         ets = store._conn.execute(
             "SELECT * FROM ckb_entity_types WHERE ckb_id = ?", (ckb_id,)

@@ -28,18 +28,18 @@ Rejection codes:
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from .schema import OntologyTriple
-from .constants import OntologyPredicate, OntologyClass
+from .constants import OntologyClass, OntologyPredicate
 from .dependency_direction import check_prerequisite_direction
+from .schema import OntologyTriple
 
 logger = logging.getLogger(__name__)
 
 # Per-predicate confidence thresholds (V2 — stricter for high-FP predicates)
 CONFIDENCE_THRESHOLDS = {
-    OntologyPredicate.RELATED_TO: 0.82,      # V3 — relaxed from 0.85 for recall recovery
-    OntologyPredicate.GOVERNED_BY: 0.85,      # Stricter — high FP rate
+    OntologyPredicate.RELATED_TO: 0.82,  # V3 — relaxed from 0.85 for recall recovery
+    OntologyPredicate.GOVERNED_BY: 0.85,  # Stricter — high FP rate
     # All others default to 0.80
 }
 DEFAULT_CONFIDENCE_THRESHOLD = 0.80
@@ -56,128 +56,282 @@ FILTERED_PREDICATES = {
     OntologyPredicate.PERFORMED_BY,
     OntologyPredicate.PREREQUISITE_OF,
     OntologyPredicate.RELATED_TO,  # NEW — V2
-    OntologyPredicate.PART_OF,     # NEW — V2 (inverted containment check)
+    OntologyPredicate.PART_OF,  # NEW — V2 (inverted containment check)
 }
 
 # Assessment cue keywords — object must match one of these types
 ASSESSMENT_CUES = [
-    "quiz", "test", "esame", "prova", "verifica", "simulazione",
-    "simulazione pratica", "esercizio", "esercizi pratici", "esercizi di previsione",
-    "rubrica", "rubrica di valutazione", "caso studio", "caso di studio",
-    "case study", "role play", "role-play", "laboratorio", "laboratorio pratico",
-    "workshop", "workshop valutativo", "workshop dimostrativo", "scenario",
-    "valutazione", "assessment", "examination", "sessione di test",
-    "progetto pratico", "coaching simulato",
+    "quiz",
+    "test",
+    "esame",
+    "prova",
+    "verifica",
+    "simulazione",
+    "simulazione pratica",
+    "esercizio",
+    "esercizi pratici",
+    "esercizi di previsione",
+    "rubrica",
+    "rubrica di valutazione",
+    "caso studio",
+    "caso di studio",
+    "case study",
+    "role play",
+    "role-play",
+    "laboratorio",
+    "laboratorio pratico",
+    "workshop",
+    "workshop valutativo",
+    "workshop dimostrativo",
+    "scenario",
+    "valutazione",
+    "assessment",
+    "examination",
+    "sessione di test",
+    "progetto pratico",
+    "coaching simulato",
 ]
 
 # Assessment verbs required in evidence text (covers masculine/feminine agreement)
 ASSESSMENT_VERBS = [
     # masculine (valutato)
-    "è valutato tramite", "viene valutato con", "viene valutato tramite",
-    "verrà valutato", "si valuta con", "si valuta attraverso",
+    "è valutato tramite",
+    "viene valutato con",
+    "viene valutato tramite",
+    "verrà valutato",
+    "si valuta con",
+    "si valuta attraverso",
     # feminine (valutata)
-    "è valutata tramite", "viene valutata con", "viene valutata tramite",
-    "verrà valutata", "si valuta attraverso",
+    "è valutata tramite",
+    "viene valutata con",
+    "viene valutata tramite",
+    "verrà valutata",
+    "si valuta attraverso",
     # verificato/verificata
-    "è verificato da", "viene verificato con", "viene verificato da", "viene verificato",
-    "è verificata da", "viene verificata con", "viene verificata da", "viene verificata",
+    "è verificato da",
+    "viene verificato con",
+    "viene verificato da",
+    "viene verificato",
+    "è verificata da",
+    "viene verificata con",
+    "viene verificata da",
+    "viene verificata",
     # misurato/misurata
-    "è misurato tramite", "viene misurato",
-    "è misurata tramite", "viene misurata",
+    "è misurato tramite",
+    "viene misurato",
+    "è misurata tramite",
+    "viene misurata",
     # accertato/accertata
-    "viene accertato tramite", "viene accertata tramite",
+    "viene accertato tramite",
+    "viene accertata tramite",
     # esaminato/esaminata
-    "è esaminato con", "è esaminata con",
+    "è esaminato con",
+    "è esaminata con",
     # testato/testata
-    "viene testato", "viene testata",
+    "viene testato",
+    "viene testata",
     # generic
     "la valutazione avviene",
 ]
 
 # Normative/regulatory keywords required for governedBy evidence
 NORMATIVE_KEYWORDS = [
-    "regolamento", "normativa", "legge", "decreto", "direttiva",
-    "standard", "policy", "politica", "regolato", "conforme", "conformità",
-    "ai sensi", "disciplinato", "prescritto", "obbligatorio",
-    "in base a", "secondo", "norma", "è regolato da", "è disciplinato da",
-    "è prescritto da", "è obbligatorio ai sensi di", "impone", "richiede",
-    "prescrive", "deve rispettare", "in conformità a", "nel rispetto di",
-    "è soggetto a", "è conforme a", "in ottemperanza a", "a norma di",
-    "secondo la normativa", "secondo il regolamento",
+    "regolamento",
+    "normativa",
+    "legge",
+    "decreto",
+    "direttiva",
+    "standard",
+    "policy",
+    "politica",
+    "regolato",
+    "conforme",
+    "conformità",
+    "ai sensi",
+    "disciplinato",
+    "prescritto",
+    "obbligatorio",
+    "in base a",
+    "secondo",
+    "norma",
+    "è regolato da",
+    "è disciplinato da",
+    "è prescritto da",
+    "è obbligatorio ai sensi di",
+    "impone",
+    "richiede",
+    "prescrive",
+    "deve rispettare",
+    "in conformità a",
+    "nel rispetto di",
+    "è soggetto a",
+    "è conforme a",
+    "in ottemperanza a",
+    "a norma di",
+    "secondo la normativa",
+    "secondo il regolamento",
 ]
 
 # Governing verbs required in evidence for governedBy
 GOVERN_VERBS = [
-    "è regolato da", "è disciplinato da", "è prescritto da",
-    "è obbligatorio ai sensi di", "impone", "richiede", "prescrive",
-    "deve rispettare", "ai sensi del", "ai sensi della", "ai sensi dei",
-    "ai sensi delle", "in conformità a", "nel rispetto di",
-    "è soggetto a", "è conforme a", "in ottemperanza a", "a norma di",
-    "secondo la normativa", "secondo il regolamento",
+    "è regolato da",
+    "è disciplinato da",
+    "è prescritto da",
+    "è obbligatorio ai sensi di",
+    "impone",
+    "richiede",
+    "prescrive",
+    "deve rispettare",
+    "ai sensi del",
+    "ai sensi della",
+    "ai sensi dei",
+    "ai sensi delle",
+    "in conformità a",
+    "nel rispetto di",
+    "è soggetto a",
+    "è conforme a",
+    "in ottemperanza a",
+    "a norma di",
+    "secondo la normativa",
+    "secondo il regolamento",
 ]
 
 # Operative verbs required for usesTool evidence
 TOOL_USE_VERBS_IT = [
-    "usa", "usano", "utilizza", "utilizzano", "si avvale di",
-    "sfrutta", "impiega", "impiegano", "tramite", "mediante",
-    "con l'ausilio di", "con l'aiuto di", "attraverso", "per mezzo di",
+    "usa",
+    "usano",
+    "utilizza",
+    "utilizzano",
+    "si avvale di",
+    "sfrutta",
+    "impiega",
+    "impiegano",
+    "tramite",
+    "mediante",
+    "con l'ausilio di",
+    "con l'aiuto di",
+    "attraverso",
+    "per mezzo di",
     "si serve di",
 ]
 TOOL_USE_VERBS_EN = [
-    "using", "uses", "via", "through", "with the help of", "leverages", "employs",
+    "using",
+    "uses",
+    "via",
+    "through",
+    "with the help of",
+    "leverages",
+    "employs",
 ]
 TOOL_USE_VERBS = TOOL_USE_VERBS_IT + TOOL_USE_VERBS_EN
 
 # Subject type name prefixes that disqualify usesTool (tool cannot use tool)
 TOOL_SUBJECT_BLOCKLIST_PREFIXES = [
-    "strumento", "tool",
+    "strumento",
+    "tool",
 ]
 
 # Responsibility assignment verbs required in evidence for hasResponsibility
 RESPONSIBILITY_ASSIGN_VERBS = [
-    "è responsabile di", "è responsabile per", "ha la responsabilità di",
-    "è incaricato di", "è tenuto a", "gestisce", "si occupa di",
-    "risponde di", "risponde per", "ha il compito di", "deve svolgere",
-    "deve eseguire", "deve garantire", "è il referente di",
+    "è responsabile di",
+    "è responsabile per",
+    "ha la responsabilità di",
+    "è incaricato di",
+    "è tenuto a",
+    "gestisce",
+    "si occupa di",
+    "risponde di",
+    "risponde per",
+    "ha il compito di",
+    "deve svolgere",
+    "deve eseguire",
+    "deve garantire",
+    "è il referente di",
 ]
 
 # Subject name prefixes that are NOT roles (triggers PF_RESP_SUBJECT_TYPE)
 NON_ROLE_SUBJECT_PREFIXES = [
-    "processo", "procedura", "compito", "normativa", "regolamento",
-    "strumento", "concetto", "dominio",
+    "processo",
+    "procedura",
+    "compito",
+    "normativa",
+    "regolamento",
+    "strumento",
+    "concetto",
+    "dominio",
 ]
 
 # governedBy: object type filtering (V2 — strict object class check)
 GOVERNEDBY_OBJECT_BLOCKLIST = [
-    "concetto", "concept", "framework", "dominio", "domain",
-    "tecnica", "technique", "metodologia", "methodology",
-    "skill", "competenza",
+    "concetto",
+    "concept",
+    "framework",
+    "dominio",
+    "domain",
+    "tecnica",
+    "technique",
+    "metodologia",
+    "methodology",
+    "skill",
+    "competenza",
 ]
 GOVERNEDBY_OBJECT_REQUIRED_TYPES = [
-    "normativa", "regolamento", "legge", "decreto", "direttiva",
-    "standard", "policy", "politica", "sistema", "iso", "gdpr",
-    "hipaa", "sox", "gaap", "haccp",
+    "normativa",
+    "regolamento",
+    "legge",
+    "decreto",
+    "direttiva",
+    "standard",
+    "policy",
+    "politica",
+    "sistema",
+    "iso",
+    "gdpr",
+    "hipaa",
+    "sox",
+    "gaap",
+    "haccp",
 ]
 
 # relatedTo: linking keywords that must appear in evidence (V2)
 # Includes masculine (-o) and feminine (-a) Italian agreement forms.
 RELATED_TO_LINK_KEYWORDS = [
     # Italian — masculine forms
-    "è correlato a", "è associato a", "è collegato a", "è legato a",
-    "è connesso a", "è complementare a",
+    "è correlato a",
+    "è associato a",
+    "è collegato a",
+    "è legato a",
+    "è connesso a",
+    "è complementare a",
     # Italian — feminine forms
-    "è correlata a", "è associata a", "è collegata a", "è legata a",
-    "è connessa a", "è complementare a",
+    "è correlata a",
+    "è associata a",
+    "è collegata a",
+    "è legata a",
+    "è connessa a",
+    "è complementare a",
     # Italian — invariant / verb phrases
-    "si integra con", "è in relazione con", "insieme a",
-    "in combinazione con", "si affianca a",
+    "si integra con",
+    "è in relazione con",
+    "insieme a",
+    "in combinazione con",
+    "si affianca a",
     # Italian — V3 additions (active/reflexive co-mention patterns)
-    "si integrano", "si completano", "sono complementari",
-    "interagiscono con", "ha un impatto su", "influenza",
-    "coesiste con", "è strettamente correlato a",
+    "si integrano",
+    "si completano",
+    "sono complementari",
+    "interagiscono con",
+    "ha un impatto su",
+    "influenza",
+    "coesiste con",
+    "è strettamente correlato a",
     # English
-    "related to", "associated with", "linked to", "connected to",
-    "combined with", "together with",
+    "related to",
+    "associated with",
+    "linked to",
+    "connected to",
+    "combined with",
+    "together with",
 ]
 
 # relatedTo demotion: (subject_class, object_class) → preferred specific predicate
@@ -201,35 +355,75 @@ SPECIFIC_PREDICATE_MAP: dict[tuple[str, str], str] = {
 # partOf: containment verbs that indicate subject CONTAINS object (inverted direction)
 # "X includono Y" means Y partOf X, not X partOf Y
 CONTAINMENT_VERBS_IT = [
-    "includono", "include", "includere", "comprende", "comprendono",
-    "contiene", "contengono", "è composto da", "è formato da",
-    "si compone di", "consiste in", "consiste di",
+    "includono",
+    "include",
+    "includere",
+    "comprende",
+    "comprendono",
+    "contiene",
+    "contengono",
+    "è composto da",
+    "è formato da",
+    "si compone di",
+    "consiste in",
+    "consiste di",
 ]
 CONTAINMENT_VERBS_EN = [
-    "includes", "include", "contains", "contain", "comprises",
-    "is composed of", "consists of",
+    "includes",
+    "include",
+    "contains",
+    "contain",
+    "comprises",
+    "is composed of",
+    "consists of",
 ]
 CONTAINMENT_VERBS = CONTAINMENT_VERBS_IT + CONTAINMENT_VERBS_EN
 
 # Binding verbs required in evidence for performedBy
 PERFORMED_BY_BINDING_VERBS_IT = [
-    "è eseguito da", "viene eseguito da", "è svolto da", "viene svolto da",
-    "è condotto da", "viene condotto da", "è realizzato da", "viene realizzato da",
-    "è effettuato da", "viene effettuato da", "è gestito da", "spetta a",
-    "è compito di", "è a carico di", "è di competenza di", "è responsabilità di",
-    "è affidata a", "è delegato a",
+    "è eseguito da",
+    "viene eseguito da",
+    "è svolto da",
+    "viene svolto da",
+    "è condotto da",
+    "viene condotto da",
+    "è realizzato da",
+    "viene realizzato da",
+    "è effettuato da",
+    "viene effettuato da",
+    "è gestito da",
+    "spetta a",
+    "è compito di",
+    "è a carico di",
+    "è di competenza di",
+    "è responsabilità di",
+    "è affidata a",
+    "è delegato a",
 ]
 PERFORMED_BY_BINDING_VERBS_EN = [
-    "performed by", "carried out by", "executed by", "conducted by",
-    "managed by", "done by",
+    "performed by",
+    "carried out by",
+    "executed by",
+    "conducted by",
+    "managed by",
+    "done by",
 ]
 PERFORMED_BY_BINDING_VERBS = PERFORMED_BY_BINDING_VERBS_IT + PERFORMED_BY_BINDING_VERBS_EN
 
 # V3: Active-voice Italian verbs for performedBy (covers "il responsabile gestisce...")
 PERFORMED_BY_ACTIVE_VERBS_IT = [
-    "gestisce", "esegue", "conduce", "coordina", "supervisiona",
-    "dirige", "guida", "sovraintende", "cura", "presiede",
-    "compete a", "provvede a",
+    "gestisce",
+    "esegue",
+    "conduce",
+    "coordina",
+    "supervisiona",
+    "dirige",
+    "guida",
+    "sovraintende",
+    "cura",
+    "presiede",
+    "compete a",
+    "provvede a",
 ]
 
 
@@ -260,9 +454,7 @@ class PredicateQualityFilter:
     - last_stats → FilterStats dataclass from most recent run
     """
 
-    def filter(
-        self, triples: list[OntologyTriple]
-    ) -> tuple[list[OntologyTriple], list[dict]]:
+    def filter(self, triples: list[OntologyTriple]) -> tuple[list[OntologyTriple], list[dict]]:
         """Filter triples based on predicate-specific evidence rules.
 
         Args:
@@ -291,21 +483,21 @@ class PredicateQualityFilter:
         rejected_triples: list[OntologyTriple] = []
         rejected_records: list[dict] = []
         stats = FilterStats(total_in=len(triples))
-        timestamp = datetime.now(timezone.utc).isoformat()
+        timestamp = datetime.now(UTC).isoformat()
 
         for triple in triples:
             reason_code, reason_detail = self._check_triple(triple)
             if reason_code:
                 rejected_triples.append(triple)
-                rejected_records.append({
-                    "triple": triple.to_dict(),
-                    "reason_code": reason_code,
-                    "reason_detail": reason_detail,
-                    "rejection_timestamp": timestamp,
-                })
-                stats.rejected_by_code[reason_code] = (
-                    stats.rejected_by_code.get(reason_code, 0) + 1
+                rejected_records.append(
+                    {
+                        "triple": triple.to_dict(),
+                        "reason_code": reason_code,
+                        "reason_detail": reason_detail,
+                        "rejection_timestamp": timestamp,
+                    }
                 )
+                stats.rejected_by_code[reason_code] = stats.rejected_by_code.get(reason_code, 0) + 1
                 logger.info(
                     f"REJECTED {triple.predicate.value}: "
                     f"{triple.subject} → {triple.object} "
@@ -394,9 +586,7 @@ class PredicateQualityFilter:
     # usesTool checks
     # ------------------------------------------------------------------
 
-    def _check_uses_tool(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_uses_tool(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """usesTool: tool name must co-occur in evidence + operative verb required.
 
         Rules applied:
@@ -414,7 +604,7 @@ class PredicateQualityFilter:
         if triple.subject_class == OntologyClass.TOOL:
             return (
                 "PF_USES_TOOL_SUBJECT_TYPE",
-                f"Subject class is Tool — tool cannot usesTool another tool",
+                "Subject class is Tool — tool cannot usesTool another tool",
             )
 
         if not evidence:
@@ -437,7 +627,7 @@ class PredicateQualityFilter:
         if not any(v in evidence for v in TOOL_USE_VERBS):
             return (
                 "PF_USES_TOOL_NO_VERB",
-                f"No operative verb (usa/utilizza/tramite/...) found in evidence",
+                "No operative verb (usa/utilizza/tramite/...) found in evidence",
             )
 
         return "", ""
@@ -446,9 +636,7 @@ class PredicateQualityFilter:
     # hasResponsibility checks
     # ------------------------------------------------------------------
 
-    def _check_has_responsibility(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_has_responsibility(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """hasResponsibility: subject must be Role class + assignment verb required.
 
         Rules applied:
@@ -486,9 +674,7 @@ class PredicateQualityFilter:
     # governedBy checks
     # ------------------------------------------------------------------
 
-    def _check_governed_by(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_governed_by(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """governedBy: evidence must contain normative language + governing verb.
 
         Rules applied:
@@ -503,7 +689,9 @@ class PredicateQualityFilter:
 
         # V2: PF_GOVERNEDBY_OBJECT_TYPE_STRICT — reject if object looks non-normative
         object_lower = triple.object.lower().replace("_", " ")
-        if any(object_lower.startswith(bl) or bl in object_lower for bl in GOVERNEDBY_OBJECT_BLOCKLIST):
+        if any(
+            object_lower.startswith(bl) or bl in object_lower for bl in GOVERNEDBY_OBJECT_BLOCKLIST
+        ):
             return (
                 "PF_GOVERNEDBY_OBJECT_TYPE_STRICT",
                 f"Object '{triple.object}' contains non-normative type token — not a governing standard",
@@ -535,7 +723,7 @@ class PredicateQualityFilter:
 
         # V2: PF_GOVERNEDBY_VERB_NOT_BINDING — check entity token within 80 chars of verb
         verb_pos = evidence.find(verb_found)
-        entity_window = evidence[max(0, verb_pos - 80): verb_pos + len(verb_found) + 80]
+        entity_window = evidence[max(0, verb_pos - 80) : verb_pos + len(verb_found) + 80]
         subject_lower = triple.subject.lower().replace("_", " ")
         subject_tokens = [w for w in subject_lower.split() if len(w) > 3]
         object_tokens = [w for w in object_lower.split() if len(w) > 3]
@@ -568,9 +756,7 @@ class PredicateQualityFilter:
     # assessedBy checks
     # ------------------------------------------------------------------
 
-    def _check_assessed_by(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_assessed_by(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """assessedBy: evidence must contain assessment cue + assessment verb.
 
         Rules applied:
@@ -582,7 +768,6 @@ class PredicateQualityFilter:
 
         # Check object matches an assessment vehicle type
         object_lower = triple.object.lower().replace("_", " ")
-        object_words = [w for w in object_lower.split() if len(w) > 3]
 
         cue_found = any(cue in evidence for cue in ASSESSMENT_CUES) or any(
             cue in object_lower for cue in ASSESSMENT_CUES
@@ -606,9 +791,7 @@ class PredicateQualityFilter:
     # performedBy checks
     # ------------------------------------------------------------------
 
-    def _check_performed_by(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_performed_by(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """performedBy: role name must co-occur in evidence + binding verb required.
 
         V3: Added active-voice Italian verb support with proximity window.
@@ -642,7 +825,7 @@ class PredicateQualityFilter:
             for verb in PERFORMED_BY_ACTIVE_VERBS_IT:
                 if verb in evidence:
                     verb_pos = evidence.find(verb)
-                    window = evidence[max(0, verb_pos - 100): verb_pos + len(verb) + 100]
+                    window = evidence[max(0, verb_pos - 100) : verb_pos + len(verb) + 100]
                     if any(w in window for w in role_tokens):
                         has_active_binding = True
                         break
@@ -659,9 +842,7 @@ class PredicateQualityFilter:
     # prerequisiteOf checks
     # ------------------------------------------------------------------
 
-    def _check_prerequisite_of(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_prerequisite_of(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """prerequisiteOf: directional dependency language required.
 
         Delegates to dependency_direction.check_prerequisite_direction for
@@ -689,9 +870,7 @@ class PredicateQualityFilter:
     # partOf checks
     # ------------------------------------------------------------------
 
-    def _check_part_of(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_part_of(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """partOf: reject when evidence shows inverted containment direction.
 
         If evidence says "SUBJECT includes/contiene OBJECT", then OBJECT partOf SUBJECT
@@ -732,9 +911,7 @@ class PredicateQualityFilter:
     # relatedTo checks
     # ------------------------------------------------------------------
 
-    def _check_related_to(
-        self, triple: OntologyTriple, evidence: str
-    ) -> tuple[str, str]:
+    def _check_related_to(self, triple: OntologyTriple, evidence: str) -> tuple[str, str]:
         """relatedTo: last-resort predicate — both entities must co-occur + direct link required.
 
         relatedTo is the predicate of last resort. It should only be emitted when
@@ -791,9 +968,7 @@ class PredicateQualityFilter:
         # Demotion check: reject if more specific predicate applies + adjusted confidence < threshold
         return self._check_relatedto_demotion(triple)
 
-    def _check_relatedto_demotion(
-        self, triple: OntologyTriple
-    ) -> tuple[str, str]:
+    def _check_relatedto_demotion(self, triple: OntologyTriple) -> tuple[str, str]:
         """Check if relatedTo should be demoted to a more specific predicate.
 
         relatedTo is the predicate of last resort. If the subject/object class
@@ -809,7 +984,7 @@ class PredicateQualityFilter:
             return "", ""
 
         subject_class = triple.subject_class.value  # e.g. "Procedure"
-        object_class = triple.object_class.value    # e.g. "Skill"
+        object_class = triple.object_class.value  # e.g. "Skill"
         key = (subject_class, object_class)
 
         preferred = SPECIFIC_PREDICATE_MAP.get(key)

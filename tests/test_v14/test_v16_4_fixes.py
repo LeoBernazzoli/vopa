@@ -12,17 +12,17 @@ Covers:
 - Fix 8:  Beat vuoti verification (CHECK/PRACTICE use question/scenario by design)
 """
 
+from vopa.v14.generation.output_profiles import get_profile
+from vopa.v14.models.ckb import EntityTypeDefinition
 from vopa.v14.models.config import CourseConfig, Structure
 from vopa.v14.models.enums import (
     BloomLevel,
     CourseDifficulty,
     EntityType,
 )
-from vopa.v14.models.ckb import EntityTypeDefinition
-from vopa.v14.generation.output_profiles import get_profile
-
 
 # ── Fix 1b: max_bloom_level default ──
+
 
 class TestFix1bMaxBloomDefault:
     def test_default_max_bloom_is_analyze(self):
@@ -38,18 +38,49 @@ class TestFix1bMaxBloomDefault:
 
 # ── Fix 1c: Entity type bloom diversity ──
 
+
 class TestFix1cBloomDiversity:
     def test_enforce_diversity_all_understand(self):
         """6 types all-understand should produce >=3 distinct blooms."""
         from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
 
         defs = [
-            EntityTypeDefinition(name="concetti_chiave", description="Concetti fondamentali", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="istituzioni", description="Strutture politiche sociali", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="eventi_cronologici", description="Date storiche importanti", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="fenomeni_letterari", description="Processi culturali letterari", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="innovazioni_tecniche", description="Strumenti e applicazioni pratiche", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="conflitti_storici", description="Scontri e analisi differenze", bloom_default="understand", base_type="concept"),
+            EntityTypeDefinition(
+                name="concetti_chiave",
+                description="Concetti fondamentali",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="istituzioni",
+                description="Strutture politiche sociali",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="eventi_cronologici",
+                description="Date storiche importanti",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="fenomeni_letterari",
+                description="Processi culturali letterari",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="innovazioni_tecniche",
+                description="Strumenti e applicazioni pratiche",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="conflitti_storici",
+                description="Scontri e analisi differenze",
+                bloom_default="understand",
+                base_type="concept",
+            ),
         ]
 
         result = EntityTypeDiscoverer._enforce_bloom_diversity(defs)
@@ -61,10 +92,30 @@ class TestFix1cBloomDiversity:
         from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
 
         defs = [
-            EntityTypeDefinition(name="concetti", description="Teorie", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="procedure", description="Metodi pratici applicativi", bloom_default="apply", base_type="procedure"),
-            EntityTypeDefinition(name="istituzioni", description="Strutture", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="eventi", description="Cronologia storica", bloom_default="understand", base_type="concept"),
+            EntityTypeDefinition(
+                name="concetti",
+                description="Teorie",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="procedure",
+                description="Metodi pratici applicativi",
+                bloom_default="apply",
+                base_type="procedure",
+            ),
+            EntityTypeDefinition(
+                name="istituzioni",
+                description="Strutture",
+                bloom_default="understand",
+                base_type="concept",
+            ),
+            EntityTypeDefinition(
+                name="eventi",
+                description="Cronologia storica",
+                bloom_default="understand",
+                base_type="concept",
+            ),
         ]
 
         result = EntityTypeDiscoverer._enforce_bloom_diversity(defs)
@@ -76,9 +127,15 @@ class TestFix1cBloomDiversity:
         from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
 
         defs = [
-            EntityTypeDefinition(name="a", description="x", bloom_default="remember", base_type="term"),
-            EntityTypeDefinition(name="b", description="y", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="c", description="z", bloom_default="apply", base_type="procedure"),
+            EntityTypeDefinition(
+                name="a", description="x", bloom_default="remember", base_type="term"
+            ),
+            EntityTypeDefinition(
+                name="b", description="y", bloom_default="understand", base_type="concept"
+            ),
+            EntityTypeDefinition(
+                name="c", description="z", bloom_default="apply", base_type="procedure"
+            ),
         ]
 
         result = EntityTypeDiscoverer._enforce_bloom_diversity(defs)
@@ -87,6 +144,7 @@ class TestFix1cBloomDiversity:
 
 
 # ── Fix 1a: Assessment bloom diversity ──
+
 
 class TestFix1aAssessmentBloom:
     def test_objectives_get_varied_bloom(self):
@@ -97,16 +155,53 @@ class TestFix1aAssessmentBloom:
         from vopa.v14.models.ckb import Entity
 
         ckb = CompanyKnowledgeBase()
-        ckb.set_entity_type_definitions([
-            EntityTypeDefinition(name="term_type", description="Terminologia", bloom_default="remember", base_type="term"),
-            EntityTypeDefinition(name="concept_type", description="Concetti", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="procedure_type", description="Procedure", bloom_default="apply", base_type="procedure"),
-        ])
+        ckb.set_entity_type_definitions(
+            [
+                EntityTypeDefinition(
+                    name="term_type",
+                    description="Terminologia",
+                    bloom_default="remember",
+                    base_type="term",
+                ),
+                EntityTypeDefinition(
+                    name="concept_type",
+                    description="Concetti",
+                    bloom_default="understand",
+                    base_type="concept",
+                ),
+                EntityTypeDefinition(
+                    name="procedure_type",
+                    description="Procedure",
+                    bloom_default="apply",
+                    base_type="procedure",
+                ),
+            ]
+        )
 
-        e1 = Entity(id="e1", canonical_name="Termine A", entity_type="term_type", definition="Definizione del termine A")
-        e2 = Entity(id="e2", canonical_name="Concetto B", entity_type="concept_type", definition="Definizione del concetto B")
-        e3 = Entity(id="e3", canonical_name="Procedura C", entity_type="procedure_type", definition="Definizione della procedura C")
-        e4 = Entity(id="e4", canonical_name="Termine D", entity_type="term_type", definition="Definizione del termine D")
+        e1 = Entity(
+            id="e1",
+            canonical_name="Termine A",
+            entity_type="term_type",
+            definition="Definizione del termine A",
+        )
+        e2 = Entity(
+            id="e2",
+            canonical_name="Concetto B",
+            entity_type="concept_type",
+            definition="Definizione del concetto B",
+        )
+        e3 = Entity(
+            id="e3",
+            canonical_name="Procedura C",
+            entity_type="procedure_type",
+            definition="Definizione della procedura C",
+        )
+        e4 = Entity(
+            id="e4",
+            canonical_name="Termine D",
+            entity_type="term_type",
+            definition="Definizione del termine D",
+        )
         for e in [e1, e2, e3, e4]:
             ckb.add_entity(e)
 
@@ -129,6 +224,7 @@ class TestFix1aAssessmentBloom:
 
 
 # ── Fix 2: Ghost entity filter (pre-validation) ──
+
 
 class TestFix2GhostEntities:
     def test_ghost_filtered_non_menzionato(self):
@@ -189,6 +285,7 @@ class TestFix2GhostEntities:
 
 # ── Fix 2b: Post-valorization ghost filter ──
 
+
 class TestFix2bPostValorizationGhost:
     """Ghost entities created AFTER validation — during valorization.
 
@@ -201,7 +298,11 @@ class TestFix2bPostValorizationGhost:
 
     def test_ghost_removed_after_valorization(self):
         """Entity with normal definition that becomes ghost after valorization should be removed."""
-        from vopa.v14.ingestion.entity_normalizer import EntityNormalizer, NormalizedEntity, EntitySchema
+        from vopa.v14.ingestion.entity_normalizer import (
+            EntityNormalizer,
+            EntitySchema,
+            NormalizedEntity,
+        )
 
         normalizer = EntityNormalizer()
 
@@ -254,7 +355,11 @@ class TestFix2bPostValorizationGhost:
 
     def test_non_ghost_passes_post_valorization(self):
         """Entity with clean valorized definition should pass."""
-        from vopa.v14.ingestion.entity_normalizer import EntityNormalizer, NormalizedEntity, EntitySchema
+        from vopa.v14.ingestion.entity_normalizer import (
+            EntityNormalizer,
+            EntitySchema,
+            NormalizedEntity,
+        )
 
         normalizer = EntityNormalizer()
 
@@ -289,7 +394,11 @@ class TestFix2bPostValorizationGhost:
 
     def test_ghost_from_consolidation_removed(self):
         """Entity whose longest pipe-separated definition is ghost should be removed."""
-        from vopa.v14.ingestion.entity_normalizer import EntityNormalizer, NormalizedEntity, EntitySchema
+        from vopa.v14.ingestion.entity_normalizer import (
+            EntityNormalizer,
+            EntitySchema,
+            NormalizedEntity,
+        )
 
         normalizer = EntityNormalizer()
 
@@ -325,6 +434,7 @@ class TestFix2bPostValorizationGhost:
 
 
 # ── Fix 3: Raw text sanitization ──
+
 
 class TestFix3RawTextSanitization:
     def test_sanitize_typographic_spaces(self):
@@ -369,17 +479,20 @@ class TestFix3RawTextSanitization:
 
 # ── Fix 4: Temperature 0 for discovery ──
 
+
 class TestFix4DiscoveryTemperature:
     def test_discovery_uses_temperature_zero(self):
         """EntityTypeDiscoverer should use temperature=0."""
-        from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
         import inspect
+
+        from vopa.v14.ingestion.entity_type_discoverer import EntityTypeDiscoverer
 
         source = inspect.getsource(EntityTypeDiscoverer.discover)
         assert "temperature=0.0" in source or "temperature=0" in source
 
 
 # ── Fix 6: "Nel testo" prefix stripping ──
+
 
 class TestFix6NelTestoStripping:
     def test_strip_nel_testo_prefix(self):
@@ -437,16 +550,22 @@ class TestFix6NelTestoStripping:
 
 # ── Fix 8: Beat vuoti verification ──
 
+
 class TestFix8BeatVuoti:
     def test_check_beats_have_question_not_content(self):
         """CHECK beats should have question/expected_answer, not content_points."""
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
         from vopa.v14.generation.skeleton_generator import SkeletonGenerator
+        from vopa.v14.models.ckb import Chunk, Entity
         from vopa.v14.models.enums import BeatType
-        from vopa.v14.models.ckb import Entity, Chunk
 
         ckb = CompanyKnowledgeBase()
-        e1 = Entity(id="e1", canonical_name="Concetto Test", entity_type=EntityType.CONCEPT, definition="Definizione del concetto test per verificare i beat.")
+        e1 = Entity(
+            id="e1",
+            canonical_name="Concetto Test",
+            entity_type=EntityType.CONCEPT,
+            definition="Definizione del concetto test per verificare i beat.",
+        )
         ckb.add_entity(e1)
 
         chunk = Chunk(document_id="d1", content="Contenuto del chunk di test.", entity_ids=[e1.id])
@@ -456,8 +575,8 @@ class TestFix8BeatVuoti:
         gen = SkeletonGenerator(ckb=ckb)
         config = CourseConfig(title="Test")
 
-        from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
         from vopa.v14.generation.module_clusterer import TopicGroup
+        from vopa.v14.models.blueprint import ModuleBlueprint, ObjectiveBlueprint
 
         bp = ModuleBlueprint(
             sequence_order=1,
@@ -472,7 +591,13 @@ class TestFix8BeatVuoti:
             ],
         )
 
-        groups = [TopicGroup(entity_ids=[e1.id], topic_label="Concetto Test", dominant_bloom=BloomLevel.UNDERSTAND)]
+        groups = [
+            TopicGroup(
+                entity_ids=[e1.id],
+                topic_label="Concetto Test",
+                dominant_bloom=BloomLevel.UNDERSTAND,
+            )
+        ]
         module = gen.generate_module(bp, config, 0, 1, topic_groups=groups)
 
         check_beats = [b for b in module.skeleton.beats if b.type == BeatType.CHECK]
@@ -486,21 +611,39 @@ class TestFix8BeatVuoti:
 
 # ── Difficulty cap raised ──
 
+
 class TestDifficultyCapRaised:
     def test_base_difficulty_allows_apply(self):
         """Base difficulty should allow up to APPLY (not just UNDERSTAND)."""
         from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-        from vopa.v14.generation.module_clusterer import ModuleClusterer, ModuleCluster
+        from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer
         from vopa.v14.models.ckb import Entity
 
         ckb = CompanyKnowledgeBase()
-        ckb.set_entity_type_definitions([
-            EntityTypeDefinition(name="procedure_type", description="Procedure", bloom_default="apply", base_type="procedure"),
-        ])
+        ckb.set_entity_type_definitions(
+            [
+                EntityTypeDefinition(
+                    name="procedure_type",
+                    description="Procedure",
+                    bloom_default="apply",
+                    base_type="procedure",
+                ),
+            ]
+        )
 
-        e1 = Entity(id="e1", canonical_name="Procedura A", entity_type="procedure_type", definition="Una procedura")
+        e1 = Entity(
+            id="e1",
+            canonical_name="Procedura A",
+            entity_type="procedure_type",
+            definition="Una procedura",
+        )
         ckb.add_entity(e1)
-        e2 = Entity(id="e2", canonical_name="Procedura B", entity_type="procedure_type", definition="Altra procedura")
+        e2 = Entity(
+            id="e2",
+            canonical_name="Procedura B",
+            entity_type="procedure_type",
+            definition="Altra procedura",
+        )
         ckb.add_entity(e2)
 
         clusterer = ModuleClusterer(ckb=ckb)
@@ -521,5 +664,6 @@ class TestDifficultyCapRaised:
         )
 
         bloom_order = list(BloomLevel)
-        assert bloom_order.index(bloom) >= bloom_order.index(BloomLevel.UNDERSTAND), \
+        assert bloom_order.index(bloom) >= bloom_order.index(BloomLevel.UNDERSTAND), (
             f"Base difficulty should allow at least UNDERSTAND, got {bloom}"
+        )

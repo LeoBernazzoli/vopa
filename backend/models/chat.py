@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base, UUIDPrimaryKeyMixin, _utcnow
-from .enums import ConfigStatus, MessageRole, MessageType, SessionType
+from .enums import MessageType, SessionType
 
 
 class ChatSession(UUIDPrimaryKeyMixin, Base):
@@ -36,9 +36,7 @@ class ChatSession(UUIDPrimaryKeyMixin, Base):
     material_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("materials.id")
     )
-    message_count: Mapped[int] = mapped_column(
-        Integer, default=0, server_default=text("0")
-    )
+    message_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     last_message_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, server_default=text("now()")
@@ -84,6 +82,4 @@ class ChatMessage(UUIDPrimaryKeyMixin, Base):
     # Relationships
     session: Mapped["ChatSession"] = relationship(back_populates="messages")
 
-    __table_args__ = (
-        Index("idx_chat_messages_session", "session_id", "created_at"),
-    )
+    __table_args__ = (Index("idx_chat_messages_session", "session_id", "created_at"),)

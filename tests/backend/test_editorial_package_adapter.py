@@ -1,7 +1,7 @@
 """Tests for editorial overrides mapped onto a transient native package."""
 
-from copy import deepcopy
 import uuid
+from copy import deepcopy
 
 import pytest
 
@@ -31,7 +31,11 @@ def _make_package() -> CoursePackage:
         sequence_order=0,
         title="Titolo originale",
         estimated_duration_minutes=12,
-        objectives=[ModuleObjective(id="obj_1", statement="Obiettivo originale", bloom_level=BloomLevel.UNDERSTAND)],
+        objectives=[
+            ModuleObjective(
+                id="obj_1", statement="Obiettivo originale", bloom_level=BloomLevel.UNDERSTAND
+            )
+        ],
         skeleton=ConversationSkeleton(
             beats=[
                 Beat(
@@ -65,7 +69,9 @@ def _make_package() -> CoursePackage:
         transition_out="Transizione originale",
     )
     return CoursePackage(
-        metadata=RuntimeMetadata(title="Corso Adapter", language="it", estimated_duration_minutes=12, total_modules=1),
+        metadata=RuntimeMetadata(
+            title="Corso Adapter", language="it", estimated_duration_minutes=12, total_modules=1
+        ),
         course_opening=CourseOpening(
             hook_content="Hook originale",
             course_overview="Overview originale",
@@ -91,7 +97,12 @@ def _document_payload() -> dict:
             {"id": "h3", "type": "heading", "level": 2, "text": "Introduzione"},
             {"id": "p3", "type": "paragraph", "html": "Intro aggiornata", "outer_tag": "p"},
             {"id": "h4", "type": "heading", "level": 2, "text": "Obiettivi"},
-            {"id": "p4", "type": "paragraph", "html": "<li>Obiettivo aggiornato</li>", "outer_tag": "ul"},
+            {
+                "id": "p4",
+                "type": "paragraph",
+                "html": "<li>Obiettivo aggiornato</li>",
+                "outer_tag": "ul",
+            },
             {"id": "h5", "type": "heading", "level": 2, "text": "Tema aggiornato"},
             {
                 "id": "p5",
@@ -264,7 +275,10 @@ def test_build_transient_editorial_package_patches_native_fields() -> None:
     assert patched_module.transition_in == "Intro aggiornata"
     assert patched_module.objectives[0].statement == "Obiettivo aggiornato"
     assert patched_module.skeleton.beats[0].topic == "Tema aggiornato"
-    assert [point.point for point in patched_module.skeleton.beats[0].content_points] == ["Punto 1", "Punto 2"]
+    assert [point.point for point in patched_module.skeleton.beats[0].content_points] == [
+        "Punto 1",
+        "Punto 2",
+    ]
     assert patched_module.skeleton.beats[1].topic == "Verifica aggiornata"
     assert patched_module.skeleton.beats[1].question == "Qual e il rischio principale?"
     assert patched_module.skeleton.beats[1].expected_answer == "Il rischio principale"
@@ -320,7 +334,9 @@ def test_build_transient_editorial_package_maps_structured_speaker_notes_nativel
     assert result.module_mapping["mod_1"].render_only_fallback_reasons == []
 
 
-def test_build_transient_editorial_package_maps_prefixed_beat_topic_speaker_notes_natively() -> None:
+def test_build_transient_editorial_package_maps_prefixed_beat_topic_speaker_notes_natively() -> (
+    None
+):
     package = _two_teach_package()
     module = MaterialModule(
         material_id=uuid.uuid4(),
@@ -340,7 +356,9 @@ def test_build_transient_editorial_package_maps_prefixed_beat_topic_speaker_note
     assert result.module_mapping["mod_1"].render_only_fallback_reasons == []
 
 
-def test_build_transient_editorial_package_keeps_fallback_for_ambiguous_prefixed_beat_topic() -> None:
+def test_build_transient_editorial_package_keeps_fallback_for_ambiguous_prefixed_beat_topic() -> (
+    None
+):
     package = _two_teach_package()
     module = package.modules[0]
     module.skeleton.beats[0].topic = "Tema duplicato"
@@ -360,12 +378,16 @@ def test_build_transient_editorial_package_keeps_fallback_for_ambiguous_prefixed
     assert patched_module.skeleton.beats[1].speaker_notes_md is None
     assert result.render_only_fallbacks["mod_1"].speaker_notes_md == speaker_notes_md
     assert result.render_only_fallbacks["mod_1"].reasons == ["speaker_notes_ambiguous_target"]
-    assert result.module_mapping["mod_1"].render_only_fallback_reasons == ["speaker_notes_ambiguous_target"]
+    assert result.module_mapping["mod_1"].render_only_fallback_reasons == [
+        "speaker_notes_ambiguous_target"
+    ]
     assert result.reason_counts == {"speaker_notes_ambiguous_target": 1}
     assert result.modules_by_reason == {"speaker_notes_ambiguous_target": ["mod_1"]}
 
 
-def test_build_transient_editorial_package_keeps_non_prefixed_semantic_speaker_note_resolution() -> None:
+def test_build_transient_editorial_package_keeps_non_prefixed_semantic_speaker_note_resolution() -> (
+    None
+):
     package = _make_package()
     module = MaterialModule(
         material_id=uuid.uuid4(),
@@ -382,7 +404,9 @@ def test_build_transient_editorial_package_keeps_non_prefixed_semantic_speaker_n
     assert "speaker_notes" in result.module_mapping["mod_1"].native_patches_applied
 
 
-def test_build_transient_editorial_package_maps_legacy_assessment_stable_id_alias_natively() -> None:
+def test_build_transient_editorial_package_maps_legacy_assessment_stable_id_alias_natively() -> (
+    None
+):
     package = _legacy_assessment_package()
     question = package.modules[0].assessment.questions[0]
     stable_id = stable_assessment_question_id(package.modules[0].id, question)
@@ -404,7 +428,9 @@ def test_build_transient_editorial_package_maps_legacy_assessment_stable_id_alia
     assert result.module_mapping["mod_1"].render_only_fallback_reasons == []
 
 
-def test_build_transient_editorial_package_keeps_missing_target_for_unknown_legacy_assessment_stable_id() -> None:
+def test_build_transient_editorial_package_keeps_missing_target_for_unknown_legacy_assessment_stable_id() -> (
+    None
+):
     package = _legacy_assessment_package()
     module = MaterialModule(
         material_id=uuid.uuid4(),
@@ -416,22 +442,23 @@ def test_build_transient_editorial_package_keeps_missing_target_for_unknown_lega
     result = build_transient_editorial_package(package, [module])
 
     assert result.render_only_fallbacks["mod_1"].reasons == ["speaker_notes_missing_target"]
-    assert result.module_mapping["mod_1"].render_only_fallback_reasons == ["speaker_notes_missing_target"]
+    assert result.module_mapping["mod_1"].render_only_fallback_reasons == [
+        "speaker_notes_missing_target"
+    ]
     assert result.reason_counts == {"speaker_notes_missing_target": 1}
     assert result.modules_by_reason == {"speaker_notes_missing_target": ["mod_1"]}
 
 
-def test_build_transient_editorial_package_keeps_module_atomic_when_legacy_assessment_alias_is_not_deterministic() -> None:
+def test_build_transient_editorial_package_keeps_module_atomic_when_legacy_assessment_alias_is_not_deterministic() -> (
+    None
+):
     package = _legacy_duplicate_assessment_package()
     stable_id = stable_assessment_question_id(
         package.modules[0].id,
         package.modules[0].assessment.questions[0],
     )
     speaker_notes_md = (
-        "# Introduzione\n"
-        "Cue intro valida\n\n"
-        f"## Assessment: {stable_id}\n"
-        "Cue assessment ambiguo"
+        f"# Introduzione\nCue intro valida\n\n## Assessment: {stable_id}\nCue assessment ambiguo"
     )
     module = MaterialModule(
         material_id=uuid.uuid4(),
@@ -445,16 +472,22 @@ def test_build_transient_editorial_package_keeps_module_atomic_when_legacy_asses
     patched_module = result.package.modules[0]
 
     assert patched_module.intro_speaker_notes_md is None
-    assert all(question.speaker_notes_md is None for question in patched_module.assessment.questions)
+    assert all(
+        question.speaker_notes_md is None for question in patched_module.assessment.questions
+    )
     assert result.render_only_fallbacks["mod_1"].speaker_notes_md == speaker_notes_md
     assert result.render_only_fallbacks["mod_1"].reasons == ["legacy_assessment_ids_unstable"]
-    assert result.module_mapping["mod_1"].render_only_fallback_reasons == ["legacy_assessment_ids_unstable"]
+    assert result.module_mapping["mod_1"].render_only_fallback_reasons == [
+        "legacy_assessment_ids_unstable"
+    ]
     assert result.reason_counts == {"legacy_assessment_ids_unstable": 1}
     assert result.modules_by_reason == {"legacy_assessment_ids_unstable": ["mod_1"]}
     assert "speaker_notes" not in result.module_mapping["mod_1"].native_patches_applied
 
 
-def test_build_transient_editorial_package_applies_sparse_beat_patch_and_preserves_unedited_beats() -> None:
+def test_build_transient_editorial_package_applies_sparse_beat_patch_and_preserves_unedited_beats() -> (
+    None
+):
     package = _make_package()
     sparse_document = {
         "version": 1,
@@ -497,7 +530,9 @@ def test_build_transient_editorial_package_applies_sparse_beat_patch_and_preserv
     assert "beat_body" in result.module_mapping["mod_1"].native_patches_applied
 
 
-def test_build_transient_editorial_package_marks_render_only_when_speaker_notes_target_is_missing() -> None:
+def test_build_transient_editorial_package_marks_render_only_when_speaker_notes_target_is_missing() -> (
+    None
+):
     package = _make_package()
     module = MaterialModule(
         material_id=uuid.uuid4(),
@@ -513,9 +548,14 @@ def test_build_transient_editorial_package_marks_render_only_when_speaker_notes_
     assert patched_module.intro_speaker_notes_md is None
     assert patched_module.skeleton.beats[0].speaker_notes_md is None
     assert patched_module.assessment.questions[0].speaker_notes_md is None
-    assert result.render_only_fallbacks["mod_1"].speaker_notes_md == "## Beat: beat_missing\nCue non mappabile"
+    assert (
+        result.render_only_fallbacks["mod_1"].speaker_notes_md
+        == "## Beat: beat_missing\nCue non mappabile"
+    )
     assert result.render_only_fallbacks["mod_1"].reasons == ["speaker_notes_missing_target"]
-    assert result.module_mapping["mod_1"].render_only_fallback_reasons == ["speaker_notes_missing_target"]
+    assert result.module_mapping["mod_1"].render_only_fallback_reasons == [
+        "speaker_notes_missing_target"
+    ]
     assert result.reason_counts == {"speaker_notes_missing_target": 1}
     assert result.modules_by_reason == {"speaker_notes_missing_target": ["mod_1"]}
 
@@ -541,7 +581,9 @@ def test_build_transient_editorial_package_reports_fallbacks_only_for_affected_m
     assert result.reason_counts == {"speaker_notes_missing_target": 1}
     assert result.modules_by_reason == {"speaker_notes_missing_target": ["mod_2"]}
     assert result.module_mapping["mod_1"].render_only_fallback_reasons == []
-    assert result.module_mapping["mod_2"].render_only_fallback_reasons == ["speaker_notes_missing_target"]
+    assert result.module_mapping["mod_2"].render_only_fallback_reasons == [
+        "speaker_notes_missing_target"
+    ]
 
 
 def test_build_transient_editorial_package_preserves_objectives_when_section_is_omitted() -> None:
@@ -562,7 +604,10 @@ def test_build_transient_editorial_package_preserves_objectives_when_section_is_
     assert result.render_only_fallbacks == {}
     assert patched_module.objectives[0].statement == "Obiettivo originale"
     assert "objectives" not in result.module_mapping["mod_1"].native_patches_applied
-    assert "missing_objectives_section" not in result.module_mapping["mod_1"].render_only_fallback_reasons
+    assert (
+        "missing_objectives_section"
+        not in result.module_mapping["mod_1"].render_only_fallback_reasons
+    )
 
 
 def test_build_transient_editorial_package_preserves_assessment_when_section_is_omitted() -> None:
@@ -583,10 +628,15 @@ def test_build_transient_editorial_package_preserves_assessment_when_section_is_
     assert result.render_only_fallbacks == {}
     assert patched_module.assessment.questions[0].question_text == "Assessment originale"
     assert "assessment_text" not in result.module_mapping["mod_1"].native_patches_applied
-    assert "missing_assessment_section" not in result.module_mapping["mod_1"].render_only_fallback_reasons
+    assert (
+        "missing_assessment_section"
+        not in result.module_mapping["mod_1"].render_only_fallback_reasons
+    )
 
 
-def test_build_transient_editorial_package_recovers_objectives_wrapper_shape_without_fallback() -> None:
+def test_build_transient_editorial_package_recovers_objectives_wrapper_shape_without_fallback() -> (
+    None
+):
     package = _make_package()
     document = _document_payload()
     for index, block in enumerate(document["blocks"]):
@@ -622,7 +672,9 @@ def test_build_transient_editorial_package_recovers_objectives_wrapper_shape_wit
     assert "objectives" in result.module_mapping["mod_1"].native_patches_applied
 
 
-def test_build_transient_editorial_package_recovers_assessment_wrapper_shape_without_fallback() -> None:
+def test_build_transient_editorial_package_recovers_assessment_wrapper_shape_without_fallback() -> (
+    None
+):
     package = _make_package()
     document = _document_payload()
     for index, block in enumerate(document["blocks"]):
@@ -654,7 +706,10 @@ def test_build_transient_editorial_package_recovers_assessment_wrapper_shape_wit
     result = build_transient_editorial_package(package, [module])
 
     assert result.render_only_fallbacks == {}
-    assert result.package.modules[0].assessment.questions[0].question_text == "Domanda finale aggiornata"
+    assert (
+        result.package.modules[0].assessment.questions[0].question_text
+        == "Domanda finale aggiornata"
+    )
     assert "assessment_text" in result.module_mapping["mod_1"].native_patches_applied
 
 
@@ -678,8 +733,14 @@ def test_build_transient_editorial_package_absorbs_compatible_preamble_blocks() 
     result = build_transient_editorial_package(package, [module])
 
     assert result.render_only_fallbacks == {}
-    assert result.package.course_opening.hook_content == "Premessa editoriale\nNota iniziale\nHook aggiornato"
-    assert "preamble_blocks_not_supported" not in result.module_mapping["mod_1"].render_only_fallback_reasons
+    assert (
+        result.package.course_opening.hook_content
+        == "Premessa editoriale\nNota iniziale\nHook aggiornato"
+    )
+    assert (
+        "preamble_blocks_not_supported"
+        not in result.module_mapping["mod_1"].render_only_fallback_reasons
+    )
 
 
 def test_build_transient_editorial_package_maps_body_only_document_for_single_beat_module() -> None:
@@ -710,11 +771,17 @@ def test_build_transient_editorial_package_maps_body_only_document_for_single_be
 
     assert result.render_only_fallbacks == {}
     assert patched_beat.topic == "Tema singolo"
-    assert [point.point for point in patched_beat.content_points] == ["Corpo editoriale", "Punto A", "Punto B"]
+    assert [point.point for point in patched_beat.content_points] == [
+        "Corpo editoriale",
+        "Punto A",
+        "Punto B",
+    ]
     assert "beat_body" in result.module_mapping["mod_1"].native_patches_applied
 
 
-def test_build_transient_editorial_package_keeps_fallback_for_non_univocal_body_only_document() -> None:
+def test_build_transient_editorial_package_keeps_fallback_for_non_univocal_body_only_document() -> (
+    None
+):
     package = _make_package()
     document = {
         "version": 1,
@@ -734,7 +801,9 @@ def test_build_transient_editorial_package_keeps_fallback_for_non_univocal_body_
     result = build_transient_editorial_package(package, [module])
 
     assert result.render_only_fallbacks["mod_1"].reasons == ["document_without_sections"]
-    assert result.module_mapping["mod_1"].render_only_fallback_reasons == ["document_without_sections"]
+    assert result.module_mapping["mod_1"].render_only_fallback_reasons == [
+        "document_without_sections"
+    ]
 
 
 def test_build_transient_editorial_package_matches_sparse_teach_section_by_unique_topic() -> None:
@@ -777,7 +846,12 @@ def test_build_transient_editorial_package_matches_sparse_teach_section_by_uniqu
                 "version": 1,
                 "blocks": [
                     {"id": "h1", "type": "heading", "level": 2, "text": "Tema aggiornato"},
-                    {"id": "p1", "type": "paragraph", "html": "Contenuto ambiguo", "outer_tag": "p"},
+                    {
+                        "id": "p1",
+                        "type": "paragraph",
+                        "html": "Contenuto ambiguo",
+                        "outer_tag": "p",
+                    },
                 ],
             },
             "beat_count_mismatch",
@@ -788,7 +862,12 @@ def test_build_transient_editorial_package_matches_sparse_teach_section_by_uniqu
             {
                 "version": 1,
                 "blocks": [
-                    {"id": "h1", "type": "heading", "level": 2, "text": "Esercitazione — Nuova pratica"},
+                    {
+                        "id": "h1",
+                        "type": "heading",
+                        "level": 2,
+                        "text": "Esercitazione — Nuova pratica",
+                    },
                     {"id": "p1", "type": "paragraph", "html": "Scenario: X", "outer_tag": "p"},
                     {"id": "p2", "type": "paragraph", "html": "Compito: Y", "outer_tag": "p"},
                 ],

@@ -2,12 +2,8 @@
 Tests for contradiction detector (asymmetric inverse, type mismatch, budget violations).
 """
 
-import pytest
-
 from vopa.v14.ontology.contradiction_detector import (
-    Contradiction,
     ContradictionDetector,
-    ContradictionReport,
     ContradictionType,
     Relation,
 )
@@ -54,8 +50,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         contradiction = next(
-            c for c in report.contradictions
-            if c.type == ContradictionType.ASYMMETRIC_INVERSE
+            c for c in report.contradictions if c.type == ContradictionType.ASYMMETRIC_INVERSE
         )
         assert "partOf" in contradiction.description
 
@@ -70,8 +65,7 @@ class TestContradictionDetector:
 
         # Should have no asymmetric inverse errors
         asymmetric_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.ASYMMETRIC_INVERSE
+            c for c in report.contradictions if c.type == ContradictionType.ASYMMETRIC_INVERSE
         ]
         assert len(asymmetric_errors) == 0
 
@@ -86,8 +80,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         contradiction = next(
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         )
         assert "subject type" in contradiction.description or "Content" in contradiction.description
 
@@ -102,8 +95,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         contradiction = next(
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         )
         assert "object type" in contradiction.description or "Concept" in contradiction.description
 
@@ -118,8 +110,7 @@ class TestContradictionDetector:
 
         # Should have no type mismatch errors
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) == 0
 
@@ -135,8 +126,7 @@ class TestContradictionDetector:
 
         assert report.has_warnings
         contradiction = next(
-            c for c in report.contradictions
-            if c.type == ContradictionType.BUDGET_VIOLATION
+            c for c in report.contradictions if c.type == ContradictionType.BUDGET_VIOLATION
         )
         assert contradiction.severity == "warning"
         assert "prerequisiteOf" in contradiction.description
@@ -154,8 +144,7 @@ class TestContradictionDetector:
 
         assert report.has_warnings
         contradiction = next(
-            c for c in report.contradictions
-            if c.type == ContradictionType.BUDGET_VIOLATION
+            c for c in report.contradictions if c.type == ContradictionType.BUDGET_VIOLATION
         )
         assert "partOf" in contradiction.description
 
@@ -171,8 +160,7 @@ class TestContradictionDetector:
 
         # Should have no budget violations
         budget_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.BUDGET_VIOLATION
+            c for c in report.contradictions if c.type == ContradictionType.BUDGET_VIOLATION
         ]
         assert len(budget_errors) == 0
 
@@ -187,7 +175,7 @@ class TestContradictionDetector:
             Relation("r3", "Role1", "Role", "hasDomain", "Concept1", "Concept"),
             # Budget violation (6 prerequisites)
             *[
-                Relation(f"r{4+i}", "C", "Objective", "prerequisiteOf", f"D{i}", "Objective")
+                Relation(f"r{4 + i}", "C", "Objective", "prerequisiteOf", f"D{i}", "Objective")
                 for i in range(6)
             ],
         ]
@@ -208,7 +196,7 @@ class TestContradictionDetector:
             Relation("r2", "B", "Objective", "prerequisiteOf", "A", "Objective"),
             # Warning: budget violation
             *[
-                Relation(f"r{3+i}", "C", "Objective", "prerequisiteOf", f"D{i}", "Objective")
+                Relation(f"r{3 + i}", "C", "Objective", "prerequisiteOf", f"D{i}", "Objective")
                 for i in range(6)
             ],
         ]
@@ -260,8 +248,7 @@ class TestContradictionDetector:
 
         # Should have no type mismatch errors for unknown predicates
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) == 0
 
@@ -276,8 +263,7 @@ class TestContradictionDetector:
         report = detector.detect(relations)
 
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) == 0
 
@@ -290,8 +276,7 @@ class TestContradictionDetector:
         report = detector.detect(relations)
 
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) == 0
 
@@ -304,8 +289,7 @@ class TestContradictionDetector:
         report = detector.detect(relations)
 
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) == 0
 
@@ -319,8 +303,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) >= 1
         assert "subject type" in type_errors[0].description
@@ -335,8 +318,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) >= 1
         assert "object type" in type_errors[0].description
@@ -360,8 +342,7 @@ class TestContradictionDetector:
         report = detector.detect(relations)
 
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) == 0
 
@@ -375,8 +356,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) >= 1
 
@@ -390,8 +370,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) >= 1
 
@@ -405,8 +384,7 @@ class TestContradictionDetector:
 
         assert report.has_errors
         type_errors = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.TYPE_MISMATCH
+            c for c in report.contradictions if c.type == ContradictionType.TYPE_MISMATCH
         ]
         assert len(type_errors) >= 1
 
@@ -425,15 +403,14 @@ class TestContradictionDetector:
         detector = ContradictionDetector()
         # 4 relatedTo (max is 3)
         relations = [
-            Relation(f"r{i}", "Concept1", "Concept", "relatedTo", f"Concept{i+2}", "Concept")
+            Relation(f"r{i}", "Concept1", "Concept", "relatedTo", f"Concept{i + 2}", "Concept")
             for i in range(4)
         ]
         report = detector.detect(relations)
 
         assert report.has_warnings
         budget_warnings = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.BUDGET_VIOLATION
+            c for c in report.contradictions if c.type == ContradictionType.BUDGET_VIOLATION
         ]
         assert len(budget_warnings) >= 1
         assert "relatedTo" in budget_warnings[0].description
@@ -442,13 +419,12 @@ class TestContradictionDetector:
         """Exactly 3 relatedTo relations should not trigger warning."""
         detector = ContradictionDetector()
         relations = [
-            Relation(f"r{i}", "Concept1", "Concept", "relatedTo", f"Concept{i+2}", "Concept")
+            Relation(f"r{i}", "Concept1", "Concept", "relatedTo", f"Concept{i + 2}", "Concept")
             for i in range(3)
         ]
         report = detector.detect(relations)
 
         budget_warnings = [
-            c for c in report.contradictions
-            if c.type == ContradictionType.BUDGET_VIOLATION
+            c for c in report.contradictions if c.type == ContradictionType.BUDGET_VIOLATION
         ]
         assert len(budget_warnings) == 0

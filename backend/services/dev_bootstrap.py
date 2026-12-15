@@ -16,9 +16,7 @@ async def ensure_local_public_runtime_user(
     db: AsyncSession,
     settings: Settings,
 ) -> User:
-    stmt = select(User).where(
-        User.zitadel_user_id == settings.local_public_dev_user_external_id
-    )
+    stmt = select(User).where(User.zitadel_user_id == settings.local_public_dev_user_external_id)
     result = await db.execute(stmt)
     user = result.scalar_one_or_none()
     if user is not None:
@@ -57,7 +55,7 @@ async def ensure_local_public_runtime_project(
         user_id=user.id,
         org_id=user.zitadel_org_id,
         title=settings.local_public_dev_project_title,
-        description="Synthetic project for the portfolio local public runtime.",
+        description="Synthetic project for the local public runtime.",
     )
     db.add(project)
     await db.commit()

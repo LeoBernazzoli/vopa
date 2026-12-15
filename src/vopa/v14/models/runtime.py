@@ -11,9 +11,9 @@ Delivery-specific models (voice agent directives, interactions) live in
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
+from vopa.v14.models.ckb import GlossaryEntry
 from vopa.v14.models.enums import (
     AssessmentStyle,
     BeatType,
@@ -25,8 +25,6 @@ from vopa.v14.models.enums import (
     Seniority,
     VerificationMethod,
 )
-from vopa.v14.models.ckb import GlossaryEntry
-
 
 # === Course Opening & Closing ===
 
@@ -61,7 +59,7 @@ class CourseClosing:
 
     summary_points: list[str] = field(default_factory=list)
     closing_message: str = ""
-    next_steps: Optional[str] = None
+    next_steps: str | None = None
 
 
 # === Module Objective ===
@@ -180,15 +178,15 @@ class Beat:
     visual_asset_state: str = "auto_eligible"
 
     # CHECK fields
-    question: Optional[str] = None
-    expected_answer: Optional[str] = None
-    wrong_answer_patterns: Optional[list[dict]] = None
-    linked_teach_beat_id: Optional[str] = None
+    question: str | None = None
+    expected_answer: str | None = None
+    wrong_answer_patterns: list[dict] | None = None
+    linked_teach_beat_id: str | None = None
 
     # PRACTICE fields
-    scenario: Optional[str] = None
-    task: Optional[str] = None
-    success_criteria: Optional[str] = None
+    scenario: str | None = None
+    task: str | None = None
+    success_criteria: str | None = None
 
 
 @dataclass
@@ -240,11 +238,13 @@ class AssessmentQuestion:
     objective_id: str = ""
     question_text: str = ""
 
-    evaluation: dict = field(default_factory=lambda: {
-        "correct_answer_key_points": [],
-        "acceptable_variations": [],
-        "common_wrong_answers": [],
-    })
+    evaluation: dict = field(
+        default_factory=lambda: {
+            "correct_answer_key_points": [],
+            "acceptable_variations": [],
+            "common_wrong_answers": [],
+        }
+    )
 
     source_chunk_id: str = ""
     source_citation: str = ""
@@ -278,8 +278,8 @@ class ModuleAssessment:
 
     type: AssessmentStyle = AssessmentStyle.MIXED
     passing_score: float = 0.7
-    questions: Optional[list[AssessmentQuestion]] = None
-    conversational_criteria: Optional[ConversationalCriteria] = None
+    questions: list[AssessmentQuestion] | None = None
+    conversational_criteria: ConversationalCriteria | None = None
 
 
 # === Misconception & Fallback ===
@@ -382,8 +382,8 @@ class CourseModule:
     assessment: ModuleAssessment = field(default_factory=ModuleAssessment)
 
     intro_speaker_notes_md: str | None = None
-    transition_in: Optional[str] = None
-    transition_out: Optional[str] = None
+    transition_in: str | None = None
+    transition_out: str | None = None
 
     anticipated_misconceptions: list[Misconception] = field(default_factory=list)
     fallbacks: list[FallbackExplanation] = field(default_factory=list)
@@ -425,7 +425,7 @@ class LearnerContext:
     role: str = ""
     seniority: Seniority = Seniority.ENTRY
     assumed_knowledge: list[str] = field(default_factory=list)
-    learning_context: Optional[str] = None
+    learning_context: str | None = None
 
 
 @dataclass
@@ -499,6 +499,7 @@ class CoursePackage:
     @classmethod
     def from_dict(cls, data: dict) -> "CoursePackage":
         """Deserialize a CoursePackage from dictionary data."""
+
         def _to_bloom(value) -> BloomLevel:
             try:
                 return value if isinstance(value, BloomLevel) else BloomLevel(str(value))
@@ -525,7 +526,9 @@ class CoursePackage:
 
         def _to_difficulty(value) -> CourseDifficulty:
             try:
-                return value if isinstance(value, CourseDifficulty) else CourseDifficulty(str(value))
+                return (
+                    value if isinstance(value, CourseDifficulty) else CourseDifficulty(str(value))
+                )
             except Exception:
                 return CourseDifficulty.BASE
 
@@ -640,16 +643,20 @@ class CoursePackage:
                     estimated_duration_minutes=module_data.get("estimated_duration_minutes", 0),
                     retrieval_context=RetrievalContext(
                         primary_entity_ids=list(
-                            module_data.get("retrieval_context", {}).get("primary_entity_ids", []) or []
+                            module_data.get("retrieval_context", {}).get("primary_entity_ids", [])
+                            or []
                         ),
                         context_entity_ids=list(
-                            module_data.get("retrieval_context", {}).get("context_entity_ids", []) or []
+                            module_data.get("retrieval_context", {}).get("context_entity_ids", [])
+                            or []
                         ),
                         primary_chunk_ids=list(
-                            module_data.get("retrieval_context", {}).get("primary_chunk_ids", []) or []
+                            module_data.get("retrieval_context", {}).get("primary_chunk_ids", [])
+                            or []
                         ),
                         supporting_chunk_ids=list(
-                            module_data.get("retrieval_context", {}).get("supporting_chunk_ids", []) or []
+                            module_data.get("retrieval_context", {}).get("supporting_chunk_ids", [])
+                            or []
                         ),
                     ),
                     objectives=objectives,
@@ -711,7 +718,9 @@ class CoursePackage:
             metadata=RuntimeMetadata(
                 title=data.get("metadata", {}).get("title", ""),
                 language=data.get("metadata", {}).get("language", "it"),
-                estimated_duration_minutes=data.get("metadata", {}).get("estimated_duration_minutes", 0),
+                estimated_duration_minutes=data.get("metadata", {}).get(
+                    "estimated_duration_minutes", 0
+                ),
                 total_modules=data.get("metadata", {}).get("total_modules", len(modules)),
                 difficulty=_to_difficulty(data.get("metadata", {}).get("difficulty")),
             ),
@@ -723,10 +732,7 @@ class CoursePackage:
                 ),
                 learning_context=data.get("learner_context", {}).get("learning_context"),
             ),
-            glossary=[
-                GlossaryEntry.from_dict(item)
-                for item in data.get("glossary", []) or []
-            ],
+            glossary=[GlossaryEntry.from_dict(item) for item in data.get("glossary", []) or []],
             course_opening=CourseOpening(
                 hook_type=_to_hook_type(data.get("course_opening", {}).get("hook_type")),
                 hook_content=data.get("course_opening", {}).get("hook_content", ""),

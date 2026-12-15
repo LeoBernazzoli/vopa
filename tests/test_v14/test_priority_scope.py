@@ -58,7 +58,9 @@ def _make_config(primary_doc_id: str, supporting_doc_id: str) -> CourseConfig:
 
 
 def test_primary_entity_preferred_with_limited_budget(monkeypatch):
-    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = _make_ckb_with_primary_supporting()
+    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = (
+        _make_ckb_with_primary_supporting()
+    )
     config = _make_config(primary_doc_id, supporting_doc_id)
 
     resolver = ScopeResolver(ckb)
@@ -70,7 +72,9 @@ def test_primary_entity_preferred_with_limited_budget(monkeypatch):
 
 
 def test_supporting_entity_included_when_budget_allows(monkeypatch):
-    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = _make_ckb_with_primary_supporting()
+    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = (
+        _make_ckb_with_primary_supporting()
+    )
     config = _make_config(primary_doc_id, supporting_doc_id)
 
     resolver = ScopeResolver(ckb)
@@ -82,7 +86,9 @@ def test_supporting_entity_included_when_budget_allows(monkeypatch):
 
 
 def test_no_explicit_priority_weights_default_to_one():
-    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = _make_ckb_with_primary_supporting()
+    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = (
+        _make_ckb_with_primary_supporting()
+    )
     # Both documents set to PRIMARY (equivalent/no differentiation)
     config = CourseConfig(
         title="No Priority",
@@ -104,7 +110,9 @@ def test_no_explicit_priority_weights_default_to_one():
 
 
 def test_llm_prompt_contains_priority_tags():
-    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = _make_ckb_with_primary_supporting()
+    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = (
+        _make_ckb_with_primary_supporting()
+    )
     config = _make_config(primary_doc_id, supporting_doc_id)
 
     spy_llm = _SpyLLM(selected_ids=[primary_eid])
@@ -118,7 +126,9 @@ def test_llm_prompt_contains_priority_tags():
 
 
 def test_backward_compat_with_empty_scope_docs_autofills_primary(monkeypatch):
-    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = _make_ckb_with_primary_supporting()
+    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = (
+        _make_ckb_with_primary_supporting()
+    )
     config = CourseConfig(
         title="Autofill Scope",
         audience=Audience(role="learner", seniority=Seniority.ENTRY),
@@ -138,7 +148,9 @@ def test_backward_compat_with_empty_scope_docs_autofills_primary(monkeypatch):
 
 
 def test_deterministic_select_applies_priority_weight():
-    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = _make_ckb_with_primary_supporting()
+    ckb, primary_doc_id, supporting_doc_id, primary_eid, supporting_eid = (
+        _make_ckb_with_primary_supporting()
+    )
     config = _make_config(primary_doc_id, supporting_doc_id)
 
     resolver = ScopeResolver(ckb)

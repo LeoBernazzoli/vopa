@@ -1,8 +1,9 @@
 """Tests for ClaudeLLMProvider."""
 
-import json
+from unittest.mock import MagicMock
+
 import pytest
-from unittest.mock import MagicMock, patch
+
 from vopa.v14.llm.claude_provider import ClaudeLLMProvider
 
 
@@ -25,7 +26,9 @@ def mock_client():
 
 @pytest.fixture
 def provider(mock_client):
-    return ClaudeLLMProvider(client=mock_client, model="test-model", max_retries=2, retry_base_delay=0.01)
+    return ClaudeLLMProvider(
+        client=mock_client, model="test-model", max_retries=2, retry_base_delay=0.01
+    )
 
 
 class TestGenerate:

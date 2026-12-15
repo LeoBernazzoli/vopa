@@ -1,10 +1,10 @@
 """Tests for Vector Search in CKB."""
 
-import math
 import pytest
-from vopa.v14.ckb.vector_search import cosine_similarity
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.ckb import Entity, Chunk, EntitySource
+from vopa.v14.ckb.vector_search import cosine_similarity
+from vopa.v14.models.ckb import Chunk, Entity, EntitySource
 from vopa.v14.models.enums import EntityType
 
 

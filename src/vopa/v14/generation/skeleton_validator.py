@@ -23,6 +23,19 @@ _BLOOM_INDEX = {level: idx for idx, level in enumerate(_BLOOM_ORDER)}
 
 MAX_ENTITIES_PER_TEACH = 3
 
+# Violation codes used by SkeletonValidator.classify_violations
+_BLOCKING_CODES = frozenset({"EMPTY_MODULES", "MISSING_OBJECTIVES"})
+_REPAIRABLE_CODES = frozenset(
+    {
+        "EMPTY_BEATS",
+        "NO_TEACH_BEAT",
+        "MISSING_TITLE",
+        "EXCESSIVE_TEACH_SIZE",
+        "EMPTY_CONTENT_POINTS",
+        "ORPHAN_OBJECTIVE",
+    }
+)
+
 PLACEHOLDER_PATTERNS = [
     "Placeholder content",
     "Content about ",
@@ -128,18 +141,11 @@ class SkeletonValidator:
         - repairable: errors and warnings that the critic/repairer can handle
         - advisory: warnings that don't block publishing
         """
-        BLOCKING_CODES = {"EMPTY_MODULES", "MISSING_OBJECTIVES"}
-        REPAIRABLE_CODES = {
-            "EMPTY_BEATS", "NO_TEACH_BEAT", "MISSING_TITLE",
-            "EXCESSIVE_TEACH_SIZE", "EMPTY_CONTENT_POINTS",
-            "ORPHAN_OBJECTIVE",
-        }
-
         result: dict[str, list[Violation]] = {"blocking": [], "repairable": [], "advisory": []}
         for v in violations:
-            if v.severity == "critical" or v.code in BLOCKING_CODES:
+            if v.severity == "critical" or v.code in _BLOCKING_CODES:
                 result["blocking"].append(v)
-            elif v.code in REPAIRABLE_CODES:
+            elif v.code in _REPAIRABLE_CODES:
                 result["repairable"].append(v)
             else:
                 result["advisory"].append(v)
@@ -175,39 +181,49 @@ class SkeletonValidator:
             beats = module.skeleton.beats if module.skeleton else []
             for beat in beats:
                 # Check content_points
-                for cp in (beat.content_points or []):
+                for cp in beat.content_points or []:
                     if any(cp.point.startswith(p) for p in PLACEHOLDER_PATTERNS):
-                        violations.append(Violation(
-                            code="PLACEHOLDER_CONTENT",
-                            severity="warning",
-                            module_idx=idx,
-                            description=(
-                                f"Module {idx}, beat {beat.id}: "
-                                f"contains placeholder content: {cp.point[:60]}"
-                            ),
-                        ))
+                        violations.append(
+                            Violation(
+                                code="PLACEHOLDER_CONTENT",
+                                severity="warning",
+                                module_idx=idx,
+                                description=(
+                                    f"Module {idx}, beat {beat.id}: "
+                                    f"contains placeholder content: {cp.point[:60]}"
+                                ),
+                            )
+                        )
                 # Check CHECK question/answer
                 if beat.type == BeatType.CHECK:
-                    if beat.question and any(beat.question.startswith(p) for p in PLACEHOLDER_PATTERNS):
-                        violations.append(Violation(
-                            code="PLACEHOLDER_CONTENT",
-                            severity="warning",
-                            module_idx=idx,
-                            description=(
-                                f"Module {idx}, beat {beat.id}: "
-                                f"contains placeholder question: {beat.question[:60]}"
-                            ),
-                        ))
-                    if beat.expected_answer and any(beat.expected_answer.startswith(p) for p in PLACEHOLDER_PATTERNS):
-                        violations.append(Violation(
-                            code="PLACEHOLDER_CONTENT",
-                            severity="warning",
-                            module_idx=idx,
-                            description=(
-                                f"Module {idx}, beat {beat.id}: "
-                                f"contains placeholder answer: {beat.expected_answer[:60]}"
-                            ),
-                        ))
+                    if beat.question and any(
+                        beat.question.startswith(p) for p in PLACEHOLDER_PATTERNS
+                    ):
+                        violations.append(
+                            Violation(
+                                code="PLACEHOLDER_CONTENT",
+                                severity="warning",
+                                module_idx=idx,
+                                description=(
+                                    f"Module {idx}, beat {beat.id}: "
+                                    f"contains placeholder question: {beat.question[:60]}"
+                                ),
+                            )
+                        )
+                    if beat.expected_answer and any(
+                        beat.expected_answer.startswith(p) for p in PLACEHOLDER_PATTERNS
+                    ):
+                        violations.append(
+                            Violation(
+                                code="PLACEHOLDER_CONTENT",
+                                severity="warning",
+                                module_idx=idx,
+                                description=(
+                                    f"Module {idx}, beat {beat.id}: "
+                                    f"contains placeholder answer: {beat.expected_answer[:60]}"
+                                ),
+                            )
+                        )
         return violations
 
     # ------------------------------------------------------------------
@@ -344,7 +360,7 @@ class SkeletonValidator:
         all_unassessed: list[str] = []
         all_orphan_entity_ids: list[str] = []
 
-        for module in (package.modules or []):
+        for module in package.modules or []:
             objectives = module.objectives or []
             beats = module.skeleton.beats if module.skeleton else []
             questions = (
@@ -400,7 +416,7 @@ class SkeletonValidator:
             # Orphan beat entities: entity_ids in TEACH beats not in any objective
             for b in beats:
                 if b.type == BeatType.TEACH:
-                    for eid in (b.entity_ids or []):
+                    for eid in b.entity_ids or []:
                         if eid not in all_obj_entities:
                             all_orphan_entity_ids.append(eid)
 
@@ -415,9 +431,7 @@ class SkeletonValidator:
     # Quality score
     # ------------------------------------------------------------------
 
-    def _compute_score(
-        self, package: CoursePackage, alignment: AlignmentMatrix
-    ) -> QualityScore:
+    def _compute_score(self, package: CoursePackage, alignment: AlignmentMatrix) -> QualityScore:
         modules = package.modules or []
 
         coverage = self._score_coverage(modules, alignment)
@@ -444,15 +458,11 @@ class SkeletonValidator:
             },
         )
 
-    def _score_coverage(
-        self, modules: list[CourseModule], alignment: AlignmentMatrix
-    ) -> float:
+    def _score_coverage(self, modules: list[CourseModule], alignment: AlignmentMatrix) -> float:
         total_objectives = len(alignment.entries)
         if total_objectives == 0:
             return 0.0
-        covered = sum(
-            1 for e in alignment.entries if e.covered_by_beat_ids
-        )
+        covered = sum(1 for e in alignment.entries if e.covered_by_beat_ids)
         return 20.0 * covered / total_objectives
 
     def _score_coherence(self, modules: list[CourseModule]) -> float:
@@ -462,9 +472,7 @@ class SkeletonValidator:
         for module in modules:
             beats = module.skeleton.beats if module.skeleton else []
             # Filter out HOOK and RECAP
-            prog_beats = [
-                b for b in beats if b.type not in _PROGRESSION_SKIP_TYPES
-            ]
+            prog_beats = [b for b in beats if b.type not in _PROGRESSION_SKIP_TYPES]
             for i in range(len(prog_beats) - 1):
                 total_pairs += 1
                 b_cur = _BLOOM_INDEX.get(prog_beats[i].bloom_level, 0)
@@ -523,7 +531,7 @@ class SkeletonValidator:
             beats = module.skeleton.beats if module.skeleton else []
             for beat in beats:
                 if beat.type == BeatType.TEACH:
-                    for cp in (beat.content_points or []):
+                    for cp in beat.content_points or []:
                         total_points += 1
                         if cp.source_chunk_id and cp.source_chunk_id.strip():
                             grounded_points += 1

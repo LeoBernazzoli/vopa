@@ -5,7 +5,6 @@ Loads YAML templates and renders them with variable substitution.
 
 import logging
 from pathlib import Path
-from typing import Optional
 
 import yaml
 
@@ -23,7 +22,7 @@ class PromptManager:
         user = pm.render("entity_extraction", "user", section="...", text="...")
     """
 
-    def __init__(self, prompts_dir: Optional[Path] = None) -> None:
+    def __init__(self, prompts_dir: Path | None = None) -> None:
         self._dir = prompts_dir or _PROMPTS_DIR
         self._cache: dict[str, dict[str, str]] = {}
 
@@ -34,11 +33,9 @@ class PromptManager:
 
         path = self._dir / f"{component}.yaml"
         if not path.exists():
-            raise FileNotFoundError(
-                f"Prompt template not found: {path}"
-            )
+            raise FileNotFoundError(f"Prompt template not found: {path}")
 
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
 
         prompts = data.get("prompts", {})
@@ -62,11 +59,10 @@ class PromptManager:
             return template.format(**kwargs)
         except KeyError as e:
             raise KeyError(
-                f"Missing variable {e} when rendering "
-                f"'{component}/{prompt_name}'"
+                f"Missing variable {e} when rendering '{component}/{prompt_name}'"
             ) from e
 
-    def reload(self, component: Optional[str] = None) -> None:
+    def reload(self, component: str | None = None) -> None:
         """Reload templates from disk. Pass component name or None for all."""
         if component:
             self._cache.pop(component, None)
@@ -75,9 +71,7 @@ class PromptManager:
 
     def list_components(self) -> list[str]:
         """List available component names (YAML files)."""
-        return sorted(
-            p.stem for p in self._dir.glob("*.yaml")
-        )
+        return sorted(p.stem for p in self._dir.glob("*.yaml"))
 
     def list_prompts(self, component: str) -> list[str]:
         """List prompt names within a component."""

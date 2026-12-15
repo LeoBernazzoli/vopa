@@ -1,83 +1,93 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, it, expect } from 'vitest';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { SettingsPage } from '../../pages/SettingsPage';
 
+interface TestUser {
+  id: string;
+  email: string;
+  name: string;
+  surname: string;
+  company?: string;
+  orgId?: string;
+  role: string;
+}
+
+const { authState } = vi.hoisted(() => ({
+  authState: {
+    user: null as TestUser | null,
+    logout: vi.fn(),
+  },
+}));
+
+vi.mock('../../store/authStore.ts', () => ({
+  useAuthStore: (selector: (s: typeof authState) => unknown) => selector(authState),
+}));
+
+const sampleUser: TestUser = {
+  id: 'user-1',
+  email: 'ada@example.com',
+  name: 'Ada',
+  surname: 'Lovelace',
+  company: 'Analytical Engines',
+  orgId: 'org-123',
+  role: 'admin',
+};
+
 describe('SettingsPage', () => {
-  it('renders the page heading', () => {
-    render(<SettingsPage />);
-    expect(screen.getByText('Impostazioni')).toBeInTheDocument();
+  beforeEach(() => {
+    authState.user = { ...sampleUser };
+    authState.logout = vi.fn().mockResolvedValue(undefined);
   });
 
-  it('renders the profile section', () => {
+  it('renders the page heading and sections', () => {
     render(<SettingsPage />);
-    expect(screen.getByText('Profilo')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Impostazioni' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Profilo' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Account' })).toBeInTheDocument();
   });
 
-  it('renders profile form fields', () => {
+  it('shows the profile from the identity provider as read-only fields', () => {
     render(<SettingsPage />);
-    expect(screen.getByLabelText('Nome')).toHaveValue('Leo');
-    expect(screen.getByLabelText('Cognome')).toHaveValue('Bernazzoli');
-    expect(screen.getByLabelText('Email')).toHaveValue('leo@example.com');
-    expect(screen.getByLabelText('Azienda')).toHaveValue('ACME Corp');
+    const fields = [
+      ['Nome', 'Ada'],
+      ['Cognome', 'Lovelace'],
+      ['Email', 'ada@example.com'],
+      ['Azienda', 'Analytical Engines'],
+    ];
+    for (const [label, value] of fields) {
+      const input = screen.getByLabelText(label);
+      expect(input).toHaveValue(value);
+      expect(input).toHaveAttribute('readonly');
+    }
+    expect(screen.getByText(/gestite dal tuo provider di identit/)).toBeInTheDocument();
   });
 
-  it('renders the save button', () => {
+  it('shows the role and the organization', () => {
     render(<SettingsPage />);
-    expect(screen.getByText('Salva modifiche')).toBeInTheDocument();
+    expect(screen.getByText('admin')).toBeInTheDocument();
+    expect(screen.getByText('Organizzazione')).toBeInTheDocument();
+    expect(screen.getByText('org-123')).toBeInTheDocument();
   });
 
-  it('renders the password section', () => {
+  it('hides the organization when the user has none', () => {
+    authState.user = { ...sampleUser, orgId: undefined };
     render(<SettingsPage />);
-    expect(screen.getByText('Cambia Password')).toBeInTheDocument();
+    expect(screen.queryByText('Organizzazione')).not.toBeInTheDocument();
   });
 
-  it('renders password form fields', () => {
+  it('falls back to empty fields and the default role without a user', () => {
+    authState.user = null;
     render(<SettingsPage />);
-    expect(screen.getByLabelText('Password attuale')).toBeInTheDocument();
-    expect(screen.getByLabelText('Nuova password')).toBeInTheDocument();
-    expect(screen.getByLabelText('Conferma nuova password')).toBeInTheDocument();
+    expect(screen.getByLabelText('Nome')).toHaveValue('');
+    expect(screen.getByLabelText('Email')).toHaveValue('');
+    expect(screen.getByText('user')).toBeInTheDocument();
   });
 
-  it('renders password update button as disabled initially', () => {
-    render(<SettingsPage />);
-    const btn = screen.getByText('Aggiorna password');
-    expect(btn).toBeDisabled();
-  });
-
-  it('enables password update when all fields are filled and match', async () => {
+  it('logs out when the logout button is clicked', async () => {
     const user = userEvent.setup();
     render(<SettingsPage />);
-    await user.type(screen.getByLabelText('Password attuale'), 'oldpass');
-    await user.type(screen.getByLabelText('Nuova password'), 'newpass');
-    await user.type(screen.getByLabelText('Conferma nuova password'), 'newpass');
-    expect(screen.getByText('Aggiorna password')).not.toBeDisabled();
-  });
-
-  it('shows mismatch error when passwords do not match', async () => {
-    const user = userEvent.setup();
-    render(<SettingsPage />);
-    await user.type(screen.getByLabelText('Nuova password'), 'newpass1');
-    await user.type(screen.getByLabelText('Conferma nuova password'), 'newpass2');
-    expect(screen.getByRole('alert')).toHaveTextContent('Le password non coincidono');
-  });
-
-  it('toggles password visibility', async () => {
-    const user = userEvent.setup();
-    render(<SettingsPage />);
-    const toggleBtn = screen.getByLabelText('Mostra password');
-    const pwInput = screen.getByLabelText('Nuova password');
-    expect(pwInput).toHaveAttribute('type', 'password');
-    await user.click(toggleBtn);
-    expect(pwInput).toHaveAttribute('type', 'text');
-  });
-
-  it('allows editing profile fields', async () => {
-    const user = userEvent.setup();
-    render(<SettingsPage />);
-    const nameInput = screen.getByLabelText('Nome');
-    await user.clear(nameInput);
-    await user.type(nameInput, 'Marco');
-    expect(nameInput).toHaveValue('Marco');
+    await user.click(screen.getByRole('button', { name: "Esci dall'account" }));
+    expect(authState.logout).toHaveBeenCalledOnce();
   });
 });

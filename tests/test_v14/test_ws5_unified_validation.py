@@ -15,20 +15,20 @@ Tests:
 9. Best result selection across attempts
 """
 
-import pytest
 from unittest.mock import Mock
+
 from rdflib import Graph
 
 from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
+from vopa.v14.ontology.cycle_validator import CycleValidationResult
 from vopa.v14.ontology.repair_loop import (
-    SHACLRepairLoop,
     RepairResult,
     RoutingTag,
+    SHACLRepairLoop,
     UnifiedValidationResult,
 )
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 from vopa.v14.ontology.shacl_validator import ValidationResult
-from vopa.v14.ontology.cycle_validator import CycleValidator, CycleValidationResult
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
 
 
 def create_test_triple(

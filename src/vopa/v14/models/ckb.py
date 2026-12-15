@@ -2,14 +2,12 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from uuid import uuid4
 
 from vopa.v14.models.enums import (
     BloomLevel,
     DocumentFormat,
     DocumentStatus,
-    EntityType,
     HierarchyType,
     PrerequisiteStrength,
     RelationType,
@@ -70,11 +68,11 @@ class Document:
     parsed_sections_count: int = 0
     extracted_entities_count: int = 0
     processing_duration_ms: int = 0
-    last_reprocessed: Optional[datetime] = None
+    last_reprocessed: datetime | None = None
 
     # Content fingerprint
     content_hash: str = ""
-    version_of: Optional[str] = None
+    version_of: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -89,7 +87,9 @@ class Document:
             "parsed_sections_count": self.parsed_sections_count,
             "extracted_entities_count": self.extracted_entities_count,
             "processing_duration_ms": self.processing_duration_ms,
-            "last_reprocessed": self.last_reprocessed.isoformat() if self.last_reprocessed else None,
+            "last_reprocessed": self.last_reprocessed.isoformat()
+            if self.last_reprocessed
+            else None,
             "content_hash": self.content_hash,
             "version_of": self.version_of,
         }
@@ -108,7 +108,9 @@ class Document:
             parsed_sections_count=data.get("parsed_sections_count", 0),
             extracted_entities_count=data.get("extracted_entities_count", 0),
             processing_duration_ms=data.get("processing_duration_ms", 0),
-            last_reprocessed=datetime.fromisoformat(data["last_reprocessed"]) if data.get("last_reprocessed") else None,
+            last_reprocessed=datetime.fromisoformat(data["last_reprocessed"])
+            if data.get("last_reprocessed")
+            else None,
             content_hash=data.get("content_hash", ""),
             version_of=data.get("version_of"),
         )
@@ -119,8 +121,8 @@ class EntitySource:
     """Tracks which document an entity was extracted from."""
 
     document_id: str = ""
-    section: Optional[str] = None
-    page: Optional[int] = None
+    section: str | None = None
+    page: int | None = None
     extraction_date: datetime = field(default_factory=datetime.utcnow)
     raw_text: str = ""
 
@@ -139,7 +141,9 @@ class EntitySource:
             document_id=data.get("document_id", ""),
             section=data.get("section"),
             page=data.get("page"),
-            extraction_date=datetime.fromisoformat(data["extraction_date"]) if data.get("extraction_date") else datetime.utcnow(),
+            extraction_date=datetime.fromisoformat(data["extraction_date"])
+            if data.get("extraction_date")
+            else datetime.utcnow(),
             raw_text=data.get("raw_text", ""),
         )
 
@@ -150,12 +154,14 @@ class Entity:
 
     id: str = field(default_factory=lambda: str(uuid4()))
     canonical_name: str = ""
-    entity_type: str = "concept"  # Dynamic: any string from EntityTypeDiscoverer or EntityType.value
+    entity_type: str = (
+        "concept"  # Dynamic: any string from EntityTypeDiscoverer or EntityType.value
+    )
 
     # Definition and context
     definition: str = ""
     definition_source: str = ""  # document_id
-    winning_source_id: Optional[str] = None  # document that currently wins definition
+    winning_source_id: str | None = None  # document that currently wins definition
 
     # Aliases (cross-language, cross-document)
     aliases: list[str] = field(default_factory=list)
@@ -164,7 +170,7 @@ class Entity:
     sources: list[EntitySource] = field(default_factory=list)
 
     # Embedding for similarity search
-    embedding: Optional[list[float]] = None  # vector[3072]
+    embedding: list[float] | None = None  # vector[3072]
 
     # Metadata
     created_at: datetime = field(default_factory=datetime.utcnow)
@@ -211,8 +217,12 @@ class Entity:
             aliases=data.get("aliases", []),
             sources=[EntitySource.from_dict(s) for s in data.get("sources", [])],
             embedding=None,  # excluded from serialization
-            created_at=datetime.fromisoformat(data["created_at"]) if data.get("created_at") else datetime.utcnow(),
-            last_updated=datetime.fromisoformat(data["last_updated"]) if data.get("last_updated") else datetime.utcnow(),
+            created_at=datetime.fromisoformat(data["created_at"])
+            if data.get("created_at")
+            else datetime.utcnow(),
+            last_updated=datetime.fromisoformat(data["last_updated"])
+            if data.get("last_updated")
+            else datetime.utcnow(),
             confidence=data.get("confidence", 0.0),
             importance_score=data.get("importance_score", 0.0),
             territory=data.get("territory", "known"),
@@ -237,7 +247,7 @@ class Relation:
     evidence_document_id: str = ""
 
     # For prerequisite relations
-    prerequisite_strength: Optional[PrerequisiteStrength] = None
+    prerequisite_strength: PrerequisiteStrength | None = None
 
     # WS5 Ontology validation metadata (Phase 1)
     territory: str = "known"  # known, unknown, candidate
@@ -254,7 +264,9 @@ class Relation:
             "confidence": self.confidence,
             "evidence_text": self.evidence_text,
             "evidence_document_id": self.evidence_document_id,
-            "prerequisite_strength": self.prerequisite_strength.value if self.prerequisite_strength else None,
+            "prerequisite_strength": self.prerequisite_strength.value
+            if self.prerequisite_strength
+            else None,
             "territory": self.territory,
             "shacl_validated": self.shacl_validated,
             "blocking_violations": list(self.blocking_violations),
@@ -271,7 +283,9 @@ class Relation:
             confidence=data.get("confidence", 0.0),
             evidence_text=data.get("evidence_text", ""),
             evidence_document_id=data.get("evidence_document_id", ""),
-            prerequisite_strength=PrerequisiteStrength(data["prerequisite_strength"]) if data.get("prerequisite_strength") else None,
+            prerequisite_strength=PrerequisiteStrength(data["prerequisite_strength"])
+            if data.get("prerequisite_strength")
+            else None,
             territory=data.get("territory", "known"),
             shacl_validated=data.get("shacl_validated", True),
             blocking_violations=data.get("blocking_violations", []),
@@ -286,18 +300,18 @@ class Chunk:
     id: str = field(default_factory=lambda: str(uuid4()))
     document_id: str = ""
     content: str = ""
-    section_title: Optional[str] = None
-    page: Optional[int] = None
+    section_title: str | None = None
+    page: int | None = None
 
     # Entities present in this chunk
     entity_ids: list[str] = field(default_factory=list)
 
     # Embedding for semantic search
-    embedding: Optional[list[float]] = None  # vector[3072]
+    embedding: list[float] | None = None  # vector[3072]
 
     # Metadata for retrieval ranking
     concept_density: float = 0.0
-    bloom_level_hint: Optional[BloomLevel] = None
+    bloom_level_hint: BloomLevel | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -323,7 +337,9 @@ class Chunk:
             entity_ids=data.get("entity_ids", []),
             embedding=None,  # excluded from serialization
             concept_density=data.get("concept_density", 0.0),
-            bloom_level_hint=BloomLevel(data["bloom_level_hint"]) if data.get("bloom_level_hint") else None,
+            bloom_level_hint=BloomLevel(data["bloom_level_hint"])
+            if data.get("bloom_level_hint")
+            else None,
         )
 
 
@@ -335,7 +351,7 @@ class GlossaryEntry:
     definition: str = ""
     entity_id: str = ""
     related_terms: list[str] = field(default_factory=list)
-    usage_example: Optional[str] = None
+    usage_example: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -362,7 +378,7 @@ class HierarchyNode:
     """A node in the concept hierarchy tree."""
 
     entity_id: str = ""
-    parent_id: Optional[str] = None
+    parent_id: str | None = None
     children_ids: list[str] = field(default_factory=list)
     depth: int = 0
     hierarchy_type: HierarchyType = HierarchyType.TOPIC

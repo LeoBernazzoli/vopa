@@ -58,6 +58,4 @@ class Project(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         uselist=False,
     )
 
-    __table_args__ = (
-        Index("idx_projects_user", "user_id"),
-    )
+    __table_args__ = (Index("idx_projects_user", "user_id"),)

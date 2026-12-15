@@ -1,14 +1,12 @@
 """Review State Machine — manages package review lifecycle."""
 
 import logging
-from datetime import datetime
-from typing import Optional
 
 from vopa.v14.models.review import (
+    LEGAL_TRANSITIONS,
     AuditEntry,
     EditOperation,
     EditOperationType,
-    LEGAL_TRANSITIONS,
     ReviewState,
 )
 from vopa.v14.models.runtime import CoursePackage
@@ -18,11 +16,13 @@ logger = logging.getLogger(__name__)
 
 class IllegalTransitionError(Exception):
     """Raised when an illegal state transition is attempted."""
+
     pass
 
 
 class ApprovalLockError(Exception):
     """Raised when edits are attempted on an approved package."""
+
     pass
 
 
@@ -111,9 +111,7 @@ class ReviewStateMachine:
         Raises ApprovalLockError if package is APPROVED (must unlock first).
         """
         if self.state == ReviewState.APPROVED:
-            raise ApprovalLockError(
-                "Cannot edit an approved package. Call unlock() first."
-            )
+            raise ApprovalLockError("Cannot edit an approved package. Call unlock() first.")
 
         # Validate the edit
         errors = edit.validate()
@@ -168,8 +166,15 @@ class ReviewStateMachine:
             return f"beat:{p.get('beat_id', '?')}"
         return "unknown"
 
-    def _add_audit(self, operation: str, target: str, before_snapshot: dict,
-                   after_snapshot: dict, actor: str, reason: str) -> None:
+    def _add_audit(
+        self,
+        operation: str,
+        target: str,
+        before_snapshot: dict,
+        after_snapshot: dict,
+        actor: str,
+        reason: str,
+    ) -> None:
         entry = AuditEntry(
             operation=operation,
             target=target,

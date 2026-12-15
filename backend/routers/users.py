@@ -1,13 +1,13 @@
 """User profile, preferences, and GDPR endpoints."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 
-from backend.dependencies import CurrentUser, DB, MinIO
+from backend.dependencies import DB, CurrentUser, MinIO
 from backend.models.audit import AuditLog
 from backend.models.job import Job
 from backend.schemas.user import (
@@ -25,6 +25,7 @@ router = APIRouter(prefix="/api/v1/users", tags=["users"])
 # ---------------------------------------------------------------------------
 # GDPR response schemas
 # ---------------------------------------------------------------------------
+
 
 class DataExportJobResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -48,6 +49,7 @@ class DeleteConfirmation(BaseModel):
 # ---------------------------------------------------------------------------
 # Profile endpoints
 # ---------------------------------------------------------------------------
+
 
 @router.get("/me", response_model=UserRead)
 async def get_me(user: CurrentUser):
@@ -73,6 +75,7 @@ async def update_me(body: UserUpdate, user: CurrentUser, db: DB):
 # Preferences
 # ---------------------------------------------------------------------------
 
+
 @router.get("/me/preferences", response_model=UserPreferencesRead)
 async def get_preferences(user: CurrentUser, db: DB):
     prefs = await ensure_preferences(db, user)
@@ -80,9 +83,7 @@ async def get_preferences(user: CurrentUser, db: DB):
 
 
 @router.put("/me/preferences", response_model=UserPreferencesRead)
-async def update_preferences(
-    body: UserPreferencesUpdate, user: CurrentUser, db: DB
-):
+async def update_preferences(body: UserPreferencesUpdate, user: CurrentUser, db: DB):
     prefs = await ensure_preferences(db, user)
     update_data = body.model_dump(exclude_unset=True)
     for key, value in update_data.items():
@@ -95,6 +96,7 @@ async def update_preferences(
 # ---------------------------------------------------------------------------
 # GDPR — Data Export
 # ---------------------------------------------------------------------------
+
 
 @router.post(
     "/me/data-export",
@@ -127,7 +129,7 @@ async def request_data_export(user: CurrentUser, db: DB, minio: MinIO):
         job_type="gdpr_export",
         status="running",
         current_step="Collecting user data",
-        started_at=datetime.now(timezone.utc),
+        started_at=datetime.now(UTC),
     )
     db.add(job)
     await db.commit()
@@ -141,11 +143,11 @@ async def request_data_export(user: CurrentUser, db: DB, minio: MinIO):
         job.progress = 1.0
         job.current_step = None
         job.message = download_url
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
     except Exception as exc:
         job.status = "failed"
         job.error_message = str(exc)
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         await db.commit()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -153,12 +155,14 @@ async def request_data_export(user: CurrentUser, db: DB, minio: MinIO):
         )
 
     # Audit log
-    db.add(AuditLog(
-        user_id=user.id,
-        action="gdpr.data_export",
-        resource_type="user",
-        resource_id=user.id,
-    ))
+    db.add(
+        AuditLog(
+            user_id=user.id,
+            action="gdpr.data_export",
+            resource_type="user",
+            resource_id=user.id,
+        )
+    )
     await db.commit()
 
     return DataExportJobResponse(
@@ -193,6 +197,7 @@ async def get_data_export_status(
 # ---------------------------------------------------------------------------
 # GDPR — Account Deletion
 # ---------------------------------------------------------------------------
+
 
 @router.delete("/me", status_code=status.HTTP_202_ACCEPTED)
 async def delete_me(body: DeleteConfirmation, user: CurrentUser, db: DB):

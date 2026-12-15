@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import os
-from typing import Iterable
+from collections.abc import Iterable
 
 from vopa.v14.models.enums import BeatType
 from vopa.v14.models.runtime import CoursePackage
-from vopa.v14.rendering.export_protocol import ExportResult, ExporterProtocol
+from vopa.v14.rendering.export_factory import register_exporter
+from vopa.v14.rendering.export_protocol import ExporterProtocol, ExportResult
 
 
 class MarkdownExporter(ExporterProtocol):
@@ -29,8 +30,7 @@ class MarkdownExporter(ExporterProtocol):
 
         lines.append(f"# {package.metadata.title or 'Corso'}")
         lines.append("")
-        lines.append(
-            f"Durata stimata: **{package.metadata.estimated_duration_minutes} min**  ")
+        lines.append(f"Durata stimata: **{package.metadata.estimated_duration_minutes} min**  ")
         lines.append(f"Moduli: **{package.metadata.total_modules}**  ")
         lines.append(f"Difficolta: **{self._enum_value(package.metadata.difficulty)}**")
         lines.append("")
@@ -87,8 +87,7 @@ class MarkdownExporter(ExporterProtocol):
             "n_beats": beat_count,
             "has_glossary": bool(package.glossary),
             "has_assessment": any(
-                module.assessment and module.assessment.questions
-                for module in package.modules
+                module.assessment and module.assessment.questions for module in package.modules
             ),
         }
 
@@ -197,8 +196,6 @@ class MarkdownExporter(ExporterProtocol):
         except Exception:
             return BeatType.TEACH
 
-
-from vopa.v14.rendering.export_factory import register_exporter
 
 try:
     register_exporter("markdown", MarkdownExporter)

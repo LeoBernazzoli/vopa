@@ -17,9 +17,7 @@ async def get_material_canonical_state(
     material_id: uuid.UUID,
 ) -> MaterialCanonicalState | None:
     result = await db.execute(
-        select(MaterialCanonicalState).where(
-            MaterialCanonicalState.material_id == material_id
-        )
+        select(MaterialCanonicalState).where(MaterialCanonicalState.material_id == material_id)
     )
     return result.scalar_one_or_none()
 

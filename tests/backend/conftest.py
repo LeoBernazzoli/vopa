@@ -5,23 +5,23 @@ Mocks Redis, MinIO, and OIDC auth.
 """
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import JSON, StaticPool
+from sqlalchemy import JSON, BigInteger, StaticPool
+from sqlalchemy.dialects.postgresql import ARRAY, INET, JSONB, TSVECTOR
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.ext.compiler import compiles
-from sqlalchemy import BigInteger
-from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, ARRAY, INET
 from sqlalchemy.types import TypeDecorator
 
 # ---------------------------------------------------------------------------
 # SQLite DDL overrides for PostgreSQL-specific column types
 # ---------------------------------------------------------------------------
+
 
 @compiles(JSONB, "sqlite")
 def _compile_jsonb(type_, compiler, **kw):
@@ -75,12 +75,13 @@ def _json_safe(value):
 # Import models (this triggers metadata creation) and strip PG defaults
 # ---------------------------------------------------------------------------
 
-from backend.models.base import Base  # noqa: E402
 from backend.models import (  # noqa: E402
-    User, UserPreferences, Document, Project, ProjectDocument,
-    ChatSession, ChatMessage, Material, MaterialModule, ModuleVersion,
-    Job, Export, AIImage, OrgQuota, AuditLog,
+    Document,
+    Material,
+    Project,
+    User,
 )
+from backend.models.base import Base  # noqa: E402
 
 # Remove server_default expressions that use PG-only functions so that
 # SQLite's CREATE TABLE succeeds.  Python-level defaults still apply.
@@ -101,6 +102,7 @@ for _table in Base.metadata.tables.values():
 # Engine & session
 # ---------------------------------------------------------------------------
 
+
 @pytest_asyncio.fixture
 async def engine():
     """Per-test in-memory SQLite database with all tables created."""
@@ -119,14 +121,18 @@ async def engine():
 async def db(engine):
     """Per-test async session."""
     factory = async_sessionmaker(
-        engine, class_=AsyncSession, expire_on_commit=False,
+        engine,
+        class_=AsyncSession,
+        expire_on_commit=False,
     )
     async with factory() as session:
         yield session
 
+
 # ---------------------------------------------------------------------------
 # Mock external services
 # ---------------------------------------------------------------------------
+
 
 @pytest.fixture
 def mock_redis():
@@ -175,20 +181,25 @@ def _mock_document_infra(monkeypatch):
     monkeypatch.setattr("backend.routers.documents.create_pool", _fake_create_pool)
     monkeypatch.setattr("backend.routers.documents.fdb_get_entities", lambda *args, **kwargs: [])
     monkeypatch.setattr("backend.routers.documents.fdb_get_relations", lambda *args, **kwargs: [])
-    monkeypatch.setattr("backend.routers.documents.fdb_get_client", lambda *args, **kwargs: _FakeFalkorClient())
+    monkeypatch.setattr(
+        "backend.routers.documents.fdb_get_client", lambda *args, **kwargs: _FakeFalkorClient()
+    )
 
 
 @pytest.fixture(autouse=True)
 def _reset_settings():
     """Clear the lru_cache on get_settings so each test starts fresh."""
     from backend.config import get_settings
+
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
 
+
 # ---------------------------------------------------------------------------
 # Sample data fixtures
 # ---------------------------------------------------------------------------
+
 
 @pytest_asyncio.fixture
 async def test_user(db):
@@ -200,7 +211,7 @@ async def test_user(db):
         surname="User",
         role="user",
         is_active=True,
-        last_login_at=datetime.now(timezone.utc),
+        last_login_at=datetime.now(UTC),
     )
     db.add(user)
     await db.commit()
@@ -256,17 +267,27 @@ async def test_material(db, test_user, test_project):
     await db.refresh(material)
     return material
 
+
 # ---------------------------------------------------------------------------
 # HTTP test client (no OIDC middleware, dependencies overridden)
 # ---------------------------------------------------------------------------
 
+
 @pytest_asyncio.fixture
 async def client(db, test_user, mock_redis, mock_minio):
     from fastapi import FastAPI
+
+    from backend.dependencies import get_current_user, get_db, get_minio, get_redis
     from backend.routers import (
-        health, auth, users, documents, projects, materials, chat, search,
+        auth,
+        chat,
+        documents,
+        health,
+        materials,
+        projects,
+        search,
+        users,
     )
-    from backend.dependencies import get_db, get_current_user, get_redis, get_minio
 
     app = FastAPI(title="VOPA Test")
     app.include_router(health.router)

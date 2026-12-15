@@ -10,7 +10,6 @@ from dataclasses import dataclass, field
 from vopa.v14.models.enums import BeatType, BloomLevel
 from vopa.v14.models.runtime import CoursePackage
 
-
 # Ordered bloom levels for comparison
 _BLOOM_ORDER = [
     BloomLevel.REMEMBER,
@@ -27,6 +26,7 @@ _BLOOM_INDEX = {level: i for i, level in enumerate(_BLOOM_ORDER)}
 @dataclass
 class CritiqueResult:
     """Result of critic analysis."""
+
     actions: list["RepairAction"] = field(default_factory=list)
     unfixable_codes: list[str] = field(default_factory=list)
     unfixable_reasons: list[str] = field(default_factory=list)
@@ -77,9 +77,7 @@ class SkeletonCritic:
                 actions.append(action)
             elif violation.severity in ("critical", "error"):
                 unfixable_codes.append(violation.code)
-                unfixable_reasons.append(
-                    f"{violation.code}: {violation.description}"
-                )
+                unfixable_reasons.append(f"{violation.code}: {violation.description}")
 
         # Phase 2: Score-based additional actions
         score = result.score
@@ -194,17 +192,19 @@ class SkeletonCritic:
             beats = module.skeleton.beats if module.skeleton else []
             regressions = self._find_bloom_regressions(beats)
             if regressions:
-                actions.append(RepairAction(
-                    code="LOW_COHERENCE",
-                    module_idx=mod_idx,
-                    action="swap_bloom",
-                    params={
-                        "module_idx": mod_idx,
-                        "beat_indices": regressions,
-                    },
-                    priority=4,
-                    description=f"Fix {len(regressions)} bloom regression(s) in module {mod_idx}",
-                ))
+                actions.append(
+                    RepairAction(
+                        code="LOW_COHERENCE",
+                        module_idx=mod_idx,
+                        action="swap_bloom",
+                        params={
+                            "module_idx": mod_idx,
+                            "beat_indices": regressions,
+                        },
+                        priority=4,
+                        description=f"Fix {len(regressions)} bloom regression(s) in module {mod_idx}",
+                    )
+                )
         return actions
 
     def _diversity_actions(self, package: CoursePackage) -> list[RepairAction]:
@@ -218,17 +218,19 @@ class SkeletonCritic:
             if pattern in patterns_seen:
                 # This module duplicates a pattern we've seen
                 mutation = self._pick_mutation(mod_idx)
-                actions.append(RepairAction(
-                    code="LOW_DIVERSITY",
-                    module_idx=mod_idx,
-                    action="mutate_pattern",
-                    params={
-                        "module_idx": mod_idx,
-                        "mutation": mutation,
-                    },
-                    priority=4,
-                    description=f"Mutate beat pattern in module {mod_idx} to increase diversity",
-                ))
+                actions.append(
+                    RepairAction(
+                        code="LOW_DIVERSITY",
+                        module_idx=mod_idx,
+                        action="mutate_pattern",
+                        params={
+                            "module_idx": mod_idx,
+                            "mutation": mutation,
+                        },
+                        priority=4,
+                        description=f"Mutate beat pattern in module {mod_idx} to increase diversity",
+                    )
+                )
             else:
                 patterns_seen[pattern] = mod_idx
 
@@ -268,17 +270,19 @@ class SkeletonCritic:
                         if current_idx < target_idx:
                             fixes.append((bi, target))
                 if fixes:
-                    actions.append(RepairAction(
-                        code="LOW_PROGRESSION",
-                        module_idx=i,
-                        action="swap_bloom",
-                        params={
-                            "module_idx": i,
-                            "beat_indices": fixes,
-                        },
-                        priority=4,
-                        description=f"Bump bloom levels in module {i} for progression",
-                    ))
+                    actions.append(
+                        RepairAction(
+                            code="LOW_PROGRESSION",
+                            module_idx=i,
+                            action="swap_bloom",
+                            params={
+                                "module_idx": i,
+                                "beat_indices": fixes,
+                            },
+                            priority=4,
+                            description=f"Bump bloom levels in module {i} for progression",
+                        )
+                    )
 
         return actions
 

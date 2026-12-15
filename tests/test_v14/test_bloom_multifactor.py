@@ -1,13 +1,9 @@
 """Tests for Bloom multi-factor changes: base_type, multi-factor assignment, variable beats."""
 
 import json
-from collections import defaultdict
-from unittest.mock import MagicMock
-
-import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer, TopicGroup
+from vopa.v14.generation.module_clusterer import ModuleCluster, ModuleClusterer
 from vopa.v14.generation.skeleton_generator import SkeletonGenerator
 from vopa.v14.ingestion.entity_type_discoverer import (
     BLOOM_TO_BASE_TYPE,
@@ -40,7 +36,6 @@ from vopa.v14.models.enums import (
     VoiceFlexibility,
 )
 
-
 # ── Helpers ──
 
 
@@ -65,9 +60,11 @@ def _make_config(
         title="Test",
         language="it",
         audience=Audience(role="operaio", seniority=Seniority.MID),
-        scope=Scope(source_documents=[
-            ScopeDocument(document_id="doc1", priority=DocumentPriority.PRIMARY),
-        ]),
+        scope=Scope(
+            source_documents=[
+                ScopeDocument(document_id="doc1", priority=DocumentPriority.PRIMARY),
+            ]
+        ),
         structure=Structure(
             target_duration_minutes=30,
             max_modules=max_modules,
@@ -125,11 +122,13 @@ class TestBaseTypeField:
 
     def test_base_type_inferred_from_bloom_default(self):
         """_parse_response sets base_type from bloom_default via BLOOM_TO_BASE_TYPE."""
-        response_json = json.dumps([
-            {"name": "norma", "description": "Law", "bloom_default": "evaluate"},
-            {"name": "step", "description": "Process", "bloom_default": "apply"},
-            {"name": "term", "description": "Term", "bloom_default": "remember"},
-        ])
+        response_json = json.dumps(
+            [
+                {"name": "norma", "description": "Law", "bloom_default": "evaluate"},
+                {"name": "step", "description": "Process", "bloom_default": "apply"},
+                {"name": "term", "description": "Term", "bloom_default": "remember"},
+            ]
+        )
         result = EntityTypeDiscoverer._parse_response(response_json)
         assert result[0].base_type == "policy"  # evaluate → policy
         assert result[1].base_type == "procedure"  # apply → procedure
@@ -158,11 +157,13 @@ class TestBaseTypeField:
 
     def test_discoverer_parse_sets_base_type(self):
         """Discoverer _parse_response infers base_type for all items."""
-        response_json = json.dumps([
-            {"name": "tipo_a", "description": "desc", "bloom_default": "understand"},
-            {"name": "tipo_b", "description": "desc", "bloom_default": "analyze"},
-            {"name": "tipo_c", "description": "desc", "bloom_default": "create"},
-        ])
+        response_json = json.dumps(
+            [
+                {"name": "tipo_a", "description": "desc", "bloom_default": "understand"},
+                {"name": "tipo_b", "description": "desc", "bloom_default": "analyze"},
+                {"name": "tipo_c", "description": "desc", "bloom_default": "create"},
+            ]
+        )
         result = EntityTypeDiscoverer._parse_response(response_json)
         assert result[0].base_type == "concept"  # understand → concept
         assert result[1].base_type == "metric"  # analyze → metric
@@ -239,14 +240,16 @@ class TestMultiFactorBloom:
         e = ckb.add_entity(e)
 
         # Set entity_type_definitions with base_type
-        ckb.set_entity_type_definitions([
-            EntityTypeDefinition(
-                name="norma_interna",
-                description="Internal regulation",
-                bloom_default="evaluate",
-                base_type="policy",
-            ),
-        ])
+        ckb.set_entity_type_definitions(
+            [
+                EntityTypeDefinition(
+                    name="norma_interna",
+                    description="Internal regulation",
+                    bloom_default="evaluate",
+                    base_type="policy",
+                ),
+            ]
+        )
 
         clusterer = ModuleClusterer(ckb=ckb)
         bloom = clusterer._bloom_from_entity_type([e.id])
@@ -273,14 +276,16 @@ class TestMultiFactorBloom:
         )
         e = ckb.add_entity(e)
 
-        ckb.set_entity_type_definitions([
-            EntityTypeDefinition(
-                name="workflow_custom",
-                description="Custom workflow type",
-                bloom_default="apply",
-                base_type="procedure",
-            ),
-        ])
+        ckb.set_entity_type_definitions(
+            [
+                EntityTypeDefinition(
+                    name="workflow_custom",
+                    description="Custom workflow type",
+                    bloom_default="apply",
+                    base_type="procedure",
+                ),
+            ]
+        )
 
         clusterer = ModuleClusterer(ckb=ckb)
         bloom = clusterer._bloom_from_entity_type([e.id])
@@ -363,7 +368,10 @@ class TestBloomUniformityFixes:
         blooms = []
         for i in range(4):
             bloom = clusterer._bloom_for_group(
-                eids, group_index=i, total_groups=4, config=config,
+                eids,
+                group_index=i,
+                total_groups=4,
+                config=config,
             )
             blooms.append(bloom)
 
@@ -412,14 +420,22 @@ class TestBloomUniformityFixes:
     def test_enforce_bloom_diversity_fallback_roundrobin(self):
         """_enforce_bloom_diversity falls back to round-robin when no keywords match."""
         definitions = [
-            EntityTypeDefinition(name="alpha", description="Type A", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="beta", description="Type B", bloom_default="understand", base_type="concept"),
-            EntityTypeDefinition(name="gamma", description="Type C", bloom_default="understand", base_type="concept"),
+            EntityTypeDefinition(
+                name="alpha", description="Type A", bloom_default="understand", base_type="concept"
+            ),
+            EntityTypeDefinition(
+                name="beta", description="Type B", bloom_default="understand", base_type="concept"
+            ),
+            EntityTypeDefinition(
+                name="gamma", description="Type C", bloom_default="understand", base_type="concept"
+            ),
         ]
 
         result = EntityTypeDiscoverer._enforce_bloom_diversity(definitions)
         bloom_values = {d.bloom_default for d in result}
-        assert len(bloom_values) >= 2, f"Expected >=2 distinct blooms from fallback, got {bloom_values}"
+        assert len(bloom_values) >= 2, (
+            f"Expected >=2 distinct blooms from fallback, got {bloom_values}"
+        )
 
     def test_beat_bloom_varies_with_module_bloom(self):
         """PRACTICE beat should vary based on module's dominant bloom."""
@@ -428,10 +444,14 @@ class TestBloomUniformityFixes:
         gen = SkeletonGenerator(ckb=ckb)
 
         bloom_low = gen._bloom_for_beat_type(
-            BeatType.PRACTICE, config, module_bloom=BloomLevel.REMEMBER,
+            BeatType.PRACTICE,
+            config,
+            module_bloom=BloomLevel.REMEMBER,
         )
         bloom_high = gen._bloom_for_beat_type(
-            BeatType.PRACTICE, config, module_bloom=BloomLevel.APPLY,
+            BeatType.PRACTICE,
+            config,
+            module_bloom=BloomLevel.APPLY,
         )
 
         bloom_order = list(BloomLevel)
@@ -543,6 +563,7 @@ class TestModuleBloomProgression:
     def test_bloom_range_analyze_in_full_course(self):
         """full_course profile now includes 'analyze' in bloom_range."""
         from vopa.v14.generation.output_profiles import get_profile
+
         profile = get_profile("full_course")
         assert "analyze" in profile["bloom_range"]
 
@@ -568,16 +589,22 @@ class TestModuleBloomProgression:
             groups = clusterer.group_into_topics(cluster, config=config)
             bloom_counts: dict[str, int] = {}
             # Module-level beats
-            module_bloom = max(
-                (g.dominant_bloom for g in groups),
-                key=lambda b: list(BloomLevel).index(b),
-            ) if groups else BloomLevel.UNDERSTAND
+            module_bloom = (
+                max(
+                    (g.dominant_bloom for g in groups),
+                    key=lambda b: list(BloomLevel).index(b),
+                )
+                if groups
+                else BloomLevel.UNDERSTAND
+            )
             for beat_type in [BeatType.HOOK, BeatType.PRACTICE, BeatType.RECAP]:
                 b = gen._bloom_for_beat_type(beat_type, config, module_bloom=module_bloom)
                 bloom_counts[b.value] = bloom_counts.get(b.value, 0) + 1
             # Group-level beats
             for g in groups:
-                bloom_counts[g.dominant_bloom.value] = bloom_counts.get(g.dominant_bloom.value, 0) + 1
+                bloom_counts[g.dominant_bloom.value] = (
+                    bloom_counts.get(g.dominant_bloom.value, 0) + 1
+                )
             patterns.append(tuple(sorted(bloom_counts.items())))
 
         distinct = len(set(patterns))

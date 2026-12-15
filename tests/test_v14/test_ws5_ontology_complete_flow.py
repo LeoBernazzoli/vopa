@@ -10,29 +10,29 @@ Verifies the full WS5 Wave 1 / A3 ontology stage flow:
 6. Routing (pass/warn → KG, fail → human queue)
 """
 
-import pytest
-from unittest.mock import Mock, MagicMock
 from dataclasses import dataclass
+from unittest.mock import Mock
+
+import pytest
 
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import IngestionPipeline
-from vopa.v14.models.enums import EntityType
-from vopa.v14.ontology.territory_classifier import TerritoryClassification, TerritoryType
-from vopa.v14.ontology.schema import OntologyTriple, EvidenceSpan
-from vopa.v14.ontology.constants import OntologyPredicate, OntologyClass
+from vopa.v14.ontology.constants import OntologyClass, OntologyPredicate
 from vopa.v14.ontology.repair_loop import (
-    RepairOutput,
     RepairMetrics,
+    RepairOutput,
     RepairResult,
-    UnifiedValidationResult,
     RoutingTag,
+    UnifiedValidationResult,
 )
+from vopa.v14.ontology.schema import EvidenceSpan, OntologyTriple
 from vopa.v14.ontology.shacl_validator import ValidationResult
 
 
 @dataclass
 class MockMappingOutput:
     """Mock output from mapping client."""
+
     triples: list[OntologyTriple]
     metrics: Mock
 

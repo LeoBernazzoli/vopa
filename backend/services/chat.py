@@ -14,7 +14,7 @@ import json
 import logging
 import uuid
 from collections.abc import AsyncGenerator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 from sqlalchemy import select
@@ -26,9 +26,7 @@ from backend.models.document import Document
 from backend.models.material import Material
 from backend.models.project import Project, ProjectDocument
 from backend.services.falkordb import (
-    get_chunks_by_ids,
     get_entities,
-    get_entity_evidence,
     get_relations,
 )
 from backend.services.graphrag import query_kg
@@ -78,6 +76,7 @@ REQUIRED_FIELDS: dict[str, list[str]] = {
 # ---------------------------------------------------------------------------
 # System prompt builders
 # ---------------------------------------------------------------------------
+
 
 def _build_general_system_prompt(
     project_title: str,
@@ -212,6 +211,7 @@ IMPORTANT: Do NOT output <structure_proposal> tags. The module structure is buil
 # Context assembly: load project docs, KG summary
 # ---------------------------------------------------------------------------
 
+
 async def _get_project_context(
     db: AsyncSession, project_id: uuid.UUID
 ) -> tuple[Project, list[dict], str, list[str]]:
@@ -250,28 +250,25 @@ async def _get_project_context(
     for doc in docs:
         doc_graph = f"kg_{doc.id}"
         doc_entities = [e for e in entities if e.get("graph") == doc_graph]
-        doc_summaries.append({
-            "filename": doc.original_filename,
-            "entity_count": doc.entity_count,
-            "relation_count": doc.relation_count,
-            "detected_language": doc.detected_language,
-            "classification": doc.classification or {},
-            "top_topics": [e["name"] for e in doc_entities[:10]],
-        })
+        doc_summaries.append(
+            {
+                "filename": doc.original_filename,
+                "entity_count": doc.entity_count,
+                "relation_count": doc.relation_count,
+                "detected_language": doc.detected_language,
+                "classification": doc.classification or {},
+                "top_topics": [e["name"] for e in doc_entities[:10]],
+            }
+        )
 
     kg_summary = _format_kg_summary(entities, relations, len(docs))
 
     return project, doc_summaries, kg_summary, doc_ids
 
 
-def _format_kg_summary(
-    entities: list[dict], relations: list[dict], doc_count: int
-) -> str:
+def _format_kg_summary(entities: list[dict], relations: list[dict], doc_count: int) -> str:
     """Format KG data into a rich text summary for the LLM system prompt."""
-    parts = [
-        f"{len(entities)} entities, {len(relations)} relations "
-        f"across {doc_count} documents."
-    ]
+    parts = [f"{len(entities)} entities, {len(relations)} relations across {doc_count} documents."]
 
     if entities:
         # Sort by importance_score (PageRank) descending — most important first
@@ -294,88 +291,6 @@ def _format_kg_summary(
     return "\n".join(parts)
 
 
-async def _retrieve_relevant_context(
-    user_message: str,
-    doc_ids: list[str],
-) -> str:
-    """Find entities and source chunks relevant to the user's question."""
-    graph_names = [f"kg_{did}" for did in doc_ids]
-
-    # Load all entities once
-    try:
-        all_entities = await asyncio.to_thread(get_entities, graph_names)
-    except Exception:
-        logger.warning("FalkorDB entity query failed", exc_info=True)
-        return ""
-
-    if not all_entities:
-        return ""
-
-    # Keyword matching: find entities mentioned in the message
-    msg_lower = user_message.lower()
-    matched = [
-        e for e in all_entities
-        if e["name"].lower() in msg_lower
-        or any(a.lower() in msg_lower for a in (e.get("aliases") or []))
-    ]
-
-    # Fallback: partial word matching (words > 3 chars)
-    if not matched:
-        words = [w for w in msg_lower.split() if len(w) > 3]
-        if words:
-            matched = [
-                e for e in all_entities
-                if any(w in e["name"].lower() for w in words)
-            ]
-
-    matched = matched[:10]
-    if not matched:
-        return ""
-
-    # Retrieve evidence and chunks for matched entities
-    entity_names = [e["name"] for e in matched]
-    chunk_ids: list[str] = []
-    for e in matched:
-        chunk_ids.extend(e.get("chunk_ids") or [])
-    chunk_ids = list(set(chunk_ids))[:15]
-
-    try:
-        evidence, chunks = await asyncio.gather(
-            asyncio.to_thread(get_entity_evidence, graph_names, entity_names),
-            asyncio.to_thread(get_chunks_by_ids, graph_names, chunk_ids),
-        )
-    except Exception:
-        logger.warning("FalkorDB retrieval failed", exc_info=True)
-        evidence, chunks = [], []
-
-    # Format context
-    parts = ["### Relevant Knowledge"]
-    for e in matched:
-        line = f"**{e['name']}** ({e['type']})"
-        if e.get("definition"):
-            line += f" — {e['definition']}"
-        parts.append(line)
-
-    if evidence:
-        parts.append("\n### Relationships")
-        for ev in evidence[:15]:
-            line = f"- {ev['entity']} —[{ev['relation_type']}]→ {ev['related_entity']}"
-            if ev.get("evidence_text"):
-                line += f': "{ev["evidence_text"][:200]}"'
-            parts.append(line)
-
-    if chunks:
-        parts.append("\n### Source Excerpts")
-        seen: set[str] = set()
-        for ch in chunks:
-            text = ch["text"].strip()
-            if text and text not in seen:
-                seen.add(text)
-                parts.append(f"[Page {ch.get('page', '?')}] {text[:500]}")
-
-    return "\n".join(parts)
-
-
 async def _load_message_history(
     db: AsyncSession, session_id: uuid.UUID, limit: int = 50
 ) -> list[dict]:
@@ -389,15 +304,13 @@ async def _load_message_history(
     result = await db.execute(stmt)
     messages = result.scalars().all()
 
-    return [
-        {"role": msg.role, "content": msg.content}
-        for msg in messages
-    ]
+    return [{"role": msg.role, "content": msg.content} for msg in messages]
 
 
 # ---------------------------------------------------------------------------
 # Config state machine helpers
 # ---------------------------------------------------------------------------
+
 
 def compute_pending_fields(config_state: dict) -> list[str]:
     """Determine which required fields are still missing."""
@@ -411,10 +324,7 @@ def compute_pending_fields(config_state: dict) -> list[str]:
     for field_spec in required:
         # Support "key1|key2" patterns for flexible field naming
         alternatives = field_spec.split("|")
-        if not any(
-            alt in collected and collected[alt] is not None
-            for alt in alternatives
-        ):
+        if not any(alt in collected and collected[alt] is not None for alt in alternatives):
             pending.append(alternatives[0])
     return pending
 
@@ -422,6 +332,7 @@ def compute_pending_fields(config_state: dict) -> list[str]:
 def extract_config_updates(ai_response: str) -> dict | None:
     """Extract structured config from AI response if it contains a proposal tag."""
     import re
+
     match = re.search(
         r"<config_proposal>\s*(.*?)\s*</config_proposal>",
         ai_response,
@@ -438,6 +349,7 @@ def extract_config_updates(ai_response: str) -> dict | None:
 def extract_structure_proposal(ai_response: str) -> list[dict] | None:
     """Extract module structure proposal from AI response."""
     import re
+
     match = re.search(
         r"<structure_proposal>\s*(.*?)\s*</structure_proposal>",
         ai_response,
@@ -454,6 +366,7 @@ def extract_structure_proposal(ai_response: str) -> list[dict] | None:
 def extract_options(ai_response: str) -> list[str] | None:
     """Extract suggested answer options from :::OPTIONS:::...:::END_OPTIONS::: block."""
     import re
+
     match = re.search(
         r":::OPTIONS:::\s*(.*?)\s*:::END_OPTIONS:::",
         ai_response,
@@ -472,6 +385,7 @@ def extract_options(ai_response: str) -> list[str] | None:
 def strip_options_tag(text: str) -> str:
     """Remove :::OPTIONS:::...:::END_OPTIONS::: block from text."""
     import re
+
     return re.sub(r"\s*:::OPTIONS:::.*?:::END_OPTIONS:::\s*", "", text, flags=re.DOTALL).strip()
 
 
@@ -490,7 +404,9 @@ def _build_editor_system_prompt(
     Since DeepSeek/other models don't support native tool_use, we use structured
     JSON output that we parse server-side.
     """
-    return base_prompt + f"""
+    return (
+        base_prompt
+        + f"""
 
 DOCUMENT EDITING CAPABILITIES:
 You are also helping the user edit their training document.
@@ -527,13 +443,15 @@ IMPORTANT RULES:
 Current module content:
 {document_context}
 
-Active section: {active_section or 'None'}
+Active section: {active_section or "None"}
 """
+    )
 
 
 def _parse_action_blocks(text: str) -> list[dict]:
     """Parse <<<ACTION>>>...<<<END_ACTION>>> blocks from LLM response."""
     import re
+
     actions = []
     for match in re.finditer(r"<<<ACTION>>>\s*(.*?)\s*<<<END_ACTION>>>", text, re.DOTALL):
         try:
@@ -548,6 +466,7 @@ def _parse_action_blocks(text: str) -> list[dict]:
 def _strip_action_blocks(text: str) -> str:
     """Remove <<<ACTION>>>...<<<END_ACTION>>> blocks from text."""
     import re
+
     cleaned = re.sub(r"\s*<<<ACTION>>>.*?<<<END_ACTION>>>\s*", "", text, flags=re.DOTALL)
     # Also strip partial/unclosed action blocks (streaming edge case)
     cleaned = re.sub(r"\s*<<<ACTION>>>[\s\S]*$", "", cleaned)
@@ -651,9 +570,11 @@ async def _handle_editor_message(
                 # Load material config for tone/audience
                 material_config = None
                 try:
-                    stmt = select(Material).where(
-                        Material.project_id == session.project_id
-                    ).order_by(Material.created_at.desc())
+                    stmt = (
+                        select(Material)
+                        .where(Material.project_id == session.project_id)
+                        .order_by(Material.created_at.desc())
+                    )
                     result = await db.execute(stmt)
                     mat = result.scalars().first()
                     if mat:
@@ -670,25 +591,30 @@ async def _handle_editor_message(
                     kg_summary=kg_summary,
                 )
 
-                executed_actions.append({
-                    "action": "add_block",
-                    "block": block,
-                    "block_type": action.get("block_type"),
-                    "after_section": action.get("after_section"),
-                })
+                executed_actions.append(
+                    {
+                        "action": "add_block",
+                        "block": block,
+                        "block_type": action.get("block_type"),
+                        "after_section": action.get("after_section"),
+                    }
+                )
                 logger.info(
                     "Editor agent: generated %s block for section '%s'",
-                    action.get("block_type"), action.get("after_section"),
+                    action.get("block_type"),
+                    action.get("after_section"),
                 )
             except Exception as e:
                 logger.error("add_block execution failed: %s", e, exc_info=True)
 
         elif action_type == "rewrite_block":
-            executed_actions.append({
-                "action": "rewrite_block",
-                "section_title": action.get("section_title", ""),
-                "instructions": action.get("instructions", ""),
-            })
+            executed_actions.append(
+                {
+                    "action": "rewrite_block",
+                    "section_title": action.get("section_title", ""),
+                    "instructions": action.get("instructions", ""),
+                }
+            )
 
     # Step 4: Stream the conversational text to the client
     if text_content:
@@ -718,16 +644,18 @@ async def _handle_editor_message(
         assistant_msg.metadata_ = metadata
     db.add(assistant_msg)
     session.message_count = (session.message_count or 0) + 1
-    session.last_message_at = datetime.now(timezone.utc)
+    session.last_message_at = datetime.now(UTC)
 
     await _maybe_generate_project_title(db, session, user_message, clean_response)
     await db.commit()
 
-    yield json.dumps({
-        "done": True,
-        "message_type": message_type,
-        "metadata": metadata,
-    })
+    yield json.dumps(
+        {
+            "done": True,
+            "message_type": message_type,
+            "metadata": metadata,
+        }
+    )
 
 
 def determine_message_type(ai_response: str) -> str:
@@ -744,6 +672,7 @@ def determine_message_type(ai_response: str) -> str:
 # ---------------------------------------------------------------------------
 
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
+
 
 async def stream_llm_response(
     system_prompt: str,
@@ -810,6 +739,7 @@ async def stream_llm_response(
 # ---------------------------------------------------------------------------
 # Auto-generate project title from first conversation exchange
 # ---------------------------------------------------------------------------
+
 
 async def _maybe_generate_project_title(
     db: AsyncSession,
@@ -883,6 +813,7 @@ async def _maybe_generate_project_title(
 # Main chat handler
 # ---------------------------------------------------------------------------
 
+
 async def handle_message(
     db: AsyncSession,
     session: ChatSession,
@@ -897,14 +828,18 @@ async def handle_message(
     """
     if session.session_type == "general":
         async for frame in _handle_general_message(
-            db, session, user_message,
+            db,
+            session,
+            user_message,
             document_context=document_context,
             active_section=active_section,
         ):
             yield frame
     else:
         async for frame in _handle_configuration_message(
-            db, session, user_message,
+            db,
+            session,
+            user_message,
             document_context=document_context,
             active_section=active_section,
         ):
@@ -928,14 +863,14 @@ async def _handle_general_message(
     When document_context is provided (editor mode), delegates to the
     tool-use editor agent for contextual block generation.
     """
-    project, doc_summaries, kg_summary, doc_ids = await _get_project_context(
-        db, session.project_id
-    )
+    project, doc_summaries, kg_summary, doc_ids = await _get_project_context(db, session.project_id)
 
     if document_context:
         # Editor mode: delegate to tool-use editor agent
         async for frame in _handle_editor_message(
-            db, session, user_message,
+            db,
+            session,
+            user_message,
             document_context=document_context,
             active_section=active_section,
             project=project,
@@ -951,8 +886,7 @@ async def _handle_general_message(
 
         if not response:
             response = (
-                "Non ho trovato informazioni rilevanti nel Knowledge Graph "
-                "per questa domanda."
+                "Non ho trovato informazioni rilevanti nel Knowledge Graph per questa domanda."
             )
 
         words = response.split(" ")
@@ -972,7 +906,7 @@ async def _handle_general_message(
         )
         db.add(assistant_msg)
         session.message_count = (session.message_count or 0) + 1
-        session.last_message_at = datetime.now(timezone.utc)
+        session.last_message_at = datetime.now(UTC)
 
         await _maybe_generate_project_title(db, session, user_message, response)
         await db.commit()
@@ -993,15 +927,14 @@ async def _handle_configuration_message(
     active_section: str | None = None,
 ) -> AsyncGenerator[str, None]:
     """Handle configuration chat — instructional designer flow."""
-    project, doc_summaries, kg_summary, doc_ids = await _get_project_context(
-        db, session.project_id
-    )
+    project, doc_summaries, kg_summary, doc_ids = await _get_project_context(db, session.project_id)
 
     # Build message history (KG context already in system prompt for config chat)
     history = await _load_message_history(db, session.id)
 
     # Deep copy to ensure SQLAlchemy detects JSONB mutations
     import copy
+
     config_state = copy.deepcopy(session.config_state or {})
 
     system_prompt = _build_configuration_system_prompt(
@@ -1014,7 +947,9 @@ async def _handle_configuration_message(
     # Editor mode: delegate to tool-use editor agent
     if document_context:
         async for frame in _handle_editor_message(
-            db, session, user_message,
+            db,
+            session,
+            user_message,
             document_context=document_context,
             active_section=active_section,
             project=project,
@@ -1039,13 +974,18 @@ async def _handle_configuration_message(
 
     # Clean response for DB: strip :::OPTIONS:::, <thinking> tags
     import re
+
     clean_response = re.sub(
         r"\s*<thinking>.*?</thinking>\s*",
-        "", raw_response, flags=re.DOTALL,
+        "",
+        raw_response,
+        flags=re.DOTALL,
     )
     clean_response = re.sub(
         r"\s*:::OPTIONS:::.*?:::END_OPTIONS:::\s*",
-        "", clean_response, flags=re.DOTALL,
+        "",
+        clean_response,
+        flags=re.DOTALL,
     )
 
     # Save assistant message to DB (clean text only)
@@ -1057,7 +997,7 @@ async def _handle_configuration_message(
     )
     db.add(assistant_msg)
     session.message_count = (session.message_count or 0) + 1
-    session.last_message_at = datetime.now(timezone.utc)
+    session.last_message_at = datetime.now(UTC)
 
     # Auto-generate project title from first exchange
     await _maybe_generate_project_title(db, session, user_message, clean_response)
@@ -1079,7 +1019,16 @@ async def _handle_configuration_message(
         )
         if not mt:
             # Infer from config keys
-            if any(k in config_update for k in ("flashcard_count", "card_count", "flashcard_format", "total_flashcards", "flashcard_structure")):
+            if any(
+                k in config_update
+                for k in (
+                    "flashcard_count",
+                    "card_count",
+                    "flashcard_format",
+                    "total_flashcards",
+                    "flashcard_structure",
+                )
+            ):
                 mt = "flashcards"
             elif any(k in config_update for k in ("question_count", "question_types")):
                 mt = "quiz"
@@ -1118,8 +1067,10 @@ async def _handle_configuration_message(
     await db.commit()
 
     # Final SSE frame with completion info
-    yield json.dumps({
-        "done": True,
-        "message_type": message_type,
-        "metadata": metadata,
-    })
+    yield json.dumps(
+        {
+            "done": True,
+            "message_type": message_type,
+            "metadata": metadata,
+        }
+    )

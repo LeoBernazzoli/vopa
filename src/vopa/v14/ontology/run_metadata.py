@@ -161,24 +161,38 @@ class PipelineRunMetrics:
         if metadata.triples_ingested > 0:
             metrics.automation_rate = metadata.triples_shacl_passed / metadata.triples_ingested
             metrics.human_queue_rate = metadata.triples_shacl_failed / metadata.triples_ingested
-            metrics.shacl_pass_rate_first_attempt = metadata.triples_shacl_passed / metadata.triples_ingested
+            metrics.shacl_pass_rate_first_attempt = (
+                metadata.triples_shacl_passed / metadata.triples_ingested
+            )
 
         # Calculate violation rates
         if metadata.violations_breakdown and metadata.triples_ingested > 0:
             blocking_violations = sum(
-                count for code, count in metadata.violations_breakdown.items() if code.startswith("BC")
+                count
+                for code, count in metadata.violations_breakdown.items()
+                if code.startswith("BC")
             )
             warning_violations = sum(
-                count for code, count in metadata.violations_breakdown.items() if code.startswith("WC")
+                count
+                for code, count in metadata.violations_breakdown.items()
+                if code.startswith("WC")
             )
             metrics.blocking_violation_rate = blocking_violations / metadata.triples_ingested
             metrics.warning_violation_rate = warning_violations / metadata.triples_ingested
 
         # Top violations for repair prioritization
-        blocking_viols = [(k, v) for k, v in metadata.violations_breakdown.items() if k.startswith("BC")]
-        warning_viols = [(k, v) for k, v in metadata.violations_breakdown.items() if k.startswith("WC")]
-        metrics.top_3_blocking_violations = sorted(blocking_viols, key=lambda x: x[1], reverse=True)[:3]
-        metrics.top_3_warning_violations = sorted(warning_viols, key=lambda x: x[1], reverse=True)[:3]
+        blocking_viols = [
+            (k, v) for k, v in metadata.violations_breakdown.items() if k.startswith("BC")
+        ]
+        warning_viols = [
+            (k, v) for k, v in metadata.violations_breakdown.items() if k.startswith("WC")
+        ]
+        metrics.top_3_blocking_violations = sorted(
+            blocking_viols, key=lambda x: x[1], reverse=True
+        )[:3]
+        metrics.top_3_warning_violations = sorted(warning_viols, key=lambda x: x[1], reverse=True)[
+            :3
+        ]
 
         # Serving quality score (triples with no warnings)
         if metadata.triples_shacl_passed > 0:

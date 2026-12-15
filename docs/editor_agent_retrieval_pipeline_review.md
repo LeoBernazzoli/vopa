@@ -113,7 +113,7 @@ The docs describe:
 Sources:
 
 - `docs/ARCHITECTURE_V2.md`
-- `docs/microsoft_technical_dive.md`
+- `docs/v15_2_architecture.md`
 
 The runtime graph used by the backend is simpler:
 
@@ -682,7 +682,7 @@ The upload phase currently has a contract mismatch between product surface, runt
 Main pain points:
 
 - Frontend and backend do not expose the same format matrix.
-  - `frontend/src/components/chat/fileAcceptance.ts` accepts `.pdf`, `.docx`, `.md`, `.html`, `.txt`
+  - `frontend/src/pages/DocumentsPage.tsx` accepts `.pdf`, `.docx`, `.doc`, `.md`, `.html`, `.htm`, `.txt`
   - `backend/routers/documents.py` accepts PDF, DOCX, Markdown, HTML
   - it does not accept `text/plain`
   - it also does not accept PPTX, even though the broader repo, tests, and legacy pipeline talk about PPTX support
@@ -695,7 +695,7 @@ Main pain points:
   - canonical image persistence runs only when the uploaded file is PDF
   - non-PDF documents can therefore enter the system with much weaker visual evidence support
 - Upload preview is format-dependent and weaker than the product story.
-  - `frontend/src/components/course/CourseCanvas.tsx` previews PDF, HTML, and plain text
+  - `frontend/src/components/ui/DocumentPreview.tsx` previews PDF and `text/*` files (plain text, HTML, Markdown)
   - DOCX/PPTX do not get a real preview there
 - The ingestion SSE progress is useful for UX, but it does not explain fidelity class.
   - the user sees progress

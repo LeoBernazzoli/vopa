@@ -99,9 +99,7 @@ def _make_config(doc_id: str, instructions: AdminInstructions | str = "") -> Cou
         title="Admin Compiler Test",
         audience=Audience(role="learner", seniority=Seniority.ENTRY),
         scope=Scope(
-            source_documents=[
-                ScopeDocument(document_id=doc_id, priority=DocumentPriority.PRIMARY)
-            ]
+            source_documents=[ScopeDocument(document_id=doc_id, priority=DocumentPriority.PRIMARY)]
         ),
         structure=Structure(max_modules=3, target_duration_minutes=30),
         admin_instructions=instructions,
@@ -153,9 +151,7 @@ def test_bloom_overrides_modify_entities() -> None:
     ckb, _, e1, _, _ = _build_ckb_with_entities()
     compiler = AdminCompiler(ckb)
 
-    compiler.apply_bloom_overrides(
-        AdminInstructions(bloom_overrides={e1.canonical_name: "apply"})
-    )
+    compiler.apply_bloom_overrides(AdminInstructions(bloom_overrides={e1.canonical_name: "apply"}))
 
     assert getattr(ckb.get_entity(e1.id), "bloom_level", None) == "apply"
 

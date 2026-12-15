@@ -126,6 +126,7 @@ def main():
 
             # Save to store
             from vopa.v14.storage.metadata import CKBMetadata
+
             metadata = CKBMetadata.from_ckb(
                 ckb,
                 name=doc_path.stem,
@@ -162,10 +163,10 @@ def main():
     success_count = sum(1 for r in run_results if r["status"] == "success")
     failure_count = len(run_results) - success_count
 
-    print(f"\nOverall:")
+    print("\nOverall:")
     print(f"  Total runs: {len(run_results)}")
-    print(f"  Successes: {success_count} ({success_count/len(run_results)*100:.1f}%)")
-    print(f"  Failures: {failure_count} ({failure_count/len(run_results)*100:.1f}%)")
+    print(f"  Successes: {success_count} ({success_count / len(run_results) * 100:.1f}%)")
+    print(f"  Failures: {failure_count} ({failure_count / len(run_results) * 100:.1f}%)")
 
     if success_count > 0:
         successful_runs = [r for r in run_results if r["status"] == "success"]
@@ -173,7 +174,7 @@ def main():
         avg_entities = sum(r["entity_count"] for r in successful_runs) / len(successful_runs)
         avg_relations = sum(r["relation_count"] for r in successful_runs) / len(successful_runs)
 
-        print(f"\nSuccessful runs averages:")
+        print("\nSuccessful runs averages:")
         print(f"  Time: {avg_time:.2f}s")
         print(f"  Entities: {avg_entities:.1f}")
         print(f"  Relations: {avg_relations:.1f}")
@@ -210,7 +211,9 @@ def main():
     sys.exit(0 if failure_count == 0 else 1)
 
 
-def generate_latency_report(run_results: list[dict[str, Any]], stage_latencies: dict[str, list[float]], output_path: Path):
+def generate_latency_report(
+    run_results: list[dict[str, Any]], stage_latencies: dict[str, list[float]], output_path: Path
+):
     """Generate markdown latency report with p50/p95/p99 metrics."""
 
     def percentile(data: list[float], p: float) -> float:
@@ -234,7 +237,7 @@ def generate_latency_report(run_results: list[dict[str, Any]], stage_latencies: 
         "",
         "| Metric | Time (seconds) |",
         "|--------|----------------|",
-        f"| Mean | {sum(total_times)/len(total_times) if total_times else 0:.2f} |",
+        f"| Mean | {sum(total_times) / len(total_times) if total_times else 0:.2f} |",
         f"| Median (p50) | {percentile(total_times, 0.50):.2f} |",
         f"| p95 | {percentile(total_times, 0.95):.2f} |",
         f"| p99 | {percentile(total_times, 0.99):.2f} |",
@@ -244,17 +247,19 @@ def generate_latency_report(run_results: list[dict[str, Any]], stage_latencies: 
     ]
 
     if stage_latencies:
-        lines.extend([
-            "## Per-Stage Latency",
-            "",
-            "| Stage | Mean (s) | p50 (s) | p95 (s) | p99 (s) |",
-            "|-------|----------|---------|---------|---------|",
-        ])
+        lines.extend(
+            [
+                "## Per-Stage Latency",
+                "",
+                "| Stage | Mean (s) | p50 (s) | p95 (s) | p99 (s) |",
+                "|-------|----------|---------|---------|---------|",
+            ]
+        )
 
         for stage_name in sorted(stage_latencies.keys()):
             timings = stage_latencies[stage_name]
             lines.append(
-                f"| {stage_name} | {sum(timings)/len(timings):.2f} | "
+                f"| {stage_name} | {sum(timings) / len(timings):.2f} | "
                 f"{percentile(timings, 0.50):.2f} | "
                 f"{percentile(timings, 0.95):.2f} | "
                 f"{percentile(timings, 0.99):.2f} |"
@@ -264,10 +269,12 @@ def generate_latency_report(run_results: list[dict[str, Any]], stage_latencies: 
 
     # Failure breakdown
     if len(run_results) > len(successful_runs):
-        lines.extend([
-            "## Failure Breakdown",
-            "",
-        ])
+        lines.extend(
+            [
+                "## Failure Breakdown",
+                "",
+            ]
+        )
 
         error_counts = defaultdict(int)
         for run in run_results:

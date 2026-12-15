@@ -4,27 +4,32 @@ import json
 import logging
 from pathlib import Path
 
-import pytest
-
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.entity_normalizer import (
     EntityNormalizer,
     EntitySchema,
     NormalizedEntity,
-    TYPE_WEIGHTS,
 )
-from vopa.v14.ingestion.pipeline import IngestionPipeline, SimpleEntityExtractor, SimpleRelationExtractor
-from vopa.v14.models.config import CourseConfig, Audience, Scope
+from vopa.v14.ingestion.pipeline import (
+    IngestionPipeline,
+    SimpleEntityExtractor,
+    SimpleRelationExtractor,
+)
+from vopa.v14.models.config import CourseConfig, Scope
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
 
 # === Helpers ===
 
-def _make_entity(name: str, entity_type: str = "concept",
-                 definition: str = "A test definition for this entity",
-                 confidence: float = 0.8,
-                 aliases: list[str] | None = None) -> dict:
+
+def _make_entity(
+    name: str,
+    entity_type: str = "concept",
+    definition: str = "A test definition for this entity",
+    confidence: float = 0.8,
+    aliases: list[str] | None = None,
+) -> dict:
     return {
         "canonical_name": name,
         "entity_type": entity_type,
@@ -35,6 +40,7 @@ def _make_entity(name: str, entity_type: str = "concept",
 
 
 # === Phase A: Deduplication Tests ===
+
 
 class TestDeduplicateExact:
     """Exact match deduplication (case-insensitive)."""
@@ -130,6 +136,7 @@ class TestDeduplicateDefinitionMerge:
 
 # === Phase A: Scoring Tests ===
 
+
 class TestScoring:
     """Entity scoring: frequency + distribution + type."""
 
@@ -177,15 +184,14 @@ class TestScoring:
 
 # === Phase A: Selection Tests ===
 
+
 class TestSelection:
     """Top-K selection with diversity constraint."""
 
     def test_top_k_limits(self):
         """50 entities → 30 in schema."""
         normalizer = EntityNormalizer(top_k=30)
-        section_entities = [
-            ([_make_entity(f"Entità {i}") for i in range(50)], 0)
-        ]
+        section_entities = [([_make_entity(f"Entità {i}") for i in range(50)], 0)]
         schema = normalizer.normalize(section_entities, total_sections=1)
         assert len(schema.entities) <= 30
 
@@ -217,9 +223,7 @@ class TestSelection:
     def test_single_section_all_entities(self):
         """One section → all entities in schema (up to top_k)."""
         normalizer = EntityNormalizer()
-        section_entities = [
-            ([_make_entity(f"E{i}") for i in range(5)], 0)
-        ]
+        section_entities = [([_make_entity(f"E{i}") for i in range(5)], 0)]
         schema = normalizer.normalize(section_entities, total_sections=1)
         assert len(schema.entities) == 5
 
@@ -231,6 +235,7 @@ class TestSelection:
 
 
 # === Phase B: Valorization Tests ===
+
 
 class TestValorizationFallback:
     """Fallback valorization (no LLM) — substring matching."""
@@ -253,10 +258,16 @@ class TestValorizationFallback:
             total_sections=2,
         )
         sections = [
-            {"content": "Il Sistema HACCP è fondamentale per la sicurezza alimentare.",
-             "heading": "Sezione 1", "page": 1},
-            {"content": "Il Punto Critico CCP viene identificato tramite analisi.",
-             "heading": "Sezione 2", "page": 2},
+            {
+                "content": "Il Sistema HACCP è fondamentale per la sicurezza alimentare.",
+                "heading": "Sezione 1",
+                "page": 1,
+            },
+            {
+                "content": "Il Punto Critico CCP viene identificato tramite analisi.",
+                "heading": "Sezione 2",
+                "page": 2,
+            },
         ]
         enriched = normalizer.valorize(schema, sections, llm=None)
         names = [e["canonical_name"] for e in enriched]
@@ -277,8 +288,7 @@ class TestValorizationFallback:
             total_sections=1,
         )
         sections = [
-            {"content": "Concetto A e Concetto B sono importanti.",
-             "heading": "Test", "page": 1},
+            {"content": "Concetto A e Concetto B sono importanti.", "heading": "Test", "page": 1},
         ]
         enriched = normalizer.valorize(schema, sections, llm=None)
         names = [e["canonical_name"] for e in enriched]
@@ -374,14 +384,19 @@ class TestValorizationLLM:
 
         class MockLLM:
             def generate(self, **kwargs):
-                return json.dumps([{
-                    "schema_name": "HACCP",
-                    "definition": "Sistema di analisi dei pericoli alimentari",
-                    "evidence": "Il sistema HACCP garantisce...",
-                    "relevance": "alta",
-                }])
+                return json.dumps(
+                    [
+                        {
+                            "schema_name": "HACCP",
+                            "definition": "Sistema di analisi dei pericoli alimentari",
+                            "evidence": "Il sistema HACCP garantisce...",
+                            "relevance": "alta",
+                        }
+                    ]
+                )
 
         import json
+
         sections = [
             {"content": "Il sistema HACCP garantisce la sicurezza.", "heading": "S1", "page": 1},
         ]
@@ -404,12 +419,25 @@ class TestValorizationLLM:
 
         class MockLLM:
             def generate(self, **kwargs):
-                return json.dumps([
-                    {"schema_name": "HACCP", "definition": "def1", "evidence": "e1", "relevance": "alta"},
-                    {"schema_name": "NOT IN SCHEMA", "definition": "def2", "evidence": "e2", "relevance": "alta"},
-                ])
+                return json.dumps(
+                    [
+                        {
+                            "schema_name": "HACCP",
+                            "definition": "def1",
+                            "evidence": "e1",
+                            "relevance": "alta",
+                        },
+                        {
+                            "schema_name": "NOT IN SCHEMA",
+                            "definition": "def2",
+                            "evidence": "e2",
+                            "relevance": "alta",
+                        },
+                    ]
+                )
 
         import json
+
         sections = [{"content": "text", "heading": "S1", "page": 1}]
         enriched = normalizer.valorize(schema, sections, llm=MockLLM())
         names = [e["canonical_name"] for e in enriched]
@@ -443,6 +471,7 @@ class TestValorizationLLM:
 
 # === Full Flow E2E ===
 
+
 class TestNormalizerE2E:
     """End-to-end normalization tests."""
 
@@ -451,27 +480,35 @@ class TestNormalizerE2E:
         normalizer = EntityNormalizer(top_k=5)
         section_entities = [
             # Section 0: HACCP intro
-            ([
-                _make_entity("Sistema HACCP", "concept", "analisi pericoli alimentari"),
-                _make_entity("Punto Critico CCP", "procedure", "punto di controllo"),
-            ], 0),
+            (
+                [
+                    _make_entity("Sistema HACCP", "concept", "analisi pericoli alimentari"),
+                    _make_entity("Punto Critico CCP", "procedure", "punto di controllo"),
+                ],
+                0,
+            ),
             # Section 1: monitoring
-            ([
-                _make_entity("Sistema HACCP", "concept", "gestione sicurezza"),
-                _make_entity("Procedura Monitoraggio", "procedure", "osservazione programmata"),
-            ], 1),
+            (
+                [
+                    _make_entity("Sistema HACCP", "concept", "gestione sicurezza"),
+                    _make_entity("Procedura Monitoraggio", "procedure", "osservazione programmata"),
+                ],
+                1,
+            ),
             # Section 2: DPI
-            ([
-                _make_entity("Dispositivi DPI", "tool", "protezione individuale"),
-                _make_entity("Sistema HACCP", "concept", "framework sicurezza"),
-            ], 2),
+            (
+                [
+                    _make_entity("Dispositivi DPI", "tool", "protezione individuale"),
+                    _make_entity("Sistema HACCP", "concept", "framework sicurezza"),
+                ],
+                2,
+            ),
         ]
         schema = normalizer.normalize(section_entities, total_sections=3)
         assert len(schema.entities) <= 5
 
         # HACCP appears in all 3 sections → should be top entity
-        haccp = next((e for e in schema.entities
-                      if e.canonical_name == "Sistema HACCP"), None)
+        haccp = next((e for e in schema.entities if e.canonical_name == "Sistema HACCP"), None)
         assert haccp is not None
         assert len(haccp.occurrences) == 3
 
@@ -513,6 +550,7 @@ class TestNormalizerE2E:
 
 # === Phase C: Pipeline Integration Tests ===
 
+
 class TestPipelineIntegration:
     """Test normalization wired into IngestionPipeline."""
 
@@ -527,7 +565,7 @@ class TestPipelineIntegration:
             top_k_entities=10,
         )
         text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-        doc = pipeline.ingest_text(text, title="HACCP Test")
+        pipeline.ingest_text(text, title="HACCP Test")
         assert len(ckb.entities) > 0
         assert len(ckb.chunks) > 0
 
@@ -541,7 +579,7 @@ class TestPipelineIntegration:
             normalize_entities=False,
         )
         text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-        doc = pipeline.ingest_text(text, title="HACCP Test")
+        pipeline.ingest_text(text, title="HACCP Test")
         assert len(ckb.entities) > 0
         assert len(ckb.chunks) > 0
 
@@ -566,7 +604,7 @@ class TestPipelineIntegration:
                 normalize_entities=normalize,
             )
             text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-            doc = pipeline.ingest_text(text, title="HACCP")
+            pipeline.ingest_text(text, title="HACCP")
             assert len(ckb.entities) > 0, f"normalize={normalize} produced 0 entities"
 
     def test_normalize_ckb_coherent(self):
@@ -587,17 +625,21 @@ class TestPipelineIntegration:
 
 # === Phase D: LLM-based Conceptual Selection Tests ===
 
+
 def _make_mock_llm(selected_names, rationale="Test rationale"):
     """Create a mock LLM that returns a schema_selection response."""
+
     class MockSelectionLLM:
         def generate(self, **kwargs):
-            return json.dumps({
-                "selected_entities": [
-                    {"name": n, "reason": f"Fondamentale per il corso"}
-                    for n in selected_names
-                ],
-                "rationale": rationale,
-            })
+            return json.dumps(
+                {
+                    "selected_entities": [
+                        {"name": n, "reason": "Fondamentale per il corso"} for n in selected_names
+                    ],
+                    "rationale": rationale,
+                }
+            )
+
     return MockSelectionLLM()
 
 
@@ -609,11 +651,14 @@ class TestLLMSelection:
         llm = _make_mock_llm(["Sistema HACCP", "Punto Critico CCP"])
         normalizer = EntityNormalizer(top_k=30, min_entities=1, llm=llm)
         section_entities = [
-            ([
-                _make_entity("Sistema HACCP", "concept"),
-                _make_entity("Punto Critico CCP", "procedure"),
-                _make_entity("Dispositivi DPI", "tool"),
-            ], 0),
+            (
+                [
+                    _make_entity("Sistema HACCP", "concept"),
+                    _make_entity("Punto Critico CCP", "procedure"),
+                    _make_entity("Dispositivi DPI", "tool"),
+                ],
+                0,
+            ),
         ]
         schema = normalizer.normalize(section_entities, total_sections=1)
         assert schema.selection_method == "llm"
@@ -627,9 +672,7 @@ class TestLLMSelection:
         all_names = [f"Entità {i}" for i in range(50)]
         llm = _make_mock_llm(all_names)
         normalizer = EntityNormalizer(top_k=5, min_entities=1, llm=llm)
-        section_entities = [
-            ([_make_entity(f"Entità {i}") for i in range(50)], 0)
-        ]
+        section_entities = [([_make_entity(f"Entità {i}") for i in range(50)], 0)]
         schema = normalizer.normalize(section_entities, total_sections=1)
         assert len(schema.entities) <= 5
 
@@ -637,9 +680,7 @@ class TestLLMSelection:
         """LLM selects 3 but min_entities=10 → padded to 10."""
         llm = _make_mock_llm(["E0", "E1", "E2"])
         normalizer = EntityNormalizer(top_k=30, min_entities=10, llm=llm)
-        section_entities = [
-            ([_make_entity(f"E{i}") for i in range(20)], 0)
-        ]
+        section_entities = [([_make_entity(f"E{i}") for i in range(20)], 0)]
         schema = normalizer.normalize(section_entities, total_sections=1)
         assert len(schema.entities) >= 10
         # LLM's selections should be first
@@ -649,6 +690,7 @@ class TestLLMSelection:
 
     def test_llm_failure_falls_back_to_scoring(self):
         """LLM raises exception → schema still produced via fallback."""
+
         class FailingLLM:
             def generate(self, **kwargs):
                 raise RuntimeError("LLM unavailable")
@@ -663,6 +705,7 @@ class TestLLMSelection:
 
     def test_fallback_logged(self, caplog):
         """Fallback produces warning log."""
+
         class FailingLLM:
             def generate(self, **kwargs):
                 raise RuntimeError("timeout")
@@ -680,9 +723,7 @@ class TestLLMSelection:
         all_names = [f"E{i}" for i in range(30)]
         llm = _make_mock_llm(all_names)
         normalizer = EntityNormalizer(top_k=25, min_entities=1, llm=llm)
-        section_entities = [
-            ([_make_entity(f"E{i}") for i in range(30)], 0)
-        ]
+        section_entities = [([_make_entity(f"E{i}") for i in range(30)], 0)]
         schema = normalizer.normalize(section_entities, total_sections=1)
         assert len(schema.entities) <= 25
 
@@ -694,18 +735,14 @@ class TestLLMSelection:
     def test_config_include_topics_in_prompt(self):
         """CourseConfig with include_topics → objectives string contains the topic."""
         normalizer = EntityNormalizer()
-        config = CourseConfig(
-            scope=Scope(include_topics=["sicurezza alimentare"])
-        )
+        config = CourseConfig(scope=Scope(include_topics=["sicurezza alimentare"]))
         objectives = normalizer._build_course_objectives(config)
         assert "sicurezza alimentare" in objectives
 
     def test_config_exclude_topics_in_prompt(self):
         """CourseConfig with exclude_topics → objectives string contains exclusion."""
         normalizer = EntityNormalizer()
-        config = CourseConfig(
-            scope=Scope(exclude_topics=["marketing"])
-        )
+        config = CourseConfig(scope=Scope(exclude_topics=["marketing"]))
         objectives = normalizer._build_course_objectives(config)
         assert "marketing" in objectives
         assert "escludere" in objectives.lower()
@@ -721,10 +758,13 @@ class TestLLMSelection:
         llm = _make_mock_llm(["Concetto A", "Procedura B"])
         normalizer = EntityNormalizer(top_k=30, min_entities=1, llm=llm)
         section_entities = [
-            ([
-                _make_entity("Concetto A", "concept"),
-                _make_entity("Procedura B", "procedure"),
-            ], 0),
+            (
+                [
+                    _make_entity("Concetto A", "concept"),
+                    _make_entity("Procedura B", "procedure"),
+                ],
+                0,
+            ),
         ]
         schema = normalizer.normalize(section_entities, total_sections=1)
         types = {e.entity_type for e in schema.entities}
@@ -750,10 +790,7 @@ class TestLLMSelection:
         """Entity with many occurrences NOT in LLM selection → excluded."""
         llm = _make_mock_llm(["Concetto raro"])
         normalizer = EntityNormalizer(top_k=30, min_entities=1, llm=llm)
-        section_entities = [
-            ([_make_entity("Concetto frequente")], i)
-            for i in range(10)
-        ] + [
+        section_entities = [([_make_entity("Concetto frequente")], i) for i in range(10)] + [
             ([_make_entity("Concetto raro")], 0),
         ]
         schema = normalizer.normalize(section_entities, total_sections=10)
@@ -763,11 +800,13 @@ class TestLLMSelection:
 
     def test_roundtrip_pipeline_with_llm_selection(self):
         """Pipeline with normalize=True + mock LLM → CKB coherent."""
-        llm = _make_mock_llm([
-            "Sistema di Gestione HACCP",
-            "Analisi dei rischi",
-            "Monitoraggio CCP",
-        ])
+        llm = _make_mock_llm(
+            [
+                "Sistema di Gestione HACCP",
+                "Analisi dei rischi",
+                "Monitoraggio CCP",
+            ]
+        )
         ckb = CompanyKnowledgeBase()
         pipeline = IngestionPipeline(
             ckb=ckb,
@@ -779,7 +818,7 @@ class TestLLMSelection:
             llm=llm,
         )
         text = (FIXTURES_DIR / "doc_haccp.md").read_text(encoding="utf-8")
-        doc = pipeline.ingest_text(text, title="HACCP LLM")
+        pipeline.ingest_text(text, title="HACCP LLM")
         assert len(ckb.entities) > 0
         assert len(ckb.chunks) > 0
 
@@ -798,6 +837,7 @@ class TestLLMSelection:
 
 
 # === Phase E: Definition Consolidation Tests ===
+
 
 class TestDefinitionConsolidation:
     """Tests for _consolidate_definition — picks longest variant, truncates."""
@@ -855,6 +895,7 @@ class TestDefinitionConsolidation:
 
 # === Phase F: Relation Pruning Tests ===
 
+
 class TestRelationPruning:
     """Tests for _prune_relations — dedup + cap per entity."""
 
@@ -880,7 +921,9 @@ class TestRelationPruning:
             ckb.relations[rel.id] = rel
 
         pipeline = IngestionPipeline(
-            ckb=ckb, normalize_entities=True, max_relations_per_entity=10,
+            ckb=ckb,
+            normalize_entities=True,
+            max_relations_per_entity=10,
         )
         assert len(ckb.relations) == 3
         pipeline._prune_relations()
@@ -914,12 +957,15 @@ class TestRelationPruning:
             ckb.relations[rel.id] = rel
 
         pipeline = IngestionPipeline(
-            ckb=ckb, normalize_entities=True, max_relations_per_entity=7,
+            ckb=ckb,
+            normalize_entities=True,
+            max_relations_per_entity=7,
         )
         pipeline._prune_relations()
         # Center should have at most 7 relations
         center_rels = [
-            r for r in ckb.relations.values()
+            r
+            for r in ckb.relations.values()
             if r.source_entity_id == center.id or r.target_entity_id == center.id
         ]
         assert len(center_rels) <= 7
@@ -949,7 +995,9 @@ class TestRelationPruning:
                 high_conf_rel = rel
 
         pipeline = IngestionPipeline(
-            ckb=ckb, normalize_entities=True, max_relations_per_entity=3,
+            ckb=ckb,
+            normalize_entities=True,
+            max_relations_per_entity=3,
         )
         pipeline._prune_relations()
         # The high-confidence relation must survive
@@ -959,7 +1007,9 @@ class TestRelationPruning:
         """No relations → no crash, no change."""
         ckb = CompanyKnowledgeBase()
         pipeline = IngestionPipeline(
-            ckb=ckb, normalize_entities=True, max_relations_per_entity=7,
+            ckb=ckb,
+            normalize_entities=True,
+            max_relations_per_entity=7,
         )
         pipeline._prune_relations()  # should not raise
         assert len(ckb.relations) == 0

@@ -1,8 +1,10 @@
 """Tests for ClaudeEntityExtractor with mock Anthropic client."""
 
 import json
-import pytest
 from unittest.mock import MagicMock
+
+import pytest
+
 from vopa.v14.ingestion.claude_entity_extractor import ClaudeEntityExtractor
 from vopa.v14.models.ckb import EntityTypeDefinition
 
@@ -17,22 +19,24 @@ class MockResponse:
         self.content = [MockTextBlock(text)]
 
 
-SAMPLE_ENTITIES_JSON = json.dumps([
-    {
-        "canonical_name": "procedura di evacuazione",
-        "entity_type": "procedure",
-        "definition": "Sequenza di azioni da eseguire in caso di emergenza",
-        "aliases": ["piano di evacuazione", "PdE"],
-        "confidence": 0.92,
-    },
-    {
-        "canonical_name": "RSPP",
-        "entity_type": "role",
-        "definition": "Responsabile del Servizio di Prevenzione e Protezione",
-        "aliases": ["responsabile sicurezza"],
-        "confidence": 0.88,
-    },
-])
+SAMPLE_ENTITIES_JSON = json.dumps(
+    [
+        {
+            "canonical_name": "procedura di evacuazione",
+            "entity_type": "procedure",
+            "definition": "Sequenza di azioni da eseguire in caso di emergenza",
+            "aliases": ["piano di evacuazione", "PdE"],
+            "confidence": 0.92,
+        },
+        {
+            "canonical_name": "RSPP",
+            "entity_type": "role",
+            "definition": "Responsabile del Servizio di Prevenzione e Protezione",
+            "aliases": ["responsabile sicurezza"],
+            "confidence": 0.88,
+        },
+    ]
+)
 
 
 @pytest.fixture
@@ -72,24 +76,32 @@ class TestExtractEntities:
         assert "RSPP" in names
 
     def test_entity_type_validated(self, mock_client):
-        bad_json = json.dumps([{
-            "canonical_name": "test",
-            "entity_type": "invalid_type",
-            "definition": "",
-            "aliases": [],
-            "confidence": 0.5,
-        }])
+        bad_json = json.dumps(
+            [
+                {
+                    "canonical_name": "test",
+                    "entity_type": "invalid_type",
+                    "definition": "",
+                    "aliases": [],
+                    "confidence": 0.5,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(bad_json)
         extractor = ClaudeEntityExtractor(client=mock_client)
         result = extractor.extract_entities("text", "section", "doc-1")
         assert result[0]["entity_type"] == "concept"  # Falls back to concept
 
     def test_confidence_clamped(self, mock_client):
-        bad_json = json.dumps([{
-            "canonical_name": "test",
-            "entity_type": "concept",
-            "confidence": 1.5,
-        }])
+        bad_json = json.dumps(
+            [
+                {
+                    "canonical_name": "test",
+                    "entity_type": "concept",
+                    "confidence": 1.5,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(bad_json)
         extractor = ClaudeEntityExtractor(client=mock_client)
         result = extractor.extract_entities("text", "section", "doc-1")
@@ -112,11 +124,15 @@ class TestFallback:
         mock_client.messages.create.side_effect = Exception("API error")
         mock_fallback = MagicMock()
         mock_fallback.extract_entities.return_value = [
-            {"canonical_name": "fallback", "entity_type": "concept", "definition": "", "aliases": [], "confidence": 0.5}
+            {
+                "canonical_name": "fallback",
+                "entity_type": "concept",
+                "definition": "",
+                "aliases": [],
+                "confidence": 0.5,
+            }
         ]
-        extractor = ClaudeEntityExtractor(
-            client=mock_client, fallback_extractor=mock_fallback
-        )
+        extractor = ClaudeEntityExtractor(client=mock_client, fallback_extractor=mock_fallback)
         result = extractor.extract_entities("text", "section", "doc-1")
         assert len(result) == 1
         assert result[0]["canonical_name"] == "fallback"
@@ -138,7 +154,10 @@ class TestCallsApi:
     def test_passes_system_prompt(self, extractor, mock_client):
         extractor.extract_entities("text", "section", "doc-1")
         call = mock_client.messages.create.call_args
-        assert "instructional design" in call.kwargs["system"].lower() or "formazione" in call.kwargs["system"].lower()
+        assert (
+            "instructional design" in call.kwargs["system"].lower()
+            or "formazione" in call.kwargs["system"].lower()
+        )
 
     def test_truncates_long_text(self, extractor, mock_client):
         long_text = "x" * 10000
@@ -179,22 +198,24 @@ LITERATURE_DEFINITIONS = [
     ),
 ]
 
-SAMPLE_LITERATURE_ENTITIES = json.dumps([
-    {
-        "canonical_name": "Stil novo",
-        "entity_type": "movimento_letterario",
-        "definition": "Corrente poetica del XIII secolo",
-        "aliases": ["dolce stil nuovo"],
-        "confidence": 0.90,
-    },
-    {
-        "canonical_name": "epica",
-        "entity_type": "genere_letterario",
-        "definition": "Genere narrativo di gesta eroiche",
-        "aliases": [],
-        "confidence": 0.85,
-    },
-])
+SAMPLE_LITERATURE_ENTITIES = json.dumps(
+    [
+        {
+            "canonical_name": "Stil novo",
+            "entity_type": "movimento_letterario",
+            "definition": "Corrente poetica del XIII secolo",
+            "aliases": ["dolce stil nuovo"],
+            "confidence": 0.90,
+        },
+        {
+            "canonical_name": "epica",
+            "entity_type": "genere_letterario",
+            "definition": "Genere narrativo di gesta eroiche",
+            "aliases": [],
+            "confidence": 0.85,
+        },
+    ]
+)
 
 
 class TestDynamicEntityTypes:
@@ -230,11 +251,15 @@ class TestDynamicEntityTypes:
         assert "8-12 entità" in system
 
     def test_invalid_dynamic_type_falls_back_to_first(self, mock_client):
-        bad_json = json.dumps([{
-            "canonical_name": "test",
-            "entity_type": "nonexistent_type",
-            "confidence": 0.5,
-        }])
+        bad_json = json.dumps(
+            [
+                {
+                    "canonical_name": "test",
+                    "entity_type": "nonexistent_type",
+                    "confidence": 0.5,
+                }
+            ]
+        )
         mock_client.messages.create.return_value = MockResponse(bad_json)
         extractor = ClaudeEntityExtractor(client=mock_client)
         extractor.set_entity_types(LITERATURE_DEFINITIONS)

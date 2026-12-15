@@ -20,12 +20,14 @@ import json
 import os
 import sys
 import tempfile
+
 import pytest
 
 # Make evaluation/ importable
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "evaluation"))
 
 from ws5_v2_metrics import (
+    _overall_gate_status,
     bootstrap_ci,
     compute_dev_holdout_delta,
     compute_per_domain,
@@ -37,9 +39,7 @@ from ws5_v2_metrics import (
     load_golden_set,
     load_pipeline_runs,
     match_triples,
-    _overall_gate_status,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures / helpers
@@ -60,24 +60,26 @@ def _pipeline_triple(subject: str, predicate: str, obj: str, doc_id: str = "") -
 
 def _known_matches() -> dict:
     """5 TP, 2 FP, 3 FN — deterministic fixture."""
-    gs = _make_golden_set([
-        _golden_entry("A", "hasDomain", "X"),         # will be matched → TP
-        _golden_entry("B", "partOf", "Y"),             # will be matched → TP
-        _golden_entry("C", "requiresSkill", "Z"),      # will be matched → TP
-        _golden_entry("D", "atLevel", "W"),            # will be matched → TP
-        _golden_entry("E", "assessedBy", "V"),         # will be matched → TP
-        _golden_entry("F", "hasDomain", "G", "INCORRECT"),  # → FP if pipeline emits it
-        _golden_entry("M", "partOf", "N"),             # not emitted → FN
-        _golden_entry("P", "atLevel", "Q"),            # not emitted → FN
-        _golden_entry("R", "assessedBy", "S"),         # not emitted → FN
-    ])
+    gs = _make_golden_set(
+        [
+            _golden_entry("A", "hasDomain", "X"),  # will be matched → TP
+            _golden_entry("B", "partOf", "Y"),  # will be matched → TP
+            _golden_entry("C", "requiresSkill", "Z"),  # will be matched → TP
+            _golden_entry("D", "atLevel", "W"),  # will be matched → TP
+            _golden_entry("E", "assessedBy", "V"),  # will be matched → TP
+            _golden_entry("F", "hasDomain", "G", "INCORRECT"),  # → FP if pipeline emits it
+            _golden_entry("M", "partOf", "N"),  # not emitted → FN
+            _golden_entry("P", "atLevel", "Q"),  # not emitted → FN
+            _golden_entry("R", "assessedBy", "S"),  # not emitted → FN
+        ]
+    )
     pipeline = [
         _pipeline_triple("A", "hasDomain", "X"),
         _pipeline_triple("B", "partOf", "Y"),
         _pipeline_triple("C", "requiresSkill", "Z"),
         _pipeline_triple("D", "atLevel", "W"),
         _pipeline_triple("E", "assessedBy", "V"),
-        _pipeline_triple("F", "hasDomain", "G"),      # matches INCORRECT golden → FP
+        _pipeline_triple("F", "hasDomain", "G"),  # matches INCORRECT golden → FP
         _pipeline_triple("UNKNOWN", "hasDomain", "X2"),  # no golden match → FP
     ]
     matches = match_triples(gs, pipeline)
@@ -217,12 +219,14 @@ class TestPerPredicate:
 
     def test_per_predicate_values(self):
         """Manual case: 3 TP hasDomain, 1 FP hasDomain, 1 FN hasDomain."""
-        gs = _make_golden_set([
-            _golden_entry("A", "hasDomain", "X"),
-            _golden_entry("B", "hasDomain", "Y"),
-            _golden_entry("C", "hasDomain", "Z"),
-            _golden_entry("D", "hasDomain", "W"),  # not emitted → FN
-        ])
+        gs = _make_golden_set(
+            [
+                _golden_entry("A", "hasDomain", "X"),
+                _golden_entry("B", "hasDomain", "Y"),
+                _golden_entry("C", "hasDomain", "Z"),
+                _golden_entry("D", "hasDomain", "W"),  # not emitted → FN
+            ]
+        )
         pipeline = [
             _pipeline_triple("A", "hasDomain", "X"),
             _pipeline_triple("B", "hasDomain", "Y"),
@@ -262,8 +266,16 @@ def _all_pass_metrics() -> dict:
     """Metrics that should trigger PASS for all evaluable gates."""
     per_pred = {
         rel: {"precision": 0.92, "recall": 0.82, "f1": 0.87, "tp": 20, "fp": 2, "fn": 4, "n": 26}
-        for rel in ["hasDomain", "requiresSkill", "assessedBy", "atLevel", "partOf",
-                    "prerequisiteOf", "relatedTo", "governedBy"]
+        for rel in [
+            "hasDomain",
+            "requiresSkill",
+            "assessedBy",
+            "atLevel",
+            "partOf",
+            "prerequisiteOf",
+            "relatedTo",
+            "governedBy",
+        ]
     }
     return {
         "precision": 0.93,
@@ -279,7 +291,9 @@ def _all_pass_metrics() -> dict:
         "unknown_leakage": 0,
         "regression_green": True,
         "dev_holdout_delta": {"flag": False, "precision_delta": 0.02},
-        "per_domain": {"food_safety": {"precision": 0.91, "tp": 10, "fp": 1, "n": 11, "below_threshold": False}},
+        "per_domain": {
+            "food_safety": {"precision": 0.91, "tp": 10, "fp": 1, "n": 11, "below_threshold": False}
+        },
         "reject_rate": 0.10,
     }
 
@@ -291,21 +305,23 @@ def _some_fail_metrics() -> dict:
         for rel in ["hasDomain", "requiresSkill", "assessedBy", "atLevel", "partOf"]
     }
     return {
-        "precision": 0.78,           # G3 FAIL
-        "recall": 0.60,              # G4 FAIL
-        "f1": 0.68,                  # G5 FAIL
+        "precision": 0.78,  # G3 FAIL
+        "recall": 0.60,  # G4 FAIL
+        "f1": 0.68,  # G5 FAIL
         "tp": 78,
         "fp": 22,
         "fn": 52,
         "precision_ci_lower": 0.75,  # G3 CI FAIL
-        "kappa_global": 0.70,        # G1 FAIL (< 0.80)
+        "kappa_global": 0.70,  # G1 FAIL (< 0.80)
         "kappa_per_relation": {"hasDomain": 0.65},  # G2 FAIL
         "per_predicate": per_pred,
-        "unknown_leakage": 3,        # G8 FAIL
-        "regression_green": False,   # G9 FAIL
+        "unknown_leakage": 3,  # G8 FAIL
+        "regression_green": False,  # G9 FAIL
         "dev_holdout_delta": {"flag": True, "precision_delta": 0.08},  # R1 FAIL
-        "per_domain": {"food_safety": {"precision": 0.75, "tp": 6, "fp": 2, "n": 8, "below_threshold": True}},  # R2 FAIL
-        "reject_rate": 0.40,         # R3 FAIL
+        "per_domain": {
+            "food_safety": {"precision": 0.75, "tp": 6, "fp": 2, "n": 8, "below_threshold": True}
+        },  # R2 FAIL
+        "reject_rate": 0.40,  # R3 FAIL
     }
 
 
@@ -323,26 +339,38 @@ class TestQualityGates:
         assert len(failing) >= 3, f"Expected >= 3 FAIL gates, got {failing}"
 
     def test_g1_kappa_global_pass(self):
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "kappa_global": 0.85})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "kappa_global": 0.85}
+        )
         assert gates["G1_kappa_global"]["status"] == "PASS"
 
     def test_g1_kappa_global_fail(self):
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "kappa_global": 0.75})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "kappa_global": 0.75}
+        )
         assert gates["G1_kappa_global"]["status"] == "FAIL"
 
     def test_g3_precision_fail_low_ci(self):
         """Precision passes but CI lower fails."""
-        gates = compute_quality_gates({
-            "precision": 0.91, "recall": 0.80, "f1": 0.85,
-            "precision_ci_lower": 0.87,  # below 0.88
-        })
+        gates = compute_quality_gates(
+            {
+                "precision": 0.91,
+                "recall": 0.80,
+                "f1": 0.85,
+                "precision_ci_lower": 0.87,  # below 0.88
+            }
+        )
         assert gates["G3_precision_global"]["status"] == "FAIL"
 
     def test_g3_precision_pass(self):
-        gates = compute_quality_gates({
-            "precision": 0.92, "recall": 0.80, "f1": 0.86,
-            "precision_ci_lower": 0.89,
-        })
+        gates = compute_quality_gates(
+            {
+                "precision": 0.92,
+                "recall": 0.80,
+                "f1": 0.86,
+                "precision_ci_lower": 0.89,
+            }
+        )
         assert gates["G3_precision_global"]["status"] == "PASS"
 
     def test_g4_recall_fail(self):
@@ -356,28 +384,46 @@ class TestQualityGates:
     def test_g6_critical_relations_missing(self):
         """hasDomain has only 3 samples → G6 FAIL."""
         per_pred = {"hasDomain": {"precision": 0.92, "n": 3}}
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "per_predicate": per_pred})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "per_predicate": per_pred}
+        )
         assert gates["G6_critical_relation_samples"]["status"] == "FAIL"
         assert "hasDomain" in gates["G6_critical_relation_samples"]["missing"]
 
     def test_g7_per_relation_precision_fail(self):
         """hasDomain n=10 but precision=0.80 → G7 FAIL."""
         per_pred = {
-            "hasDomain": {"precision": 0.80, "n": 10, "tp": 8, "fp": 2, "fn": 1, "recall": 0.88, "f1": 0.84},
+            "hasDomain": {
+                "precision": 0.80,
+                "n": 10,
+                "tp": 8,
+                "fp": 2,
+                "fn": 1,
+                "recall": 0.88,
+                "f1": 0.84,
+            },
         }
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "per_predicate": per_pred})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "per_predicate": per_pred}
+        )
         assert gates["G7_per_relation_precision"]["status"] == "FAIL"
 
     def test_g8_unknown_leakage_fail(self):
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "unknown_leakage": 2})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "unknown_leakage": 2}
+        )
         assert gates["G8_unknown_leakage"]["status"] == "FAIL"
 
     def test_r3_reject_rate_fail(self):
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "reject_rate": 0.35})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "reject_rate": 0.35}
+        )
         assert gates["R3_reject_rate"]["status"] == "FAIL"
 
     def test_r3_reject_rate_pass(self):
-        gates = compute_quality_gates({"precision": 0.92, "recall": 0.80, "f1": 0.86, "reject_rate": 0.20})
+        gates = compute_quality_gates(
+            {"precision": 0.92, "recall": 0.80, "f1": 0.86, "reject_rate": 0.20}
+        )
         assert gates["R3_reject_rate"]["status"] == "PASS"
 
     def test_skip_when_not_provided(self):
@@ -419,6 +465,7 @@ class TestRejectRate:
 
     def test_over_threshold_warns(self):
         import warnings
+
         pm = {"triples_generated": 100, "triples_passed_shacl": 60}
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter("always")
@@ -527,10 +574,14 @@ class TestMatchTriples:
     def test_adjudicated_label_field(self):
         """Golden entries using adjudicated_label are handled."""
         gs = {
-            "golden_set": [{
-                "subject": "A", "predicate": "partOf", "object": "B",
-                "adjudicated_label": "CORRECT",
-            }]
+            "golden_set": [
+                {
+                    "subject": "A",
+                    "predicate": "partOf",
+                    "object": "B",
+                    "adjudicated_label": "CORRECT",
+                }
+            ]
         }
         pipeline = [_pipeline_triple("A", "partOf", "B")]
         m = match_triples(gs, pipeline)
@@ -551,7 +602,9 @@ class TestMatchTriples:
 class TestLoadHelpers:
     def test_load_golden_set_from_file(self):
         data = {"golden_set": [_golden_entry("A", "hasDomain", "X")], "metadata": {}}
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False, encoding="utf-8") as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", delete=False, encoding="utf-8"
+        ) as f:
             json.dump(data, f)
             path = f.name
         loaded = load_golden_set(path)
@@ -560,7 +613,9 @@ class TestLoadHelpers:
 
     def test_load_pipeline_runs_from_file(self):
         data = {"runs": [{"run_index": 1, "triples_generated": 10}], "metadata": {}}
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False, encoding="utf-8") as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", delete=False, encoding="utf-8"
+        ) as f:
             json.dump(data, f)
             path = f.name
         loaded = load_pipeline_runs(path)
@@ -575,10 +630,12 @@ class TestLoadHelpers:
 
 class TestPerDomain:
     def test_per_domain_above_threshold(self):
-        gs = _make_golden_set([
-            _golden_entry("A", "hasDomain", "X"),
-            _golden_entry("B", "hasDomain", "Y"),
-        ])
+        gs = _make_golden_set(
+            [
+                _golden_entry("A", "hasDomain", "X"),
+                _golden_entry("B", "hasDomain", "Y"),
+            ]
+        )
         pipeline = [
             _pipeline_triple("A", "hasDomain", "X", doc_id="doc1"),
             _pipeline_triple("B", "hasDomain", "Y", doc_id="doc1"),
@@ -591,9 +648,11 @@ class TestPerDomain:
         assert result["food_safety"]["below_threshold"] is False
 
     def test_per_domain_below_threshold(self):
-        gs = _make_golden_set([
-            _golden_entry("A", "hasDomain", "X"),
-        ])
+        gs = _make_golden_set(
+            [
+                _golden_entry("A", "hasDomain", "X"),
+            ]
+        )
         pipeline = [
             _pipeline_triple("A", "hasDomain", "X", doc_id="doc2"),
             _pipeline_triple("BAD", "hasDomain", "NOTHING", doc_id="doc2"),

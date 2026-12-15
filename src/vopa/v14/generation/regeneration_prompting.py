@@ -7,7 +7,6 @@ from typing import Any
 from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.config import CourseConfig
 
-
 _REWRITE_MODE_GUIDANCE = {
     "refine": "Migliora chiarezza, precisione e flusso senza cambiare inutilmente la struttura.",
     "expand": "Aggiungi contesto utile, esempi e passaggi intermedi senza introdurre dettagli non supportati.",
@@ -97,7 +96,9 @@ def build_regeneration_prompt_brief(
         lines.append(f"- target_beat_indices: {target_beats}")
     if preserve:
         lines.append(f"- preserve: {preserve}")
-        lines.append("- preserve_guidance: non dipendere da cambi su campi dichiarati come preservati dal runtime.")
+        lines.append(
+            "- preserve_guidance: non dipendere da cambi su campi dichiarati come preservati dal runtime."
+        )
     if contract.get("target_bloom_level"):
         lines.append(f"- target_bloom_level: {contract['target_bloom_level']}")
     if contract.get("instructions"):

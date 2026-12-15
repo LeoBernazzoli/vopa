@@ -46,9 +46,7 @@ class Document(UUIDPrimaryKeyMixin, Base):
     uploaded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, server_default=text("now()")
     )
-    processing_started_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True)
-    )
+    processing_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     # Full-text search vector

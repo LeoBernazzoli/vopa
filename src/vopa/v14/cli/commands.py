@@ -1,22 +1,22 @@
 """VOPA CLI commands — ingest, generate, list, inspect, delete, run."""
 
 import argparse
-from copy import deepcopy
 import json
 import logging
 import os
 import sys
 import time
+from copy import deepcopy
 from pathlib import Path
-from typing import Optional
 
 from vopa.v14.storage.config import get_default_db_path
 
 logger = logging.getLogger(__name__)
 
 
-def _get_store(db_path: Optional[str] = None):
+def _get_store(db_path: str | None = None):
     from vopa.v14.storage.sqlite_store import SQLiteCKBStore
+
     path = db_path or str(get_default_db_path())
     return SQLiteCKBStore(path)
 
@@ -55,6 +55,7 @@ def _build_course_config(config_data: dict):
     )
     from vopa.v14.models.enums import (
         AssessmentStyle,
+        BloomLevel,
         CheckFrequency,
         CourseDifficulty,
         CourseStatus,
@@ -63,7 +64,6 @@ def _build_course_config(config_data: dict):
         Seniority,
         Tone,
         VoiceFlexibility,
-        BloomLevel,
     )
 
     data = config_data or {}
@@ -213,7 +213,9 @@ def _autofill_scope_documents(config, ckb) -> None:
 
     known_doc_ids = set(ckb.documents.keys())
     current_docs = config.scope.source_documents or []
-    docs_are_valid = bool(current_docs) and all(d.document_id in known_doc_ids for d in current_docs)
+    docs_are_valid = bool(current_docs) and all(
+        d.document_id in known_doc_ids for d in current_docs
+    )
     if docs_are_valid:
         return
     if not known_doc_ids:
@@ -283,9 +285,7 @@ def cmd_ingest(args: argparse.Namespace) -> None:
     if priorities_arg:
         priorities = [p.strip().lower() for p in priorities_arg.split(",") if p.strip()]
         if len(priorities) != len(pdf_paths):
-            raise ValueError(
-                f"--priorities expects {len(pdf_paths)} values, got {len(priorities)}"
-            )
+            raise ValueError(f"--priorities expects {len(pdf_paths)} values, got {len(priorities)}")
     else:
         priorities = ["primary"] * len(pdf_paths)
 
@@ -326,7 +326,7 @@ def cmd_ingest(args: argparse.Namespace) -> None:
         source_filename=(
             Path(pdf_paths[0]).name
             if len(pdf_paths) == 1
-            else f"{Path(pdf_paths[0]).name} +{len(pdf_paths)-1}"
+            else f"{Path(pdf_paths[0]).name} +{len(pdf_paths) - 1}"
         ),
         source_file_hash="",
         page_range=args.pages,
@@ -337,15 +337,18 @@ def cmd_ingest(args: argparse.Namespace) -> None:
 
     ckb_id = store.save(ckb, metadata)
     stats = ckb.stats()
-    print(f"CKB {ckb_id} saved ({len(pdf_paths)} doc). "
-          f"{stats['entities']} entities, {stats['relations']} relations, "
-          f"{stats['chunks']} chunks. ({elapsed:.1f}s)")
+    print(
+        f"CKB {ckb_id} saved ({len(pdf_paths)} doc). "
+        f"{stats['entities']} entities, {stats['relations']} relations, "
+        f"{stats['chunks']} chunks. ({elapsed:.1f}s)"
+    )
     store.close()
 
 
 def cmd_generate(args: argparse.Namespace) -> None:
     """Generate course package from a saved CKB."""
     import yaml
+
     from vopa.v14.factory import create_generation_pipeline
     from vopa.v14.models.blueprint import CourseBlueprint
 
@@ -362,9 +365,9 @@ def cmd_generate(args: argparse.Namespace) -> None:
     anthropic_client = None
 
     pipeline = create_generation_pipeline(
-        ckb=ckb, 
+        ckb=ckb,
         anthropic_client=anthropic_client,
-        openrouter_api_key=os.getenv("OPENROUTER_API_KEY")
+        openrouter_api_key=os.getenv("OPENROUTER_API_KEY"),
     )
     blueprint_only = bool(getattr(args, "blueprint_only", False))
     blueprint_path = getattr(args, "blueprint", None)
@@ -449,6 +452,7 @@ def cmd_export(args: argparse.Namespace) -> None:
         anthropic_client = None
         try:
             import anthropic
+
             anthropic_client = anthropic.Anthropic()
         except Exception:
             pass
@@ -465,10 +469,7 @@ def cmd_export(args: argparse.Namespace) -> None:
 
     exporter = get_exporter(args.format)
     result = exporter.export(package, output_path)
-    print(
-        f"Exported {result.format} to {result.output_path} "
-        f"({result.file_size_bytes} bytes)."
-    )
+    print(f"Exported {result.format} to {result.output_path} ({result.file_size_bytes} bytes).")
 
 
 def cmd_list(args: argparse.Namespace) -> None:
@@ -482,14 +483,18 @@ def cmd_list(args: argparse.Namespace) -> None:
         return
 
     # Header
-    print(f"{'ID':<14} {'Name':<20} {'Source':<25} {'Entities':>8} {'Relations':>9} {'Chunks':>6} {'Date'}")
+    print(
+        f"{'ID':<14} {'Name':<20} {'Source':<25} {'Entities':>8} {'Relations':>9} {'Chunks':>6} {'Date'}"
+    )
     print("-" * 100)
 
     for m in entries:
         name = m.name or "-"
         date_str = m.created_at.strftime("%Y-%m-%d %H:%M")
-        print(f"{m.ckb_id:<14} {name:<20} {m.source_filename:<25} "
-              f"{m.n_entities:>8} {m.n_relations:>9} {m.n_chunks:>6} {date_str}")
+        print(
+            f"{m.ckb_id:<14} {name:<20} {m.source_filename:<25} "
+            f"{m.n_entities:>8} {m.n_relations:>9} {m.n_chunks:>6} {date_str}"
+        )
 
         if args.verbose:
             for tname, tcount in sorted(m.entity_types.items()):
@@ -512,7 +517,9 @@ def cmd_inspect(args: argparse.Namespace) -> None:
     if metadata.page_range:
         print(f"Pages: {metadata.page_range}")
     print(f"Created: {metadata.created_at.strftime('%Y-%m-%d %H:%M')}")
-    print(f"Pipeline: v{metadata.pipeline_version} / {metadata.parser_used} / {metadata.extraction_model}")
+    print(
+        f"Pipeline: v{metadata.pipeline_version} / {metadata.parser_used} / {metadata.extraction_model}"
+    )
     print(f"Ingestion time: {metadata.ingestion_time_seconds:.1f}s")
     print()
 
@@ -529,7 +536,9 @@ def cmd_inspect(args: argparse.Namespace) -> None:
         print("Entity Type Definitions:")
         for etd in ckb.entity_type_definitions:
             count = len(ckb.find_entities_by_type(etd.name))
-            print(f"  {etd.name}: {count} entities (bloom={etd.bloom_default}, base={etd.base_type})")
+            print(
+                f"  {etd.name}: {count} entities (bloom={etd.bloom_default}, base={etd.base_type})"
+            )
     print()
 
     # Top entities by importance
@@ -567,8 +576,9 @@ def cmd_delete(args: argparse.Namespace) -> None:
 def cmd_run(args: argparse.Namespace) -> None:
     """Backward-compatible: ingest + generate in one shot."""
     import yaml
+
     from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-    from vopa.v14.factory import create_ingestion_pipeline, create_generation_pipeline
+    from vopa.v14.factory import create_generation_pipeline, create_ingestion_pipeline
 
     ckb = CompanyKnowledgeBase()
 
@@ -577,6 +587,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     if args.model and args.model != "simple":
         try:
             import anthropic
+
             anthropic_client = anthropic.Anthropic()
         except Exception:
             pass
@@ -615,8 +626,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     with open(output_path, "w") as f:
         json.dump(package.to_dict(), f, indent=2, ensure_ascii=False)
 
-    print(f"Package saved to {output_path}. "
-          f"{len(package.modules)} modules.")
+    print(f"Package saved to {output_path}. {len(package.modules)} modules.")
 
     if not args.skip_voice:
         from vopa.v14.factory import create_voice_renderer
@@ -639,6 +649,7 @@ def cmd_review(args: argparse.Namespace) -> None:
     package = _load_package_from_json(args.package)
 
     from vopa.v14.generation.review_state_machine import ReviewStateMachine
+
     sm = ReviewStateMachine(package)
 
     print(f"Review state: {sm.state.value}")
@@ -647,7 +658,9 @@ def cmd_review(args: argparse.Namespace) -> None:
 
     if args.verbose:
         for entry in sm.audit_log:
-            print(f"  [{entry.get('timestamp', '?')}] {entry.get('operation', '?')} -> {entry.get('target', '?')} (by {entry.get('actor', '?')})")
+            print(
+                f"  [{entry.get('timestamp', '?')}] {entry.get('operation', '?')} -> {entry.get('target', '?')} (by {entry.get('actor', '?')})"
+            )
 
 
 def cmd_edit(args: argparse.Namespace) -> None:
@@ -719,8 +732,7 @@ def main() -> None:
     p_ingest.add_argument("--pages", help="Page range (e.g. 126-146)")
     p_ingest.add_argument(
         "--priorities",
-        help="Comma-separated priorities per file (e.g. primary,supporting). "
-             "Default: all primary",
+        help="Comma-separated priorities per file (e.g. primary,supporting). Default: all primary",
     )
     p_ingest.add_argument(
         "--parser",
@@ -729,7 +741,9 @@ def main() -> None:
     )
     p_ingest.add_argument("--name", help="Optional name for the CKB")
     p_ingest.add_argument("--model", help="Extraction model (default: simple)")
-    p_ingest.add_argument("--no-normalize", action="store_true", help="Disable entity normalization")
+    p_ingest.add_argument(
+        "--no-normalize", action="store_true", help="Disable entity normalization"
+    )
     p_ingest.add_argument(
         "--ocr-backend",
         choices=["local", "mock", "mistral", "replicate", "vllm", "http"],
@@ -760,7 +774,9 @@ def main() -> None:
 
     # export
     p_export = subparsers.add_parser("export", help="Export course to SCORM/slides/markdown")
-    p_export.add_argument("ckb_id", nargs="?", help="CKB ID or name (optional if --package is used)")
+    p_export.add_argument(
+        "ckb_id", nargs="?", help="CKB ID or name (optional if --package is used)"
+    )
     p_export.add_argument("--config", help="Path to config YAML (required without --package)")
     p_export.add_argument("--package", help="Path to pre-generated package JSON")
     p_export.add_argument("--format", required=True, choices=["markdown", "scorm", "slides"])
@@ -798,7 +814,9 @@ def main() -> None:
     p_run.add_argument("--model", help="Extraction model")
     p_run.add_argument("--name", help="Optional run name (reserved for compatibility)")
     p_run.add_argument("--no-normalize", action="store_true", help="Disable entity normalization")
-    p_run.add_argument("--skip-voice", action="store_true", help="Skip voice rendering (skeleton only)")
+    p_run.add_argument(
+        "--skip-voice", action="store_true", help="Skip voice rendering (skeleton only)"
+    )
     p_run.add_argument("--output", help="Output path")
 
     # review
@@ -809,11 +827,20 @@ def main() -> None:
     # edit
     p_edit = subparsers.add_parser("edit", help="Apply structured edit to a package")
     p_edit.add_argument("package", help="Path to package JSON")
-    p_edit.add_argument("--operation", required=True,
-                        choices=["split_module", "merge_modules", "move_entity",
-                                 "set_module_bloom_target", "force_include_topic",
-                                 "force_exclude_topic", "regenerate_module"],
-                        help="Edit operation type")
+    p_edit.add_argument(
+        "--operation",
+        required=True,
+        choices=[
+            "split_module",
+            "merge_modules",
+            "move_entity",
+            "set_module_bloom_target",
+            "force_include_topic",
+            "force_exclude_topic",
+            "regenerate_module",
+        ],
+        help="Edit operation type",
+    )
     p_edit.add_argument("--params", required=True, help="JSON params for the operation")
     p_edit.add_argument("--actor", help="Who is making this edit")
     p_edit.add_argument("--reason", help="Why this edit is being made")
@@ -822,7 +849,9 @@ def main() -> None:
     # approve
     p_approve = subparsers.add_parser("approve", help="Approve or submit package for review")
     p_approve.add_argument("package", help="Path to package JSON")
-    p_approve.add_argument("--submit", action="store_true", help="Submit for review instead of approving")
+    p_approve.add_argument(
+        "--submit", action="store_true", help="Submit for review instead of approving"
+    )
     p_approve.add_argument("--actor", help="Who is approving")
     p_approve.add_argument("--output", help="Output path (default: overwrite input)")
 
@@ -862,5 +891,6 @@ def main() -> None:
         print(f"Error: {e}", file=sys.stderr)
         if args.verbose:
             import traceback
+
             traceback.print_exc()
         sys.exit(1)

@@ -1,19 +1,20 @@
 """Tests for SelectiveRegenerator — scoped and full regeneration."""
 
-import pytest
 from copy import deepcopy
 from uuid import uuid4
 
+import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
-from vopa.v14.models.admin import AdminInstructions
-from vopa.v14.generation.beat_identity import assign_stable_beat_ids
 from vopa.v14.generation.assessment_identity import assign_stable_assessment_question_ids
+from vopa.v14.generation.beat_identity import assign_stable_beat_ids
 from vopa.v14.generation.selective_regenerator import (
     ScopedRegenerationError,
     SelectiveRegenerator,
 )
-from vopa.v14.models.config import CourseConfig
+from vopa.v14.models.admin import AdminInstructions
 from vopa.v14.models.ckb import Chunk, Entity, EntitySource
+from vopa.v14.models.config import CourseConfig
 from vopa.v14.models.enums import (
     AssessmentStyle,
     BeatType,
@@ -33,7 +34,6 @@ from vopa.v14.models.runtime import (
     RuntimeMetadata,
     VisualAssetRef,
 )
-
 
 # ── Helpers ──
 
@@ -172,7 +172,9 @@ class CaptureRegenerationLLM:
             return []
         if "punti chiave semantici" in system_lower:
             self.prompts["assessment"].append(user_prompt)
-            return {"key_points": ["concetto chiave verificabile", "applicazione nel contesto reale"]}
+            return {
+                "key_points": ["concetto chiave verificabile", "applicazione nel contesto reale"]
+            }
         if "risposte errate" in system_lower:
             self.prompts["assessment"].append(user_prompt)
             return [
@@ -243,6 +245,7 @@ class TestSelectiveRegenerator:
         # But the skeleton should be new (different beat IDs since regeneration
         # creates new beats with new UUIDs)
         new_beat_ids = [b.id for b in result.modules[1].skeleton.beats]
+        assert set(new_beat_ids).isdisjoint(original_mod1_beat_ids)
         # The regenerated module has beats (skeleton_generator template fallback)
         assert len(result.modules[1].skeleton.beats) > 0
 
@@ -487,8 +490,7 @@ class TestSelectiveRegenerator:
         assert "preserve: ['title', 'objectives']" in joined
         assert "instructions: Rendi l'assessment piu diagnostico" in joined
         assert not any(
-            "prompt_target: skeleton_content_points" in prompt
-            for prompt in llm.prompts["skeleton"]
+            "prompt_target: skeleton_content_points" in prompt for prompt in llm.prompts["skeleton"]
         )
 
     def test_unsafe_scoped_raises_error(self):

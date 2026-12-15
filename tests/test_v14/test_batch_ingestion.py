@@ -111,13 +111,15 @@ def test_batch_priority_uses_supporting_without_overriding_primary(tmp_path: Pat
                 definition = "Primary definition"
             else:
                 definition = "Supporting definition that should not win"
-            return [{
-                "canonical_name": "Shared",
-                "entity_type": "concept",
-                "definition": definition,
-                "aliases": [],
-                "confidence": 0.8,
-            }]
+            return [
+                {
+                    "canonical_name": "Shared",
+                    "entity_type": "concept",
+                    "definition": definition,
+                    "aliases": [],
+                    "confidence": 0.8,
+                }
+            ]
 
     pipeline = IngestionPipeline(
         ckb=CompanyKnowledgeBase(),
@@ -208,7 +210,10 @@ def test_cmd_ingest_accepts_multiple_files(tmp_path: Path, capsys):
         ocr_backend="mock",
     )
 
-    with patch("vopa.v14.cli.commands._get_store", return_value=store), patch.object(store, "close"):
+    with (
+        patch("vopa.v14.cli.commands._get_store", return_value=store),
+        patch.object(store, "close"),
+    ):
         cmd_ingest(args)
 
     out = capsys.readouterr().out
@@ -237,7 +242,10 @@ def test_cmd_ingest_priorities_length_mismatch_raises(tmp_path: Path):
         ocr_backend="mock",
     )
 
-    with patch("vopa.v14.cli.commands._get_store", return_value=store), patch.object(store, "close"):
+    with (
+        patch("vopa.v14.cli.commands._get_store", return_value=store),
+        patch.object(store, "close"),
+    ):
         with pytest.raises(ValueError):
             cmd_ingest(args)
 
@@ -262,7 +270,10 @@ def test_cmd_ingest_defaults_all_primary_when_priorities_missing(tmp_path: Path,
         ocr_backend="mock",
     )
 
-    with patch("vopa.v14.cli.commands._get_store", return_value=store), patch.object(store, "close"):
+    with (
+        patch("vopa.v14.cli.commands._get_store", return_value=store),
+        patch.object(store, "close"),
+    ):
         cmd_ingest(args)
 
     out = capsys.readouterr().out

@@ -25,18 +25,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from ws5_v2_metrics import (
+    QUALITY_GATE_THRESHOLDS,
+    _overall_gate_status,
+    bootstrap_ci,
+    compute_dev_holdout_delta,
+    compute_per_domain,
+    compute_per_predicate,
+    compute_precision_recall_f1,
+    compute_quality_gates,
     load_golden_set,
     match_triples,
-    compute_precision_recall_f1,
-    compute_per_predicate,
-    bootstrap_ci,
-    compute_per_domain,
-    compute_reject_rate,
-    compute_dev_holdout_delta,
-    compute_quality_gates,
-    format_gates_report,
-    _overall_gate_status,
-    QUALITY_GATE_THRESHOLDS,
 )
 
 EVAL_DIR = Path(__file__).parent
@@ -84,6 +82,7 @@ DOC_DOMAIN_MAP = {
 # Hard-stop guards
 # ---------------------------------------------------------------------------
 
+
 def hard_stop(reason: str, value: float = None, threshold: float = None):
     msg = f"\n!!! HARD STOP: {reason}"
     if value is not None and threshold is not None:
@@ -97,6 +96,7 @@ def hard_stop(reason: str, value: float = None, threshold: float = None):
 # Triple loading and filtering
 # ---------------------------------------------------------------------------
 
+
 def load_post_filter_triples(triples_data: dict) -> list[dict]:
     """Return only post-filter (accepted) triples."""
     return [t for t in triples_data["triples"] if t["filter_status"] == "post_filter"]
@@ -107,7 +107,9 @@ def filter_triples_by_docs(triples: list[dict], doc_ids: set[str]) -> list[dict]
     return [t for t in triples if t["document_id"] in doc_ids]
 
 
-def filter_golden_by_docs(golden_set: dict, doc_ids: set[str], include_no_doc_id: bool = True) -> dict:
+def filter_golden_by_docs(
+    golden_set: dict, doc_ids: set[str], include_no_doc_id: bool = True
+) -> dict:
     """Return a golden_set dict filtered to entries matching doc_ids.
 
     Args:
@@ -134,7 +136,10 @@ def filter_golden_by_docs(golden_set: dict, doc_ids: set[str], include_no_doc_id
 # Reject rate from manifest
 # ---------------------------------------------------------------------------
 
-def compute_reject_rate_from_manifest(manifest: dict, filtered_doc_ids: set[str] | None = None) -> float:
+
+def compute_reject_rate_from_manifest(
+    manifest: dict, filtered_doc_ids: set[str] | None = None
+) -> float:
     """Compute reject rate from the dataset manifest.
 
     If filtered_doc_ids provided, only count those documents.
@@ -159,9 +164,18 @@ def compute_reject_rate_from_manifest(manifest: dict, filtered_doc_ids: set[str]
 # ---------------------------------------------------------------------------
 
 KNOWN_PREDICATES = {
-    "hasDomain", "partOf", "requiresSkill", "assessedBy", "atLevel",
-    "prerequisiteOf", "performedBy", "measuredBy", "usesTool",
-    "hasResponsibility", "governedBy", "relatedTo",
+    "hasDomain",
+    "partOf",
+    "requiresSkill",
+    "assessedBy",
+    "atLevel",
+    "prerequisiteOf",
+    "performedBy",
+    "measuredBy",
+    "usesTool",
+    "hasResponsibility",
+    "governedBy",
+    "relatedTo",
 }
 
 
@@ -173,6 +187,7 @@ def check_unknown_leakage(triples: list[dict]) -> int:
 # ---------------------------------------------------------------------------
 # Markdown report builders
 # ---------------------------------------------------------------------------
+
 
 def format_split_gates_report(
     split_name: str,
@@ -192,8 +207,8 @@ def format_split_gates_report(
         "",
         "## Dataset",
         "",
-        f"| Item | Count |",
-        f"|------|-------|",
+        "| Item | Count |",
+        "|------|-------|",
         f"| Documents in split | {len(doc_ids)} |",
         f"| Pipeline triples (post-filter) | {n_triples} |",
         f"| Golden set entries | {n_golden} |",
@@ -263,7 +278,9 @@ def format_split_gates_report(
         f1 = pdata.get("f1", 0.0)
         gate_status = ""
         if n >= QUALITY_GATE_THRESHOLDS["critical_relation_min_samples"]:
-            gate_status = "PASS" if prec >= QUALITY_GATE_THRESHOLDS["relation_precision_min"] else "**FAIL**"
+            gate_status = (
+                "PASS" if prec >= QUALITY_GATE_THRESHOLDS["relation_precision_min"] else "**FAIL**"
+            )
         lines.append(
             f"| {pred} | {pdata['tp']} | {pdata['fp']} | {pdata['fn']} | {n} "
             f"| {prec:.1%} | {rec:.1%} | {f1:.1%} | {gate_status} |"
@@ -347,14 +364,17 @@ def format_delta_report(
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main():
     print("=== WS5 V2 Quality Gates Computation ===")
 
     # Load inputs
     print("Loading golden set...")
     golden_set = load_golden_set(str(GOLDEN_SET_FILE))
-    print(f"  Golden set: {len(golden_set.get('golden_set', []))} entries "
-          f"({golden_set.get('correct_count', '?')} CORRECT, {golden_set.get('incorrect_count', '?')} INCORRECT)")
+    print(
+        f"  Golden set: {len(golden_set.get('golden_set', []))} entries "
+        f"({golden_set.get('correct_count', '?')} CORRECT, {golden_set.get('incorrect_count', '?')} INCORRECT)"
+    )
 
     print("Loading pipeline triples...")
     triples_data = json.loads(TRIPLES_FILE.read_text(encoding="utf-8"))
@@ -390,11 +410,15 @@ def main():
     holdout_golden = filter_golden_by_docs(golden_set, holdout_doc_ids, include_no_doc_id=False)
     # For split delta, use only doc-anchored entries to avoid double-counting
     dev_golden_anchored = filter_golden_by_docs(golden_set, dev_doc_ids, include_no_doc_id=False)
-    holdout_golden_anchored = filter_golden_by_docs(golden_set, holdout_doc_ids, include_no_doc_id=False)
+    holdout_golden_anchored = filter_golden_by_docs(
+        golden_set, holdout_doc_ids, include_no_doc_id=False
+    )
     print(f"  Dev golden entries (all+no-doc-id): {len(dev_golden.get('golden_set', []))}")
     print(f"  Holdout golden entries (doc-anchored): {len(holdout_golden.get('golden_set', []))}")
     print(f"  Dev golden (doc-anchored only): {len(dev_golden_anchored.get('golden_set', []))}")
-    print(f"  Holdout golden (doc-anchored only): {len(holdout_golden_anchored.get('golden_set', []))}")
+    print(
+        f"  Holdout golden (doc-anchored only): {len(holdout_golden_anchored.get('golden_set', []))}"
+    )
 
     # Unknown leakage check
     leakage = check_unknown_leakage(all_post_filter)
@@ -417,7 +441,9 @@ def main():
     global_matches = match_triples(golden_set, all_post_filter)
     global_prf = compute_precision_recall_f1(global_matches)
     print(f"  TP={global_prf['tp']}, FP={global_prf['fp']}, FN={global_prf['fn']}")
-    print(f"  Precision={global_prf['precision']:.1%}, Recall={global_prf['recall']:.1%}, F1={global_prf['f1']:.1%}")
+    print(
+        f"  Precision={global_prf['precision']:.1%}, Recall={global_prf['recall']:.1%}, F1={global_prf['f1']:.1%}"
+    )
 
     # --- Dev metrics ---
     # Dev: dev triples (by doc) matched against dev-anchored golden + no-doc-id golden
@@ -425,7 +451,9 @@ def main():
     dev_matches = match_triples(dev_golden, dev_triples)
     dev_prf = compute_precision_recall_f1(dev_matches)
     print(f"  TP={dev_prf['tp']}, FP={dev_prf['fp']}, FN={dev_prf['fn']}")
-    print(f"  Precision={dev_prf['precision']:.1%}, Recall={dev_prf['recall']:.1%}, F1={dev_prf['f1']:.1%}")
+    print(
+        f"  Precision={dev_prf['precision']:.1%}, Recall={dev_prf['recall']:.1%}, F1={dev_prf['f1']:.1%}"
+    )
 
     # Bootstrap CI for dev (use global precision since dev includes most triples)
     dev_labels = [True] * dev_prf["tp"] + [False] * dev_prf["fp"]
@@ -452,7 +480,9 @@ def main():
     holdout_matches = match_triples(holdout_golden, holdout_triples)
     holdout_prf = compute_precision_recall_f1(holdout_matches)
     print(f"  TP={holdout_prf['tp']}, FP={holdout_prf['fp']}, FN={holdout_prf['fn']}")
-    print(f"  Precision={holdout_prf['precision']:.1%}, Recall={holdout_prf['recall']:.1%}, F1={holdout_prf['f1']:.1%}")
+    print(
+        f"  Precision={holdout_prf['precision']:.1%}, Recall={holdout_prf['recall']:.1%}, F1={holdout_prf['f1']:.1%}"
+    )
 
     holdout_labels = [True] * holdout_prf["tp"] + [False] * holdout_prf["fp"]
     holdout_ci_lower, holdout_ci_upper = bootstrap_ci(holdout_labels, n_resamples=1000, seed=42)
@@ -473,7 +503,7 @@ def main():
     }
     holdout_gates = compute_quality_gates(holdout_metrics_full)
 
-    print(f"\n--- Global Metrics Summary ---")
+    print("\n--- Global Metrics Summary ---")
     print(f"  Global precision: {global_prf['precision']:.1%}")
     print(f"  Global recall: {global_prf['recall']:.1%}")
     print(f"  Global F1: {global_prf['f1']:.1%}")
@@ -543,12 +573,12 @@ def main():
 
 | Metric | Value |
 |--------|-------|
-| Precision | {global_prf['precision']:.1%} |
-| Recall | {global_prf['recall']:.1%} |
-| F1 | {global_prf['f1']:.1%} |
-| TP | {global_prf['tp']} |
-| FP | {global_prf['fp']} |
-| FN | {global_prf['fn']} |
+| Precision | {global_prf["precision"]:.1%} |
+| Recall | {global_prf["recall"]:.1%} |
+| F1 | {global_prf["f1"]:.1%} |
+| TP | {global_prf["tp"]} |
+| FP | {global_prf["fp"]} |
+| FN | {global_prf["fn"]} |
 | Reject rate | {reject_rate:.1%} |
 """
     OUTPUT_DELTA.write_text(delta_report, encoding="utf-8")

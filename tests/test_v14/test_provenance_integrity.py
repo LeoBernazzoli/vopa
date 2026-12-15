@@ -13,7 +13,7 @@ import pytest
 EXTRACT_DIR = Path(__file__).resolve().parent.parent.parent / "scripts" / "experiments" / "vopa15"
 sys.path.insert(0, str(EXTRACT_DIR))
 
-from extract import split_sections, group_sections, _split_by_paragraphs  # noqa: E402
+from extract import _split_by_paragraphs, group_sections, split_sections  # noqa: E402
 
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 
@@ -32,7 +32,9 @@ def _load_fixture(name: str) -> str:
     return path.read_text(encoding="utf-8")
 
 
-@pytest.fixture(params=D04_FIXTURES, ids=[f.replace("doc_", "").replace(".md", "") for f in D04_FIXTURES])
+@pytest.fixture(
+    params=D04_FIXTURES, ids=[f.replace("doc_", "").replace(".md", "") for f in D04_FIXTURES]
+)
 def fixture_text(request):
     return _load_fixture(request.param)
 
@@ -60,7 +62,7 @@ class TestSplitSectionsOffsets:
         """text[chunk_start:chunk_end] must contain the section content."""
         sections = split_sections(fixture_text)
         for s in sections:
-            raw_span = fixture_text[s["chunk_start"]:s["chunk_end"]]
+            raw_span = fixture_text[s["chunk_start"] : s["chunk_end"]]
             # The raw span should contain the section content
             # (exact match may differ by whitespace at boundaries)
             content_stripped = s["content"].strip()
@@ -108,7 +110,7 @@ class TestGroupSectionsOffsets:
             pytest.skip("Need at least 2 sections for grouping")
         groups = group_sections(sections, group_size=2)
         for g in groups:
-            raw_span = fixture_text[g["chunk_start"]:g["chunk_end"]]
+            raw_span = fixture_text[g["chunk_start"] : g["chunk_end"]]
             assert len(raw_span) > 0, "Empty span from group offsets"
 
 
@@ -129,12 +131,13 @@ class TestSplitByParagraphsOffsets:
     def test_paragraph_content_matches_span(self, fixture_text):
         chunks = _split_by_paragraphs(fixture_text, target_size=2000)
         for c in chunks:
-            raw_span = fixture_text[c["chunk_start"]:c["chunk_end"]]
+            raw_span = fixture_text[c["chunk_start"] : c["chunk_end"]]
             # Normalize whitespace for comparison — paragraph joining may
             # collapse blank lines differently from the raw text
             import re
-            norm_content = re.sub(r'\s+', ' ', c["content"].strip())
-            norm_span = re.sub(r'\s+', ' ', raw_span.strip())
+
+            norm_content = re.sub(r"\s+", " ", c["content"].strip())
+            norm_span = re.sub(r"\s+", " ", raw_span.strip())
             assert norm_content in norm_span or norm_span == norm_content, (
                 f"Paragraph content mismatch at [{c['chunk_start']}:{c['chunk_end']}]"
             )

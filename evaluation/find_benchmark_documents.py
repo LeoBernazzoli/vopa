@@ -10,9 +10,7 @@ Usage:
 """
 
 import argparse
-import hashlib
 from pathlib import Path
-from typing import List
 
 
 def main():
@@ -49,7 +47,7 @@ def main():
     args = parser.parse_args()
 
     # Collect all matching documents
-    documents: List[Path] = []
+    documents: list[Path] = []
 
     for scan_path_str in args.scan:
         scan_path = Path(scan_path_str)
@@ -115,13 +113,13 @@ def main():
         # Size statistics
         sizes = [doc.stat().st_size for doc in valid_documents]
         avg_size = sum(sizes) / len(sizes)
-        print(f"\nSize statistics:")
-        print(f"  Average: {avg_size/1024:.1f} KB")
-        print(f"  Min: {min(sizes)/1024:.1f} KB")
-        print(f"  Max: {max(sizes)/1024:.1f} KB")
+        print("\nSize statistics:")
+        print(f"  Average: {avg_size / 1024:.1f} KB")
+        print(f"  Min: {min(sizes) / 1024:.1f} KB")
+        print(f"  Max: {max(sizes) / 1024:.1f} KB")
 
         # List documents
-        print(f"\nDocument list:")
+        print("\nDocument list:")
         for idx, doc in enumerate(valid_documents, 1):
             size_kb = doc.stat().st_size / 1024
             print(f"  {idx:2d}. {doc.name:40s} ({size_kb:8.1f} KB)")

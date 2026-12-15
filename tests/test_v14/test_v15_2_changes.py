@@ -2,39 +2,34 @@
 
 import json
 import sys
-import tempfile
 from pathlib import Path
-
-import pytest
 
 # Add extract.py's directory to path
 EXTRACT_DIR = Path(__file__).resolve().parent.parent.parent / "scripts" / "experiments" / "vopa15"
 sys.path.insert(0, str(EXTRACT_DIR))
 
 from extract import (  # noqa: E402
-    compute_entity_id,
-    assign_entity_ids,
-    compute_coverage_gap,
-    adaptive_pipeline_timeout,
-    adaptive_call_timeout,
-    _mode_conf_threshold,
+    _attach_relation_contract_fields,
+    _dedup_provenances,
+    _dedup_relations_prefer_evidence,
     _guess_input_mode,
+    _heading_score,
     _is_index_like_line,
     _is_probable_toc_page,
-    _heading_score,
-    _dedup_provenances,
+    _mode_conf_threshold,
+    _repair_prerequisite_cycles,
     _split_local_global_entities,
     _type_aware_orphan_entities,
-    _attach_relation_contract_fields,
-    _dedup_relations_prefer_evidence,
-    _repair_prerequisite_cycles,
-    structural_extraction,
-    enrich_role_style_relations,
-    save_checkpoint,
-    load_checkpoint,
-    vote_merge,
+    adaptive_call_timeout,
+    adaptive_pipeline_timeout,
+    assign_entity_ids,
+    compute_coverage_gap,
+    compute_entity_id,
     consolidate_entities,
-    CHECKPOINT_DIR,
+    enrich_role_style_relations,
+    load_checkpoint,
+    save_checkpoint,
+    structural_extraction,
 )
 
 
@@ -147,10 +142,12 @@ class TestCoverageGap:
         """Overlapping spans should not double-count."""
         text = "A" * 100
         entities = [
-            {"provenance": [
-                {"chunk_start": 0, "chunk_end": 60},
-                {"chunk_start": 40, "chunk_end": 100},
-            ]}
+            {
+                "provenance": [
+                    {"chunk_start": 0, "chunk_end": 60},
+                    {"chunk_start": 40, "chunk_end": 100},
+                ]
+            }
         ]
         result = compute_coverage_gap(text, entities)
         assert result["status"] == "ok"
@@ -291,12 +288,24 @@ class TestVoteCountSum:
         # Use names with ratio >= 0.70 so consolidation actually merges them
         # "Analisi HACCP" (14) / "Analisi HACCP base" (18) = 0.78
         entities = [
-            {"name": "Analisi HACCP base", "type": "concept",
-             "definition": "Full analysis", "aliases": [], "confidence": 0.9,
-             "vote_count": 5, "_provenances": []},
-            {"name": "Analisi HACCP", "type": "concept",
-             "definition": "Analysis", "aliases": [], "confidence": 0.8,
-             "vote_count": 3, "_provenances": []},
+            {
+                "name": "Analisi HACCP base",
+                "type": "concept",
+                "definition": "Full analysis",
+                "aliases": [],
+                "confidence": 0.9,
+                "vote_count": 5,
+                "_provenances": [],
+            },
+            {
+                "name": "Analisi HACCP",
+                "type": "concept",
+                "definition": "Analysis",
+                "aliases": [],
+                "confidence": 0.8,
+                "vote_count": 3,
+                "_provenances": [],
+            },
         ]
         result = consolidate_entities(entities)
         # Should merge into one entity with vote_count = 5 + 3 = 8
@@ -309,6 +318,7 @@ class TestMorphStemDisabled:
 
     def test_use_morph_stem_default(self):
         from extract import USE_MORPH_STEM
+
         assert USE_MORPH_STEM is False
 
 
@@ -317,11 +327,13 @@ class TestIsARelationType:
 
     def test_is_a_in_enum(self):
         from vopa.v14.models.enums import RelationType
+
         assert hasattr(RelationType, "IS_A")
         assert RelationType.IS_A.value == "is_a"
 
     def test_serialization_roundtrip(self):
         from vopa.v14.models.enums import RelationType
+
         rt = RelationType.IS_A
         assert RelationType(rt.value) == rt
 
@@ -508,12 +520,14 @@ class TestRelationContractFields:
             {"name": "Fotosintesi", "entity_id": "aaaaaaaaaaaaaaaa"},
             {"name": "ATP", "entity_id": "bbbbbbbbbbbbbbbb"},
         ]
-        rels = [{
-            "source_name": "Fotosintesi",
-            "target_name": "ATP",
-            "relation_type": "uses",
-            "source_step": "step_3_local",
-        }]
+        rels = [
+            {
+                "source_name": "Fotosintesi",
+                "target_name": "ATP",
+                "relation_type": "uses",
+                "source_step": "step_3_local",
+            }
+        ]
         out = _attach_relation_contract_fields(rels, entities, doc_id="doc.md")
         assert len(out) == 1
         r = out[0]

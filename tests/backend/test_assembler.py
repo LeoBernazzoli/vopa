@@ -11,21 +11,23 @@ from backend.services.assembler import (
     LAYOUT_PRESETS,
     PUBLIC_RUNTIME_DEFAULT_EXPORT_FORMAT,
     _apply_module_speaker_notes_to_pptx_bytes,
-    _build_visual_asset_export_resolver,
-    _build_module_render_overrides,
-    _build_render_only_module_overrides,
     _build_css,
     _build_full_html,
+    _build_module_render_overrides,
+    _build_render_only_module_overrides,
     _build_scorm_manifest,
+    _build_visual_asset_export_resolver,
     _escape,
-    get_public_export_formats,
-    get_public_default_export_format,
     _get_preset,
     _md_to_html,
     _render_scorm,
+    get_public_default_export_format,
+    get_public_export_formats,
 )
-from backend.services.editorial_package_adapter import ModuleEditorialFallback
-from backend.services.editorial_package_adapter import build_transient_editorial_package
+from backend.services.editorial_package_adapter import (
+    ModuleEditorialFallback,
+    build_transient_editorial_package,
+)
 from backend.services.visual_asset_resolver import ResolvedVisualAsset
 
 
@@ -82,7 +84,7 @@ class TestMdToHtml:
 class TestEscape:
     def test_html_entities(self):
         assert _escape("<script>") == "&lt;script&gt;"
-        assert _escape('He said "hello"') == 'He said &quot;hello&quot;'
+        assert _escape('He said "hello"') == "He said &quot;hello&quot;"
         assert _escape("A & B") == "A &amp; B"
 
     def test_plain_text_unchanged(self):
@@ -200,7 +202,12 @@ class TestCanonicalOverlayAwareExport:
                 "blocks": [
                     {"id": "h1", "type": "heading", "level": 2, "text": "Titolo editoriale"},
                     {"id": "p1", "type": "paragraph", "html": "Nuovo contenuto", "outer_tag": "p"},
-                    {"id": "l1", "type": "paragraph", "html": "<li>Voce A</li><li>Voce B</li>", "outer_tag": "ul"},
+                    {
+                        "id": "l1",
+                        "type": "paragraph",
+                        "html": "<li>Voce A</li><li>Voce B</li>",
+                        "outer_tag": "ul",
+                    },
                 ],
             },
             speaker_notes_md="Cue relatore",
@@ -273,8 +280,12 @@ class TestCanonicalOverlayAwareExport:
             (),
             {
                 "metadata": type("Meta", (), {"title": "Corso", "language": "it"})(),
-                "course_opening": type("Opening", (), {"hook_content": "", "course_overview": ""})(),
-                "course_closing": type("Closing", (), {"summary_points": [], "next_steps": None, "closing_message": ""})(),
+                "course_opening": type(
+                    "Opening", (), {"hook_content": "", "course_overview": ""}
+                )(),
+                "course_closing": type(
+                    "Closing", (), {"summary_points": [], "next_steps": None, "closing_message": ""}
+                )(),
                 "glossary": [],
                 "modules": [
                     type(
@@ -369,22 +380,66 @@ class TestCanonicalOverlayAwareExport:
                     {"id": "p1", "type": "paragraph", "html": "Body only", "outer_tag": "p"},
                 ],
             },
-            overlay_ops_json=[{"op": "replace_document", "document_json": {"version": 1, "blocks": [{"id": "p1", "type": "paragraph", "html": "Body only", "outer_tag": "p"}]}}],
+            overlay_ops_json=[
+                {
+                    "op": "replace_document",
+                    "document_json": {
+                        "version": 1,
+                        "blocks": [
+                            {"id": "p1", "type": "paragraph", "html": "Body only", "outer_tag": "p"}
+                        ],
+                    },
+                }
+            ],
         )
         fallback_module = _make_module(
             canonical_module_id="mod_2",
             content_json={
                 "version": 1,
                 "blocks": [
-                    {"id": "h1", "type": "heading", "level": 2, "text": "Esercitazione — Nuova pratica"},
+                    {
+                        "id": "h1",
+                        "type": "heading",
+                        "level": 2,
+                        "text": "Esercitazione — Nuova pratica",
+                    },
                     {"id": "p1", "type": "paragraph", "html": "Scenario: X", "outer_tag": "p"},
                     {"id": "p2", "type": "paragraph", "html": "Compito: Y", "outer_tag": "p"},
                 ],
             },
-            overlay_ops_json=[{"op": "replace_document", "document_json": {"version": 1, "blocks": [{"id": "h1", "type": "heading", "level": 2, "text": "Esercitazione — Nuova pratica"}, {"id": "p1", "type": "paragraph", "html": "Scenario: X", "outer_tag": "p"}, {"id": "p2", "type": "paragraph", "html": "Compito: Y", "outer_tag": "p"}]}}],
+            overlay_ops_json=[
+                {
+                    "op": "replace_document",
+                    "document_json": {
+                        "version": 1,
+                        "blocks": [
+                            {
+                                "id": "h1",
+                                "type": "heading",
+                                "level": 2,
+                                "text": "Esercitazione — Nuova pratica",
+                            },
+                            {
+                                "id": "p1",
+                                "type": "paragraph",
+                                "html": "Scenario: X",
+                                "outer_tag": "p",
+                            },
+                            {
+                                "id": "p2",
+                                "type": "paragraph",
+                                "html": "Compito: Y",
+                                "outer_tag": "p",
+                            },
+                        ],
+                    },
+                }
+            ],
         )
 
-        editorial_view = build_transient_editorial_package(package, [normalized_module, fallback_module])
+        editorial_view = build_transient_editorial_package(
+            package, [normalized_module, fallback_module]
+        )
         overrides = _build_render_only_module_overrides(editorial_view.render_only_fallbacks)
 
         assert "mod_1" not in overrides
@@ -396,8 +451,12 @@ class TestCanonicalOverlayAwareExport:
             (),
             {
                 "metadata": type("Meta", (), {"title": "Corso", "language": "it"})(),
-                "course_opening": type("Opening", (), {"hook_content": "", "course_overview": ""})(),
-                "course_closing": type("Closing", (), {"summary_points": [], "next_steps": None, "closing_message": ""})(),
+                "course_opening": type(
+                    "Opening", (), {"hook_content": "", "course_overview": ""}
+                )(),
+                "course_closing": type(
+                    "Closing", (), {"summary_points": [], "next_steps": None, "closing_message": ""}
+                )(),
                 "glossary": [],
                 "generation_metadata": {},
                 "modules": [
@@ -425,7 +484,17 @@ class TestCanonicalOverlayAwareExport:
                                                 "sequence": 0,
                                                 "type": "teach",
                                                 "topic": "Tema originale",
-                                                "content_points": [type("Point", (), {"point": "Punto originale", "source_chunk_id": "", "entity_ids": []})()],
+                                                "content_points": [
+                                                    type(
+                                                        "Point",
+                                                        (),
+                                                        {
+                                                            "point": "Punto originale",
+                                                            "source_chunk_id": "",
+                                                            "entity_ids": [],
+                                                        },
+                                                    )()
+                                                ],
                                                 "speaker_notes_md": None,
                                             },
                                         )(),
@@ -457,7 +526,12 @@ class TestCanonicalOverlayAwareExport:
             content_json={
                 "version": 1,
                 "blocks": [
-                    {"id": "h1", "type": "heading", "level": 2, "text": "Check - Verifica aggiornata"},
+                    {
+                        "id": "h1",
+                        "type": "heading",
+                        "level": 2,
+                        "text": "Check - Verifica aggiornata",
+                    },
                     {"id": "c1", "type": "callout", "html": "Nuova domanda"},
                     {
                         "id": "p1",
@@ -473,7 +547,12 @@ class TestCanonicalOverlayAwareExport:
                     "document_json": {
                         "version": 1,
                         "blocks": [
-                            {"id": "h1", "type": "heading", "level": 2, "text": "Check - Verifica aggiornata"},
+                            {
+                                "id": "h1",
+                                "type": "heading",
+                                "level": 2,
+                                "text": "Check - Verifica aggiornata",
+                            },
                             {"id": "c1", "type": "callout", "html": "Nuova domanda"},
                             {
                                 "id": "p1",
@@ -536,11 +615,7 @@ class TestCanonicalOverlayAwareExport:
                             "skeleton": type(
                                 "Skeleton",
                                 (),
-                                {
-                                    "beats": [
-                                        type("Beat", (), {"visual_assets": [asset_ref]})()
-                                    ]
-                                },
+                                {"beats": [type("Beat", (), {"visual_assets": [asset_ref]})()]},
                             )()
                         },
                     )()

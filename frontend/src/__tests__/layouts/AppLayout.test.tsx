@@ -15,12 +15,13 @@ vi.mock('../../store/uiStore.ts', () => ({
     selector({ searchOpen: false, setSearchOpen: vi.fn() }),
 }));
 
-function renderAppLayout() {
+function renderAppLayout(path = '/') {
   return render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/" element={<div>Dashboard Content</div>} />
+          <Route path="/documents" element={<div>Documents Content</div>} />
         </Route>
       </Routes>
     </MemoryRouter>,
@@ -38,9 +39,14 @@ describe('AppLayout', () => {
     expect(screen.getByRole('navigation', { name: 'Navigazione principale' })).toBeInTheDocument();
   });
 
-  it('renders the topbar with search', () => {
-    renderAppLayout();
+  it('renders the topbar with search on inner pages', () => {
+    renderAppLayout('/documents');
     expect(screen.getByLabelText('Cerca (Cmd+K)')).toBeInTheDocument();
+  });
+
+  it('hides the topbar on the dashboard home', () => {
+    renderAppLayout();
+    expect(screen.queryByLabelText('Cerca (Cmd+K)')).not.toBeInTheDocument();
   });
 
   it('renders the skip-to-content link', () => {

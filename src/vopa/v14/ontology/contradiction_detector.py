@@ -9,7 +9,6 @@ Detects logical contradictions in extracted relations:
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional, Set, Tuple
 
 
 class ContradictionType(Enum):
@@ -26,16 +25,16 @@ class Contradiction:
 
     type: ContradictionType
     severity: str  # "error" or "warning"
-    relation_ids: List[str]  # IDs of contradicting relations
+    relation_ids: list[str]  # IDs of contradicting relations
     description: str
-    suggestion: Optional[str] = None
+    suggestion: str | None = None
 
 
 @dataclass
 class ContradictionReport:
     """Report of all detected contradictions."""
 
-    contradictions: List[Contradiction]
+    contradictions: list[Contradiction]
     error_count: int
     warning_count: int
 
@@ -81,7 +80,7 @@ class ContradictionDetector:
     # Predicates with asymmetric inverse constraints
     ASYMMETRIC_PREDICATES = {
         "prerequisiteOf",  # If A prerequisiteOf B, then NOT B prerequisiteOf A
-        "partOf",          # If A partOf B, then NOT B partOf A
+        "partOf",  # If A partOf B, then NOT B partOf A
     }
 
     # Domain and range type constraints (aligned with OntologyClass enum in constants.py)
@@ -91,66 +90,39 @@ class ContradictionDetector:
     # TYPE_CONSTRAINTS: Only relations with domain/range restrictions
     # Relations omitted from this dict have no type constraints (Any → Any):
     #   - prerequisiteOf, partOf (flexible, validated only for cycles/asymmetric inverse)
-    TYPE_CONSTRAINTS: Dict[str, Tuple[Set[str], Set[str]]] = {
+    TYPE_CONSTRAINTS: dict[str, tuple[set[str], set[str]]] = {
         # Core relations
-        "hasDomain": (
-            {"Concept", "Procedure", "Term"},
-            {"Concept"}
-        ),
-        "requiresSkill": (
-            {"Procedure", "Role"},
-            {"Skill"}
-        ),
-        "assessedBy": (
-            {"Skill", "Concept"},
-            {"Procedure"}
-        ),
-        "atLevel": (
-            {"Skill", "Concept"},
-            {"Concept"}
-        ),
+        "hasDomain": ({"Concept", "Procedure", "Term"}, {"Concept"}),
+        "requiresSkill": ({"Procedure", "Role"}, {"Skill"}),
+        "assessedBy": ({"Skill", "Concept"}, {"Procedure"}),
+        "atLevel": ({"Skill", "Concept"}, {"Concept"}),
         # Association relations
-        "usesTool": (
-            {"Procedure", "Role"},
-            {"Tool"}
-        ),
-        "governedBy": (
-            {"Procedure", "Concept", "Term"},
-            {"Policy"}
-        ),
+        "usesTool": ({"Procedure", "Role"}, {"Tool"}),
+        "governedBy": ({"Procedure", "Concept", "Term"}, {"Policy"}),
         "relatedTo": (
             {"Concept", "Procedure", "Term", "Skill", "Tool"},  # Content types only as subject
             {"Concept", "Procedure", "Term", "Skill", "Tool"},  # Content types only as object
         ),
-        "measuredBy": (
-            {"Procedure", "Concept"},
-            {"Metric"}
-        ),
+        "measuredBy": ({"Procedure", "Concept"}, {"Metric"}),
         # Role relations — STRICT
-        "performedBy": (
-            {"Procedure"},
-            {"Role"}
-        ),
-        "hasResponsibility": (
-            {"Role"},
-            {"Procedure", "Concept"}
-        ),
+        "performedBy": ({"Procedure"}, {"Role"}),
+        "hasResponsibility": ({"Role"}, {"Procedure", "Concept"}),
     }
 
     # Budget counters: max expected occurrences per entity (WS5 Phase 1)
     MAX_OUTGOING_PER_PREDICATE = {
         "prerequisiteOf": 5,  # One thing shouldn't require >5 prerequisites
-        "partOf": 3,          # One thing shouldn't be part of >3 parents
-        "hasDomain": 2,       # One topic shouldn't span >2 domains
-        "requiresSkill": 4,   # One task shouldn't require >4 skills
-        "assessedBy": 3,      # One objective shouldn't have >3 assessments
-        "relatedTo": 3,       # Max 3 relatedTo per entity — it's a last-resort predicate
+        "partOf": 3,  # One thing shouldn't be part of >3 parents
+        "hasDomain": 2,  # One topic shouldn't span >2 domains
+        "requiresSkill": 4,  # One task shouldn't require >4 skills
+        "assessedBy": 3,  # One objective shouldn't have >3 assessments
+        "relatedTo": 3,  # Max 3 relatedTo per entity — it's a last-resort predicate
     }
 
     def __init__(self):
         pass
 
-    def detect(self, relations: List[Relation]) -> ContradictionReport:
+    def detect(self, relations: list[Relation]) -> ContradictionReport:
         """
         Detect all contradictions in a set of relations.
 
@@ -160,7 +132,7 @@ class ContradictionDetector:
         Returns:
             ContradictionReport with all detected contradictions
         """
-        contradictions: List[Contradiction] = []
+        contradictions: list[Contradiction] = []
 
         # Check asymmetric inverse violations
         contradictions.extend(self._detect_asymmetric_inverse(relations))
@@ -176,20 +148,15 @@ class ContradictionDetector:
         warning_count = sum(1 for c in contradictions if c.severity == "warning")
 
         return ContradictionReport(
-            contradictions=contradictions,
-            error_count=error_count,
-            warning_count=warning_count
+            contradictions=contradictions, error_count=error_count, warning_count=warning_count
         )
 
-    def _detect_asymmetric_inverse(
-        self,
-        relations: List[Relation]
-    ) -> List[Contradiction]:
+    def _detect_asymmetric_inverse(self, relations: list[Relation]) -> list[Contradiction]:
         """Detect asymmetric inverse violations."""
         contradictions = []
 
         # Group relations by predicate
-        by_predicate: Dict[str, List[Relation]] = {}
+        by_predicate: dict[str, list[Relation]] = {}
         for rel in relations:
             if rel.predicate in self.ASYMMETRIC_PREDICATES:
                 if rel.predicate not in by_predicate:
@@ -199,9 +166,7 @@ class ContradictionDetector:
         # Check each asymmetric predicate
         for predicate, rels in by_predicate.items():
             # Build edge set for quick lookup
-            edges: Set[Tuple[str, str]] = {
-                (r.subject, r.object) for r in rels
-            }
+            edges: set[tuple[str, str]] = {(r.subject, r.object) for r in rels}
 
             # Check for inverse edges
             for rel in rels:
@@ -209,30 +174,28 @@ class ContradictionDetector:
                 if inverse_edge in edges:
                     # Find the inverse relation
                     inverse_rel = next(
-                        r for r in rels
-                        if r.subject == rel.object and r.object == rel.subject
+                        r for r in rels if r.subject == rel.object and r.object == rel.subject
                     )
 
                     # Only report once per pair (avoid duplicates)
                     if rel.id < inverse_rel.id:
-                        contradictions.append(Contradiction(
-                            type=ContradictionType.ASYMMETRIC_INVERSE,
-                            severity="error",
-                            relation_ids=[rel.id, inverse_rel.id],
-                            description=(
-                                f"Asymmetric inverse violation: "
-                                f"{rel.subject} {predicate} {rel.object} AND "
-                                f"{rel.object} {predicate} {rel.subject}"
-                            ),
-                            suggestion=f"Remove one of the {predicate} relations"
-                        ))
+                        contradictions.append(
+                            Contradiction(
+                                type=ContradictionType.ASYMMETRIC_INVERSE,
+                                severity="error",
+                                relation_ids=[rel.id, inverse_rel.id],
+                                description=(
+                                    f"Asymmetric inverse violation: "
+                                    f"{rel.subject} {predicate} {rel.object} AND "
+                                    f"{rel.object} {predicate} {rel.subject}"
+                                ),
+                                suggestion=f"Remove one of the {predicate} relations",
+                            )
+                        )
 
         return contradictions
 
-    def _detect_type_mismatches(
-        self,
-        relations: List[Relation]
-    ) -> List[Contradiction]:
+    def _detect_type_mismatches(self, relations: list[Relation]) -> list[Contradiction]:
         """Detect type constraint violations."""
         contradictions = []
 
@@ -244,41 +207,42 @@ class ContradictionDetector:
 
             # Check subject type
             if rel.subject_type not in allowed_subject_types:
-                contradictions.append(Contradiction(
-                    type=ContradictionType.TYPE_MISMATCH,
-                    severity="error",
-                    relation_ids=[rel.id],
-                    description=(
-                        f"Type mismatch: {rel.predicate} requires subject type in "
-                        f"{allowed_subject_types}, got {rel.subject_type}"
-                    ),
-                    suggestion=f"Verify entity type for {rel.subject}"
-                ))
+                contradictions.append(
+                    Contradiction(
+                        type=ContradictionType.TYPE_MISMATCH,
+                        severity="error",
+                        relation_ids=[rel.id],
+                        description=(
+                            f"Type mismatch: {rel.predicate} requires subject type in "
+                            f"{allowed_subject_types}, got {rel.subject_type}"
+                        ),
+                        suggestion=f"Verify entity type for {rel.subject}",
+                    )
+                )
 
             # Check object type
             if rel.object_type not in allowed_object_types:
-                contradictions.append(Contradiction(
-                    type=ContradictionType.TYPE_MISMATCH,
-                    severity="error",
-                    relation_ids=[rel.id],
-                    description=(
-                        f"Type mismatch: {rel.predicate} requires object type in "
-                        f"{allowed_object_types}, got {rel.object_type}"
-                    ),
-                    suggestion=f"Verify entity type for {rel.object}"
-                ))
+                contradictions.append(
+                    Contradiction(
+                        type=ContradictionType.TYPE_MISMATCH,
+                        severity="error",
+                        relation_ids=[rel.id],
+                        description=(
+                            f"Type mismatch: {rel.predicate} requires object type in "
+                            f"{allowed_object_types}, got {rel.object_type}"
+                        ),
+                        suggestion=f"Verify entity type for {rel.object}",
+                    )
+                )
 
         return contradictions
 
-    def _detect_budget_violations(
-        self,
-        relations: List[Relation]
-    ) -> List[Contradiction]:
+    def _detect_budget_violations(self, relations: list[Relation]) -> list[Contradiction]:
         """Detect budget counter violations."""
         contradictions = []
 
         # Count outgoing relations per entity per predicate
-        outgoing_counts: Dict[Tuple[str, str], int] = {}  # (subject, predicate) -> count
+        outgoing_counts: dict[tuple[str, str], int] = {}  # (subject, predicate) -> count
 
         for rel in relations:
             key = (rel.subject, rel.predicate)
@@ -293,19 +257,20 @@ class ContradictionDetector:
             if count > max_allowed:
                 # Find all relations for this subject+predicate
                 violating_rels = [
-                    r.id for r in relations
-                    if r.subject == subject and r.predicate == predicate
+                    r.id for r in relations if r.subject == subject and r.predicate == predicate
                 ]
 
-                contradictions.append(Contradiction(
-                    type=ContradictionType.BUDGET_VIOLATION,
-                    severity="warning",
-                    relation_ids=violating_rels,
-                    description=(
-                        f"Budget violation: {subject} has {count} outgoing "
-                        f"{predicate} relations (max {max_allowed})"
-                    ),
-                    suggestion=f"Review and consolidate {predicate} relations"
-                ))
+                contradictions.append(
+                    Contradiction(
+                        type=ContradictionType.BUDGET_VIOLATION,
+                        severity="warning",
+                        relation_ids=violating_rels,
+                        description=(
+                            f"Budget violation: {subject} has {count} outgoing "
+                            f"{predicate} relations (max {max_allowed})"
+                        ),
+                        suggestion=f"Review and consolidate {predicate} relations",
+                    )
+                )
 
         return contradictions

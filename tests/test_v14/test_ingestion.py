@@ -1,14 +1,15 @@
 """Tests for V14 Ingestion Pipeline."""
 
 import pytest
+
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.ingestion.pipeline import (
     IngestionPipeline,
     SimpleEntityExtractor,
     SimpleRelationExtractor,
 )
-from vopa.v14.models.enums import DocumentStatus, EntityType, RelationType
 from vopa.v14.models.ckb import Entity
+from vopa.v14.models.enums import DocumentStatus
 
 
 @pytest.fixture
@@ -63,7 +64,9 @@ class TestSimpleEntityExtractor:
 
     def test_extract_entities_no_definitions(self):
         extractor = SimpleEntityExtractor()
-        results = extractor.extract_entities("Just some plain text without definitions.", "Plain", "doc-1")
+        results = extractor.extract_entities(
+            "Just some plain text without definitions.", "Plain", "doc-1"
+        )
         # May find heading-based entities or none
         assert isinstance(results, list)
 
@@ -161,9 +164,7 @@ class TestGranularChunking:
         text = "# Sezione Lunga\n\n" + "\n\n".join(paras)
         pipeline.ingest_text(text, title="Lungo")
         for chunk in ckb.chunks.values():
-            assert len(chunk.content) <= 1200, (
-                f"Chunk too large: {len(chunk.content)} chars"
-            )
+            assert len(chunk.content) <= 1200, f"Chunk too large: {len(chunk.content)} chars"
 
     def test_chunks_have_reasonable_size(self, ckb):
         """Most chunks should be near the target size."""

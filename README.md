@@ -54,7 +54,7 @@ The backend owns the product state: users, projects, documents, chat sessions, m
 |---|---|
 | API and jobs | Python 3.12, FastAPI, SQLAlchemy (async), Alembic, ARQ on Redis |
 | Knowledge | FalkorDB, GraphRAG-SDK, networkx, RDF with SHACL validation (rdflib, pySHACL) |
-| Storage | PostgreSQL 16, S3-compatible object storage through the MinIO client |
+| Storage | PostgreSQL, S3-compatible object storage through the MinIO client (a folder in the local app) |
 | LLMs | OpenRouter, with a model setting per task (`VOPA_MODEL_*` in `.env.example`) |
 | Export | WeasyPrint for PDF, python-pptx, python-docx, SCORM 1.2 and 2004 packaging |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, Zustand, TipTap |
@@ -87,9 +87,29 @@ npm run e2e
 
 ### Running the full application
 
-The application needs PostgreSQL, Redis, S3-compatible object storage, FalkorDB and an OpenRouter API key. Sign-in goes through Zitadel; with `LOCAL_PUBLIC_RUNTIME=true` and `VITE_LOCAL_PUBLIC_RUNTIME=true` the app skips it and uses a local user.
+The application needs PostgreSQL, Redis, object storage, FalkorDB and an OpenRouter API key. Sign-in goes through Zitadel; with `LOCAL_PUBLIC_RUNTIME=true` and `VITE_LOCAL_PUBLIC_RUNTIME=true` the app skips it and uses a local user. There are two ways to run it, on the same code, schema and migrations: as a local app or with Docker.
 
-With Docker:
+#### As a local app, without Docker
+
+`vopa-local` runs every service on your computer as an ordinary process:
+
+- PostgreSQL 17, and redis-server with the FalkorDB module, come from Python wheels (`pgembed` and `falkordblite`, in the `local` extra), so nothing is installed system-wide.
+- That one redis-server holds the knowledge graphs and also serves as the job queue and the progress channel.
+- Uploads and exports are kept in a folder instead of S3. The API serves them through signed, expiring URLs, as S3 does.
+- The API serves the web app itself, listens on 127.0.0.1 only and runs with sign-in off and one local user.
+
+Requirements: macOS 15 or later on Apple Silicon, or Linux with glibc 2.39 or later; [uv](https://docs.astral.sh/uv/), which installs Python 3.12 if it is missing; Node.js 22.12 or newer, to build the web app on the first start. PDF export also needs Pango (`brew install pango` on macOS); the other export formats do not.
+
+```bash
+cp .env.example .env              # then put your OpenRouter key in OPENROUTER_API_KEY
+uv run --extra local vopa-local   # builds the web app once, then opens http://127.0.0.1:8765
+```
+
+Press Ctrl+C to stop it. The data stays in `~/Library/Application Support/VOPA` on macOS and in `~/.local/share/vopa` on Linux; `--data-dir` picks another folder, and `--help` lists the other options. On a Mac, `scripts/local/build_mac_app.sh` puts `VOPA.app` in `~/Applications`: a double-click starts VOPA in a Terminal window, and closing the window stops it.
+
+`uv run --extra local vopa-local --check` starts every service on a temporary folder, uploads a document, downloads it again through its signed URL, waits for the worker to reach the model call, and stops everything. CI runs it on every pull request.
+
+#### With Docker
 
 ```bash
 cp .env.example .env   # then put your OpenRouter key in OPENROUTER_API_KEY
@@ -98,7 +118,7 @@ docker compose up -d --build
 
 The app is then on http://localhost:3000 and the API on http://localhost:8001. A one-shot `migrate` service creates the tables before the API and the worker start. Object storage runs on [RustFS](https://github.com/rustfs/rustfs), an S3-compatible server, because MinIO no longer publishes container images; the backend reaches it through the same MinIO client. Zitadel starts only with the `auth` profile.
 
-Without Docker, `.env.example` lists every setting and `uv run alembic upgrade v2@head` creates the tables.
+To run the services some other way, `.env.example` lists every setting and `uv run alembic upgrade v2@head` creates the tables.
 
 ## Tests
 
@@ -108,7 +128,7 @@ Without Docker, `.env.example` lists every setting and `uv run alembic upgrade v
 | Frontend unit: Vitest, about 180 tests | Pages, components, hooks, stores, the API client and the sign-in flow | `npx vitest run` |
 | End to end: Playwright, 22 tests | Sign-in redirect, navigation, dashboard, document library, materials, editor, export, search and settings in Chromium, against a mocked API | `npm run e2e` |
 
-[CI](.github/workflows/ci.yml) runs all three on every pull request, along with ruff (lint and format), ESLint, the TypeScript build and checks for broken documentation links and hard-coded paths.
+[CI](.github/workflows/ci.yml) runs all three on every pull request, along with ruff (lint and format), ESLint, the TypeScript build, checks for broken documentation links and hard-coded paths, and the local app's `--check` run.
 
 ## Limitations
 
@@ -120,7 +140,8 @@ Without Docker, `.env.example` lists every setting and `uv run alembic upgrade v
 - The coverage check runs on request and does not block generation. Usage quotas are modelled and tested, but no route enforces them.
 - `backend/services/langchain_tools.py` and `backend/services/quality_validator.py` belong to the target architecture described in `docs/` and are not connected to any route.
 - mypy still reports type errors, so CI does not run it.
-- The Docker stack has been checked from an empty database up to the start of extraction: upload, storage, the job queue and the worker. Extraction, generation and export need an OpenRouter key and have not been run in Docker.
+- Without an OpenRouter key, neither the local app nor the Docker stack has been run past the start of extraction. Both have been checked from an empty database through upload, storage, the job queue, and the worker up to the first model call. The local app has also been used through its web interface on macOS: the document library and preview, a restart that keeps the data, and a clean stop, even after its launcher was killed. CI runs its `--check` on Linux. Extraction, the course chat, generation and export need the key and have not been run in either.
+- `VOPA.app` is a launcher for the Mac that built it: it is not signed, it opens the checkout it was built from, and it needs uv and the `local` extra there.
 - `migrations/` has a second root (`c2e845d0072a` to `v14_002`) with the earlier prototype's tables and the v14 core's own. The backend uses none of them, and they cannot be applied on top of its chain, because both create a `documents` table: upgrade to `v2@head`, not `heads`.
 
 ## Repository layout
@@ -130,6 +151,7 @@ Without Docker, `.env.example` lists every setting and `uv run alembic upgrade v
 | `backend/` | FastAPI application: routers, services, SQLAlchemy models and the ARQ worker |
 | `src/vopa/v14/` | Domain core: knowledge base, ontology mapping and SHACL validation, generation pipeline, quality gate, exporters and the `vopa-core` CLI |
 | `scripts/experiments/vopa15/` | The V15 knowledge-graph extractor that ingestion runs |
+| `backend/local/`, `scripts/local/` | The local app: the `vopa-local` launcher, and the scripts behind `VOPA.app` |
 | `frontend/` | React application with its Vitest and Playwright suites |
 | `migrations/` | Alembic migrations |
 | `tests/` | Backend and domain core tests |

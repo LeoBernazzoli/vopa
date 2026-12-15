@@ -1,17 +1,44 @@
-"""MinIO storage operations for documents and images."""
+"""Object storage operations for documents and images.
+
+The client is a MinIO client for any S3-compatible server, or a
+``LocalObjectStore`` (a folder on disk) when STORAGE_BACKEND=local. Both answer
+the same calls, so nothing below depends on which one runs.
+"""
 
 import io
 import uuid
 from datetime import timedelta
+from pathlib import Path
 
 from miniopy_async import Minio
 
-from backend.config import get_settings
+from backend.config import Settings, get_settings
+from backend.services.local_object_store import LocalObjectStore
 
 PRESIGNED_URL_EXPIRY = timedelta(hours=1)
 
+ObjectStore = Minio | LocalObjectStore
 
-async def ensure_buckets(client: Minio) -> None:
+
+def create_object_store(settings: Settings) -> ObjectStore:
+    """The object storage client the settings ask for."""
+    if settings.storage_backend == "local":
+        if not settings.local_storage_dir:
+            raise ValueError("STORAGE_BACKEND=local needs LOCAL_STORAGE_DIR")
+        return LocalObjectStore(
+            Path(settings.local_storage_dir),
+            public_url=settings.local_storage_public_url,
+            signing_key=settings.local_storage_signing_key,
+        )
+    return Minio(
+        settings.minio_endpoint,
+        access_key=settings.minio_access_key,
+        secret_key=settings.minio_secret_key,
+        secure=settings.minio_secure,
+    )
+
+
+async def ensure_buckets(client: ObjectStore) -> None:
     """Create required buckets if they don't exist."""
     settings = get_settings()
     for bucket in (
@@ -25,13 +52,13 @@ async def ensure_buckets(client: Minio) -> None:
 
 
 async def upload_document(
-    client: Minio,
+    client: ObjectStore,
     file_data: bytes,
     filename: str,
     content_type: str,
     user_id: uuid.UUID,
 ) -> str:
-    """Upload a document to MinIO. Returns the storage path."""
+    """Upload a document. Returns the storage path."""
     settings = get_settings()
     storage_path = f"{user_id}/documents/{uuid.uuid4()}/{filename}"
 
@@ -45,7 +72,7 @@ async def upload_document(
     return storage_path
 
 
-async def get_document_url(client: Minio, storage_path: str) -> str:
+async def get_document_url(client: ObjectStore, storage_path: str) -> str:
     """Generate a presigned URL for document download (1h expiry)."""
     settings = get_settings()
     return await client.presigned_get_object(
@@ -56,13 +83,13 @@ async def get_document_url(client: Minio, storage_path: str) -> str:
 
 
 async def upload_image(
-    client: Minio,
+    client: ObjectStore,
     file_data: bytes,
     filename: str,
     content_type: str,
     user_id: uuid.UUID,
 ) -> str:
-    """Upload an image to MinIO. Returns the storage path."""
+    """Upload an image. Returns the storage path."""
     settings = get_settings()
     storage_path = f"{user_id}/images/{uuid.uuid4()}/{filename}"
 
@@ -77,7 +104,7 @@ async def upload_image(
 
 
 async def upload_document_image(
-    client: Minio,
+    client: ObjectStore,
     file_data: bytes,
     *,
     user_id: uuid.UUID,
@@ -101,7 +128,7 @@ async def upload_document_image(
     return storage_path
 
 
-async def get_image_url(client: Minio, storage_path: str) -> str:
+async def get_image_url(client: ObjectStore, storage_path: str) -> str:
     """Generate a presigned URL for image access (1h expiry)."""
     settings = get_settings()
     return await client.presigned_get_object(
@@ -111,6 +138,6 @@ async def get_image_url(client: Minio, storage_path: str) -> str:
     )
 
 
-async def delete_file(client: Minio, bucket: str, storage_path: str) -> None:
-    """Delete a file from a MinIO bucket."""
+async def delete_file(client: ObjectStore, bucket: str, storage_path: str) -> None:
+    """Delete a file from a bucket."""
     await client.remove_object(bucket_name=bucket, object_name=storage_path)

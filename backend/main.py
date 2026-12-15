@@ -2,6 +2,7 @@
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,13 +12,14 @@ from backend.config import get_settings
 from backend.dependencies import close_redis, init_minio, init_redis
 from backend.middleware.auth import OIDCAuthMiddleware
 from backend.routers import auth, chat, dev, documents, health, materials, projects, search, users
+from backend.services.local_object_store import LOCAL_FILES_ROUTE
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Startup/shutdown lifecycle: init DB pool, Redis, MinIO."""
+    """Startup/shutdown lifecycle: init DB pool, Redis, object storage."""
     settings = get_settings()
 
     # Startup
@@ -58,7 +60,11 @@ def create_app() -> FastAPI:
     async def security_headers(request, call_next):
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
+        # The frontend previews stored files in an iframe. MinIO's presigned URLs
+        # allow that, so the local store's signed URLs do too; a file served as
+        # it is has nothing to click-jack.
+        if not request.url.path.startswith(f"{LOCAL_FILES_ROUTE}/"):
+            response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
@@ -94,6 +100,17 @@ def create_app() -> FastAPI:
     app.include_router(materials.router)
     app.include_router(chat.router)
     app.include_router(search.router)
+    if settings.storage_backend == "local":
+        from backend.routers import local_files
+
+        app.include_router(local_files.router)
+
+    # The built frontend, when the API serves it itself (local runtime). Its
+    # catch-all route must come after every API route.
+    if settings.frontend_dist_dir:
+        from backend.frontend_static import mount_frontend
+
+        mount_frontend(app, Path(settings.frontend_dist_dir))
 
     return app
 

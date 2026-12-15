@@ -5,13 +5,13 @@ from typing import Annotated
 
 import redis.asyncio as aioredis
 from fastapi import Depends, Request
-from miniopy_async import Minio
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.config import Settings, get_settings
 from backend.database import get_async_session
 from backend.models.user import User
 from backend.services.dev_bootstrap import ensure_local_public_runtime_user
+from backend.services.storage import ObjectStore, create_object_store
 
 # ---------------------------------------------------------------------------
 # Database session
@@ -56,29 +56,24 @@ async def get_redis() -> aioredis.Redis:
 Redis = Annotated[aioredis.Redis, Depends(get_redis)]
 
 # ---------------------------------------------------------------------------
-# MinIO
+# Object storage (MinIO client, or a local folder with STORAGE_BACKEND=local)
 # ---------------------------------------------------------------------------
 
-_minio_client: Minio | None = None
+_minio_client: ObjectStore | None = None
 
 
 def init_minio(settings: Settings) -> None:
     global _minio_client
-    _minio_client = Minio(
-        settings.minio_endpoint,
-        access_key=settings.minio_access_key,
-        secret_key=settings.minio_secret_key,
-        secure=settings.minio_secure,
-    )
+    _minio_client = create_object_store(settings)
 
 
-def get_minio() -> Minio:
+def get_minio() -> ObjectStore:
     if _minio_client is None:
         raise RuntimeError("MinIO client not initialised — call init_minio first")
     return _minio_client
 
 
-MinIO = Annotated[Minio, Depends(get_minio)]
+MinIO = Annotated[ObjectStore, Depends(get_minio)]
 
 # ---------------------------------------------------------------------------
 # Current user (extracted from OIDC token by middleware)

@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from typing import Any
 
 import redis.asyncio as aioredis
-from miniopy_async import Minio
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -38,6 +37,7 @@ from backend.services.project_knowledge_store import (
     load_project_knowledge_bundle,
 )
 from backend.services.sse import publish_material_progress
+from backend.services.storage import create_object_store
 from vopa.v14.ckb.knowledge_base import CompanyKnowledgeBase
 from vopa.v14.factory import create_generation_pipeline, create_generation_service
 from vopa.v14.generation.visual_asset_selector import (
@@ -887,12 +887,7 @@ async def _load_project_ckb_store(
     preferred_ckb_id: str | None = None,
 ) -> tuple[str, Any, str]:
     settings = get_settings()
-    minio_client = Minio(
-        settings.minio_endpoint,
-        access_key=settings.minio_access_key,
-        secret_key=settings.minio_secret_key,
-        secure=getattr(settings, "minio_secure", False),
-    )
+    minio_client = create_object_store(settings)
     bundle = await load_project_knowledge_bundle(db, minio_client, material.project_id)
     ready_document_ids = {document.id for document in documents}
     if bundle is not None:

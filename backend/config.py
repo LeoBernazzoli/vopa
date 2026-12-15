@@ -2,6 +2,7 @@
 
 import json
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -43,6 +44,22 @@ class Settings(BaseSettings):
     minio_images_bucket: str = "vopa-images"
     minio_exports_bucket: str = "vopa-exports"
     minio_knowledge_bucket: str = "vopa-knowledge"
+
+    # --- Object storage backend ---
+    # "minio" talks to any S3-compatible server (MinIO, RustFS) with the MINIO_*
+    # settings above. "local" keeps the buckets as folders on disk; the local
+    # runtime (vopa-local) uses it, so it needs no storage server.
+    storage_backend: Literal["minio", "local"] = "minio"
+    local_storage_dir: str = ""
+    # Base URL of this API, for the signed URLs that serve local files.
+    local_storage_public_url: str = "http://127.0.0.1:8001"
+    # Key that signs those URLs. The API and the worker must share it.
+    local_storage_signing_key: str = ""
+
+    # --- Frontend ---
+    # Folder with a Vite build of the frontend, for the API to serve itself. The
+    # local runtime sets it; in the Docker stack nginx serves the frontend.
+    frontend_dist_dir: str = ""
 
     # --- Zitadel OIDC ---
     zitadel_issuer: str = "https://auth.vopa.io"

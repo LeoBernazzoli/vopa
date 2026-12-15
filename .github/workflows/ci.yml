@@ -45,6 +45,37 @@ jobs:
       - name: Test
         run: uv run pytest
 
+  local-runtime:
+    name: Local runtime (no Docker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies with the local extra
+        run: uv sync --locked --extra dev --extra local
+
+      # The backend job runs these files without the local extra, so it skips
+      # the tests that need its packages.
+      - name: Test the local runtime
+        run: >-
+          uv run --no-sync pytest
+          tests/backend/test_local_runtime.py
+          tests/backend/test_local_runtime_app.py
+          tests/backend/test_local_object_store.py
+
+      # Starts embedded PostgreSQL and FalkorDB, applies the migrations, starts
+      # the API and the worker, uploads a document, downloads it through its
+      # signed URL, waits for the worker to stop at the missing OpenRouter key,
+      # and shuts everything down.
+      - name: Run one document through every service
+        run: uv run --no-sync vopa-local --check
+
   frontend:
     name: Frontend (TypeScript)
     # Playwright 1.58 cannot install its browser dependencies on Ubuntu 26.04,

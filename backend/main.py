@@ -2,6 +2,7 @@
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -103,6 +104,13 @@ def create_app() -> FastAPI:
         from backend.routers import local_files
 
         app.include_router(local_files.router)
+
+    # The built frontend, when the API serves it itself (local runtime). Its
+    # catch-all route must come after every API route.
+    if settings.frontend_dist_dir:
+        from backend.frontend_static import mount_frontend
+
+        mount_frontend(app, Path(settings.frontend_dist_dir))
 
     return app
 

@@ -1,4 +1,4 @@
-"""The API with local object storage: signed file URLs, which need no sign-in."""
+"""The API in the local runtime: signed local files, the built frontend, and sign-in rules."""
 
 import io
 from urllib.parse import urlsplit
@@ -18,6 +18,17 @@ def _configure(monkeypatch, **values):
 
 def _client(app):
     return AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1:8765")
+
+
+@pytest.fixture
+def frontend_dist(tmp_path):
+    dist = tmp_path / "dist-local"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text('<!doctype html><div id="root"></div>')
+    (dist / "assets" / "app.js").write_text("console.log('vopa')")
+    (dist / "favicon.svg").write_text("<svg/>")
+    (tmp_path / "secret.txt").write_text("outside the build")
+    return dist
 
 
 @pytest.fixture
@@ -112,3 +123,58 @@ async def test_local_files_route_exists_only_with_local_storage(monkeypatch):
         response = await client.get("/api/v1/local-files/vopa-images/a.png?expires=1&signature=x")
 
     assert response.status_code == 404
+
+
+async def test_api_serves_the_built_frontend(monkeypatch, frontend_dist):
+    _configure(monkeypatch, FRONTEND_DIST_DIR=str(frontend_dist), LOCAL_PUBLIC_RUNTIME="true")
+    from backend.main import create_app
+
+    async with _client(create_app()) as client:
+        root = await client.get("/")
+        deep_link = await client.get("/documents/123")
+        asset = await client.get("/assets/app.js")
+        public_file = await client.get("/favicon.svg")
+        outside = await client.get("/..%2fsecret.txt")
+        unknown_api = await client.get("/api/v1/not-a-route")
+        health = await client.get("/health")
+
+    assert root.status_code == 200 and 'id="root"' in root.text
+    assert root.headers["cache-control"] == "no-cache"
+    assert deep_link.status_code == 200 and 'id="root"' in deep_link.text
+    assert asset.text == "console.log('vopa')"
+    assert public_file.text == "<svg/>"
+    assert "outside the build" not in outside.text
+    assert unknown_api.status_code == 404
+    assert unknown_api.headers["content-type"].startswith("application/json")
+    assert health.json()["status"] == "ok"
+
+
+async def test_frontend_files_need_no_sign_in_but_the_api_does(monkeypatch, frontend_dist):
+    _configure(monkeypatch, FRONTEND_DIST_DIR=str(frontend_dist), LOCAL_PUBLIC_RUNTIME="false")
+    from backend.main import create_app
+
+    async with _client(create_app()) as client:
+        page = await client.get("/documents")
+        api = await client.get("/api/v1/documents")
+
+    assert page.status_code == 200
+    assert api.status_code == 401
+
+
+async def test_without_a_frontend_build_nothing_is_served_outside_the_api(monkeypatch):
+    _configure(monkeypatch, LOCAL_PUBLIC_RUNTIME="true")
+    from backend.main import create_app
+
+    async with _client(create_app()) as client:
+        response = await client.get("/documents")
+
+    assert response.status_code == 404
+
+
+def test_mounting_a_missing_build_fails_clearly(tmp_path):
+    from fastapi import FastAPI
+
+    from backend.frontend_static import mount_frontend
+
+    with pytest.raises(RuntimeError, match="index.html"):
+        mount_frontend(FastAPI(), tmp_path)

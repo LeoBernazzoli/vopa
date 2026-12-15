@@ -56,6 +56,11 @@ class Settings(BaseSettings):
     # Key that signs those URLs. The API and the worker must share it.
     local_storage_signing_key: str = ""
 
+    # --- Frontend ---
+    # Folder with a Vite build of the frontend, for the API to serve itself. The
+    # local runtime sets it; in the Docker stack nginx serves the frontend.
+    frontend_dist_dir: str = ""
+
     # --- Zitadel OIDC ---
     zitadel_issuer: str = "https://auth.vopa.io"
     zitadel_jwks_url: str = ""  # auto-derived from issuer if empty

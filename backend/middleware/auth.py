@@ -133,6 +133,10 @@ class OIDCAuthMiddleware(BaseHTTPMiddleware):
         ):
             return await call_next(request)
 
+        # Files of the built frontend, when the API serves it (local runtime)
+        if settings.frontend_dist_dir and not path.startswith("/api/"):
+            return await call_next(request)
+
         if settings.local_public_runtime:
             return await call_next(request)
 

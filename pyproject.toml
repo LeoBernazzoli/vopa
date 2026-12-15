@@ -58,6 +58,7 @@ dependencies = [
 
 [project.scripts]
 vopa-core = "vopa.v14.cli.commands:main"
+vopa-local = "backend.local.runtime:main"
 
 [project.optional-dependencies]
 dev = [
@@ -69,6 +70,16 @@ dev = [
     "ruff>=0.1.0",
     "mypy>=1.8.0",
     "pre-commit>=3.6.0",
+]
+# The local runtime (vopa-local): PostgreSQL and FalkorDB as binaries shipped in
+# Python wheels, so VOPA runs without Docker. Wheels exist for macOS 15+ on Apple
+# Silicon and for Linux with glibc 2.39+ (x86_64, arm64).
+local = [
+    "pgembed>=0.2,<0.3",
+    # 0.11 and later require the falkordb client 1.8; the backend locks 1.2.
+    "falkordblite>=0.10,<0.11",
+    # The launcher finds the processes a killed launcher left running.
+    "psutil>=5.9",
 ]
 
 [build-system]

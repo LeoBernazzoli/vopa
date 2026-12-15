@@ -41,6 +41,8 @@ dist/
 # Frontend builds and test output
 frontend/node_modules/
 frontend/dist/
+# Frontend build that the local runtime (vopa-local) serves
+frontend/dist-local/
 frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/

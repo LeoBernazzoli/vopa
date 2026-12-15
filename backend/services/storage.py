@@ -35,6 +35,9 @@ def create_object_store(settings: Settings) -> ObjectStore:
         access_key=settings.minio_access_key,
         secret_key=settings.minio_secret_key,
         secure=settings.minio_secure,
+        # Requests go to the endpoint; presigned URLs are built and signed for
+        # the address the browser uses.
+        server_url=settings.minio_public_url or None,
     )
 
 

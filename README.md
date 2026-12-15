@@ -116,7 +116,7 @@ cp .env.example .env   # then put your OpenRouter key in OPENROUTER_API_KEY
 docker compose up -d --build
 ```
 
-The app is then on http://localhost:3000 and the API on http://localhost:8001. A one-shot `migrate` service creates the tables before the API and the worker start. Object storage runs on [RustFS](https://github.com/rustfs/rustfs), an S3-compatible server, because MinIO no longer publishes container images; the backend reaches it through the same MinIO client. Zitadel starts only with the `auth` profile.
+The app is then on http://localhost:3000 and the API on http://localhost:8001. A one-shot `migrate` service creates the tables before the API and the worker start. Object storage runs on [RustFS](https://github.com/rustfs/rustfs), an S3-compatible server, because MinIO no longer publishes container images; the backend reaches it through the same MinIO client. The backend and the worker reach it as `minio:9000`. The links they give the browser to stored files (previews, downloads, images, exports) are signed for http://localhost:9000; set `MINIO_PUBLIC_URL` if browsers reach the storage at another address. Zitadel starts only with the `auth` profile.
 
 To run the services some other way, `.env.example` lists every setting and `uv run alembic upgrade v2@head` creates the tables.
 

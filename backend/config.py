@@ -40,6 +40,11 @@ class Settings(BaseSettings):
     minio_access_key: str = "minioadmin"
     minio_secret_key: str = "minioadmin"
     minio_secure: bool = False
+    # Base URL at which browsers reach the object storage, when it is not
+    # MINIO_ENDPOINT: presigned URLs (previews, downloads, images, exports) are
+    # signed for it. In the Docker stack the API reaches the server as
+    # minio:9000, a name only the containers resolve. Empty: MINIO_ENDPOINT.
+    minio_public_url: str = ""
     minio_documents_bucket: str = "vopa-documents"
     minio_images_bucket: str = "vopa-images"
     minio_exports_bucket: str = "vopa-exports"

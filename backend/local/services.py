@@ -8,6 +8,7 @@ data in the runtime's data folder.
 
 from __future__ import annotations
 
+import asyncio
 import signal
 import socket
 import subprocess
@@ -124,19 +125,25 @@ class EmbeddedPostgres:
             )
 
     def ensure_database(self, name: str) -> None:
-        exists = self._run(
-            "psql",
-            "-h",
-            str(self.socket_dir),
-            "-U",
-            "postgres",
-            "-d",
-            "postgres",
-            "-Atc",
-            f"SELECT 1 FROM pg_database WHERE datname = '{name}'",
-        ).stdout.strip()
-        if exists != "1":
-            self._run("createdb", "-h", str(self.socket_dir), "-U", "postgres", name)
+        """Create the database ``name`` if it does not exist yet.
+
+        Through asyncpg, the driver the backend uses, rather than the wheel's
+        psql and createdb: the bundled psql crashes on some Linux systems.
+        """
+        asyncio.run(self._ensure_database(name))
+
+    async def _ensure_database(self, name: str) -> None:
+        import asyncpg
+
+        connection = await asyncpg.connect(
+            host=str(self.socket_dir), user="postgres", database="postgres"
+        )
+        try:
+            if not await connection.fetchval("SELECT 1 FROM pg_database WHERE datname = $1", name):
+                quoted = '"' + name.replace('"', '""') + '"'
+                await connection.execute(f"CREATE DATABASE {quoted}")
+        finally:
+            await connection.close()
 
     def database_url(self, name: str) -> str:
         host = quote(str(self.socket_dir), safe="/")

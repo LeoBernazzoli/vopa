@@ -17,6 +17,12 @@ from backend.services.local_object_store import LocalObjectStore
 
 PRESIGNED_URL_EXPIRY = timedelta(hours=1)
 
+# Markdown and plain text cannot declare their encoding, and without a charset in
+# the response browsers read them as Windows-1252, which garbles accented text.
+# Ingestion reads these uploads as UTF-8, so the preview does too. HTML is left
+# out: it can declare its own charset, and a header would override it.
+_UTF8_TEXT_TYPES = {".md": "text/markdown", ".markdown": "text/markdown", ".txt": "text/plain"}
+
 ObjectStore = Minio | LocalObjectStore
 
 
@@ -78,10 +84,14 @@ async def upload_document(
 async def get_document_url(client: ObjectStore, storage_path: str) -> str:
     """Generate a presigned URL for document download (1h expiry)."""
     settings = get_settings()
+    text_type = _UTF8_TEXT_TYPES.get(Path(storage_path).suffix.lower())
     return await client.presigned_get_object(
         bucket_name=settings.minio_documents_bucket,
         object_name=storage_path,
         expires=PRESIGNED_URL_EXPIRY,
+        response_headers=(
+            {"response-content-type": f"{text_type}; charset=utf-8"} if text_type else None
+        ),
     )
 
 

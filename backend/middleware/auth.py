@@ -14,6 +14,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from backend.config import get_settings
 from backend.database import async_session_factory
 from backend.models.user import User
+from backend.services.local_object_store import LOCAL_FILES_ROUTE
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +25,10 @@ PUBLIC_PATHS: set[str] = {
     "/openapi.json",
     "/redoc",
 }
+
+# Signed file URLs of the local object store: the signature authorizes the
+# request, as with S3 presigned URLs, so <img> tags and downloads need no token.
+PUBLIC_PATH_PREFIXES: tuple[str, ...] = (f"{LOCAL_FILES_ROUTE}/",)
 
 
 class OIDCAuthMiddleware(BaseHTTPMiddleware):
@@ -120,7 +125,12 @@ class OIDCAuthMiddleware(BaseHTTPMiddleware):
         settings = get_settings()
 
         # Skip auth for public paths and OPTIONS (CORS preflight)
-        if request.url.path in PUBLIC_PATHS or request.method == "OPTIONS":
+        path = request.url.path
+        if (
+            path in PUBLIC_PATHS
+            or path.startswith(PUBLIC_PATH_PREFIXES)
+            or request.method == "OPTIONS"
+        ):
             return await call_next(request)
 
         if settings.local_public_runtime:

@@ -19,7 +19,6 @@ from typing import Any
 
 import redis.asyncio as aioredis
 import structlog
-from miniopy_async import Minio
 from sqlalchemy import delete, select, update
 
 from backend.config import get_settings
@@ -398,7 +397,7 @@ async def _persist_image_assets_from_v15_report(
     doc_id: str,
     user_id: uuid.UUID,
     tmp_path: str,
-    minio_client: Minio,
+    minio_client: storage_svc.ObjectStore,
     image_report_path: Path | None,
 ) -> list[dict]:
     """Persist image assets using v15 image report + deterministic canonical extraction."""
@@ -537,7 +536,7 @@ async def _persist_image_assets_from_v15_report(
 async def _refresh_project_knowledge_bases(
     *,
     session,
-    minio_client: Minio,
+    minio_client: storage_svc.ObjectStore,
     document_id: uuid.UUID,
     v15_result: dict[str, Any],
     chunks: list[dict[str, Any]],
@@ -642,12 +641,7 @@ async def run_ingestion_pipeline(
 
         # ----- Download file from MinIO to temp -----
         await _publish_progress(redis, doc_id, "downloading", 0.05, "Downloading document")
-        minio_client = Minio(
-            settings.minio_endpoint,
-            access_key=settings.minio_access_key,
-            secret_key=settings.minio_secret_key,
-            secure=getattr(settings, "minio_secure", False),
-        )
+        minio_client = storage_svc.create_object_store(settings)
         response = await minio_client.get_object(settings.minio_documents_bucket, minio_path)
         file_bytes = await response.read()
         response.close()
